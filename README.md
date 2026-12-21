@@ -1,6 +1,6 @@
-# chess-cheat-detection
+# something-fishy 🐟
 
-Research project: review existing chess cheating-detection approaches, build a labelled
+*Stockfish, but suspicious.* Research project on chess cheating detection: review existing chess cheating-detection approaches, build a labelled
 dataset from the Lichess open database, and develop a new model or ensemble benchmarked
 against the baselines.
 
