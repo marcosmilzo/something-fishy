@@ -42,7 +42,7 @@ Status: Phase 1 complete (2026-12-21). Per-source notes:
 ## Design decisions for Phases 2–5
 - **Data window:** sample games from **Aug–Dec 2025**. That's after Maia-3's training window (ends Jul 2025), so its probabilities aren't inflated on test games, and old enough for ToS marks to have accumulated by now. Keep a Jan-2024 slice for Maia-2-only experiments.
 - **Labels** (details in [lichess-data-and-labels.md](lichess-data-and-labels.md)): `POST /api/users` (≤300 ids, authenticated, ≤10k users / 10 min). Tiers: strong positive / weak positive (`tosViolation`) / negative / unknown (`disabled`). Treat the problem as **PU learning**. Record account age at game time.
-- **Engine features:** Stockfish **single-threaded, fixed depth or nodes** for reproducibility (Barnes & Hernandez-Castro). Multi-PV ≥ 5 so the Regan model and ordinal ranks can be computed. Reuse Lichess `%eval` and the eval database where possible.
+- **Engine features:** Stockfish **single-threaded, fixed depth or nodes** for reproducibility (Barnes & Hernandez-Castro). Multi-PV ≥ 5 so the Regan model and ordinal ranks can be computed. Reuse Lichess `%eval` and the eval database where possible. **Second engine: lc0** on critical positions, so assistance from a non-Stockfish engine is visible; two-pass schedule and critical-position rules in `docs/engine-pipeline.md`.
 - **Human features:** Maia-2 first (MIT, pip). Then Maia-3 (AGPL, best accuracy). Optionally Allie (used by ChessFraud) and Otter for clock-aware rapid.
 - **External test:** ChessFraud full set (ground truth). Our model must transfer to it without training on it.
 - **Ingest:** official `Lichess/standard-chess-games` Parquet via DuckDB instead of streaming PGN `.zst`.
