@@ -46,7 +46,9 @@ All numbers below are **as self-reported in READMEs / dataset cards**; none have
 6. **No shortcut on engine analysis:** no large, linkable, multi-PV analysed Lichess dataset exists, so our own Stockfish pass (plus ChessFraud's precomputed features) stays necessary.
 
 ## Download sizes (measured 2026-12-21, `scripts/analysis/external_sizes.py`)
-Not downloaded yet; each will be fetched by a dedicated script when a phase needs it.
+The three small sources were downloaded on 2026-12-21 into `data/external/` (gitignored) with
+`uv run python scripts/download/external_sources.py` (repos shallow-cloned at a recorded commit, the 0x64RT PGN SHA-256-verified).
+The two Hugging Face datasets are not downloaded.
 
 | Source | Size | Note |
 |---|---|---|
