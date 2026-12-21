@@ -1,0 +1,36 @@
+[project]
+name = "ccd"
+version = "0.1.0"
+description = "Research on chess cheating detection: literature review, labelled Lichess dataset, models and benchmark"
+authors = [
+    { name = "Marco", email = "6053901+marcosmilzo@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "lightgbm>=4.7.0",
+    "polars>=2.2.0",
+    "pyarrow>=27.0.0",
+    "python-chess>=1.999",
+    "pyyaml>=6.0.5",
+    "scikit-learn>=1.10.0",
+    "tqdm>=4.70.2",
+    "zstandard>=0.26.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.16.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
