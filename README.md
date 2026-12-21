@@ -32,7 +32,7 @@ Dumps are streamed and decompressed on the fly, so only the needed prefix is dow
 
 ## Status
 - [x] Phase 0: scaffold, engines, sample ingest, smoke tests
-- [ ] Phase 1: literature review
+- [x] Phase 1: literature review (`docs/literature/review.md`)
 - [ ] Phase 2: labels from Lichess account status (`tosViolation`) + dataset card
 - [ ] Phase 3: features & baselines
 - [ ] Phase 4: sequence model / ensemble

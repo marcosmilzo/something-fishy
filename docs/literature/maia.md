@@ -12,12 +12,27 @@ Sources: [Maia, arXiv 2006.01855](https://arxiv.org/abs/2006.01855) (KDD 2020), 
 | How to run | lc0 + `maia-XXXX.pb.gz`, `go nodes 1` | `pip install maia2`; `inference_each(model, prepared, fen, elo_self, elo_oppo)` → move probabilities |
 | Licence | GPL-3.0 | MIT (code + weights) |
 
-The Maia-2 README recommends a newer Maia-3 (AGPL-3.0 weights) for new projects. **Not yet reviewed.**
+## Maia-3 (Chessformer), 2026
+Sources: [CSSLab/maia3](https://github.com/CSSLab/maia3); Monroe, Eilender, Chalmers, Tang, Anderson, "Chessformer: A Unified Architecture for Chess Modeling", ICLR 2026, [arXiv 2605.19091](https://arxiv.org/abs/2605.19091).
+- Encoder-only transformer over 64 square tokens, **with move history**. Two rating "soft embeddings" (own + opponent), interpolated between learned weak (0) and strong (5000) anchors, so rating is **continuous**.
+- Training data: Lichess **blitz**, Jan 2023 – Jul 2025, resampled to balance skill levels.
+- Top-1 accuracy on the same blitz test set (884k positions): Maia-3-79M **57.1%**, 23M 56.6%, 5M 55.4%; Maia-2 52.0%.
+- Runs as a UCI engine (`maia3-uci --model maia3-23m --elo …`) or from Python; weights on Hugging Face.
+- **Licence: AGPL-3.0, weights included.** Fine for research. Distributing a derived service would trigger copyleft.
+- **Caution for us:** its training window (2023–2025 blitz) overlaps the months we'd sample. Evaluating on games the model was trained on inflates "human-likeness" for those exact games. **Use test months outside 2023-01..2025-07** (e.g. late 2025) or use Maia-2 for those months.
+
+## Otter (2026)
+Kumar S, "Otter: A Time-Aware, History-Conditioned Human Chess AI", [arXiv 2608.05206](https://arxiv.org/abs/2608.05206) (preprint). Code: [PeargentLabs/otter-chess](https://github.com/PeargentLabs/otter-chess) (licence not checked).
+- Conditions on **remaining clock** (both players, as a fraction of base time), increment, time-control bucket, the last 20 moves and both Elos. 15.3M params, trained on 117M Lichess **rapid** 2024 games.
+- 55.23% top-1 / 90.95% top-5 on Feb 2025 rapid. The comparison with Maia-2 is not controlled.
+- It doesn't predict move *time*, but it's the only human model here that knows about time pressure. That matters because cheaters' engine-quality moves under low clock are especially unhuman.
 
 ## Relevance to us
-- **Maia-2 is the better fit:** it gives P(move | position, own Elo, opponent Elo) for every legal move, so we can score the likelihood of the played move instead of a top-1 match. It also has a blitz model, which matches our data.
+- **Model choice:** Maia-3 is the most accurate and handles continuous ratings plus history (blitz). Maia-2 has rapid + blitz models and an MIT licence. Otter adds clock awareness (rapid). Plan: start with Maia-2 (pip, MIT, easy), then add Maia-3 as a feature and compare.
+- Maia-2 and Maia-3 both give P(move | position, own Elo, opponent Elo) for every legal move, so we can score the likelihood of the played move instead of a top-1 match. The Maia-2 README offers `rapid` and `blitz` weights, though the paper describes rapid-only training.
+- **Train/test overlap:** Maia-2 trained on 2013-01..2023-11 and Maia-3 on 2023-01..2025-07. Evaluation games should come from **after July 2025** (e.g. Aug–Dec 2025). That is still old enough for ToS marks to have accumulated.
 - Signal idea: a cheater's moves are *engine-likely but human-unlikely for their rating*. Per move: `log P_maia(move)` vs Stockfish CPL / top-k rank. Per game or player: aggregate and compare against a rating-band baseline.
 - One matched move is weak evidence, since top-1 is only ~50% even for honest players. Evidence has to be aggregated over many moves and games and calibrated per rating band.
 - Training-data contamination: Maia is trained on Lichess games that include undetected cheaters. The Maia paper calls the data "virtually entirely composed of genuine human games"; that is the authors' claim. We should check whether excluding marked accounts changes our features.
 - Maia v1 drops the first 10 plies and moves under 30 s remaining clock. Apply comparable filters when using it as a feature.
-- Neither paper evaluates cheat detection. **This is an open gap our project can fill.**
+- None of the Maia/Otter papers evaluates cheat detection. **This is an open gap our project can fill.**

@@ -4,16 +4,23 @@
 - Monthly, non-cumulative `.pgn.zst` files, one per variant. Standard rated: ≈8.4B games, ≈2.67 TB (figures from a summarised part of the page).
 - `%clk` clock annotations since April 2017. About 6% of games carry `%eval` (Stockfish, White's POV).
 - Separate exports: a position evaluation DB (`lichess_db_eval.jsonl.zst`, ≈419M positions with multi-PV evals) and puzzles. The eval DB could **save engine time** by looking up common positions.
-- Licence: CC0 stated for the eval and puzzle exports. The page doesn't clearly state a licence for the standard game dumps, so we need to check.
+- Licence: "Database exports are released under the Creative Commons CC0 license." This is a site-wide statement; the Standard section itself has no separate licence line.
 - **No cheating labels or mention of marked accounts.** One known issue: some players played themselves in rated games (June 2020; before March 2016).
 
-## Account status (empirical check, 2026-12-21)
-The API docs page (lichess.org/api) refuses automated fetches, so we tested the public endpoint directly:
-- `POST https://lichess.org/api/users` with 300 comma-separated usernames (text/plain) → 200 OK, 300 objects. No rate-limit headers were returned. **We still need a documented limit and a polite request rate.**
+## Account status
+Official spec: [lichess-org/api `lichess-api.yaml`](https://raw.githubusercontent.com/lichess-org/api/master/doc/specs/lichess-api.yaml) (`tags/users/api-users.yaml`, `schemas/User.yaml`), read 2026-12-21.
+- `POST /api/users`: "Get up to 300 users by their IDs" (text/plain, comma-separated). Rate limit: "10,000 users every 10 minutes, and 150,000 every day, when the request is authenticated. Fewer when the request is anonymous." → **use a personal API token** and space requests ≥ 1 minute per 10k users.
+- Global rule: "Only make one request at a time"; on HTTP 429, wait at least one minute.
+- `User.tosViolation` (bool): "only appears if a user's account is marked for the violation of Lichess TOS". `User.disabled` (bool): "only appears if a user's account is closed". There is **no endpoint giving the mark or closure date**; only `createdAt` and `seenAt`.
+- `GET /api/users/status` (≤100 ids) has no ToS/closed fields.
+
+Empirical check on our Jan-2024 sample (2026-12-21), one anonymous request of 300 users → 200 OK:
 - Fields seen: `tosViolation: true` on **8 / 281** open accounts (~2.8%), from players in our Jan-2024 blitz/rapid sample.
 - **19 / 300 (6%) accounts were closed** (`disabled: true`) and return no `tosViolation`, perfs or dates. Closed accounts are a big blind spot: cheaters may close their accounts, or Lichess may close them, so their label is **unknown**, not negative.
 
 ## Label design implications
 - `tosViolation` ≠ engine use. It also covers sandbagging, boosting and other ToS breaches. Kaladin's commit history suggests Lichess filters cheat users by mark date. We can't see mark dates.
 - A marked player did not necessarily cheat in every game. Unmarked does not mean clean: there are undetected cheaters, and accounts sampled soon after creation may be marked later. Marks accumulate after the fact, so **older months give more complete labels**.
+- `seenAt` (last seen) is the only time hint for a marked account. **To verify empirically:** whether marked accounts keep appearing in later rated dumps. If they stop, an account's last rated game in the dumps is a lower bound on its mark date, so games in the N weeks before it give a proxy for the "near the mark date" filter.
+- Account age matters: Chess.com reports ~40% of closed cheaters are ≤2 weeks old ([chesscom-fair-play.md](chesscom-fair-play.md)). Keep account age at game time as a feature and stratify by it, rather than restricting negatives to old accounts only.
 - Proposed tiers: **positive** = `tosViolation` and the game shows elevated engine agreement for the player's rating; **weak positive** = `tosViolation`; **negative** = old, active, unmarked accounts with many games; **unknown** = closed accounts (excluded, or kept as unlabelled for PU learning).
