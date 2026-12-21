@@ -44,3 +44,14 @@ All numbers below are **as self-reported in READMEs / dataset cards**; none have
 4. **Ingest:** switch to the official Hugging Face Parquet (`Lichess/standard-chess-games`) with DuckDB filtering instead of streaming PGN `.zst`.
 5. **Human models:** add **Allie** to the candidates (Maia-2, Maia-3, Otter).
 6. **No shortcut on engine analysis:** no large, linkable, multi-PV analysed Lichess dataset exists, so our own Stockfish pass (plus ChessFraud's precomputed features) stays necessary.
+
+## Download sizes (measured 2026-12-21, `scripts/analysis/external_sizes.py`)
+Not downloaded yet; each will be fetched by a dedicated script when a phase needs it.
+
+| Source | Size | Note |
+|---|---|---|
+| mlab-1/ChessForensics | ~4 MB | code, cached results, `paper/paper.pdf` (1.2 MB) |
+| MaksymSakundiak/chess-anti-cheat | ~2 MB | code + player lists (`fetched_players.json`); its games come from its own ~4 h API download |
+| 0x64RT/lichess_tosViolation_dataset | 0.99 GB | one PGN via Git LFS (994,875,835 bytes, matches its README) |
+| mauricett/lichess_sf | 99.2 GB | `fen/2023` 91.3 GB + `pgn/2023` 7.9 GB. Larger than this Mac's free space (~79 GB): stream from HF or use on a cloud machine |
+| shermansiu/lichess_games | 2,667 GB (370,687 files) | grows by year: 2013 ~1 GB → 2023 633 GB. Never download whole; only targeted months/Elo shards if ever needed |
