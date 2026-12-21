@@ -24,3 +24,18 @@ Empirical check on our Jan-2024 sample (2026-12-21), one anonymous request of 30
 - `seenAt` (last seen) is the only time hint for a marked account. **To verify empirically:** whether marked accounts keep appearing in later rated dumps. If they stop, an account's last rated game in the dumps is a lower bound on its mark date, so games in the N weeks before it give a proxy for the "near the mark date" filter.
 - Account age matters: Chess.com reports ~40% of closed cheaters are ≤2 weeks old ([chesscom-fair-play.md](chesscom-fair-play.md)). Keep account age at game time as a feature and stratify by it, rather than restricting negatives to old accounts only.
 - Proposed tiers: **positive** = `tosViolation` and the game shows elevated engine agreement for the player's rating; **weak positive** = `tosViolation`; **negative** = old, active, unmarked accounts with many games; **unknown** = closed accounts (excluded, or kept as unlabelled for PU learning).
+
+## Can precomputed evals replace Stockfish? (measured 2026-12-21)
+Script: `scripts/analysis/eval_db_coverage.py`. Lichess cloud-eval lookups for every position of 12 random Jan-2024 blitz/rapid games; the run stopped on HTTP 429 after 643 positions.
+
+| Plies | Positions | In eval DB |
+|---|---|---|
+| 1–10 | 97 | 99% |
+| 11–20 | 90 | 38% |
+| 21–30 | 90 | 2% |
+| 31–60 | 232 | 0% |
+| 61+ | 134 | 4% |
+
+Overall 21%, almost all of it in the opening. Openings are the least informative part for cheat detection (Regan skips turns 1–8), so **the eval DB can only serve as an opening cache; Stockfish is still needed from about move 10 onwards.**
+
+Embedded `%eval` (script: `scripts/analysis/embedded_eval_share.py`): 221 / 2000 sample games (11.1%) carry evals. They're single-line (no multi-PV, so no top-k rank or Regan probabilities), and they're a **non-random subset**: games where someone requested computer analysis. In our sample, rapid makes up 33% of those games vs 19% of the rest. Don't use them as a free shortcut for the whole dataset. Use them only as a cross-check of our own Stockfish values.

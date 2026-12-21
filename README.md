@@ -28,7 +28,7 @@ Dumps are streamed and decompressed on the fly, so only the needed prefix is dow
 ## Compute notes
 - Stockfish at depth 12 / multipv 3 on an M4: ~4 moves/s per thread, ≈2k games/hour on 10 cores.
   Engine analysis is the main cost; it is CPU-bound, so cheap many-core CPU VMs fit it better than GPUs.
-- Some Lichess games already carry `%eval` comments; use them where present to skip analysis.
+- Lichess's precomputed evals cover openings only (≈99% of plies 1–10, ≈0% after ply 30), so they can't replace Stockfish. See `docs/literature/lichess-data-and-labels.md`.
 
 ## Status
 - [x] Phase 0: scaffold, engines, sample ingest, smoke tests

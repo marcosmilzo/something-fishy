@@ -24,3 +24,6 @@ models/*
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+
+# Paper PDFs (copyrighted; kept locally only)
+docs/literature/papers/*.pdf

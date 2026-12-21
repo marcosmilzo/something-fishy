@@ -1,0 +1,46 @@
+# GitHub and dataset survey (2026-12-21)
+
+How it was done (all scripts saved, outputs in `data/analysis/`, not committed):
+- `scripts/analysis/github_survey.py`: 12 GitHub repo searches → 94 unique repos (`github_repos.csv`). Most are cheating *tools* (bots, overlays, a shoe insole), not detection.
+- `scripts/analysis/fetch_readmes.py` + `github_detection_repos.txt`: README, metadata and file list for 48 detection repos (`readmes/`, `detection_repos_meta.csv`).
+- `scripts/analysis/find_analysed_datasets.py`: GitHub + Hugging Face search for pre-analysed game data (`github_datasets.csv`, `hf_datasets.csv`).
+- `scripts/analysis/fetch_hf_cards.py`, `inspect_hf_rows.py`, `hf_parquet_schema.py`: dataset cards, sample rows and remote Parquet schemas.
+
+All numbers below are **as self-reported in READMEs / dataset cards**; none have been reproduced yet.
+
+## Datasets: labelled or pre-analysed
+
+| Dataset | What it is | Labels | Analysis included | Use for us |
+|---|---|---|---|---|
+| **[ChessFraud](https://huggingface.co/datasets/artemlepin/chess-fraud)** (`artemlepin/chess-fraud`, CC BY 4.0). Paper: Linich, Lepin et al., *KDD 2026 Datasets & Benchmarks*, [DOI 10.1145/3770855.3817587](https://doi.org/10.1145/3770855.3817587) | **Real controlled tournaments**: 49 consenting players, 505 games at 5+0 (1,010 player-games, 38.5k rows). Players could request Stockfish 15 hints (depth 12–18 per player) through a plugin; every hint and followed line was logged. | **Ground truth** per move (`is_cheating_move`) and per player-game (`is_cheating_player_game`, 40.3% positive; 24.4% of moves). Also `is_accused_by_opponent`. | Stockfish 17 d15 evals, CPL, normalised CPL, move time, clock, top moves of Stockfish d1/9/15, Maia-2 (2050), Allie (2500), Allie embeddings | **External ground-truth test set.** Small, one time control, hint-protocol cheating only, but the only real per-move labels we've found. |
+| ChessFraud-Synth (same repo) | 12,000 player-games from public Lichess blitz, **March 2025**, rating-stratified (up to 2200), real usernames and game IDs | Synthetic: substitute the player's move with an engine/human-model move | Same evals plus Stockfish d1–15, Lc0 1/10/100 nodes, Maia-1/2, Allie moves and evals | Pretraining / synthetic benchmark; compare directly with the paper's numbers. |
+| **[0x64RT/lichess_tosViolation_dataset](https://github.com/0x64RT/lichess_tosViolation_dataset)** | 343,031 games from the **May 2026** Lichess dump, filtered to games with `%eval` where at least one player was `tosViolation=true` in a 2 Jun 2026 snapshot (995 MB PGN) | `tosViolation` snapshot (1 month after the games: incomplete) | Lichess `%eval` (single line) + clocks | Quick-start positives. Biased: only `%eval` games, and the honest side is mostly opponents of flagged players. Labels should be re-checked now. |
+| [Lichess/standard-chess-games](https://huggingface.co/datasets/Lichess/standard-chess-games) (official, CC0) | Every rated standard game as Parquet, partitioned by year/month (checked: 2025-08 present, ~1.4M rows per file) | none | `%eval` / `%clk` inside `movetext` (~6% of games have evals) | **Better ingest path than PGN streaming:** DuckDB can filter by month, event, Elo and `movetext LIKE '%[%eval%'` remotely. Keeps player names and game IDs for label lookup. |
+| [mauricett/lichess_sf](https://huggingface.co/datasets/mauricett/lichess_sf) (CC0) | All 2023 games that had `%eval`, >100M games, compact format | none | per-position Stockfish score | Not usable for labels: **no player names, game IDs or clocks**. |
+| [shermansiu/lichess_games](https://huggingface.co/datasets/shermansiu/lichess_games) (CC0, "UniMaia") | Lichess Parquet shards by month × Elo bin | none | `%eval` + clocks kept | Players **pseudonymised**, so can't be linked to account status. |
+| [avewright/chess-positions-lichess-sf](https://huggingface.co/datasets/avewright/chess-positions-lichess-sf) | 885M positions | none | Lichess eval DB (depth up to ~48) | Positions only (empty `game_id`); same coverage problem as the eval DB. |
+| Kaggle "Spotting Cheaters" `Games.csv` (via Fair_Play_Detector README) | Maia-vs-Stockfish bot games | synthetic | — | Not real players or clocks; skip. |
+
+**Conclusion on "already analysed games":** nobody has published full multi-PV engine analysis of a large, linkable Lichess game sample. Datasets with evals either (a) use the biased `%eval` subset with a single line, or (b) strip identities. **ChessFraud is the exception**: small, but labelled with ground truth and pre-analysed.
+
+## Detection projects worth knowing
+
+| Repo | Approach | Labels | Reported results | Notes |
+|---|---|---|---|---|
+| [mlab-1/ChessForensics](https://github.com/mlab-1/ChessForensics) ([site](https://chessforensics.org)) | Regan-style Bayesian: per-band logistic model of P(honest player matches engine top-1 \| position features), per-move likelihood ratios mixed over assistance rates {10, 25, 50, 100%}, per-band null calibration, multi-game aggregation. Stockfish multi-pass (d4/12/22, MultiPV 3–5). | Null fitted on 3.4M Lichess rapid/classical + TWIC games; validated on held-out games, Chess.com samples, 10 FIDE-sanctioned cheaters | Held-out FPR 0.97% at 5% posterior; 10/10 sanctioned cases positive; at 25% assistance, 4 games, 1% FPR: 87% TPR vs 64% for a Regan-style baseline | **Strongest statistical baseline found.** Has a pre-registration and `paper/paper.pdf` (Nov 2026) in the repo. Read the paper next. |
+| [ZukaKevanishvili/selieri](https://github.com/ZukaKevanishvili/selieri) | BiLSTM over per-move features: Stockfish d20 (rank, CPL, win-prob, sharpness…) + Lc0/Maia d20, per-move and per-game heads; influence functions | **Simulated games** (`raw data.py`) | Game AUC 0.986–0.995; Maia adds ~+0.005 | Code by the CEUR paper's co-author. Useful "Cheater Zone" idea (low Stockfish rank, high Maia rank = engine-like but unhuman). Synthetic labels inflate AUC. |
+| [MaksymSakundiak/chess-anti-cheat](https://github.com/MaksymSakundiak/chess-anti-cheat) | Features over rated rapid games; player score = mean over games | **Real**: Lichess-marked accounts; 2,526 players (1,182 flagged / 1,344 honest), 140k games | AUC 0.75 per game, **0.88 per player**; flags 9% of honest players, catches 67% of cheaters | Closest to our setup. Confirms "judge accounts, not games". |
+| [vivekr00697/chess_cheat_detection](https://github.com/vivekr00697/chess_cheat_detection) | Single-game accuracy + timing features on the 0x64RT dataset | **Real** `tosViolation`; closed accounts dropped | ROC-AUC ≈ 0.66–0.71 | Documents the sampling bias of flagged-games-only data. |
+| [TotoPalacios/chess-fraud-detection](https://github.com/TotoPalacios/chess-fraud-detection) | Stockfish + decision-time features, self-baseline (player vs own history), matched cohorts | Real `tosViolation` (they include disabled accounts) | not summarised | Good label caveats section; collects opponents in batches of 300. |
+| [torbet/blunder](https://github.com/torbet/blunder) | Stockfish + Maia features, per-move assistance probability | Synthetic selective cheaters | — | Clean modern pipeline (uv workspace); synthetic generator worth reusing. |
+| [artem-lepin-ml/chess-cheat-detector](https://github.com/artem-lepin-ml/chess-cheat-detector) | Linear probe on Allie move embeddings | Synthetic train, ChessFraud test | F1-oriented | By a ChessFraud author; points to **Allie** ([ippolito-cmu/allie](https://github.com/ippolito-cmu/allie)) as another human-aligned model. |
+| [lichess-org/irwin](https://github.com/lichess-org/irwin), [kaladin](https://github.com/lichess-org/kaladin), [MGleason1/PGN-Spy](https://github.com/MGleason1/PGN-Spy), [NinjadenMu/chess_cheating_detection](https://github.com/NinjadenMu/chess_cheating_detection) (Regan reproduction) | — | — | — | Reference implementations. |
+| Others (≈30 repos) | Mostly student projects: CPL/accuracy features + RF/XGBoost/NN, Stockfish-vs-human or simulated labels, 88–98% accuracy | synthetic or human-vs-engine | not comparable | Pattern: high accuracy on easy synthetic tasks, AUC 0.66–0.75 per game on real labels. |
+
+## What this changes for our project
+1. **Evaluation:** add ChessFraud as an external ground-truth test set alongside our `tosViolation` labels. It's the only way to show that we detect real engine use, not just whatever the moderators mark.
+2. **Baselines:** add ChessForensics (claimed to beat a Regan-style baseline) and the ChessFraud paper's models as baselines to beat. Read both papers first.
+3. **Expectations:** on real labels, single-game AUC is about 0.66–0.75 and player-level about 0.88 (MaksymSakundiak). Player-level aggregation matters more than model choice.
+4. **Ingest:** switch to the official Hugging Face Parquet (`Lichess/standard-chess-games`) with DuckDB filtering instead of streaming PGN `.zst`.
+5. **Human models:** add **Allie** to the candidates (Maia-2, Maia-3, Otter).
+6. **No shortcut on engine analysis:** no large, linkable, multi-PV analysed Lichess dataset exists, so our own Stockfish pass (plus ChessFraud's precomputed features) stays necessary.
