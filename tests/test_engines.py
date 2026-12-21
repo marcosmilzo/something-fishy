@@ -7,7 +7,7 @@ import chess.engine
 import chess.pgn
 import pytest
 
-from ccd.features.engine import analyse_game, open_stockfish
+from fishy.features.engine import analyse_game, open_stockfish
 
 MAIA = Path(__file__).parents[1] / "models" / "maia" / "maia-1500.pb.gz"
 

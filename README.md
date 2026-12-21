@@ -6,8 +6,8 @@ against the baselines.
 
 ## Deliverables
 1. **Literature review**: `docs/literature/` (one note per source + `review.md` synthesis)
-2. **Labelled dataset pipeline**: `src/ccd/ingest`, `src/ccd/label`, dataset card in `docs/data.md`
-3. **Model + benchmark**: `src/ccd/features`, `src/ccd/models`, `src/ccd/eval`, results in `docs/results.md`
+2. **Labelled dataset pipeline**: `src/fishy/ingest`, `src/fishy/label`, dataset card in `docs/data.md`
+3. **Model + benchmark**: `src/fishy/features`, `src/fishy/models`, `src/fishy/eval`, results in `docs/results.md`
 
 ## Setup (macOS)
 ```bash

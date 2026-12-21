@@ -1,7 +1,7 @@
 
 import zstandard
 
-from ccd.ingest.lichess_dump import GameFilter, iter_games
+from fishy.ingest.lichess_dump import GameFilter, iter_games
 
 BLITZ = '''[Event "Rated Blitz game"]
 [Site "https://lichess.org/abc12345"]

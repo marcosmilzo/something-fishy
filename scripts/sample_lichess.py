@@ -9,7 +9,7 @@ from pathlib import Path
 import polars as pl
 from tqdm import tqdm
 
-from ccd.ingest.lichess_dump import GameFilter, iter_games, month_url
+from fishy.ingest.lichess_dump import GameFilter, iter_games, month_url
 
 
 def main() -> None:

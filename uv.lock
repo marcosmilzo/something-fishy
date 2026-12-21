@@ -147,58 +147,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ccd"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "duckdb" },
-    { name = "httpx" },
-    { name = "lightgbm" },
-    { name = "polars" },
-    { name = "pyarrow" },
-    { name = "python-chess" },
-    { name = "pyyaml" },
-    { name = "scikit-learn" },
-    { name = "tqdm" },
-    { name = "zstandard" },
-]
-
-[package.optional-dependencies]
-ml = [
-    { name = "torch" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "jupyterlab" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "duckdb", specifier = ">=2.0.1" },
-    { name = "httpx", specifier = ">=0.29.0" },
-    { name = "lightgbm", specifier = ">=4.7.0" },
-    { name = "polars", specifier = ">=2.2.0" },
-    { name = "pyarrow", specifier = ">=27.0.0" },
-    { name = "python-chess", specifier = ">=1.999" },
-    { name = "pyyaml", specifier = ">=6.0.5" },
-    { name = "scikit-learn", specifier = ">=1.10.0" },
-    { name = "torch", marker = "extra == 'ml'", specifier = ">=2.16.0" },
-    { name = "tqdm", specifier = ">=4.70.2" },
-    { name = "zstandard", specifier = ">=0.26.0" },
-]
-provides-extras = ["ml"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "jupyterlab", specifier = ">=4.7.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.8" },
-]
-
-[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -596,6 +544,58 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz", hash = "sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076", size = 776112, upload-time = "2026-12-18T23:46:05.467Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl", hash = "sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b", size = 250968, upload-time = "2026-12-18T23:46:03.958Z" },
+]
+
+[[package]]
+name = "fishy"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "duckdb" },
+    { name = "httpx" },
+    { name = "lightgbm" },
+    { name = "polars" },
+    { name = "pyarrow" },
+    { name = "python-chess" },
+    { name = "pyyaml" },
+    { name = "scikit-learn" },
+    { name = "tqdm" },
+    { name = "zstandard" },
+]
+
+[package.optional-dependencies]
+ml = [
+    { name = "torch" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "jupyterlab" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "duckdb", specifier = ">=2.0.1" },
+    { name = "httpx", specifier = ">=0.29.0" },
+    { name = "lightgbm", specifier = ">=4.7.0" },
+    { name = "polars", specifier = ">=2.2.0" },
+    { name = "pyarrow", specifier = ">=27.0.0" },
+    { name = "python-chess", specifier = ">=1.999" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
+    { name = "scikit-learn", specifier = ">=1.10.0" },
+    { name = "torch", marker = "extra == 'ml'", specifier = ">=2.16.0" },
+    { name = "tqdm", specifier = ">=4.70.2" },
+    { name = "zstandard", specifier = ">=0.26.0" },
+]
+provides-extras = ["ml"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "jupyterlab", specifier = ">=4.7.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
 ]
 
 [[package]]

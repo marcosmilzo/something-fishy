@@ -10,7 +10,7 @@ from pathlib import Path
 
 import chess.pgn
 
-from ccd.features.engine import analyse_game, open_stockfish
+from fishy.features.engine import analyse_game, open_stockfish
 
 
 def main() -> None:
