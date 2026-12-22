@@ -32,7 +32,7 @@ Dumps are streamed and decompressed on the fly, so only the needed prefix is dow
 - Lichess's precomputed evals cover openings only (≈99% of plies 1–10, ≈0% after ply 30), so they can't replace Stockfish. See `docs/literature/lichess-data-and-labels.md`.
 
 ## Status
-Next steps and open questions: `docs/NEXT.md`.
+Next steps and open questions: `docs/NEXT.md`. Vocabulary: `GLOSSARY.md`.
 
 - [x] Phase 0: scaffold, engines, sample ingest, smoke tests
 - [x] Phase 1: literature review (`docs/literature/review.md`)

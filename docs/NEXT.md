@@ -7,6 +7,8 @@
 - Engine plan written (`docs/engine-pipeline.md`): Stockfish + **lc0** (second engine) + Maia-2, cheap pass on every position, deep pass on **critical** positions (≤40% budget).
 
 ## Open discussion (start here)
+Terms are defined in `GLOSSARY.md`. First decision: are **stakes** part of the definition of a critical position, or a separate feature?
+
 **What exactly is a "critical" position?** We want to go deeper before coding. Questions to settle:
 1. Two goals are mixed: (A) positions where a deeper search changes the measurement, (B) positions where the played move is most informative about engine help. Keep one list or two separate budgets?
 2. Which human model defines "hard to find" (Maia-2 probability threshold, rating-conditioned)? Threshold 10%?
