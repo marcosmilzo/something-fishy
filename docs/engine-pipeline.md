@@ -16,35 +16,60 @@ Per player and game we record match rates against **each** engine separately and
 detectors miss. The synthetic benchmark (Phase 5) includes games cheated with each engine.
 
 ## Pass 1: every scoreable position (cheap)
-- Stockfish ~5k nodes, MultiPV 2 (the second line gives the top-2 gap); about 40 positions/s per core.
+- Stockfish, few nodes, MultiPV 5, plus an evaluation of the likeliest human moves outside those five.
+  Near-equal moves and stakes both need more than the top move. 5k nodes was measured at ~40 positions/s per core
+  with MultiPV 1 only; the node count that keeps five lines reliable still has to be measured.
 - Maia-2 probabilities for all legal moves at the player's and opponent's rating.
 - Skipped, not scored: book/opening plies (first 8 moves or in the opening table), forced
   moves (one legal move), threefold-repetition lines, |eval| > 600 cp (any move wins, so no signal).
 
-## What makes a position critical
-A position is critical when **(A)** a deeper search is likely to change our measurement, or
-**(B)** the move played there says a lot about engine help. ChessForensics uses only (A);
-(B) is our addition, from Keren 2026's finding that a few well-timed engine moves are enough to cheat.
+## Which positions get the deep pass
+Decided 2026-12-22. Two different questions, kept apart (terms: `GLOSSARY.md`):
 
-| Reason | Rule (thresholds to tune) | Type | Why |
-|---|---|---|---|
-| only-move | best − 2nd best > 150 cp | hard | shallow eval hinges on finding one move |
-| swing | eval changed > 50 cp since previous ply (sign-adjusted) | hard | a mistake or a tactic just happened |
-| mate | a mate score in pass 1 | hard | shallow mate scores are unreliable |
-| unstable | Stockfish best move changes between iterative depths, or Stockfish and Maia's top move differ with gap > 30 cp | hard | top-1 ranking not settled yet |
-| **non-human best** | P_maia(engine best move) < 10% at the player's rating | hard | finding this move is what separates engine help from skill (B) |
-| **critical moment** | eval within ±200 cp and best − 2nd > 80 cp | hard | decides the game; where selective cheaters use help (B) |
-| ambiguous | best − 2nd < 30 cp | soft | ordering of near-equal moves flips with depth |
-| quiet | played move is not a capture or check | soft | where humans fail, but ~75% of plies |
-| odd timing | move time unusually fast in a complex position, or slow in a simple one | soft | toggling behaviour (B) |
+**1. Is it critical?** Two definitions, both computed for every scoreable position:
 
-**Budget:** all hard positions plus the highest-priority soft ones, up to **40% of scoreable plies**
-per game (minimum 8). Without a cap, "quiet" and "ambiguous" select almost every ply and the saving
-disappears (ChessForensics measured this). Each selected ply stores its reasons, so every deep
+| | Score | Favours |
+|---|---|---|
+| **critical-E** | expected evidence | unusual engine choices anywhere in the game |
+| **critical-ES** | expected evidence × stakes | the moments that decide the game |
+
+- *Expected evidence*: distance (KL divergence) between the assisted and the honest move distributions.
+  Assisted = engine moves weighted by win probability, so near-equal moves share the credit.
+  Honest = the human model at the player's rating.
+- *Stakes*: win probability of the best move minus the average over the honest distribution.
+
+**2. Is it unreliable?** Rules from ChessForensics, computed on the quick pass: only-move
+(gap > 150 cp), swing (> 50 cp since the previous ply), mate score, best move changing during the
+search, near-equal top moves (gap < 30 cp). They set the order within the critical positions and
+fill any budget left over.
+
+## Time
+The human model sees the board, not the clock. A move that is hard to find in blitz can be routine
+with ten minutes to think, so ignoring time overstates evidence against honest players in slow games.
+- **Clock left** and **time control** are known before the move: they may change the honest distribution, and so the critical score.
+- **Think time** is known only after the move: it changes the evidence of that move, never the selection.
+- Think time cuts both ways. A hard move found instantly is more suspicious; the same move after a long
+  think is less so, but a cheater can also wait. It is a signal to learn from data, not a rule.
+
+How: (a) start with Maia-2's blitz and rapid models plus time as separate features; (b) measure on honest
+games how often Maia's unlikely best moves are found, by clock left and think time, and correct the honest
+distribution with that; (c) compare with Otter, a human model that takes the clock as input (rapid only).
+Our samples hold blitz and rapid only. Classical needs its own data and baseline before we judge those games.
+
+## Benchmark: critical-E against critical-ES
+- Same games, same engine output, same detector; only the weighting changes. Baseline: all scoreable positions weighted equally.
+- Judge by recall at 1% and 0.1% false positive rate, per player, split by time control and rating band.
+- Build the synthetic cheating games with **several triggers**: high stakes (Keren's), random moves, and whole-game.
+  High-stakes triggers alone would favour critical-ES by construction.
+- Choose the winner on validation players, then report once on untouched test players. Small run first, repeated at scale.
+
+## Budget and fairness
+**Budget:** up to **40% of scoreable plies** per game (minimum 8). While we compare the two definitions, take the
+top positions of **both**, so neither is judged on worse engine data. Each selected ply stores its reasons, so every deep
 analysis can be explained.
 
-**Fairness rule:** selection may depend on the position and on the played move only through rules
-that are identical for every player, and never on the label. Features are computed from the same
+**Fairness rule:** selection depends on the position, rating, time control and clock left, with the same rules
+for every player. It never uses the move played, its think time or the label. Features are computed from the same
 pass for everyone; deep-pass features are reported as their own columns, not mixed with shallow ones.
 
 ## Pass 2: critical positions only (expensive)
@@ -53,6 +78,7 @@ pass for everyone; deep-pass features are reported as their own columns, not mix
 
 Estimated cost per position (Stockfish, one core): 1/40 s + 0.4 × 1/6.2 s ≈ 0.09 s, versus
 0.16 s for the deep settings on every position, **about 1.8× cheaper**, before counting skipped positions.
+**To redo:** this assumed a MultiPV 1 quick pass, so the real saving will be smaller.
 
 ## Automation
 1. `features/schedule.py`: pure function `pass-1 results → [(ply, priority, reasons)]` with

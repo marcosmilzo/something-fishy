@@ -1,7 +1,7 @@
 # something-fishy
 
 The shared language of our research on detecting engine assistance in online chess games.
-Terms marked *(open)* are proposals we have not agreed yet.
+Terms marked *(open)* are proposals we have not agreed yet (none at the moment).
 
 ## Measuring a position
 
@@ -50,7 +50,14 @@ _Avoid_: hit, top-1
 The share of a player's **scoreable positions** that are **matches**, for one named engine.
 
 **Think time**:
-The clock time a player spent on a move.
+The clock time a player spent on a move. It is known only after the move, so it affects **evidence**, never whether a position is **critical**.
+
+**Clock left**:
+The time a player has when their turn starts. It is known before the move, so it can affect whether a position is **critical**.
+_Avoid_: remaining time, time pressure
+
+**Time control**:
+The time each player gets for a game: a starting amount plus seconds added per move. Lichess groups them into bullet, blitz, rapid and classical.
 
 ## Players and engines
 
@@ -80,20 +87,22 @@ _Avoid_: partial assistance, toggling
 A position where a deeper search would probably change our measurement: its **evaluation**, or which move is the **best move**. This is a fact about our engine budget, not about the player.
 _Avoid_: measurement-critical
 
-**Stakes** *(open)*:
+**Stakes**:
 How much the result depends on this one move: the difference in **win probability** between the **best move** and the moves an **honest player** of that rating would typically choose.
 _Avoid_: importance, stakes-critical
 
 **Evidence**:
-How much a played move shifts belief towards assistance: how likely an **assisted player** is to play it, compared with an **honest player** of the same rating. It can also point towards honesty.
+How much a played move shifts belief towards assistance: how likely an **assisted player** is to play it, compared with an **honest player** of the same rating, with the same **clock left** and **think time**. It can also point towards honesty.
 _Avoid_: suspicion, proof
 
-**Expected evidence** *(open)*:
-How much **evidence** a position can be expected to give, judged before seeing the move. High when assisted and honest players would choose differently, near zero when they would choose the same.
+**Expected evidence**:
+How much **evidence** a position can be expected to give, judged before seeing the move or its **think time**. When an **engine** rates several moves about equal, they share the credit, because an **assisted player** could have been given any of them.
 _Avoid_: evidence-critical, information
 
-**Critical position** *(open)*:
-A position whose move we weigh most heavily when judging a player. Either **expected evidence** alone, or **expected evidence** combined with **stakes**; to be decided.
+**Critical position**:
+A position whose move we weigh most heavily when judging a player. We compare two definitions, so always say which:
+- **Critical-E**: high **expected evidence**.
+- **Critical-ES**: high **expected evidence** multiplied by **stakes**.
 _Avoid_: key moment, critical moment, turning point
 
 **Quick pass / Deep pass**:
@@ -158,4 +167,4 @@ How far a player's result is from their **baseline**, in units of normal variati
 | **High stakes** | Recapturing a queen: decisive, but everyone does it | A hidden winning move in an equal game |
 | **Low stakes** | Any normal move when far ahead | An odd engine preference between two moves that both keep the game equal |
 
-The open question is the bottom-right cell: should those positions count as **critical**?
+The bottom-right cell is where the two definitions differ: **critical-E** counts those positions, **critical-ES** mostly ignores them.
