@@ -18,14 +18,19 @@ def main() -> None:
     ap.add_argument("--source", help="local .pgn.zst instead of streaming from the URL")
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--out", type=Path, default=Path("data/raw"))
+    ap.add_argument("--speeds", nargs="+", choices=("bullet", "blitz", "rapid", "classical"), default=["blitz", "rapid"])
     args = ap.parse_args()
 
     source = args.source or month_url(args.month)
     args.out.mkdir(parents=True, exist_ok=True)
-    pgn_path = args.out / f"sample_{args.month}_{args.n}.pgn"
+    name = f"sample_{args.month}_{args.n}"
+    if args.speeds != ["blitz", "rapid"]:
+        name += "_" + "-".join(args.speeds)
+    pgn_path = args.out / f"{name}.pgn"
+    flt = GameFilter(events=tuple(f"Rated {s.capitalize()} game" for s in args.speeds))
     rows = []
     with open(pgn_path, "w") as fh:
-        for game in tqdm(iter_games(source, GameFilter()), total=args.n):
+        for game in tqdm(iter_games(source, flt), total=args.n):
             print(game, file=fh, end="\n\n")
             h = game.headers
             rows.append({
@@ -40,7 +45,7 @@ def main() -> None:
             })
             if len(rows) >= args.n:
                 break
-    pl.DataFrame(rows).write_parquet(args.out / f"sample_{args.month}_{args.n}.parquet")
+    pl.DataFrame(rows).write_parquet(args.out / f"{name}.parquet")
     print(f"wrote {len(rows)} games -> {pgn_path}")
 
 

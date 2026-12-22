@@ -14,10 +14,14 @@
 - Time counts: clock left can change whether a position is critical; think time changes the evidence of the move.
 - "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
 
+- Human model for rapid: **Otter** beats Maia-1 and Maia-2 on unseen games, mainly thanks to the move history (`docs/otter-test.md`). To be confirmed with the owner as the default.
+
 ## Open questions
 1. **Circular label (fix before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives.
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
 3. Do we want classical games? The current filter keeps blitz and rapid only.
+4. Does more time left help people find hard only moves? The first test had too few cases with little time left (`docs/otter-test.md`). Needs a sample aimed at those positions, comparing equally hard ones.
+5. Which human model for blitz? Otter wins on rapid; it is untested on blitz.
 
 ## Suggested next steps (in order)
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.

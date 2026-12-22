@@ -51,6 +51,10 @@ with ten minutes to think, so ignoring time overstates evidence against honest p
 - Think time cuts both ways. A hard move found instantly is more suspicious; the same move after a long
   think is less so, but a cheater can also wait. It is a signal to learn from data, not a rule.
 
+**Tested 2026-12-22** (`docs/otter-test.md`): Otter predicts rapid moves better than Maia-2, mostly because it sees the
+previous moves; its clock input adds little. All models underestimate how often honest players find only moves, so the
+correction in (b) is needed whichever model we use.
+
 How: (a) start with Maia-2's blitz and rapid models plus time as separate features; (b) measure on honest
 games how often Maia's unlikely best moves are found, by clock left and think time, and correct the honest
 distribution with that; (c) compare with Otter, a human model that takes the clock as input (rapid only).

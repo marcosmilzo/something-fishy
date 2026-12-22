@@ -22,7 +22,7 @@ Sources: [CSSLab/maia3](https://github.com/CSSLab/maia3); Monroe, Eilender, Chal
 - **Caution for us:** its training window (2023–2025 blitz) overlaps the months we'd sample. Evaluating on games the model was trained on inflates "human-likeness" for those exact games. **Use test months outside 2023-01..2025-07** (e.g. late 2025) or use Maia-2 for those months.
 
 ## Otter (2026)
-Kumar S, "Otter: A Time-Aware, History-Conditioned Human Chess AI", [arXiv 2608.05206](https://arxiv.org/abs/2608.05206) (preprint). Code: [PeargentLabs/otter-chess](https://github.com/PeargentLabs/otter-chess) (licence not checked).
+Kumar S, "Otter: A Time-Aware, History-Conditioned Human Chess AI", [arXiv 2608.05206](https://arxiv.org/abs/2608.05206) (preprint). Code: [PeargentLabs/otter-chess](https://github.com/PeargentLabs/otter-chess) (MIT, code and weights). Our own test: [otter-test.md](../otter-test.md).
 - Conditions on **remaining clock** (both players, as a fraction of base time), increment, time-control bucket, the last 20 moves and both Elos. 15.3M params, trained on 117M Lichess **rapid** 2024 games.
 - 55.23% top-1 / 90.95% top-5 on Feb 2025 rapid. The comparison with Maia-2 is not controlled.
 - It doesn't predict move *time*, but it's the only human model here that knows about time pressure. That matters because cheaters' engine-quality moves under low clock are especially unhuman.
