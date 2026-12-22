@@ -15,6 +15,7 @@ Terms are defined in `GLOSSARY.md`. First decision: are **stakes** part of the d
 3. Turning points: eval window (±200 cp?) and best-vs-second gap (80 cp?) — fixed or rating-dependent?
 4. Does criticality become a **feature/weight** in the detector (like Regan's complexity, Keren's critical moments), not just a compute schedule?
 5. How to validate: calibration run (deep pass on all positions of ~300 games) + synthetic selective-cheating games (does the selection catch the injected engine moves?).
+6. **Circular label (fix before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives.
 
 ## Draft: three meanings of "critical" (written 2026-12-21, to discuss)
 
