@@ -1,0 +1,102 @@
+[
+ {
+  "id": 1,
+  "fen": "rnbqr1k1/1p3pp1/2p2n1p/p1b1p3/3pP3/1B1P1NN1/PPPB1PPP/R2QK2R w KQ - 0 11",
+  "rating": 1700
+ },
+ {
+  "id": 2,
+  "fen": "r1b2qk1/pp1p1ppp/1bn1pn2/1N4Q1/8/8/PPP1PPPP/2KR1BNR w - - 2 11",
+  "rating": 1200
+ },
+ {
+  "id": 3,
+  "fen": "r3k2r/1pp2pp1/p2p3p/4n2b/4Pq2/P1P2PR1/1P1N2PP/R2Q1BK1 w kq - 1 17",
+  "rating": 1400
+ },
+ {
+  "id": 4,
+  "fen": "r1b5/R4pkp/3p2p1/2pPr3/2P5/1P1B4/5PPP/R5K1 b - - 0 24",
+  "rating": 1600
+ },
+ {
+  "id": 5,
+  "fen": "k3r3/p1p4p/2p1p1p1/2NnP1P1/Rr1PB2P/1P6/5K2/8 w - - 5 38",
+  "rating": 1800
+ },
+ {
+  "id": 6,
+  "fen": "rn1q1rk1/1pp1ppb1/6pp/p2p1b2/3Pn3/1BPQ1N2/PP1N1PPP/R1B1K2R w KQ - 2 11",
+  "rating": 1400
+ },
+ {
+  "id": 7,
+  "fen": "2kr1b1r/ppp2p1p/6p1/5p2/1n1P4/4PNP1/PPP1P2P/1K1Q4 w - - 2 15",
+  "rating": 1100
+ },
+ {
+  "id": 8,
+  "fen": "2k1r3/pp1r4/2p2p1p/3pP2q/3P4/3B1PR1/P2QK3/R7 b - - 0 28",
+  "rating": 1200
+ },
+ {
+  "id": 9,
+  "fen": "8/1p6/p2k1N2/8/2Pn2p1/PP2Kp2/8/8 w - - 2 47",
+  "rating": 1800
+ },
+ {
+  "id": 10,
+  "fen": "7r/2p5/3b1p2/5kp1/3BR3/6P1/PPP2P1r/4RK2 b - - 5 25",
+  "rating": 1500
+ },
+ {
+  "id": 11,
+  "fen": "r1bq1rk1/bppp1ppp/p6n/6N1/2P1PB2/2N5/PPP3PP/R2Q1R1K b - - 0 11",
+  "rating": 1800
+ },
+ {
+  "id": 12,
+  "fen": "r3kb1r/ppp2qp1/2n4p/4pb2/4Np2/3P1N2/PPPQBPPP/R3K2R w KQkq - 2 12",
+  "rating": 1200
+ },
+ {
+  "id": 13,
+  "fen": "8/6p1/5p2/5Pk1/4K3/4P3/8/8 b - - 4 50",
+  "rating": 1500
+ },
+ {
+  "id": 14,
+  "fen": "7r/1Q6/2Bp1k2/q1rP4/1P6/7p/P1P4P/1K6 b - - 0 32",
+  "rating": 1700
+ },
+ {
+  "id": 15,
+  "fen": "r6k/pb4pp/1p2p3/2p2P2/2Q2P1q/P1P1B3/7P/3R1RK1 b - - 0 24",
+  "rating": 1600
+ },
+ {
+  "id": 16,
+  "fen": "6r1/4pQPk/p2p1p1P/2p5/3nP1K1/4RB1P/1r3q2/R7 w - - 3 51",
+  "rating": 1800
+ },
+ {
+  "id": 17,
+  "fen": "rnb2rk1/pppp1ppp/4pq2/8/3P4/3B1N2/P1PB1PPP/Q4RK1 w - - 3 10",
+  "rating": 1500
+ },
+ {
+  "id": 18,
+  "fen": "5rk1/p5p1/1pn1p2p/3p1p2/3Pn3/P2QP3/1P2NPqP/R3KR2 b Q - 0 21",
+  "rating": 1900
+ },
+ {
+  "id": 19,
+  "fen": "6k1/1p3qp1/p7/3pB3/2pPn3/2P2PP1/1P2R1KN/8 b - - 6 33",
+  "rating": 1900
+ },
+ {
+  "id": 20,
+  "fen": "7k/p5r1/1p1r4/2p1qPbp/2PpQ3/PN1Bp2P/1P2R3/5R1K b - - 5 34",
+  "rating": 1600
+ }
+]

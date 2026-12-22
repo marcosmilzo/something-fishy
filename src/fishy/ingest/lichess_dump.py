@@ -57,10 +57,10 @@ def _text_stream(source: str | Path) -> Iterator[io.TextIOBase]:
         with httpx.stream("GET", str(source), timeout=60, follow_redirects=True) as resp:
             resp.raise_for_status()
             raw = _IterStream(resp.iter_raw())
-            yield io.TextIOWrapper(dctx.stream_reader(raw), encoding="utf-8")
+            yield io.TextIOWrapper(dctx.stream_reader(raw, read_across_frames=True), encoding="utf-8")
     else:
         with open(source, "rb") as fh:
-            yield io.TextIOWrapper(dctx.stream_reader(fh), encoding="utf-8")
+            yield io.TextIOWrapper(dctx.stream_reader(fh, read_across_frames=True), encoding="utf-8")
 
 
 class _IterStream(io.RawIOBase):

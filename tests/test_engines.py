@@ -8,6 +8,7 @@ import chess.pgn
 import pytest
 
 from fishy.features.engine import analyse_game, open_stockfish
+from fishy.features.human import move_probabilities, nearest_maia, open_maia
 
 MAIA = Path(__file__).parents[1] / "models" / "maia" / "maia-1500.pb.gz"
 
@@ -32,3 +33,24 @@ def test_maia_plays_a_legal_move():
         assert res.move in board.legal_moves
     finally:
         eng.quit()
+
+
+@pytest.mark.skipif(shutil.which("lc0") is None or not MAIA.exists(), reason="lc0/maia missing")
+@pytest.mark.parametrize(
+    "fen",
+    [
+        chess.STARTING_FEN,
+        "r3k2r/pppq1ppp/2npbn2/4p3/4P3/2NPBN2/PPPQ1PPP/R3K2R b KQkq - 0 1",  # Black to move, castling both ways
+        "8/P6k/8/8/8/8/6K1/8 w - - 0 1",  # promotions
+    ],
+)
+def test_maia_probabilities_cover_every_legal_move(fen):
+    board = chess.Board(fen)
+    with open_maia(1500) as eng:
+        probs = move_probabilities(eng, board)
+    assert set(probs) == set(board.legal_moves)
+    assert sum(probs.values()) == pytest.approx(1)
+
+
+def test_nearest_maia_is_clamped():
+    assert [nearest_maia(r) for r in (800, 1540, 2600)] == [1100, 1500, 1900]

@@ -1,7 +1,7 @@
 
 import zstandard
 
-from fishy.ingest.lichess_dump import GameFilter, iter_games
+from fishy.ingest.lichess_dump import GameFilter, _text_stream, iter_games
 
 BLITZ = '''[Event "Rated Blitz game"]
 [Site "https://lichess.org/abc12345"]
@@ -36,3 +36,10 @@ def test_filters_by_event_and_keeps_moves(tmp_path):
 def test_min_plies(tmp_path):
     src = _zst(tmp_path, BLITZ)
     assert list(iter_games(src, GameFilter(min_plies=20))) == []
+
+
+def test_text_stream_reads_all_zstd_frames(tmp_path):
+    # Lichess files can be several zstd frames back to back; stopping after the first loses data silently.
+    path = tmp_path / "multi.zst"
+    path.write_bytes(zstandard.compress(b"first\n") + zstandard.compress(b"second\n"))
+    assert [line for text in _text_stream(path) for line in text] == ["first\n", "second\n"]

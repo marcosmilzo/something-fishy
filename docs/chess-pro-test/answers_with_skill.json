@@ -1,0 +1,694 @@
+[
+ {
+  "id": 1,
+  "best_move": "a4",
+  "win_probability": 50,
+  "human_pct": 27,
+  "claims": [
+   {
+    "type": "pinned",
+    "square": "f7"
+   },
+   {
+    "type": "attacks",
+    "from": "b3",
+    "to": "f7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "O-O",
+     "a4",
+     "Bxf7+",
+     "Kxf7"
+    ],
+    "mate": false
+   },
+   {
+    "type": "line",
+    "moves": [
+     "a4",
+     "Nbd7",
+     "Bc4",
+     "Bf8"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "White must stop ...a4, which would trap the b3 bishop; a4 does that and keeps the game level. The natural O-O runs into 11...a4, when White has to give the bishop for a pawn with Bxf7+. It is hard because castling looks automatic and the threat is a quiet pawn push; a3 also saves the bishop but is slightly worse."
+ },
+ {
+  "id": 2,
+  "best_move": "Nd6",
+  "win_probability": 43,
+  "human_pct": 17,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "f2"
+   },
+   {
+    "type": "attacks",
+    "from": "b6",
+    "to": "f2"
+   },
+   {
+    "type": "attacks",
+    "from": "g5",
+    "to": "f6"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Nd6",
+     "Bc7",
+     "Qd2",
+     "Qxd6",
+     "Qxd6",
+     "Bxd6",
+     "Rxd6"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Nd6 plants the knight in Black's camp and, after 11...Bc7 12.Qd2, leads to a queen trade that limits White's development problems. The developing Nf3 fails to 11...Ne4, hitting the queen and the loose f2 pawn, and Black wins material with ...Nxf2. Most players at this level prefer the solid e3, which is only slightly worse."
+ },
+ {
+  "id": 3,
+  "best_move": "Rh3",
+  "win_probability": 50,
+  "human_pct": 2,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "g7"
+   },
+   {
+    "type": "attacks",
+    "from": "g3",
+    "to": "g7"
+   },
+   {
+    "type": "attacks",
+    "from": "f4",
+    "to": "g3"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Rxg7",
+     "Bg6",
+     "Nc4",
+     "Qf6"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Rh3 takes the rook away from the queen on f4 and keeps the position balanced. The tempting Rxg7 wins an undefended pawn, but 17...Bg6 shuts the rook in and White will probably have to give it up for the bishop. The quiet rook move is very hard to find when a free pawn is on offer, though several other moves are nearly as good."
+ },
+ {
+  "id": 4,
+  "best_move": "Rxa7",
+  "win_probability": 90,
+  "human_pct": 64,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "a8"
+   },
+   {
+    "type": "attacks",
+    "from": "a7",
+    "to": "a8"
+   },
+   {
+    "type": "pinned",
+    "square": "f7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Rxa7",
+     "Rxa7",
+     "Re1+",
+     "Bf1",
+     "Bf5"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Black trades rooks on a7 because the recapture takes White's other rook off the back rank: 25.Rxa7 Re1+ 26.Bf1 Bf5 and ...Bd3 wins the pinned bishop. The passive Rb8 is only about equal, and bishop moves simply lose the a8 rook. The capture is natural; the point behind it, the back-rank check, is what must be seen."
+ },
+ {
+  "id": 5,
+  "best_move": "Bxd5",
+  "win_probability": 91,
+  "human_pct": 8,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "e4",
+    "to": "d5"
+   },
+   {
+    "type": "attacks",
+    "from": "a4",
+    "to": "b4"
+   },
+   {
+    "type": "pinned",
+    "square": "a7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Bxd5",
+     "Rxa4",
+     "Bxc6+",
+     "Kb8",
+     "Bxe8"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Bxd5 removes the knight that defends the b4 rook. If 38...cxd5 39.Rxb4 White has won a piece, and if 38...Rxa4 39.Bxc6+ hits the king and then the e8 rook. The automatic Rxb4 is only about equal; the in-between capture is hard because White's own rook seems to be hanging."
+ },
+ {
+  "id": 6,
+  "best_move": "Qb5",
+  "win_probability": 27,
+  "human_pct": 9,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "d2",
+    "to": "e4"
+   },
+   {
+    "type": "attacks",
+    "from": "b3",
+    "to": "d5"
+   },
+   {
+    "type": "attacks",
+    "from": "e4",
+    "to": "f2"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Nxe4",
+     "dxe4",
+     "Qe3",
+     "exf3"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "White's queen faces the f5 bishop through the e4 knight, so it should step away; Qb5 is the least bad square, though White stays worse. Nxe4 loses a piece to the fork 11...dxe4, which hits the queen and the f3 knight, and O-O allows 11...a4 12.Bd1 Nxf2. It is hard because castling and the capture look natural and the danger is a discovered one."
+ },
+ {
+  "id": 7,
+  "best_move": "Ne5",
+  "win_probability": 24,
+  "human_pct": 32,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "b4",
+    "to": "c2"
+   },
+   {
+    "type": "attacks",
+    "from": "b4",
+    "to": "a2"
+   },
+   {
+    "type": "attacks",
+    "from": "d8",
+    "to": "d4"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Ne5",
+     "Rg8",
+     "Nxf7",
+     "Re8"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "White is down material, and Ne5 is the most active try: it hits f7 and gains counterplay after 15...Rg8 16.Nxf7. Kicking the knight with c3 or a3 only sends it back to c6 and leaves White more clearly worse. A central knight jump with a threat is fairly easy to find."
+ },
+ {
+  "id": 8,
+  "best_move": "Qh2+",
+  "win_probability": 93,
+  "human_pct": 44,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "h5",
+    "to": "f3"
+   },
+   {
+    "type": "pinned",
+    "square": "f3"
+   },
+   {
+    "type": "pinned",
+    "square": "e5"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Qh2+",
+     "Kd1",
+     "Qxg3",
+     "Kc2",
+     "fxe5"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "The check on h2 drives the king to d1 and picks up the g3 rook. The tempting fxe5 wins a pawn but is only slightly better for Black because it misses the rook. Checks are easy to look at, but the capture in the centre distracts many players."
+ },
+ {
+  "id": 9,
+  "best_move": "Kxd4",
+  "win_probability": 87,
+  "human_pct": 9,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "d4"
+   },
+   {
+    "type": "attacks",
+    "from": "e3",
+    "to": "d4"
+   },
+   {
+    "type": "attacks",
+    "from": "f6",
+    "to": "g4"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Kxd4",
+     "f2",
+     "Ne4+",
+     "Kc6",
+     "Nxf2"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "The king can take the undefended knight even though it lets the f-pawn run: 47...f2 48.Ne4+ and 49.Nxf2 stops it in time. The popular Nxg4 lets the knight escape with 47...Nxb3, and White is worse. It is hard because taking the knight seems to allow the pawn to queen; the check on e4 is the key."
+ },
+ {
+  "id": 10,
+  "best_move": "Rh1+",
+  "win_probability": 87,
+  "human_pct": 78,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "h2",
+    "to": "f2"
+   },
+   {
+    "type": "attacks",
+    "from": "f5",
+    "to": "e4"
+   },
+   {
+    "type": "attacks",
+    "from": "d4",
+    "to": "f6"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Rh1+",
+     "Kg2",
+     "R8h2+",
+     "Kf3",
+     "g4+",
+     "Rxg4",
+     "Rxe1"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Rh1+ starts a forcing sequence: 26.Kg2 R8h2+ 27.Kf3 g4+ 28.Rxg4 Rxe1 and Black wins the e1 rook. Slower moves such as c5 allow 26.g4+, when White takes over. It is easy to find because the first move is a check with the rooks doubled on the h-file."
+ },
+ {
+  "id": 11,
+  "best_move": "d6",
+  "win_probability": 50,
+  "human_pct": 71,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "g5",
+    "to": "f7"
+   },
+   {
+    "type": "attacks",
+    "from": "g5",
+    "to": "h7"
+   },
+   {
+    "type": "attacks",
+    "from": "f4",
+    "to": "c7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "d6",
+     "Nf3",
+     "Ng4",
+     "Qd2",
+     "Be6"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "d6 opens the c8 bishop, holds back e5 and prepares ...Ng4, with an equal game. f6 is nearly as good, but f5 fails to 12.Qd5+, and c6 allows 12.e5. It is a natural developing move that most players of this level find."
+ },
+ {
+  "id": 12,
+  "best_move": "c3",
+  "win_probability": 46,
+  "human_pct": 4,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "f7",
+    "to": "a2"
+   },
+   {
+    "type": "attacks",
+    "from": "f5",
+    "to": "e4"
+   },
+   {
+    "type": "attacks",
+    "from": "f3",
+    "to": "e5"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "O-O-O",
+     "Qxa2",
+     "Nc3",
+     "Qa1+"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "c3 controls d4 and gives the queen c2, keeping White only slightly worse. O-O-O drops the a2 pawn to 12...Qxa2 with a strong attack, and O-O lets Black play 12...g5 and castle long. It is hard to find because it is a quiet move while both castling moves look natural."
+ },
+ {
+  "id": 13,
+  "best_move": "Kg4",
+  "win_probability": 93,
+  "human_pct": 38,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "g5",
+    "to": "f5"
+   },
+   {
+    "type": "attacks",
+    "from": "e4",
+    "to": "f5"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Kg4",
+     "Kd5",
+     "Kxf5",
+     "e4+",
+     "Kf4"
+    ],
+    "mate": false
+   },
+   {
+    "type": "line",
+    "moves": [
+     "g6",
+     "fxg6",
+     "f5+",
+     "Ke5",
+     "Kxg6"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Kg4 steps to the side of the f5 pawn and White, to move, cannot keep defending it: 51.Kd5 Kxf5 wins the pawn and the ending. The tempting g6 trades the pawns at once and is only a draw. It is hard because it is a waiting king move while g6 looks active."
+ },
+ {
+  "id": 14,
+  "best_move": "Qa3",
+  "win_probability": 63,
+  "human_pct": 53,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "b4",
+    "to": "a5"
+   },
+   {
+    "type": "attacks",
+    "from": "b4",
+    "to": "c5"
+   },
+   {
+    "type": "attacks",
+    "from": "a5",
+    "to": "a2"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Qa3",
+     "bxc5",
+     "Rg8",
+     "Qc7",
+     "Rg1#"
+    ],
+    "mate": true
+   }
+  ],
+  "explanation": "Qa3 leaves the c5 rook to be taken because the white king is in danger: after 33.bxc5 Rg8 Black threatens mate on g1, and White has to trade queens with 34.Qb2+. Qxb4+ throws the queen away for a rook after 33.Qxb4. The hard part is accepting the loss of the rook for a quiet attacking plan."
+ },
+ {
+  "id": 15,
+  "best_move": "Qg4+",
+  "win_probability": 72,
+  "human_pct": 74,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "h4",
+    "to": "f4"
+   },
+   {
+    "type": "attacks",
+    "from": "c4",
+    "to": "e6"
+   },
+   {
+    "type": "undefended",
+    "square": "e6"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Qg4+",
+     "Kf2",
+     "Qf3+",
+     "Ke1",
+     "Qxe3+"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Qg4+ works with the b7 bishop on the long diagonal: 25.Kf2 Qf3+ 26.Ke1 Qxe3+ wins the bishop with check. Quiet moves such as exf5 or Qh3 give White time for 25.Qe2 and Black is much worse. A queen check near an open king is easy to find."
+ },
+ {
+  "id": 16,
+  "best_move": "Kh5",
+  "win_probability": 87,
+  "human_pct": 2,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "e3"
+   },
+   {
+    "type": "attacks",
+    "from": "f2",
+    "to": "e3"
+   },
+   {
+    "type": "pinned",
+    "square": "g7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Kh5",
+     "Qxe3",
+     "Qg6#"
+    ],
+    "mate": true
+   }
+  ],
+  "explanation": "Kh5 walks towards the enemy king to support Qg6 mate: 51...Qxe3 or 51...Nxf3 both allow 52.Qg6#. The natural Kf4 loses at once to 51...Qh4+ 52.Bg4 e5#. It is very hard because the king steps forward under attack while pieces hang, so few humans consider it."
+ },
+ {
+  "id": 17,
+  "best_move": "Bg5",
+  "win_probability": 93,
+  "human_pct": 32,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "f6",
+    "to": "f3"
+   },
+   {
+    "type": "attacks",
+    "from": "f6",
+    "to": "d4"
+   },
+   {
+    "type": "attacks",
+    "from": "d3",
+    "to": "h7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Bg5",
+     "Qg6",
+     "Bxg6",
+     "fxg6"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Bg5 traps the queen: 10...Qg6 or 10...Qf5 loses it to the d3 bishop, and 10...Qxf3 11.gxf3 also leaves Black without a queen. Slow defences of d4 such as Bc3 or c4 miss this and leave White worse. The attack on the queen is natural, but noticing that no square is safe takes care."
+ },
+ {
+  "id": 18,
+  "best_move": "Qxh2",
+  "win_probability": 53,
+  "human_pct": 52,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "h2"
+   },
+   {
+    "type": "attacks",
+    "from": "g2",
+    "to": "h2"
+   },
+   {
+    "type": "attacks",
+    "from": "g2",
+    "to": "f1"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Qxh2",
+     "Rc1",
+     "Ne7",
+     "Qa6",
+     "f4"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Black simply takes the undefended h2 pawn and keeps the strong knight on e4, with a small edge. Na5, heading for c4, is almost as good, so the margin is thin. It is easy to find because the pawn is free; the only worry is White's play on the c-file after 22.Rc1, met by 22...Ne7."
+ },
+ {
+  "id": 19,
+  "best_move": "Ng5",
+  "win_probability": 71,
+  "human_pct": 70,
+  "claims": [
+   {
+    "type": "attacks",
+    "from": "f3",
+    "to": "e4"
+   },
+   {
+    "type": "attacks",
+    "from": "f7",
+    "to": "f3"
+   },
+   {
+    "type": "attacks",
+    "from": "e5",
+    "to": "g7"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Ng5",
+     "Bf4",
+     "Ne6",
+     "Be5"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "The e4 knight is attacked by the f3 pawn, and Ng5 saves it while adding pressure on f3 together with the f7 queen. Nf6 is also safe but lets White trade with 34.Bxf6 and gives up part of Black's advantage. It is easy because the knight must move and g5 is the most active square."
+ },
+ {
+  "id": 20,
+  "best_move": "Qxe4+",
+  "win_probability": 71,
+  "human_pct": 17,
+  "claims": [
+   {
+    "type": "undefended",
+    "square": "e5"
+   },
+   {
+    "type": "attacks",
+    "from": "e4",
+    "to": "e5"
+   },
+   {
+    "type": "attacks",
+    "from": "e5",
+    "to": "e4"
+   },
+   {
+    "type": "line",
+    "moves": [
+     "Qxe4+",
+     "Bxe4",
+     "d3",
+     "Bxd3",
+     "Rxd3"
+    ],
+    "mate": false
+   }
+  ],
+  "explanation": "Trading queens is right because after 35.Bxe4 d3 the passed pawns and active rooks win back material: 36.Bxd3 Rxd3. The tempting Qg3 keeps the queens on, but 35.Rg2 leaves Black's king exposed to checks from e8 and e5. It is hard because attackers do not like to trade queens."
+ }
+]
