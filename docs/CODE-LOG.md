@@ -86,6 +86,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `scripts/download/maia3.sh` | Download of Maia-3 23M: weights (92 MB) and the authors' code | `models/maia3/` |
 | Dec 25 | `maia3_predict.py` | Maia-3's chance for every move; `--check` compares it with the authors' engine | `docs/otter-test.md` |
 | Dec 25 | `strength_score_formula.py` | What exactly is our Strength Score formula? With one event worked out | `docs/strength-score.md` |
+| Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.

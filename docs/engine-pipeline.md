@@ -9,7 +9,8 @@ Benchmarks behind the numbers: `docs/literature/fast-tools.md`.
 |---|---|---|
 | **Stockfish** | main reference: eval, best move, top-k, centipawn loss | 8 single-threaded processes, node limits |
 | **lc0** (Leela, neural) | second opinion: catches assistance from a non-Stockfish engine; disagreement between engines is itself a feature | fixed nodes, Metal backend on the Mac, cloud GPU for big runs |
-| **Maia-2** (human model) | how likely a human of this rating plays each move | batched on MPS / GPU, every position |
+| **Maia-3** (main human model) | how likely a human of this rating plays each move | batched on MPS / GPU, every position |
+| **Otter** (second human model) | the same, knowing the clock: second opinion, above all in time trouble | batched on the CPU |
 
 Per player and game we record match rates against **each** engine separately and against
 "either engine". A player matching lc0 far more than Stockfish is a signal Stockfish-only
@@ -19,7 +20,7 @@ detectors miss. The synthetic benchmark (Phase 5) includes games cheated with ea
 - Stockfish, few nodes, MultiPV 5, plus an evaluation of the likeliest human moves outside those five.
   Near-equal moves and stakes both need more than the top move. 5k nodes was measured at ~40 positions/s per core
   with MultiPV 1 only; the node count that keeps five lines reliable still has to be measured.
-- Maia-2 probabilities for all legal moves at the player's and opponent's rating.
+- Maia-3 and Otter probabilities for all legal moves at the player's and opponent's rating.
 - Skipped, not scored: book/opening plies (first 8 moves or in the opening table), forced
   moves (one legal move), threefold-repetition lines, |eval| > 600 cp (any move wins, so no signal).
 
@@ -55,7 +56,7 @@ with ten minutes to think, so ignoring time overstates evidence against honest p
 previous moves; its clock input adds little. All models underestimate how often honest players find only moves, so the
 correction in (b) is needed whichever model we use.
 
-How: (a) start with Maia-2's blitz and rapid models plus time as separate features; (b) measure on honest
+How: (a) start with Maia-3 plus time as separate features (Maia-3 replaced Maia-2 on 2026-12-25); (b) measure on honest
 games how often Maia's unlikely best moves are found, by clock left and think time, and correct the honest
 distribution with that; (c) compare with Otter, a human model that takes the clock as input (rapid only).
 Our samples hold blitz and rapid only. Classical needs its own data and baseline before we judge those games.

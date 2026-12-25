@@ -18,6 +18,12 @@ But we mostly rebuild how his level rose over the years. What makes one event st
 5. Credit = e^(−loss / 4): 1.00 for the best move, 0.78 for a loss of 1 point, 0.29 for 5, 0.08 for 10.
 6. **Score = −65.1 + 179.7 × average credit of the event.**
 
+As one formula, for an event with N counted moves, where bᵢ and pᵢ are the centipawn values of the best move and of the move played:
+
+$$S = -65.1 + 179.7 \cdot \frac{1}{N}\sum_{i=1}^{N} \exp\left(-\frac{\max(0,\; W(b_i) - W(p_i))}{4}\right), \qquad W(x) = \frac{100}{1 + e^{-0.00368208\,x}}$$
+
+Values are from the side of the player to move; a forced mate counts as ±1000.
+
 The 4, −65.1 and 179.7 are ours, chosen to follow Chess.com's numbers for one player in classical games; expect to refit the last two for other players and speeds.
 Typical error: 3.6 points on these events.
 

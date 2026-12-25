@@ -17,7 +17,7 @@
 - "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
 
 ## Decided (2026-12-25)
-- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`). **New, 2026-12-25:** Maia-3 beat Otter on rapid and blitz, most clearly for strong players (`docs/otter-test.md`). Suggested: Maia-3 as the main model, Otter as second opinion in time trouble. Whether it changes this decision is for the owner.
+- **Maia-3 is the main human model, Otter the second opinion,** above all in time trouble. This replaces "no default". Maia-3 predicts best in rapid and blitz and is fairest to strong players; it cannot see the clock, Otter can (`docs/otter-test.md`).
 - **Our own human model: a correction layer, not a new network.** Mandatory: the correction layer (step 1 below). Not mandatory: extra training for Maia-3, and a personal version per player.
 - **Online fast games first.** Classical is left for a later stage.
 - **Account age** decides whom to check first; it is never evidence of cheating.
@@ -35,14 +35,14 @@
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
 ## Suggested next steps (in order)
-0. **Strength Score:** partial credit with 300,000-node values explains 74% of their event scores; rewarding hard moves adds nothing (`docs/strength-score.md`). Next: test it as a detector on the online games, and redo the detector tests with the deeper search (`best_move_pass.py` and `deep_values_pass.py`, sets `masters` and `online`).
+0. **Strength Score:** partial credit with 300,000-node values explains 74% of their event scores; rewarding hard moves adds nothing (`docs/strength-score.md`). Deep search of the online games started 2026-12-25 (`deep_values_pass.py online --nodes 300000`; run again to continue if it stopped). Then: test the score as a detector there, and redo the detector tests with the deeper search (`best_move_pass.py` and `deep_values_pass.py`, sets `masters` and `online`).
 1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
    - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
    - Remove computers first. Use games from after July 2025, which none of the models was trained on.
    - Done when, on unseen players, expected and real find rates agree within the 95% interval in every rating band, 2000+ included, for rapid and blitz.
 2. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
 3. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
-4. Add lc0 and Maia-2 wrappers; measure their speed on MPS (no published numbers).
+4. Add lc0 and Maia-3 wrappers; measure their speed on MPS (no published numbers).
 5. Calibration run on ~300 games: tune thresholds and budget, first comparison of critical-E and critical-ES, and how often humans find hard moves by clock left and think time.
 6. Then Phase 2: labelled dataset (Aug–Dec 2025 sample + account status via Lichess API).
 
