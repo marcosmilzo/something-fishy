@@ -1,14 +1,15 @@
-"""Does knowing the clock make a better model of human moves? Otter vs Maia-1 vs Maia-2 on unseen rapid games.
+"""Which model predicts human moves best, and does knowing the clock help? Otter, Maia-1, Maia-2, Maia-3 on unseen rapid games.
 
     P=data/analysis/human_models; S=scripts/analysis
     uv run python $S/human_models_by_clock.py positions data/raw/sample_2025-10_4000_rapid.pgn $P/positions.parquet
     uv run python $S/human_models_by_clock.py otter  $P/positions.parquet $P/otter.parquet
     uv run python $S/human_models_by_clock.py maia1  $P/positions.parquet $P/maia1.parquet
     uv run --script $S/maia2_predict.py              $P/positions.parquet $P/maia2.parquet
+    uv run python $S/maia3_predict.py                $P/positions.parquet $P/maia3.parquet     # and maia3_no_history.parquet --no-history
     uv run python $S/human_models_by_clock.py engine $P/positions.parquet $P/engine.parquet
     uv run python $S/human_models_by_clock.py report $P
 
-Games are from October 2025: after the training data of Maia-1 (to 2019), Maia-2 (to 2023) and Otter (2024).
+Games are from October 2025: after the training data of Maia-1 (to 2019), Maia-2 (to 2023) Otter (2024) and Maia-3 (to July 2025).
 """
 
 import argparse
@@ -134,7 +135,7 @@ def boot(vals: np.ndarray, games: np.ndarray, n: int = 400) -> tuple[float, floa
 def report(d: Path) -> None:
     df = pl.read_parquet(d / "positions.parquet")
     models = {}
-    for f in ("maia1", "maia2", "otter"):
+    for f in ("maia1", "maia2", "otter", *(m for m in ("maia3", "maia3_no_history") if (d / f"{m}.parquet").exists())):
         t = pl.read_parquet(d / f"{f}.parquet")
         assert len(t) == len(df)
         models |= {c: [json.loads(x) for x in t[c]] for c in t.columns}
@@ -142,11 +143,14 @@ def report(d: Path) -> None:
     p = {m: np.array([max(FLOOR, x[mv]) for x, mv in zip(ps, played, strict=True)]) for m, ps in models.items()}
     top = {m: np.array([max(x, key=x.get) == mv for x, mv in zip(ps, played, strict=True)], float) for m, ps in models.items()}
     print(f"{len(df)} positions, {df['game'].n_unique()} games, rapid, October 2025\n")
-    print(f"{'model':<20} {'exact move':>10}   {'log loss (lower = better)':<28} difference from Maia-2 (95% interval)")
+    print(f"{'model':<20} {'exact move':>10}   {'log loss (lower = better)':<28} difference from Maia-2 (95% interval)   from Otter")
     for m in models:
         diff = -np.log(p[m]) + np.log(p["maia2"])
         lo, hi = boot(diff, games)
-        print(f"{m:<20} {top[m].mean():>10.1%}   {-np.log(p[m]).mean():<28.3f} {diff.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        versus = -np.log(p[m]) + np.log(p["otter"])
+        lo2, hi2 = boot(versus, games)
+        print(f"{m:<20} {top[m].mean():>10.1%}   {-np.log(p[m]).mean():<28.3f} {diff.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]"
+              f"                {versus.mean():+.3f} [{lo2:+.3f}, {hi2:+.3f}]")
 
     frac = df["before"].to_numpy() / df["base"].to_numpy()
     think, elo = df["think"].to_numpy(), df["elo"].to_numpy()
@@ -165,9 +169,9 @@ def report(d: Path) -> None:
 
     clock = [("under 10% left", frac < .1), ("10-30%", (frac >= .1) & (frac < .3)), ("30-60%", (frac >= .3) & (frac < .6)), ("over 60%", frac >= .6)]
     spent = [("under 2 s", think < 2), ("2-5 s", (think >= 2) & (think < 5)), ("5-15 s", (think >= 5) & (think < 15)), ("15-45 s", (think >= 15) & (think < 45)), ("over 45 s", think >= 45)]
-    main = ["maia1", "maia2", "otter"]
+    main = [m for m in ("maia1", "maia2", "otter", "maia3") if m in models]
     print("\nlog loss by clock left / rating")
-    for name, s in clock + [("rating <1400", elo < 1400), ("1400-1799", (elo >= 1400) & (elo < 1800)), ("1800+", elo >= 1800)]:
+    for name, s in clock + [("rating <1400", elo < 1400), ("1400-1799", (elo >= 1400) & (elo < 1800)), ("1800+", elo >= 1800), ("2000+", elo >= 2000)]:
         print(f"{name:<16} {s.sum():>6} " + " ".join(f"{m} {-np.log(p[m][s]).mean():.3f}" for m in [*main, "otter_wrong_clock"]))
 
     if not (d / "engine.parquet").exists():

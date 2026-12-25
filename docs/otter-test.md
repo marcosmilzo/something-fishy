@@ -14,6 +14,24 @@ rated rapid games of October 2025, later than the training data of all three mod
 | Otter, everyone rated 1500 | 53.1% | 1.462 | −0.041 to −0.024 |
 | Otter, no previous moves | 50.8% | 1.533 | +0.031 to +0.047 |
 
+## Update, 2026-12-25: Maia-3 is better than Otter
+Maia-3 (23M version, trained on Lichess **blitz** from January 2023 to July 2025) on the same 20,000 moves:
+
+| Model | Exact move | Log loss | Difference from Otter, 95% interval |
+|---|---:|---:|---|
+| Otter | 54.1% | 1.415 | reference |
+| **Maia-3** | **55.3%** | **1.368** | −0.053 to −0.041 |
+| Maia-3, no previous moves | 52.7% | 1.435 | +0.012 to +0.027 |
+
+- It wins in every rating band and at every clock level, although these are rapid games and it does not see the clock. The lead is
+  largest at 2000+ (1.198 against 1.301, n = 1,372).
+- Previous moves matter for it too: without them it loses 0.067.
+- **It still underestimates humans on only moves:** with over 60% of the clock left they find 68.8% (66–72%, n = 1,030); it says 63.5%, Otter 65.1%.
+- Run: `scripts/download/maia3.sh`, `scripts/analysis/maia3_predict.py` (`--check`: identical to the authors' engine on 60 positions).
+- Licence AGPL-3.0: fine for private research; a public service built on it would probably have to publish its code.
+
+The findings below are from the first test, before Maia-3.
+
 ## Findings
 1. **Otter is the best of the three on rapid**, at every rating band and clock level tested.
 2. **Its advantage comes from seeing the previous moves, not from the clock.** Without them it is worse than Maia-2.

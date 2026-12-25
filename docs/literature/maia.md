@@ -21,6 +21,8 @@ Sources: [CSSLab/maia3](https://github.com/CSSLab/maia3); Monroe, Eilender, Chal
 - **Licence: AGPL-3.0, weights included.** Fine for research. Distributing a derived service would trigger copyleft.
 - **Caution for us:** its training window (2023–2025 blitz) overlaps the months we'd sample. Evaluating on games the model was trained on inflates "human-likeness" for those exact games. **Use test months outside 2023-01..2025-07** (e.g. late 2025) or use Maia-2 for those months.
 
+- **Tested here:** better than Otter and Maia-2 on 20,000 rapid moves, see [otter-test.md](../otter-test.md).
+
 ## Otter (2026)
 Kumar S, "Otter: A Time-Aware, History-Conditioned Human Chess AI", [arXiv 2608.05206](https://arxiv.org/abs/2608.05206) (preprint). Code: [PeargentLabs/otter-chess](https://github.com/PeargentLabs/otter-chess) (MIT, code and weights). Our own test: [otter-test.md](../otter-test.md).
 - Conditions on **remaining clock** (both players, as a fraction of base time), increment, time-control bucket, the last 20 moves and both Elos. 15.3M params, trained on 117M Lichess **rapid** 2024 games.

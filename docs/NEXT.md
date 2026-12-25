@@ -17,7 +17,7 @@
 - "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
 
 ## Decided (2026-12-25)
-- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`).
+- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`). **New, 2026-12-25:** Maia-3 beat Otter on the same rapid games; not tested on blitz yet. Whether it changes this decision is for the owner.
 - **Online fast games first.** Classical is left for a later stage.
 - **Account age** decides whom to check first; it is never evidence of cheating.
 - **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".

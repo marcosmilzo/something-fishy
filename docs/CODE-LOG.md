@@ -79,6 +79,12 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `best_move_pass.py` | A deeper search for the best move only | `data/analysis/detectors/*_best_*.parquet` |
 | Dec 25 | `~/.claude/skills/jobs/watch_jobs.py` (outside this repository) | What is running right now? Live view for all projects, opened with `/jobs` | on screen |
 | Dec 25 | `strength_score_versions.py` | Which version of the Strength Score follows Chess.com's best on unseen events? | `docs/strength-score.md` |
+| Dec 25 | `deep_values_pass.py` | What are the five best moves and the played move worth in a 300,000-node search? | `data/analysis/detectors/niemann_values_300000.parquet` |
+| Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |
+| Dec 25 | `strength_score_hard_moves.py` | Does the Strength Score improve when hard moves earn more? | not run yet; will go in `docs/strength-score.md` |
+| Dec 25 | `maia3_check.py` | How big is Maia-3, which licence, how is it used? | `data/analysis/pages/maia3-*` |
+| Dec 25 | `scripts/download/maia3.sh` | Download of Maia-3 23M: weights (92 MB) and the authors' code | `models/maia3/` |
+| Dec 25 | `maia3_predict.py` | Maia-3's chance for every move; `--check` compares it with the authors' engine | `docs/otter-test.md` |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.
