@@ -18,6 +18,7 @@
 
 ## Decided (2026-12-25)
 - **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`). **New, 2026-12-25:** Maia-3 beat Otter on the same rapid games; not tested on blitz yet. Whether it changes this decision is for the owner.
+- **Our own human model: a correction layer, not a new network.** Mandatory: the correction layer (step 1 below). Not mandatory: extra training for Maia-3, and a personal version per player.
 - **Online fast games first.** Classical is left for a later stage.
 - **Account age** decides whom to check first; it is never evidence of cheating.
 - **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".
@@ -35,11 +36,19 @@
 
 ## Suggested next steps (in order)
 0. **Strength Score:** first round done (`docs/strength-score.md`); partial credit for near-equal moves fits best. Next: deeper values for the near-equal moves, then weight moves by how hard they are for that rating. Also redo the detector tests with the deeper best move (`best_move_pass.py masters` and `online`).
-1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
-2. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
-3. Add lc0 and Maia-2 wrappers; measure their speed on MPS (no published numbers).
-4. Calibration run on ~300 games: tune thresholds and budget, first comparison of critical-E and critical-ES, and how often humans find hard moves by clock left and think time.
-5. Then Phase 2: labelled dataset (Aug–Dec 2025 sample + account status via Lichess API).
+1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
+   - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
+   - Remove computers first. Use games from after July 2025, which none of the models was trained on.
+   - Done when, on unseen players, expected and real find rates agree within the 95% interval in every rating band, 2000+ included, for rapid and blitz.
+2. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
+3. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
+4. Add lc0 and Maia-2 wrappers; measure their speed on MPS (no published numbers).
+5. Calibration run on ~300 games: tune thresholds and budget, first comparison of critical-E and critical-ES, and how often humans find hard moves by clock left and think time.
+6. Then Phase 2: labelled dataset (Aug–Dec 2025 sample + account status via Lichess API).
+
+## Possible follow-ups (not mandatory)
+- **Extra training for Maia-3,** only if the correction layer is not enough: more strong players, more rapid games, and the clock, which it cannot see today. Probably needs a rented GPU. Its licence (AGPL-3.0) would cover the result.
+- **Personal version:** how does *this* player usually play? Fits the decision to compare players with their own past, but needs many games per player.
 
 ## Reminders
 - `data/raw/LumbrasGigabase_OTB_*.7z` (800 MB, 4 million over-the-board games, 2015-2024) are kept on purpose: source for a larger honest comparison group.

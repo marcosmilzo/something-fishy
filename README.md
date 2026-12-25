@@ -38,6 +38,6 @@ Next steps and open questions: `docs/NEXT.md`. Vocabulary: `GLOSSARY.md`.
 - [x] Phase 0: scaffold, engines, sample ingest, smoke tests
 - [x] Phase 1: literature review (`docs/literature/review.md`)
 - [ ] Phase 2: labels from Lichess account status (`tosViolation`) + dataset card
-- [ ] Phase 3: features & baselines (Stockfish + lc0 + Maia-2, two-pass schedule)
+- [ ] Phase 3: features & baselines (Stockfish + lc0 + human models with our correction layer, two-pass schedule)
 - [ ] Phase 4: sequence model / ensemble
 - [ ] Phase 5: benchmark
