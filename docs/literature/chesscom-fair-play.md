@@ -1,14 +1,32 @@
-# Chess.com Fair Play (what is public)
+# Chess.com Fair Play (what is public, updated 2026-12-25)
 
-Sources: [Cheating and Fair Play on Chess.com](https://www.chess.com/article/view/chess-com-fair-play-and-cheat-detection) (updated 25 Aug 2026; Q1 2025 figures), [news: 100k accounts closed per month](https://www.chess.com/news/view/100k-accounts-closed-anti-cheating-systems-improve) (15 Jul 2025), [FairPlay blog: breaking down 100,000 closures a month](https://www.chess.com/blog/FairPlay/breaking-down-100-000-closures-a-month) (15 Jul 2025).
+The methods are confidential. This is what Chess.com itself has published; none of it can be checked independently.
+Sources: [fair play page](https://www.chess.com/fair-play) (updated Aug 2026), [Fair Play blog](https://www.chess.com/blog/FairPlay),
+[titled review process](https://www.chess.com/blog/FairPlay/titled-review-process-explained), [Proctor results](https://www.chess.com/blog/FairPlay/proctor-eliminates-most-cheating-in-prize-events),
+[100,000 closures a month](https://www.chess.com/blog/FairPlay/breaking-down-100-000-closures-a-month), and the [2022 Niemann report](niemann-report.md), the most detailed one.
 
-- **Methods:** "over 100 gameplay factors" plus "statistical algorithms" to detect "overperformance". Also uses behavioural factors and account data. Detection specifics are "highly confidential".
-- **Automation:** ~85% of closures happen without human review. Titled players get panel review with manual game review.
-- **Scale:** Q1 2025: ~20M games/day analysed, ~314k closures (~105k/month), 34 titled players. ~28k appeals with 0.2% granted. Jul 2025: >100k closures/month, about 0.3% of monthly active users, 30-person team.
-- **Speed and targets:** median 52 games before closure (down from 63 in Dec 2024); closures possible on fewer than 10 games. **~40% of closed accounts were ≤2 weeks old.**
-- **False positives:** no rate published; they claim "a very small number of false positives".
+## How it works
+1. **Automatic screening.** "Over 100 gameplay factors" plus behaviour and account data. New accounts are checked more often.
+2. **Strength Score** (0–150): similarity to the engine's moves over several games, ignoring rating. Compared with the player's own past and with peers.
+   About 100 is the most they have measured for a human over several games; pure engine play gives 125–150.
+3. **Automatic ban** when the combination is "extremely improbable". 85% of closures in early 2025, **98% in Nov 2026**.
+4. **Human review** for unclear cases. Titled players go to an eight-person committee and are closed only if the vote is **unanimous**.
+5. **Selective cheating:** a new automatic ban aimed at people who cheat only in some games was announced in [May 2026](https://www.chess.com/blog/FairPlay/fair-play-update-may-2026). No details.
+6. **Proctor**, mandatory in prize events since Sept 2025: two cameras, audio, desktop and running programs. They report one case of engine use on it from June to Dec 2025.
+
+## Numbers
+| Month | Accounts closed | Titled | Automatic |
+|---|---:|---:|---:|
+| [Jan 2026](https://www.chess.com/blog/FairPlay/fair-play-update-january-2026) | 152,000 (0.52% of active users) | 11 | |
+| [May 2026](https://www.chess.com/blog/FairPlay/fair-play-update-may-2026) | 164,000 | 20 | |
+| [Oct 2026](https://www.chess.com/blog/FairPlay/fair-play-update-october-2026) | 281,992 (nearly 60,000 from bot attacks) | 15 | 96.7% |
+| [Nov 2026](https://www.chess.com/blog/FairPlay/fair-play-update-november-2026) | 435,910 (their record) | 17 | 98% |
+
+July 2025: median of 52 games before closure; nearly 40% of closed accounts were at most two weeks old.
+
+**No false positive rate is published.** They granted 0.2% of about 28,000 appeals in early 2025, but that only counts people who appealed, judged by the same team.
 
 ## Implications for us
-- New accounts are a big share of cheaters, so account age at game time is a useful feature, and our negatives shouldn't be biased toward old accounts only. We need to check how this interacts with our "long-standing unmarked" negative rule.
-- Cheaters get caught after a few dozen games, so a per-player model needs to work from ~10–50 games.
-- The appeal rate (0.2% granted) is not a false-positive rate, so don't cite it as one.
+- New accounts are a large share of cheaters: keep account age as a feature, and do not take honest players only from old accounts.
+- We need to reach a decision within roughly 10–50 games.
+- Compare a player with **their own past**, not only with their rating.

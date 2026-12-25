@@ -11,6 +11,8 @@ Name files as shown below so the notes can refer to them.
 | `regan-research-overview.pdf` | Regan, "Human Decision Making (At Chess) – Research Overview" |
 | `regan-stlouis-2024.pdf` | Regan, "Cheating Detection and Player Estimation", St. Louis Chess Conference talk, Oct 2024 |
 | `iavich-kevanishvili-2024.pdf` | Iavich & Kevanishvili, "Detecting Fair Play Violations in Chess Using Neural Networks", IVUS 2024 (CEUR-WS Vol-3885) |
+| `chesscom-niemann-report-2022.pdf` | Chess.com, "Hans Niemann Report", Oct 2022, 72 pages. Notes: [niemann-report.md](../niemann-report.md) |
+| `fide-edc-carlsen-niemann-2023.pdf` | FIDE Ethics & Disciplinary Commission, decision in case 2/2023 (Carlsen / Niemann) |
 
 ## Wanted (couldn't access)
 | Save as | Paper | Where to look | Why it matters |

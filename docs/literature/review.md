@@ -16,9 +16,9 @@ Status: Phase 1 complete (2026-12-21). Per-source notes:
 |---|---|---|---|---|---|
 | Regan IPR / z-tests | Engine values → move probs via (s,c); MM/ASD z-scores | none (null model fitted on rated players) | Null-distribution "safety" on randomised players | Calibration ±15% (MM) / ±40% (AE) of projected σ | Baseline (a) |
 | CPL / accuracy thresholds | Avg CPL, top-1 match | none | — | — | Baseline (b) |
-| Irwin (Lichess, unmaintained) | Deep Stockfish PVs → TF nets | moderator marks (implied) | not public | none | Baseline (d) if feasible |
-| Kaladin (Lichess) | Per-player "insights" (time, material, blur…) → CNN | marks, filtered by mark date (commit history) | not public | none | Timing / aggregate feature ideas |
-| Chess.com | 100+ gameplay factors + stats + behaviour | internal | not public | ~85% auto closures, no FPR | Context only |
+| Irwin (Lichess, unmaintained) | Deep Stockfish PVs + move times → CNN + LSTM | account marks; optional filter by its own score | not public | none | Baseline (d) if feasible |
+| Kaladin (Lichess) | Per-player timing, blur and rating tables → CNN; no engine evaluation | marks, 6 months before the mark date | not public | none | Timing / aggregate feature ideas |
+| Chess.com | 100+ gameplay factors + stats + behaviour | internal | not public | 98% auto closures (Nov 2026), no FPR | Context only |
 | Iavich & Kevanishvili 2024 | CPL (multi-engine) + Maia + timing → small NN | unclear; human vs engine games | random game split | 98% acc (human vs engine) | Confirms feature set; not a real benchmark |
 | Laarhoven & Ponukumati 2022 | Human vs engine preference indicators (rules) | — | — | not seen | Closest framing; full text still needed |
 | Synthetic-label detectors (blog, OSS) | Stockfish match/CPL stats → classic ML | simulated coin-flip cheaters | synthetic test | AUC ≈ 0.82 (synthetic) | Template for synthetic stress tests |

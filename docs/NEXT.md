@@ -1,4 +1,4 @@
-# Where we left off (2026-12-22) and what to do next
+# Where we left off (2026-12-25) and what to do next
 
 ## State
 - Phases 0–1 done (scaffold, engines, literature review). Repo: `marcosmilzo/something-fishy` (private), project at `~/Projects/something-fishy` (moved out of iCloud).
@@ -14,14 +14,14 @@
 - Time counts: clock left can change whether a position is critical; think time changes the evidence of the move.
 - "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
 
-- Human model for rapid: **Otter** beats Maia-1 and Maia-2 on unseen games, mainly thanks to the move history (`docs/otter-test.md`). To be confirmed with the owner as the default.
+## Decided (2026-12-25)
+- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); it is untested on blitz.
+- **Online fast games first.** Classical is left for a later stage.
 
 ## Open questions
-1. **Circular label (fix before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives.
+1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
-3. Do we want classical games? The current filter keeps blitz and rapid only.
-4. Does more time left help people find hard only moves? The first test had too few cases with little time left (`docs/otter-test.md`). Needs a sample aimed at those positions, comparing equally hard ones.
-5. Which human model for blitz? Otter wins on rapid; it is untested on blitz.
+3. Does more time left help people find hard only moves? The first test had too few cases with little time left (`docs/otter-test.md`). Needs a sample aimed at those positions, comparing equally hard ones.
 
 ## Suggested next steps (in order)
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
@@ -31,6 +31,8 @@
 5. Then Phase 2: labelled dataset (Aug–Dec 2025 sample + account status via Lichess API).
 
 ## Reminders
+- Never build the dataset from games that already have `%eval`: Lichess analyses suspicious games more often (71% of games with very even move times against 21% of ordinary ones).
+- `src/fishy/baselines/lichess_rules.py` and its test are AGPL-3.0 (translated from Lichess).
 - Save every analysis/API step as a script in `scripts/analysis/` before running it.
 - ChessForensics has no licence file: reimplement ideas, don't copy code.
 - Python stays the main language; Rust only if we ever parse whole Lichess months.
