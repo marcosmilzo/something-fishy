@@ -52,7 +52,19 @@ while (g := chess.pgn.read_game(text)) is not None:
 starts = sorted(date(*map(int, re.search(r"\d{4}\.\d\d\.\d\d", f"{e['date']} {e['event']}")[0].split("."))) for e in events)
 
 
+# checked by hand with --groups: fast, online and tie-break games, and three tournaments outside the report
+NOT_IN_REPORT = re.compile(r"blitz|rapid|pro league|crypto cup|\bTB$|play-?off|US Class Master|Washington Int|Mix 201", re.IGNORECASE)
+# played on the edge of the next or previous event, so the date alone would put them in the wrong one
+BY_NAME = {"Mix 157": date(2021, 2, 14), "13th Philadelphia Int": date(2019, 6, 27)}
+
+
 def report_start(g) -> date | None:
+    name = g.headers.get("Event", "")
+    if NOT_IN_REPORT.search(name):
+        return None
+    for part, start in BY_NAME.items():
+        if part in name:
+            return start
     try:
         day = date(*map(int, g.headers["Date"].split(".")))
     except ValueError:
@@ -123,6 +135,14 @@ for e, n, score in rows:
         print(f"| {e['event']} | {e['date']} | {float(e['games']):.0f} | {n} | {float(e['win_rate']):.0f}% | {100 * score / n:.0f}% |")
 full = sum(n >= float(e["games"]) for e, n, _ in rows)
 print(f"\n{sum(n > 0 for _, n, _ in rows)} of {len(rows)} events, {used} games; {full} events complete")
+if "--groups" in sys.argv:  # what the games of an event call themselves, where our count or score differs from the report
+    for e, n, score in rows:
+        if n != float(e["games"]) or abs(100 * score / max(n, 1) - float(e["win_rate"])) > 1:
+            print(f"\n{e['event']} {e['date']}: report {e['games']} games, {e['win_rate']}%, his rating {e['elo']}, opponents {e['opp_elo']}; ours {n}, {100 * score / max(n, 1):.0f}%")
+            for g in games + manual:
+                h = g.headers
+                if h.get("ReportEvent") == e["event"]:
+                    print(f"    {h['Date']} r{h.get('Round')} [{h['Event']} | {h.get('EventType', '')} {h.get('TimeControl', '')} | {h.get('Source', '')}] {h['White']} {h.get('WhiteElo')} - {h['Black']} {h.get('BlackElo')} {h['Result']} {len(list(g.mainline_moves()))}")
 print("\nTo find by hand (or complete):")
 for e, n, _ in rows:
     if n < float(e["games"]):
@@ -138,26 +158,20 @@ if "--write" in sys.argv:
     Path("docs/niemann-games.md").write_text(f"""# Niemann's games: what we have and what to find by hand
 
 Written by `scripts/analysis/niemann_games_coverage.py --write`; do not edit by hand. The Chess.com report scores 75 over-the-board events.
-We have **{len(rows) - len(gone)} events, {used} games** ({full} events complete), from Lichess's broadcast archive (`scripts/download/niemann_games.py`). Games are in `data/raw/`, on this Mac only.
+We have **{len(rows) - len(gone)} events, {used} games** ({full} events complete). Games are in `data/raw/`, on this Mac only. Sources:
 
-## What to download
-**{len(gone)} events are missing completely** ({sum(int(float(e["games"])) for e in gone)} games). No need to go event by event:
+- **[Lumbra's Gigabase](https://lumbrasgigabase.com/en/download-area-en/)** by Michael Jansen (free, CC BY-NC 4.0), files "OTB 2015-2019" and "OTB 2020-2024". Downloaded by hand into `data/raw/`; `gigabase_player.py` takes his games out without unpacking them.
+- **Lichess's broadcast archive** (`scripts/download/niemann_games.py`), preferred when both have a game, because it has the clock times.
+- **Argedrez** and **ChessTempo**: a few games, by hand. Both sites forbid our scripts.
 
-1. **[Lumbra's Gigabase](https://lumbrasgigabase.com/en/download-area-en/), best option:** free, millions of over-the-board games. Under "PGN-files OTB" download the files that cover 2015 to 2021.
-2. **[Argedrez](https://argedrez.com.ar):** one file for a whole tournament.
-3. **ChessTempo:** single games. By hand only on all three: the sites do not allow our scripts to download.
-4. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
-5. If a game has no date inside, start the file name with the event's date from the table, like `2016.07.05_round1.rtf`.
-6. Run the script again (command in its first lines).
+To add games, save any `.pgn` or `.rtf` file in `data/raw/manual/` and run the script again. Games are matched by date; a file whose games have no date must start with one, like `2016.08.07_windsor.pgn`.
 
-chessgames.com needs a paid subscription and ChessBase a licence, so we do not use them.
-
-If you only want a few, take the ten marked **first**: the scores furthest above or below his usual level, which teach us the most about the Strength Score.
+## Missing completely: {len(gone)}
 
 | Starts | Event | Games | His points | His rating | Average opponent | Strength Score | Above or below his usual | Priority |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 """ + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']):.0f} | {round(float(e['games']) * float(e['win_rate']) / 50) / 2:g} | {float(e['elo']):.0f} | {float(e['opp_elo']):.0f} | {e['event_strength']} | {float(e['overperformance']):+.1f} | {'**first**' if e['event'] in first else ''} |" for e in gone)
-        + "\n\n## Almost complete (low priority)\n\n| Date | Event | Missing |\n|---|---|---|\n"
+        + "\n\n**Windsor** (North American Youth Chess Championship, 7-11 August 2016): searched on the organiser's site, a Canadian federation forum thread and all 2016 games in Gigabase, without success (`windsor_links.py`, `gigabase_windsor.py`). The organiser published games only for its other youth event that summer.\n\n## Almost complete (low priority)\n\n| Date | Event | Missing |\n|---|---|---|\n"
         + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']) - n:.0f} of {float(e['games']):.0f} |" for e, n in part)
         + "\n\nA few events differ slightly from the report (for example 67% instead of 61% at the 4th Sharjah Masters), probably a wrong result in one source.\n")
     print("-> docs/niemann-games.md")

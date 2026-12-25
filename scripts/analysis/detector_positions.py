@@ -36,7 +36,9 @@ def work(job):
         color = chess.WHITE if h["Subject"] == "White" else chess.BLACK
         me, you = ("White", "Black") if color else ("Black", "White")
         elo = h.get(f"{me}Elo", "")
-        meta = {"set": source, "game": h.get("GameURL", h.get("Site")), "player": h[me], "elo": int(elo) if elo.isdigit() else None,
+        link = h.get("GameURL", h.get("Site", ""))  # outside Lichess "Site" is only a city, shared by many games
+        link = link if link.startswith("http") else " | ".join(h.get(k, "?") for k in ("Event", "Date", "Round", "White", "Black"))
+        meta = {"set": source, "game": link, "player": h[me], "elo": int(elo) if elo.isdigit() else None,
                 "opp_elo": int(e) if (e := h.get(f"{you}Elo", "")).isdigit() else None, "white": bool(color), "event": h.get("ReportEvent", h.get("Event")),
                 "date": h.get("ReportDate", h.get("UTCDate", h.get("Date")))}
         rows += [meta | d for d in decisions(g, color)]

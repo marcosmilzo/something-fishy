@@ -22,25 +22,38 @@ Measured with `detectors_test.py online`: 2,239 Lichess players rated 800 and up
 - The last row stands for a chat assistant or a strong friend ([llm-assistance.md](literature/llm-assistance.md)). It needs several games, and it cannot tell help from a strong player with a new account.
 - The honest predictions are well calibrated: where the model says 48.6%, players find the move 48.7% of the time.
 
-## Niemann's 27 events
-Measured with `detectors_test.py niemann`: 210 games, compared with 1,308 classical games of other masters rated 2200 and up.
+## Niemann's 74 events
+Measured with `detectors_test.py niemann`: 616 games from 74 of the 75 events in the Chess.com report, against 1,308 classical games of other masters rated 2200 and up.
 
-- **All games together: index 51.9** (50 is normal; honest masters mostly fall between 40 and 60). Performance 2630 against an average rating of 2610.
-- **No event passes our 1% line** for honest masters over 9 games (61.5). The highest is 59.4.
-- This is not proof of honesty: help on a few moves would not show. 48 of the 75 events are missing.
+- **All games together: index 50.0** (50 is normal). Performance 2480 against an average rating of 2473.
+- **No event passes our 1% line** for honest masters over 9 games (60.6). The highest is 59.4 (US Chess Masters 2018); across 74 events, one or two that high are expected by luck.
+- This is not proof of honesty: help on a few moves would not show. In 2015-2018 he was rated below 2200 to 2330, at or under the edge of our comparison group.
 
 | Do our numbers follow the published ones, event by event? | Correlation (95% range) |
 |---|---|
-| Our best-move rate and Regan's | 0.54 (0.07 to 0.78), 26 events |
-| Our best-move rate and Chess.com's | 0.53 (0.11 to 0.76), 27 events |
-| Our index and Regan's | 0.55 (0.25 to 0.75), 26 events |
-| Our index and Chess.com's overperformance | 0.36 (−0.05 to 0.67), 27 events |
+| Our best-move rate and Chess.com's | 0.73 (0.60 to 0.82), 74 events |
+| Our best-move rate and Regan's | 0.53 (0.23 to 0.75), 38 events |
+| Our index and Regan's | 0.48 (0.19 to 0.72), 38 events |
+| Our index and Chess.com's overperformance | 0.41 (0.21 to 0.58), 74 events |
 
-So we follow them **only moderately**. Likely reasons, not yet tested: they search much deeper than our 20,000 nodes, and they count different moves.
-**We should fix this before rebuilding the Strength Score**, because the best-move rate is its main ingredient.
+## Our engine search is too shallow
+`best_move_stability.py`: two runs on the same 7,931 positions named **the same best move only 67% of the time**. A match rate per event then moves by 3.0 points (standard deviation; at most 7.6).
+So part of the disagreement above is our own noise, and the online results have the same weakness.
+
+Agreement with a search of 2,000,000 nodes, on 400 random positions:
+
+| Nodes | Lines | Same best move | Seconds per position (one core, eight busy) |
+|---:|---:|---:|---:|
+| 20,000 (used here) | 5 | 64.5% | 0.11 |
+| 20,000 | 1 | 73.0% | 0.14 |
+| 100,000 | 5 | 72.0% | 0.63 |
+| **100,000** | **1** | **79.0%** | 0.75 |
+| 300,000 | 1 | 82.5% | 2.08 |
+
+**Decision:** name the best move with 100,000 nodes and one line (`best_move_pass.py`), and keep the five-line search for the values of the other moves.
 
 ## A mistake we caught
-The first run had **computers among the "honest" players**: 12 engine-match games among the masters and 34 bot accounts online. It gave Niemann an index of 61.8 instead of 51.9, which would have looked suspicious.
+The first run had **computers among the "honest" players**: 12 engine-match games among the masters and 34 bot accounts online. On the 27 events we had then, it gave Niemann an index of 61.8 instead of 51.9, which would have looked suspicious.
 Lesson: check who is in the honest group first. The same bots were in [hard-moves-by-clock.md](hard-moves-by-clock.md); its conclusions do not change.
 
 ## Limits

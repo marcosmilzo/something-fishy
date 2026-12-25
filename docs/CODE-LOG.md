@@ -73,6 +73,10 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `manual_games_check.py` | What is in the game files saved by hand? | printed |
 | Dec 25 | `site_rules.py` | Does a site allow automated reading of a page? | printed |
 | Dec 25 | `gigabase_files.py` | Which free database files could replace the search event by event? | Lumbra's Gigabase, `docs/niemann-games.md` |
+| Dec 25 | `gigabase_player.py` | One player's games from Lumbra's Gigabase, read from the compressed files | `data/raw/manual/gigabase_*.pgn` |
+| Dec 25 | `windsor_links.py`, `gigabase_windsor.py` | Are the games of the 2016 North American Youth in Windsor online or in Gigabase? | No: `docs/niemann-games.md` |
+| Dec 25 | `best_move_stability.py` | Does the engine's best move stay the same at a small search budget? | `docs/detectors-test.md` |
+| Dec 25 | `best_move_pass.py` | A deeper search for the best move only | `data/analysis/detectors/*_best_*.parquet` |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.

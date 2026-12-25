@@ -23,7 +23,7 @@
 - **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".
 - **Compare players with their own past and with others at their rating.** The past alone fails for someone who always cheated or who starts studying seriously.
 - **Speedrun test (later):** run the detector on new accounts that a known GM or IM used to climb from a low rating. Honest, very strong and rising fast: a hard test for false positives.
-- **Rebuild the Strength Score** together, tested on the 75 published event scores. We have games from 28 events; the owner is downloading the other 47 by hand, mostly from Argedrez (`docs/niemann-games.md`).
+- **Rebuild the Strength Score** together, tested on the 75 published event scores. We have 616 games from 74 events (`docs/niemann-games.md`).
 
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
@@ -34,7 +34,7 @@
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
 ## Suggested next steps (in order)
-0. **Strength Score, step 1:** get our best-move rate closer to Chess.com's and Regan's (now 0.53 and 0.54 correlation): try deeper search and other rules for which moves count. When the owner adds games to `data/raw/manual/`, run `niemann_games_coverage.py --write`, then `detector_positions.py niemann` and `detectors_test.py niemann`.
+0. **Strength Score, step 1:** our 20,000-node search names an unstable best move (`docs/detectors-test.md`). Run `best_move_pass.py niemann` (100,000 nodes), compare the new match rate with Chess.com's, then build the score versions. Redo the detector tests with it too (`masters`, `online`).
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
 2. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
 3. Add lc0 and Maia-2 wrappers; measure their speed on MPS (no published numbers).
@@ -42,6 +42,7 @@
 5. Then Phase 2: labelled dataset (Aug–Dec 2025 sample + account status via Lichess API).
 
 ## Reminders
+- `data/raw/LumbrasGigabase_OTB_*.7z` (800 MB, 4 million over-the-board games, 2015-2024) are kept on purpose: source for a larger honest comparison group.
 - Never build the dataset from games that already have `%eval`: Lichess analyses suspicious games more often (71% of games with very even move times against 21% of ordinary ones).
 - `src/fishy/baselines/lichess_rules.py` and its test are AGPL-3.0 (translated from Lichess).
 - Save all code as a script before running it, and add it to `docs/CODE-LOG.md`.
