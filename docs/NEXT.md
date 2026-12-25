@@ -17,13 +17,17 @@
 ## Decided (2026-12-25)
 - **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); it is untested on blitz.
 - **Online fast games first.** Classical is left for a later stage.
+- **Account age** decides whom to check first; it is never evidence of cheating.
+- **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".
+- **Compare players with their own past and with others at their rating.** The past alone fails for someone who always cheated or who starts studying seriously.
+- **Speedrun test (later):** run the detector on new accounts that a known GM or IM used to climb from a low rating. Honest, very strong and rising fast: a hard test for false positives.
+- **Rebuild the Strength Score** together, tested on the 75 published event scores. Needs the games: Lichess's broadcast archive (2020 on) is the candidate.
 
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
 3. How do we correct the human models for strong players? They find only moves more often than Maia-1 (+17 points), Maia-2 (+12) and Otter (+9) expect at 2000+ in rapid, so honest strong players would look suspicious (`docs/hard-moves-by-clock.md`). Answered there too: little time left makes people miss easier only moves (about 5 points under 60 s); for hard ones the effect is unclear.
-4. **How we want to work, given Chess.com's notes (to discuss):** account age as a feature, how many games before a decision, comparing players with their own past. See the end of `docs/literature/chesscom-fair-play.md`.
-5. Which ideas from `docs/chesscom-critique.md` to build first (suggested: 1, 3 and 5), and whether to build our own Strength Score as a baseline.
+4. Which ideas from `docs/chesscom-critique.md` to build first (suggested: 1, 3 and 5).
 
 ## Suggested next steps (in order)
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.

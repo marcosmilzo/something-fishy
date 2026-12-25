@@ -29,7 +29,7 @@ July 2025: median of 52 games before closure; nearly 40% of closed accounts were
 Outside reviews they cite: a Harvard statistician (2016) and US Chess (2020), on their [fair play page](https://www.chess.com/fair-play). We found no published results.
 Our criticisms and a reconstruction of the Strength Score: [chesscom-critique.md](../chesscom-critique.md).
 
-## Implications for us *(proposals, to discuss with the owner)*
-- New accounts are a large share of cheaters: keep account age as a feature, and do not take honest players only from old accounts.
-- We need to reach a decision within roughly 10–50 games.
-- Compare a player with **their own past**, not only with their rating.
+## Implications for us *(decided 2026-12-25, see `docs/NEXT.md`)*
+- New accounts are a large share of cheaters: use account age to decide whom to check first, never as evidence, and do not take honest players only from old accounts.
+- No fixed number of games; "not enough information" is a valid answer.
+- Compare a player with **their own past** and with others at their rating.

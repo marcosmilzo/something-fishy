@@ -3,6 +3,18 @@
 Every script and module we wrote, what question it answers, and where its result is. **Look here before writing new code.**
 `tests/test_code_log.py` fails if a file is missing. Each file's first lines give the exact command.
 
+## The big tools and their status
+| Tool | Role | Status (2026-12-25) |
+|---|---|---|
+| Stockfish | Strongest move and evaluation; every detector needs it | Working |
+| lc0 | Runs Maia-1; planned as second engine | Working for Maia-1; its own strong network not added |
+| Maia-1, Maia-2, Otter | How likely a human of this rating plays a move | All working; need a correction for strong players |
+| Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
+| Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
+| Strength Score reconstruction | Chess.com-like baseline | **Not built**: a hypothesis plus tests on 75 published scores |
+| Regan's method | Classic statistical baseline | **No code from him**; formulas from his papers (`docs/literature/regan-ipr.md`), and his scores for Niemann's events. To be written |
+| ChessForensics | Public Regan-style detector | Downloaded; no licence, so we do not copy it |
+
 ## Library (`src/fishy/`)
 | File | What it does |
 |---|---|
@@ -44,6 +56,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `chesscom_critique_numbers.py` | How much selective cheating is visible? What does a small error rate mean at their size? | `docs/chesscom-critique.md` |
 | Dec 25 | `hard_moves_by_clock.py`, `run_hard_moves.sh` | Does more time left help people find hard moves? How far do the human models underestimate people? | `docs/hard-moves-by-clock.md` |
 | Dec 25 | `hard_moves_check.py` | Independent check of that result | `docs/hard-moves-by-clock.md` |
+| Dec 25 | `niemann_games_sources.py` | Where can we get the moves of Niemann's 75 events, and how big are the files? | printed; Lichess's broadcast archive covers 2020 on |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_code_log.py`. Run with `uv run pytest`.

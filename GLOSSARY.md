@@ -66,7 +66,7 @@ A program that searches for the strongest move. We use Stockfish as the main one
 _Avoid_: bot, computer
 
 **Human model**:
-A model that predicts how likely a player of a given rating is to choose each move. Ours is Maia-2. It aims to be typical, not strong.
+A model that predicts how likely a player of a given rating is to choose each move. We use Maia-1, Maia-2 and Otter side by side, with no default, so always say which. It aims to be typical, not strong.
 _Avoid_: human engine
 
 **Honest player**:
