@@ -35,7 +35,7 @@
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
 ## Suggested next steps (in order)
-0. **Strength Score:** first round done (`docs/strength-score.md`); partial credit for near-equal moves fits best. Next: deeper values for the near-equal moves, then weight moves by how hard they are for that rating. Also redo the detector tests with the deeper best move (`best_move_pass.py masters` and `online`).
+0. **Strength Score:** partial credit with 300,000-node values explains 74% of their event scores; rewarding hard moves adds nothing (`docs/strength-score.md`). Next: test it as a detector on the online games, and redo the detector tests with the deeper search (`best_move_pass.py` and `deep_values_pass.py`, sets `masters` and `online`).
 1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
    - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
    - Remove computers first. Use games from after July 2025, which none of the models was trained on.
