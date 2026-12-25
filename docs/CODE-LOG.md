@@ -69,6 +69,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `chesscom_games_check.py` | Does Chess.com's games database have the missing events? | Unknown: 3,055 games listed, but its search may only be read by a person |
 | Dec 25 | `detector_sets_check.py` | Are the ratings in the test sets believable? (found engines among the masters) | `docs/detectors-test.md` |
 | Dec 25 | `hard_moves_bots.py` | Did bots distort the hard-moves result? | `docs/hard-moves-by-clock.md`: barely |
+| Dec 25 | `argedrez_check.py` | May we download tournaments from argedrez.com.ar automatically? | No: by hand only |
+| Dec 25 | `manual_games_check.py` | What is in the game files saved by hand? | printed |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.

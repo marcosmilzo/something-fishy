@@ -23,7 +23,7 @@
 - **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".
 - **Compare players with their own past and with others at their rating.** The past alone fails for someone who always cheated or who starts studying seriously.
 - **Speedrun test (later):** run the detector on new accounts that a known GM or IM used to climb from a low rating. Honest, very strong and rising fast: a hard test for false positives.
-- **Rebuild the Strength Score** together, tested on the 75 published event scores. We have the games of 27 events; the owner is looking for the other 48 (`docs/niemann-games.md`).
+- **Rebuild the Strength Score** together, tested on the 75 published event scores. We have games from 28 events; the owner is downloading the other 47 by hand, mostly from Argedrez (`docs/niemann-games.md`).
 
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).

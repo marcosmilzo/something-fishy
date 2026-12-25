@@ -1,15 +1,17 @@
 # Niemann's games: what we have and what to find by hand
 
 Written by `scripts/analysis/niemann_games_coverage.py --write`; do not edit by hand. The Chess.com report scores 75 over-the-board events.
-We have **27 events, 210 games** (20 events complete), from Lichess's broadcast archive (`scripts/download/niemann_games.py`). Games are in `data/raw/`, on this Mac only.
+We have **28 events, 218 games** (21 events complete), from Lichess's broadcast archive (`scripts/download/niemann_games.py`). Games are in `data/raw/`, on this Mac only.
 
 ## What to download
-**48 events are missing completely** (394 games). No need to go event by event:
+**47 events are missing completely** (386 games). No need to go event by event:
 
 1. **Chess.com:** log in, open [his page](https://www.chess.com/games/hans-niemann), choose Advanced search and look for his games by year, **2015 to 2021**.
-2. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
-3. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
-4. Run the script again (command in its first lines).
+2. **[Argedrez](https://argedrez.com.ar):** has tournaments by round and seems to have a PGN download for a whole tournament. By hand only: the site does not allow our scripts.
+3. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
+4. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
+5. If a game has no date inside, start the file name with the event's date from the table, like `2016.07.05_round1.rtf`.
+6. Run the script again (command in its first lines).
 
 chessgames.com needs a paid subscription and ChessBase a licence, so we do not use them.
 
@@ -26,7 +28,6 @@ If you only want a few, take the ten marked **first**: the scores furthest above
 | 2015.12.26 | 25th North American Open | 6 | 73.89 | -2.1 |  |
 | 2016.03.23 | COCSA IM 2016 | 9 | 74.11 | -2.0 |  |
 | 2016.06.08 | St Louis Inv IM 2016 | 9 | 69.97 | -7.0 |  |
-| 2016.07.05 | 10th Philadelphia Int | 8 | 88.57 | +15.0 | **first** |
 | 2016.08.07 | Windsor NAYCC U18 | 9 | 86.9 | +12.7 | **first** |
 | 2016.10.17 | SPICE Cup Open 2016 | 9 | 76.31 | +0.6 |  |
 | 2016.11.18 | UT Dallas Fall Open 2016 | 6 | 67.28 | -9.3 | **first** |
@@ -40,7 +41,7 @@ If you only want a few, take the ten marked **first**: the scores furthest above
 | 2018.06.28 | 12th Philadelphia Int | 7 | 89.65 | +8.9 | **first** |
 | 2018.07.04 | 46th Annual World Open | 9 | 73.19 | -10.2 | **first** |
 | 2018.08.17 | US Chess Masters 2018 | 6 | 90.86 | +9.5 | **first** |
-| 2018.08.30 | CCCSA Labor Day IM 2018 | 8 | 75.85 | -7.2 |  |
+| 2018.08.30 | CCCSA Labor Day IM 2018 | 8 | 75.85 | -7.2 | **first** |
 | 2018.11.16 | St Louis Inv GM 2018 | 9 | 81.23 | -1.1 |  |
 | 2018.11.25 | World Youth U16 Olympiad | 9 | 86.5 | +5.2 |  |
 | 2019.04.17 | 13th Foxwoods Open | 8 | 86.04 | +5.2 |  |

@@ -5,13 +5,15 @@
     uv run python scripts/analysis/niemann_games_coverage.py             # coverage of the 75 events
     uv run python scripts/analysis/niemann_games_coverage.py --write     # the same, and rewrite docs/niemann-games.md
 
-Games downloaded by hand go in data/raw/manual/, in any number of .pgn files (any events, any order). They are matched by date only: each game
+Games downloaded by hand go in data/raw/manual/, in any number of .pgn files, or .rtf files saved by TextEdit (any events, any order). A game without a date
+takes the one its file name starts with, e.g. 2016.07.05_anything.rtf (first day of the event). They are matched by date only: each game
 belongs to the latest event of the report that started on or before that day, at most 14 days earlier.
 """
 
 import csv
 import io
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from datetime import date, timedelta
@@ -47,16 +49,6 @@ games = []
 while (g := chess.pgn.read_game(text)) is not None:
     if HANS.match(g.headers["White"]) or HANS.match(g.headers["Black"]):
         games.append(g)
-manual = []
-Path("data/raw/manual").mkdir(parents=True, exist_ok=True)
-for file in sorted(Path("data/raw/manual").glob("*.pgn")):
-    text, before = io.StringIO(file.read_text(encoding="utf-8-sig", errors="replace")), len(manual)
-    while (g := chess.pgn.read_game(text)) is not None:
-        if HANS.match(g.headers["White"]) or HANS.match(g.headers["Black"]):
-            manual.append(g)
-    print(f"{len(manual) - before} of his games in {file}")
-print(f"{len(games)} games are his (the rest belong to other Niemanns)")
-
 starts = sorted(date(*map(int, re.search(r"\d{4}\.\d\d\.\d\d", f"{e['date']} {e['event']}")[0].split("."))) for e in events)
 
 
@@ -68,6 +60,24 @@ def report_start(g) -> date | None:
     before = [s for s in starts if s <= day <= s + timedelta(14)]
     return max(before, default=None)
 
+
+manual = []
+Path("data/raw/manual").mkdir(parents=True, exist_ok=True)
+for file in sorted(f for f in Path("data/raw/manual").iterdir() if f.suffix.lower() in (".pgn", ".rtf")):
+    if file.suffix.lower() == ".rtf":  # textutil is part of macOS
+        content = subprocess.run(["textutil", "-convert", "txt", "-stdout", str(file)], capture_output=True, text=True, check=True).stdout
+    else:
+        content = file.read_text(encoding="utf-8-sig", errors="replace")
+    text, before = io.StringIO(content), len(manual)
+    while (g := chess.pgn.read_game(text)) is not None:
+        if HANS.match(g.headers["White"]) or HANS.match(g.headers["Black"]):
+            if not re.fullmatch(r"\d{4}\.\d\d\.\d\d", g.headers.get("Date", "")) and (day := re.match(r"\d{4}\.\d\d\.\d\d", file.name)):
+                g.headers["Date"] = day[0]
+            if not report_start(g):
+                print(f"NOT USED, no date or outside the report's events: {g.headers['White']} - {g.headers['Black']} in {file.name}")
+            manual.append(g)
+    print(f"{len(manual) - before} of his games in {file}")
+print(f"{len(games)} games are his (the rest belong to other Niemanns)")
 
 rows, used = [], 0
 for e in events:
@@ -134,9 +144,11 @@ We have **{len(rows) - len(gone)} events, {used} games** ({full} events complete
 **{len(gone)} events are missing completely** ({sum(int(float(e["games"])) for e in gone)} games). No need to go event by event:
 
 1. **Chess.com:** log in, open [his page](https://www.chess.com/games/hans-niemann), choose Advanced search and look for his games by year, **2015 to 2021**.
-2. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
-3. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
-4. Run the script again (command in its first lines).
+2. **[Argedrez](https://argedrez.com.ar):** has tournaments by round and seems to have a PGN download for a whole tournament. By hand only: the site does not allow our scripts.
+3. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
+4. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
+5. If a game has no date inside, start the file name with the event's date from the table, like `2016.07.05_round1.rtf`.
+6. Run the script again (command in its first lines).
 
 chessgames.com needs a paid subscription and ChessBase a licence, so we do not use them.
 
