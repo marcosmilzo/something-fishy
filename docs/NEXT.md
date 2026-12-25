@@ -34,7 +34,7 @@
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
 ## Suggested next steps (in order)
-0. **Strength Score, step 1:** our 20,000-node search names an unstable best move (`docs/detectors-test.md`). Run `best_move_pass.py niemann` (100,000 nodes), compare the new match rate with Chess.com's, then build the score versions. Redo the detector tests with it too (`masters`, `online`).
+0. **Strength Score:** first round done (`docs/strength-score.md`); partial credit for near-equal moves fits best. Next: deeper values for the near-equal moves, then weight moves by how hard they are for that rating. Also redo the detector tests with the deeper best move (`best_move_pass.py masters` and `online`).
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
 2. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
 3. Add lc0 and Maia-2 wrappers; measure their speed on MPS (no published numbers).

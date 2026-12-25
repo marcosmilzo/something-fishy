@@ -8,6 +8,8 @@ classical games, because that is the only table of Strength Scores available, wh
 
 ## 1. How the Strength Score probably works
 
+**Tested since, on 74 events:** [strength-score.md](strength-score.md). Partial credit for near-equal moves fits best.
+
 **What they say** (report, pp. 9 and 7): similarity between the player's moves and the engine's strongest moves, over several games, from
 0 to 150. Rating plays no part. Pure engine play gives 125–150; about 100 is the human maximum over several games. More time gives higher scores.
 Openings and some endgames are removed and key moves get attention, though they do not say whether the score itself does this.

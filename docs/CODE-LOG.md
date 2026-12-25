@@ -78,6 +78,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `best_move_stability.py` | Does the engine's best move stay the same at a small search budget? | `docs/detectors-test.md` |
 | Dec 25 | `best_move_pass.py` | A deeper search for the best move only | `data/analysis/detectors/*_best_*.parquet` |
 | Dec 25 | `~/.claude/skills/jobs/watch_jobs.py` (outside this repository) | What is running right now? Live view for all projects, opened with `/jobs` | on screen |
+| Dec 25 | `strength_score_versions.py` | Which version of the Strength Score follows Chess.com's best on unseen events? | `docs/strength-score.md` |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.
