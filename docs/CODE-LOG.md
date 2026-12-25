@@ -42,7 +42,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `strength_score_fit.py` | What does the Strength Score measure? | `docs/chesscom-critique.md` |
 | Dec 25 | `strength_vs_regan.py` | Do Chess.com and Regan agree on the same events? | `docs/chesscom-critique.md` |
 | Dec 25 | `chesscom_critique_numbers.py` | How much selective cheating is visible? What does a small error rate mean at their size? | `docs/chesscom-critique.md` |
-| Dec 25 | `hard_moves_by_clock.py`, `run_hard_moves.sh` | Does more time left help people find hard moves? | running |
+| Dec 25 | `hard_moves_by_clock.py`, `run_hard_moves.sh` | Does more time left help people find hard moves? How far do the human models underestimate people? | `docs/hard-moves-by-clock.md` |
+| Dec 25 | `hard_moves_check.py` | Independent check of that result | `docs/hard-moves-by-clock.md` |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_code_log.py`. Run with `uv run pytest`.

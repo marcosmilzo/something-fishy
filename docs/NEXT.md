@@ -21,8 +21,7 @@
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
-3. Does more time left help people find hard only moves? The first test had too few cases with little time left (`docs/otter-test.md`). Needs a sample aimed at those positions, comparing equally hard ones.
-
+3. How do we correct the human models for strong players? They find only moves more often than Maia-1 (+17 points), Maia-2 (+12) and Otter (+9) expect at 2000+ in rapid, so honest strong players would look suspicious (`docs/hard-moves-by-clock.md`). Answered there too: little time left makes people miss easier only moves (about 5 points under 60 s); for hard ones the effect is unclear.
 4. **How we want to work, given Chess.com's notes (to discuss):** account age as a feature, how many games before a decision, comparing players with their own past. See the end of `docs/literature/chesscom-fair-play.md`.
 5. Which ideas from `docs/chesscom-critique.md` to build first (suggested: 1, 3 and 5), and whether to build our own Strength Score as a baseline.
 
