@@ -28,7 +28,7 @@ Dumps are streamed and decompressed on the fly, so only the needed prefix is dow
 
 ## Compute notes
 - Stockfish on an M4: node limits beat depth limits; 8 single-threaded engines ≈ 4k games/hour (`docs/literature/fast-tools.md`).
-- Engine plan: Stockfish + lc0 (second engine) + Maia-2, cheap pass on all positions and a deep pass on critical ones (`docs/engine-pipeline.md`).
+- Engine plan: Stockfish + lc0 (second engine) + Maia-3 and Otter, cheap pass on all positions and a deep pass on critical ones (`docs/engine-pipeline.md`).
   Engine analysis is the main cost; it is CPU-bound, so cheap many-core CPU VMs fit it better than GPUs.
 - Lichess's precomputed evals cover openings only (≈99% of plies 1–10, ≈0% after ply 30), so they can't replace Stockfish. See `docs/literature/lichess-data-and-labels.md`.
 
