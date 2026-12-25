@@ -71,6 +71,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `hard_moves_bots.py` | Did bots distort the hard-moves result? | `docs/hard-moves-by-clock.md`: barely |
 | Dec 25 | `argedrez_check.py` | May we download tournaments from argedrez.com.ar automatically? | No: by hand only |
 | Dec 25 | `manual_games_check.py` | What is in the game files saved by hand? | printed |
+| Dec 25 | `site_rules.py` | Does a site allow automated reading of a page? | printed |
+| Dec 25 | `gigabase_files.py` | Which free database files could replace the search event by event? | Lumbra's Gigabase, `docs/niemann-games.md` |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.

@@ -143,9 +143,9 @@ We have **{len(rows) - len(gone)} events, {used} games** ({full} events complete
 ## What to download
 **{len(gone)} events are missing completely** ({sum(int(float(e["games"])) for e in gone)} games). No need to go event by event:
 
-1. **Chess.com:** log in, open [his page](https://www.chess.com/games/hans-niemann), choose Advanced search and look for his games by year, **2015 to 2021**.
-2. **[Argedrez](https://argedrez.com.ar):** has tournaments by round and seems to have a PGN download for a whole tournament. By hand only: the site does not allow our scripts.
-3. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
+1. **[Lumbra's Gigabase](https://lumbrasgigabase.com/en/download-area-en/), best option:** free, millions of over-the-board games. Under "PGN-files OTB" download the files that cover 2015 to 2021.
+2. **[Argedrez](https://argedrez.com.ar):** one file for a whole tournament.
+3. **ChessTempo:** single games. By hand only on all three: the sites do not allow our scripts to download.
 4. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
 5. If a game has no date inside, start the file name with the event's date from the table, like `2016.07.05_round1.rtf`.
 6. Run the script again (command in its first lines).
@@ -154,9 +154,9 @@ chessgames.com needs a paid subscription and ChessBase a licence, so we do not u
 
 If you only want a few, take the ten marked **first**: the scores furthest above or below his usual level, which teach us the most about the Strength Score.
 
-| Date | Event | Games | Strength Score | Above or below his usual | Priority |
-|---|---|---:|---:|---:|---|
-""" + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']):.0f} | {e['event_strength']} | {float(e['overperformance']):+.1f} | {'**first**' if e['event'] in first else ''} |" for e in gone)
+| Starts | Event | Games | His points | His rating | Average opponent | Strength Score | Above or below his usual | Priority |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+""" + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']):.0f} | {round(float(e['games']) * float(e['win_rate']) / 50) / 2:g} | {float(e['elo']):.0f} | {float(e['opp_elo']):.0f} | {e['event_strength']} | {float(e['overperformance']):+.1f} | {'**first**' if e['event'] in first else ''} |" for e in gone)
         + "\n\n## Almost complete (low priority)\n\n| Date | Event | Missing |\n|---|---|---|\n"
         + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']) - n:.0f} of {float(e['games']):.0f} |" for e, n in part)
         + "\n\nA few events differ slightly from the report (for example 67% instead of 61% at the 4th Sharjah Masters), probably a wrong result in one source.\n")
