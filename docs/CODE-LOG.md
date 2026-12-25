@@ -77,6 +77,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `windsor_links.py`, `gigabase_windsor.py` | Are the games of the 2016 North American Youth in Windsor online or in Gigabase? | No: `docs/niemann-games.md` |
 | Dec 25 | `best_move_stability.py` | Does the engine's best move stay the same at a small search budget? | `docs/detectors-test.md` |
 | Dec 25 | `best_move_pass.py` | A deeper search for the best move only | `data/analysis/detectors/*_best_*.parquet` |
+| Dec 25 | `scripts/watch_jobs.py` | What is running right now? Live view for a terminal, opened with `/jobs` | on screen |
 
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.
