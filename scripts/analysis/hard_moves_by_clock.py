@@ -5,6 +5,7 @@
     uv run python $S/hard_moves_by_clock.py engine $D
     uv run python $S/hard_moves_by_clock.py humans $D            # Maia-1 and Otter
     uv run --script $S/maia2_predict.py $D/only.parquet $D/maia2.parquet rapid
+    uv run python $S/maia3_predict.py $D/only.parquet $D/maia3.parquet      # optional: only for the last table
     uv run python $S/hard_moves_by_clock.py report $D
 
 Blitz: the same with the blitz games, D=.../blitz, --per-band 20000 and "blitz" for Maia-2.
@@ -203,7 +204,7 @@ def wboot(num: np.ndarray, w: np.ndarray, games: np.ndarray, n: int = 400):
 def report(d: Path) -> None:
     df = pl.read_parquet(d / "only.parquet")
     p = {}
-    for f in ("maia1", "maia2", "otter"):
+    for f in ("maia1", "maia2", "otter", *(["maia3"] if (d / "maia3.parquet").exists() else [])):
         t = pl.read_parquet(d / f"{f}.parquet")
         assert len(t) == len(df)
         for c in t.columns:
@@ -256,8 +257,8 @@ def report(d: Path) -> None:
     clock_table("Middlegame, 16+ pieces (seconds)", hard & (df["pieces"].to_numpy() >= 16), sec, SECONDS, base)
 
     print("\n# Do the models underestimate people? All only moves, really found minus expected (points)")
-    print("Weighted back to the natural mix of clock levels.\n\n| Group | n | really found | Maia-1 | Maia-2 | Otter (clock before) | Otter (clock after) |")
-    print("|---|---:|---:|---|---|---|---|")
+    print("Weighted back to the natural mix of clock levels.\n\n| Group | n | really found | Maia-1 | Maia-2 | Otter (clock before) | Otter (clock after) |" + (" Maia-3 |" if "maia3" in p else ""))
+    print("|---|---:|---:|---|---|---|---|" + ("---|" if "maia3" in p else ""))
     groups = [("all", everyone)] + [(f"clock {b}", band == j) for j, b in enumerate(BANDS)] + [
         (f"left {b}", sec == j) for j, b in enumerate(SECONDS)] + [
         ("rated <1200", elo < 1200), ("1200-1499", (elo >= 1200) & (elo < 1500)), ("1500-1799", (elo >= 1500) & (elo < 1800)),
@@ -266,7 +267,7 @@ def report(d: Path) -> None:
         for a, b in ((0, .1), (.1, .3), (.3, .5), (.5, .7), (.7, .9), (.9, 1.01))]
     for name, s in groups:
         cells = []
-        for m in [*MODELS, "otter_after"]:
+        for m in [*MODELS, "otter_after", *(["maia3"] if "maia3" in p else [])]:
             e = y[s] - p[m][s]
             lo, hi = wboot(e, w[s], games[s])
             cells.append(f"{100 * np.average(e, weights=w[s]):+.1f} ({100 * lo:+.1f} to {100 * hi:+.1f})")

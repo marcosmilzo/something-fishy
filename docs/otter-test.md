@@ -30,6 +30,32 @@ Maia-3 (23M version, trained on Lichess **blitz** from January 2023 to July 2025
 - Run: `scripts/download/maia3.sh`, `scripts/analysis/maia3_predict.py` (`--check`: identical to the authors' engine on 60 positions).
 - Licence AGPL-3.0: fine for private research; a public service built on it would probably have to publish its code.
 
+### Blitz: Maia-3 wins again
+20,000 moves from 4,000 blitz games of November 2025, after the training data of all four models.
+
+| Model | Exact move | Log loss | Difference from Otter, 95% interval |
+|---|---:|---:|---|
+| Maia-1 | 51.7% | 1.518 | +0.119 to +0.137 |
+| Maia-2 blitz | 52.0% | 1.481 | +0.085 to +0.099 |
+| Otter (not trained on blitz) | 54.9% | 1.390 | reference |
+| **Maia-3** | **56.4%** | **1.325** | −0.071 to −0.058 |
+
+It wins in every rating band and at every clock level. At 2000+, people only: 59.1% against Otter's 55.2% (3,269 moves).
+Leaving out computer accounts changes nothing (`scripts/analysis/hard_moves_bots.py`).
+
+### Only moves: how much more often people find them than the model expects (points, people only)
+
+| Group | Maia-1 | Maia-2 | Otter | Maia-3 (95%) |
+|---|---:|---:|---:|---|
+| Rapid, all | +8.7 | +4.3 | +2.4 | +3.1 (+2.3 to +4.0) |
+| Rapid, 2000+ | +16.4 | +11.9 | +8.2 | **+5.1** (+2.5 to +7.6) |
+| Blitz, all | +7.8 | +4.1 | +2.3 | +1.7 (+0.7 to +2.7) |
+| Blitz, 2000+ | +12.2 | +8.7 | +6.3 | **+2.8** (+1.0 to +4.6) |
+
+- Maia-3 has the smallest gap for strong players, but a gap remains, so the correction layer is still needed.
+- **It expects too much of people in time trouble,** because it does not see the clock: with under 10 seconds left, −4.8 points in blitz (−7.7 to −2.2) and
+  −6.3 in rapid (−11.9 to −1.2), bots included. Otter, which sees the clock, is about right there. That is the case for combining the two.
+
 The findings below are from the first test, before Maia-3.
 
 ## Findings

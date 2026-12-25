@@ -73,6 +73,7 @@ All only moves, really found minus expected, in points. Oversampled clock groups
 
 **Bots, found later:** the samples contain declared computer accounts (99 of the 1,461 rapid moves at 2000+, 18 of 1,509 in blitz). Without them the 2000+ gaps are
 +16.4 / +11.9 / +8.2 in rapid and +12.2 / +8.7 / +6.3 in blitz (`hard_moves_bots.py`). The conclusion holds. The tables here still include them, and the clock tables were not redone.
+**Maia-3, tested later,** has smaller gaps at 2000+: +5.1 in rapid and +2.8 in blitz ([otter-test.md](otter-test.md)).
 
 ## Independent check
 `hard_moves_check.py` shares no analysis code with the main script.

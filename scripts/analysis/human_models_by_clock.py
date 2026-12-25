@@ -9,7 +9,10 @@
     uv run python $S/human_models_by_clock.py engine $P/positions.parquet $P/engine.parquet
     uv run python $S/human_models_by_clock.py report $P
 
-Games are from October 2025: after the training data of Maia-1 (to 2019), Maia-2 (to 2023) Otter (2024) and Maia-3 (to July 2025).
+Blitz: the same in data/analysis/human_models_blitz, from data/raw/sample_2025-11_10000_blitz.pgn with --games 4000,
+"otter --main-only" and "blitz" as Maia-2's last argument.
+
+Games are from October 2025 (blitz: November 2025): after the training data of Maia-1 (to 2019), Maia-2 (to 2023) Otter (2024) and Maia-3 (to July 2025).
 """
 
 import argparse
@@ -31,10 +34,12 @@ ENGINE_POSITIONS = 10_000  # the engine is the slow step; positions are grouped 
 FLOOR = 1e-4  # Maia-2 rounds to 4 decimals, so floor every model equally
 
 
-def positions(src: Path, dst: Path) -> None:
+def positions(src: Path, dst: Path, games: int | None = None) -> None:
     rng, rows = random.Random(0), []
     with open(src) as fh:
-        while (g := chess.pgn.read_game(fh)) is not None:
+        n = 0
+        while (g := chess.pgn.read_game(fh)) is not None and (games is None or n < games):
+            n += 1
             h, b, hist = g.headers, g.board(), []
             base, inc = map(int, h["TimeControl"].split("+"))
             left, spots = {True: float(base), False: float(base)}, []
@@ -55,7 +60,7 @@ def positions(src: Path, dst: Path) -> None:
     print(f"{len(rows)} positions from {len({r['game'] for r in rows})} games")
 
 
-def otter(src: Path, dst: Path) -> None:
+def otter(src: Path, dst: Path, main_only: bool = False) -> None:
     from fishy.features.otter import OtterQuery, load_otter, otter_probabilities
 
     rows, model = pl.read_parquet(src).to_dicts(), load_otter()
@@ -65,6 +70,9 @@ def otter(src: Path, dst: Path) -> None:
               for r in rows]
         return [json.dumps(p) for p in otter_probabilities(model, qs)]
 
+    if main_only:
+        pl.DataFrame({"otter": run(lambda r: r["after"])}).write_parquet(dst)
+        return
     shuffled = [r["after"] / r["base"] for r in rows]
     random.Random(1).shuffle(shuffled)
     for r, f in zip(rows, shuffled, strict=True):
@@ -142,7 +150,7 @@ def report(d: Path) -> None:
     played, games = df["played"].to_list(), df["game"].to_numpy()
     p = {m: np.array([max(FLOOR, x[mv]) for x, mv in zip(ps, played, strict=True)]) for m, ps in models.items()}
     top = {m: np.array([max(x, key=x.get) == mv for x, mv in zip(ps, played, strict=True)], float) for m, ps in models.items()}
-    print(f"{len(df)} positions, {df['game'].n_unique()} games, rapid, October 2025\n")
+    print(f"{len(df)} positions, {df['game'].n_unique()} games: {d.name}\n")
     print(f"{'model':<20} {'exact move':>10}   {'log loss (lower = better)':<28} difference from Maia-2 (95% interval)   from Otter")
     for m in models:
         diff = -np.log(p[m]) + np.log(p["maia2"])
@@ -172,7 +180,7 @@ def report(d: Path) -> None:
     main = [m for m in ("maia1", "maia2", "otter", "maia3") if m in models]
     print("\nlog loss by clock left / rating")
     for name, s in clock + [("rating <1400", elo < 1400), ("1400-1799", (elo >= 1400) & (elo < 1800)), ("1800+", elo >= 1800), ("2000+", elo >= 2000)]:
-        print(f"{name:<16} {s.sum():>6} " + " ".join(f"{m} {-np.log(p[m][s]).mean():.3f}" for m in [*main, "otter_wrong_clock"]))
+        print(f"{name:<16} {s.sum():>6} " + " ".join(f"{m} {-np.log(p[m][s]).mean():.3f}" for m in [*main, "otter_wrong_clock"] if m in p))
 
     if not (d / "engine.parquet").exists():
         return
@@ -196,9 +204,15 @@ def main() -> None:
     ap.add_argument("step", choices=("positions", "otter", "maia1", "engine", "report"))
     ap.add_argument("src", type=Path)
     ap.add_argument("dst", type=Path, nargs="?")
+    ap.add_argument("--games", type=int, help="positions: only the first N games")
+    ap.add_argument("--main-only", action="store_true", help="otter: only the normal version")
     a = ap.parse_args()
     if a.step == "report":
         report(a.src)
+    elif a.step == "positions":
+        positions(a.src, a.dst, a.games)
+    elif a.step == "otter":
+        otter(a.src, a.dst, a.main_only)
     else:
         globals()[a.step](a.src, a.dst)
 

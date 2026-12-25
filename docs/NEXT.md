@@ -17,7 +17,7 @@
 - "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
 
 ## Decided (2026-12-25)
-- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`). **New, 2026-12-25:** Maia-3 beat Otter on the same rapid games; not tested on blitz yet. Whether it changes this decision is for the owner.
+- **No default human model.** Keep Otter and Maia side by side and always report both. Otter was better on unseen rapid games (`docs/otter-test.md`); on blitz, outside its training, it also came closest (`docs/hard-moves-by-clock.md`). **New, 2026-12-25:** Maia-3 beat Otter on rapid and blitz, most clearly for strong players (`docs/otter-test.md`). Suggested: Maia-3 as the main model, Otter as second opinion in time trouble. Whether it changes this decision is for the owner.
 - **Our own human model: a correction layer, not a new network.** Mandatory: the correction layer (step 1 below). Not mandatory: extra training for Maia-3, and a personal version per player.
 - **Online fast games first.** Classical is left for a later stage.
 - **Account age** decides whom to check first; it is never evidence of cheating.
@@ -29,7 +29,7 @@
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
-3. How do we correct the human models for strong players? They find only moves more often than Maia-1 (+17 points), Maia-2 (+12) and Otter (+9) expect at 2000+ in rapid, so honest strong players would look suspicious (`docs/hard-moves-by-clock.md`). Answered there too: little time left makes people miss easier only moves (about 5 points under 60 s); for hard ones the effect is unclear.
+3. How do we correct the human models for strong players? They find only moves more often than Maia-1 (+17 points), Maia-2 (+12) and Otter (+9) expect at 2000+ in rapid (Maia-3: +5, blitz +3), so honest strong players would look suspicious (`docs/hard-moves-by-clock.md`). Answered there too: little time left makes people miss easier only moves (about 5 points under 60 s); for hard ones the effect is unclear.
 4. Which ideas from `docs/chesscom-critique.md` to build first (suggested: 1, 3 and 5).
 
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
