@@ -8,6 +8,19 @@ Best move: 100,000 nodes. Values of the other moves: 20,000 nodes, five lines, s
 **Round one:** giving **partial credit for near-equal moves** follows their score clearly better than counting best moves only.
 But we mostly rebuild how his level rose over the years. What makes one event stand out from his usual level is still nearly unexplained.
 
+## The formula
+`scripts/analysis/strength_score_formula.py`, fitted on all 74 events:
+
+1. Take his moves from move 9 on, except forced ones (only one legal move).
+2. Stockfish values its five best moves and the move played (300,000 nodes).
+3. Turn values into winning chances: 100 / (1 + e^(−0.00368208 × centipawns)), as Lichess does.
+4. Loss = chance after the best move − chance after the move played, never below 0.
+5. Credit = e^(−loss / 4): 1.00 for the best move, 0.78 for a loss of 1 point, 0.29 for 5, 0.08 for 10.
+6. **Score = −65.1 + 179.7 × average credit of the event.**
+
+The 4, −65.1 and 179.7 are ours, chosen to follow Chess.com's numbers for one player in classical games; expect to refit the last two for other players and speeds.
+Typical error: 3.6 points on these events.
+
 ## Step 1: do we get their best-move rate?
 Correlation with Chess.com's rate over 74 events: **0.79** (0.71 to 0.87) with the deeper search, 0.74 (0.61 to 0.83) with the old one. The ranges overlap, so the gain itself is not proven.
 Dropping decided positions or more opening moves changes nothing we can measure, so we cannot tell which moves they count.
