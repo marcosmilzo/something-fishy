@@ -34,7 +34,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 21 | `stockfish_speed.py`, `stockfish_settings_bench.py` | Which engine settings are fast and good enough? | `docs/literature/fast-tools.md` |
 | Dec 22 | `chess_pro_test.py`, `chess_pro_prose_check.py` | Does the chess-pro skill give correct explanations? | `docs/chess-pro-test.md` |
 | Dec 22 | `check_dump_frames.py` | Why were large samples cut short? | fixed in `lichess_dump.py` |
-| Dec 25 | `otter_position16.py`, `human_models_by_clock.py`, `maia2_predict.py` | Otter against Maia-1 and Maia-2 | `docs/otter-test.md` |
+| Dec 22 | `otter_position16.py`, `human_models_by_clock.py`, `maia2_predict.py` | Otter against Maia-1 and Maia-2 | `docs/otter-test.md` |
 | Dec 25 | `lichess_rules_on_sample.py` | How often do Lichess's rules flag ordinary games? Which games are already analysed? | `docs/literature/lichess-irwin-kaladin.md` |
 | Dec 25 | `kaladin_inputs.py` | What does Kaladin look at? | `docs/literature/lichess-irwin-kaladin.md` |
 | Dec 25 | `read_page.py` (list: `fair_play_pages.txt`), `read_pdf.py` | Read web pages and PDFs, keeping a dated copy | `data/analysis/pages/` |
