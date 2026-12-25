@@ -64,6 +64,8 @@ Ordered by how much they matter.
 10. **The report contradicts itself.** It calls 90 the highest score sustained in classical (p. 9), but Table 3 gives Keymer 91.6, Firouzja 91.3, Niemann 90.9, Gukesh 90.8 and Praggnanandhaa 90.2. Dates also disagree between Exhibit B and Table 1.
 11. **More closures are presented as success.** 435,910 closures could mean more cheaters, better detection, more bots or more mistakes. Nothing published separates these.
 12. **Little recent outside review.** They cite a Harvard statistician (2016) and US Chess (2020). Both are to their credit, but they predate the current system, and we found no published results.
+13. **Chat assistants are a gap nobody has addressed in public.** In December 2026 a streamer got moves from an AI that watches the screen (Skydive). His opponent saw it on his stream; we know of no algorithm that noticed.
+    Such an assistant plays like a decent human, not like Stockfish, and floats over the board, so both engine matching and window tracking may miss it. Mechanism and evidence: [llm-assistance.md](literature/llm-assistance.md).
 
 **What they do well:** several kinds of evidence instead of accuracy alone, unanimous human votes for titled players, second chances, Proctor, and no action on a score alone in titled cases.
 Secrecy also has a real reason: details help cheaters. But a false positive rate gives nothing away.
@@ -84,6 +86,8 @@ They may do some of this privately. None appears in the material we read.
 | 8 | **Which engine?** Test whether moves fit one engine at one short thinking time, not just "an engine" | The report itself says engines and depths disagree | Stockfish against lc0 on positions where they differ |
 | 9 | **Attack our own detector.** Build cheaters who avoid suspicious moves, using Maia to pick human-looking ones | Shows what we miss before someone else does | After the first detector works |
 | 10 | **A report the accused can read.** Key positions, chance of finding each move, evidence for and against | A person can answer it | Uses the chess-pro skill |
+| 11 | **Does the level fit the account?** Estimate the strength of the moves, by any helper, and compare with the rating and the player's past | Catches help that is good but not engine-like, such as a chat assistant | Real 1800-2199 games scored as a 1000 account: `detectors_test.py` |
+| 12 | **A third suspect: the language model.** Compare each move with what a human of that rating, an engine **and** a chat assistant would play | A fingerprint for a new kind of cheating | Ask two or three models for moves in stored positions (needs paid access) |
 
 **Recommended first:** 1, 3 and 5. Idea 1 is the core, 3 tells us honestly whether it works, and 5 is the most original.
 Risk for idea 5: strong players also sense danger, so it needs a careful comparison with honest players.

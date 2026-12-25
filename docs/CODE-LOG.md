@@ -12,8 +12,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
 | Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
 | Strength Score reconstruction | Chess.com-like baseline | **Not built**: a hypothesis plus tests on 75 published scores |
-| Regan's method | Classic statistical baseline | **No code from him**; formulas from his papers (`docs/literature/regan-ipr.md`), and his scores for Niemann's events. To be written |
-| ChessForensics | Public Regan-style detector | Downloaded; no licence, so we do not copy it |
+| Regan's method | Classic statistical baseline | Rebuilt from his papers in `baselines/regan.py`; his own code is not public |
+| ChessForensics | Per-move evidence | Our own version from the paper's equations in `baselines/move_evidence.py`; their code has no licence and is not copied |
 
 ## Library (`src/fishy/`)
 | File | What it does |
@@ -22,6 +22,9 @@ Every script and module we wrote, what question it answers, and where its result
 | `features/engine.py` | Stockfish numbers for each move |
 | `features/human.py` | Maia-1 move probabilities, through lc0 |
 | `features/otter.py` | Otter move probabilities, with clock and history |
+| `features/choices.py` | Engine values of the options a player had (shared by the next two) |
+| `baselines/regan.py` | Regan's choice model, z-tests and performance rating |
+| `baselines/move_evidence.py` | Evidence added up move by move (ChessForensics' method) |
 | `baselines/lichess_rules.py` | Lichess's rule-based flags in Python (AGPL-3.0) |
 
 ## Tools and downloads
@@ -33,6 +36,8 @@ Every script and module we wrote, what question it answers, and where its result
 | `scripts/download/external_sources.py` | Outside repositories and datasets, with checksums |
 | `scripts/download/lichess_anticheat.sh` | Irwin, Kaladin and Lichess's flagging code |
 | `scripts/download/niemann_report.sh` | Niemann report and FIDE decision (PDF) |
+| `scripts/download/niemann_games.py` | Niemann's games from Lichess's broadcast archive |
+| `scripts/download/otb_master_games.py` | Honest masters' classical games, the comparison group |
 | `scripts/download/regan_niemann.sh` | Ken Regan's screening scores for Niemann's events |
 
 ## Analyses (`scripts/analysis/`)
@@ -57,6 +62,13 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `hard_moves_by_clock.py`, `run_hard_moves.sh` | Does more time left help people find hard moves? How far do the human models underestimate people? | `docs/hard-moves-by-clock.md` |
 | Dec 25 | `hard_moves_check.py` | Independent check of that result | `docs/hard-moves-by-clock.md` |
 | Dec 25 | `niemann_games_sources.py` | Where can we get the moves of Niemann's 75 events, and how big are the files? | printed; Lichess's broadcast archive covers 2020 on |
+| Dec 25 | `niemann_games_coverage.py` | Which of the 75 events do we have, which must be found by hand? | `docs/niemann-games.md` |
+| Dec 25 | `read_page.py` (list: `llm_cheating_pages.txt`) | How did Lacy use a chat assistant? | `docs/literature/llm-assistance.md` |
+| Dec 25 | `detector_positions.py` | Engine values for the two detectors | `data/analysis/detectors/` |
+| Dec 25 | `detectors_test.py` | How well do our Regan and per-move evidence detectors work? | `docs/detectors-test.md` |
+| Dec 25 | `chesscom_games_check.py` | Does Chess.com's games database have the missing events? | Unknown: 3,055 games listed, but its search may only be read by a person |
+| Dec 25 | `detector_sets_check.py` | Are the ratings in the test sets believable? (found engines among the masters) | `docs/detectors-test.md` |
+| Dec 25 | `hard_moves_bots.py` | Did bots distort the hard-moves result? | `docs/hard-moves-by-clock.md`: barely |
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_code_log.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`. Run with `uv run pytest`.

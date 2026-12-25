@@ -1,0 +1,11 @@
+# Pages about Lacy, OpenAI's Skydive and chess (Dec 2026). Read with read_page.py --list
+https://www.dexerto.com/twitch/lacy-banned-from-chess-com-after-jynxzi-catches-him-openais-skydive-to-cheat-3438610/
+https://asianinquirer.com/news/entertainment/lacy-banned-chess-com-jynxzi-openai-skydive-cheating/
+https://www.newsbreak.com/deltias-gaming-378674616/5084616813034-what-is-openai-s-skydive-and-why-are-streamers-like-lacy-and-stableronaldo-experimenting-with-it
+https://arxiv.org/html/2512.01992v1
+https://openai.com/index/meet-skydive/
+https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows
+https://www.rdworldonline.com/openai-skydive-computer-use-arc-agi-captcha/
+https://eu.36kr.com/en/p/4114212328785665
+https://www.lesswrong.com/posts/uhibDBDB8jGS4z5uC/the-best-blindfold-chess-player-doesn-t-think
+https://www.chess.com/news/view/100k-accounts-closed-anti-cheating-systems-improve

@@ -71,6 +71,9 @@ All only moves, really found minus expected, in points. Oversampled clock groups
   9.9 points too low there. Where they say 90% or more, all three are within 1.4 points.
 - The intervals (about ±1 point for "All", ±2–3 by rating) are in `data/analysis/hard_moves/*/report.md`.
 
+**Bots, found later:** the samples contain declared computer accounts (99 of the 1,461 rapid moves at 2000+, 18 of 1,509 in blitz). Without them the 2000+ gaps are
++16.4 / +11.9 / +8.2 in rapid and +12.2 / +8.7 / +6.3 in blitz (`hard_moves_bots.py`). The conclusion holds. The tables here still include them, and the clock tables were not redone.
+
 ## Independent check
 `hard_moves_check.py` shares no analysis code with the main script.
 - The model gaps come out identical (all, and 2000+, in both speeds).

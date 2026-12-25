@@ -1,0 +1,151 @@
+"""Which of the report's 75 over-the-board events do we have moves for, and which must be found by hand?
+
+    uv run python scripts/download/niemann_games.py
+    uv run python scripts/analysis/niemann_games_coverage.py --list      # every event name found in the archive
+    uv run python scripts/analysis/niemann_games_coverage.py             # coverage of the 75 events
+    uv run python scripts/analysis/niemann_games_coverage.py --write     # the same, and rewrite docs/niemann-games.md
+
+Games downloaded by hand go in data/raw/manual/, in any number of .pgn files (any events, any order). They are matched by date only: each game
+belongs to the latest event of the report that started on or before that day, at most 14 days earlier.
+"""
+
+import csv
+import io
+import re
+import sys
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+import chess.pgn
+
+found = defaultdict(list)
+HANS = re.compile(r"^(Niemann,? ?Hans.*|Hans.*Niemann|Niemann|HansNiemann|.*Hans Moke.*)$", re.IGNORECASE)
+text = io.StringIO(Path("data/raw/niemann_otb.pgn").read_text())
+while (h := chess.pgn.read_headers(text)) is not None:
+    found[h.get("Event", "?")].append(h)
+
+if "--list" in sys.argv:
+    for name, hs in sorted(found.items(), key=lambda x: min(h.get("Date") or "" for h in x[1])):
+        dates = sorted(h.get("UTCDate", h.get("Date", "?")) for h in hs)
+        print(f"{len(hs):3} {dates[0]}..{dates[-1]} | {name} | {hs[0].get('Site', '')} | {hs[0].get('TimeControl', '')} | {hs[0].get('BroadcastName', '')}")
+    raise SystemExit
+
+# Report's event -> words in the archive's event or broadcast name. Matched on name and date, then checked on score.
+WORDS = {
+    "7th Sunway": "Sitges", "5th Vergani Cup Dec 2020": "Vergani", "5th Vergani Cup Jan 2021": "Vergani", "1st Spring": "Bassano",
+    "1st Easter": "Bassano", "National Open 2021": "US National", "49th Annual World Open": "World Open", "ch-USA Junior 2021": "Junior",
+    "121st US Open": "U.S. Open|US Open|U. S. Open", "2nd Tras": "Braganca", "Guimaraes": "Guimaraes", "TCh-SRB Premier 2021": "SRB|Serbian",
+    "4th Sharjah": "Sharjah", "Junior U21": "Junior|Jumior", "FIDE Grand Swiss 2021": "Grand Swiss|GS Open|Riga", "President": "Uzbek",
+    "8th Sunway": "Sunway", "Vergani Cup Jan 2022": "Vergani", "St Louis Spring A": "Spring", "Kvika": "Reyk|ROpen", "55th": "Capablanca",
+    "27th Sigeman": "Sigeman", "Bundesliga 2021": "Bundesliga", "5th Sharjah": "Sharjah", "4th Prague": "Prague", "Stepan": "Avagyan",
+    "TCh-TUR": "Turk|Super Ligi",
+}
+events = list(csv.DictReader(open("data/analysis/niemann/events.csv")))  # noqa: SIM115
+text = io.StringIO(Path("data/raw/niemann_otb.pgn").read_text())
+games = []
+while (g := chess.pgn.read_game(text)) is not None:
+    if HANS.match(g.headers["White"]) or HANS.match(g.headers["Black"]):
+        games.append(g)
+manual = []
+Path("data/raw/manual").mkdir(parents=True, exist_ok=True)
+for file in sorted(Path("data/raw/manual").glob("*.pgn")):
+    text, before = io.StringIO(file.read_text(encoding="utf-8-sig", errors="replace")), len(manual)
+    while (g := chess.pgn.read_game(text)) is not None:
+        if HANS.match(g.headers["White"]) or HANS.match(g.headers["Black"]):
+            manual.append(g)
+    print(f"{len(manual) - before} of his games in {file}")
+print(f"{len(games)} games are his (the rest belong to other Niemanns)")
+
+starts = sorted(date(*map(int, re.search(r"\d{4}\.\d\d\.\d\d", f"{e['date']} {e['event']}")[0].split("."))) for e in events)
+
+
+def report_start(g) -> date | None:
+    try:
+        day = date(*map(int, g.headers["Date"].split(".")))
+    except ValueError:
+        return None
+    before = [s for s in starts if s <= day <= s + timedelta(14)]
+    return max(before, default=None)
+
+
+rows, used = [], 0
+for e in events:
+    key = next((k for k in WORDS if e["event"].startswith(k)), None)
+    e["date"] = re.search(r"\d{4}\.\d\d\.\d\d", f"{e['date']} {e['event']}")[0]  # a few rows have it twice or inside the name
+    start = date(*map(int, e["date"].split(".")))
+    window = 130 if e["event"].startswith("Bundes") else 7 if "Vergani Cup Dec" in e["event"] else 20
+    seen = {}
+    for g in games if key else []:
+        h = g.headers
+        when = h.get("UTCDate") or h["Date"]
+        when = h["Date"] if "?" in when else when
+        name = f"{h['Event']} {h.get('BroadcastName', '')}"
+        if not re.search(WORDS[key], name, re.IGNORECASE) or re.search("blitz|rapid", name, re.IGNORECASE):
+            continue
+        try:
+            day = date(*map(int, when.split(".")))
+        except ValueError:
+            day = start  # undated: accept on the name
+        moves = " ".join(m.uci() for m in g.mainline_moves())
+        if start - timedelta(2) <= day <= start + timedelta(window) and len(moves) > 40 and h["Result"] != "*":
+            seen[moves] = g
+    if len(seen) < float(e["games"]):
+        for g in manual:
+            moves = " ".join(m.uci() for m in g.mainline_moves())
+            twin = any(moves[:120] == m[:120] for m in seen)  # same game from two sources, perhaps cut at the end
+            if report_start(g) == start and len(moves) > 40 and g.headers["Result"] != "*" and not twin:
+                seen[moves] = g
+    mine = list(seen.values())
+    score = sum({"1-0": 1, "0-1": 0, "1/2-1/2": 0.5}[g.headers["Result"]] if HANS.match(g.headers["White"])
+                else {"1-0": 0, "0-1": 1, "1/2-1/2": 0.5}[g.headers["Result"]] for g in mine)
+    want = int(float(e["games"]))
+    rows.append((e, len(mine), score))
+    used += len(mine)
+    for g in mine:
+        g.headers["ReportEvent"] = e["event"]
+        g.headers["ReportDate"] = e["date"]
+Path("data/raw/niemann_report_events.pgn").write_text("\n\n".join(str(g) for g in games + manual if "ReportEvent" in g.headers) + "\n")
+
+print("\n| Event | Date | Report: games | We have | Report: win rate | Ours |\n|---|---|---:|---:|---:|---:|")
+for e, n, score in rows:
+    if n:
+        print(f"| {e['event']} | {e['date']} | {float(e['games']):.0f} | {n} | {float(e['win_rate']):.0f}% | {100 * score / n:.0f}% |")
+full = sum(n >= float(e["games"]) for e, n, _ in rows)
+print(f"\n{sum(n > 0 for _, n, _ in rows)} of {len(rows)} events, {used} games; {full} events complete")
+print("\nTo find by hand (or complete):")
+for e, n, _ in rows:
+    if n < float(e["games"]):
+        print(f"- {e['date']}  {e['event']}: {float(e['games']) - n:.0f} of {float(e['games']):.0f} games")
+
+if "--write" in sys.argv:
+    def name(e):
+        return re.sub(r" \d{4}\..*", "", e["event"])
+
+    gone = sorted((e for e, n, _ in rows if n == 0), key=lambda e: e["date"])
+    part = sorted(((e, n) for e, n, _ in rows if 0 < n < float(e["games"])), key=lambda x: x[0]["date"])
+    first = {e["event"] for e in sorted(gone, key=lambda e: -abs(float(e["overperformance"])))[:10]}
+    Path("docs/niemann-games.md").write_text(f"""# Niemann's games: what we have and what to find by hand
+
+Written by `scripts/analysis/niemann_games_coverage.py --write`; do not edit by hand. The Chess.com report scores 75 over-the-board events.
+We have **{len(rows) - len(gone)} events, {used} games** ({full} events complete), from Lichess's broadcast archive (`scripts/download/niemann_games.py`). Games are in `data/raw/`, on this Mac only.
+
+## What to download
+**{len(gone)} events are missing completely** ({sum(int(float(e["games"])) for e in gone)} games). No need to go event by event:
+
+1. **Chess.com:** log in, open [his page](https://www.chess.com/games/hans-niemann), choose Advanced search and look for his games by year, **2015 to 2021**.
+2. **FIDE, for what is missing there:** [his page](https://ratings.fide.com/view_games.phtml?id=2093596) seems to offer a free PGN download event by event.
+3. Save the files in the folder `data/raw/manual/`, with any names. Several files, extra games and repeated games are fine: the script picks the right ones by date.
+4. Run the script again (command in its first lines).
+
+chessgames.com needs a paid subscription and ChessBase a licence, so we do not use them.
+
+If you only want a few, take the ten marked **first**: the scores furthest above or below his usual level, which teach us the most about the Strength Score.
+
+| Date | Event | Games | Strength Score | Above or below his usual | Priority |
+|---|---|---:|---:|---:|---|
+""" + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']):.0f} | {e['event_strength']} | {float(e['overperformance']):+.1f} | {'**first**' if e['event'] in first else ''} |" for e in gone)
+        + "\n\n## Almost complete (low priority)\n\n| Date | Event | Missing |\n|---|---|---|\n"
+        + "\n".join(f"| {e['date']} | {name(e)} | {float(e['games']) - n:.0f} of {float(e['games']):.0f} |" for e, n in part)
+        + "\n\nA few events differ slightly from the report (for example 67% instead of 61% at the 4th Sharjah Masters), probably a wrong result in one source.\n")
+    print("-> docs/niemann-games.md")

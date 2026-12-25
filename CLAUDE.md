@@ -29,5 +29,6 @@ Research project on detecting engine assistance in online chess. Python package:
 
 ## Gotchas
 
+- Remove computers from every "honest" group: Lichess samples contain accounts titled `BOT`, broadcasts contain engine matches (ratings of 2900 and up).
 - Lichess API: one request at a time; after an HTTP 429, wait at least a minute.
 - Keep the project outside `~/Documents`: iCloud hides files in `.venv` there, and `import fishy` fails.
