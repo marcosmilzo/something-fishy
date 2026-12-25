@@ -6,6 +6,9 @@ Both are our own Python versions, written from the papers: `src/fishy/baselines/
 **In short:** both work well against someone who often plays the engine's move over several games. Neither can judge light help in a single game.
 Per-move evidence is better at finding engine moves; Regan's method is better at noticing play that is simply too strong for the rating.
 
+**Update, same day:** repeated with a 300,000-node search, the Strength Score and cheaters who do *not* copy our engine's first choice: [strength-score.md](strength-score.md), "As a detector".
+The table below is optimistic: with 25% help over ten games, both methods fall to 25% caught when the cheater uses another search.
+
 ## Online rapid games
 Measured with `detectors_test.py online`: 2,239 Lichess players rated 800 and up, one game each, November 2025. Models fitted on 1,343 players, tested on the other 896.
 **The cheating is artificial:** we replaced a share of the moves with the engine's first choice. Table: share caught when 1% of honest players are wrongly flagged.

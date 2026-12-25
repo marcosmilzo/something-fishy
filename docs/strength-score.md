@@ -5,6 +5,8 @@ Best move: 100,000 nodes. Values of the other moves: 20,000 nodes, five lines, s
 
 **In short:** partial credit for near-equal moves with a deep search explains **74%** of the differences between their event scores. Rewarding hard moves adds nothing. See round two below.
 
+**As a detector:** the score as it is catches little online. Compared with what honest players earn in the same kind of position, it catches cheaters who vary their moves better than Regan's method or move evidence. See "As a detector" below.
+
 **Round one:** giving **partial credit for near-equal moves** follows their score clearly better than counting best moves only.
 But we mostly rebuild how his level rose over the years. What makes one event stand out from his usual level is still nearly unexplained.
 
@@ -81,7 +83,51 @@ Even their own best-move rate explains only 13%. Possible reasons: luck over 5 t
   Part of this is classical games, which none of the human models learned from.
 - About 20 versions were compared on the same 74 events, one player only, so small differences mean nothing.
 
+## As a detector: it must be compared with the position, not only the rating
+`scripts/analysis/strength_score_detector.py`, full output in `data/analysis/detectors/strength_detector.txt`. 2,239 Lichess rapid players (November 2025, computers removed),
+one game each, 300,000-node search. Every player is scored by models fitted on other players only.
+
+**The cheating is artificial:** a share of the moves is replaced. Three kinds of cheater:
+- **same engine:** plays the detector's own first choice. Optimistic.
+- **other search:** plays the first choice of our old quick search, which is the same move only 60% of the time.
+- **varied moves:** plays any of the detector's five moves that costs at most 3 points of winning chance.
+
+**Three versions of the score:** average credit as it is; minus what honest players of that rating earn; minus what honest players of that rating earn *in the same kind of position*
+(learned from the engine values of the position, never from the move played). The last one is called **credit above expected** here.
+
+Share caught when 1% of honest players are wrongly flagged (95% range):
+
+| Games | Cheater, share of moves | Regan | Move evidence | Score as it is | **Credit above expected** | It + move evidence |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | same engine, 25% | 18% (14-21) | 20% (14-29) | 6% (4-8) | 11% (6-16) | 21% (15-28) |
+| 1 | other search, 50% | 17% (14-21) | 11% (6-18) | 9% (5-11) | 19% (10-28) | 16% (10-22) |
+| 1 | varied moves, 50% | 15% (11-18) | 7% (3-11) | 8% (5-11) | 20% (12-29) | 12% (7-17) |
+| 4 | same engine, 25% | 34% (29-39) | 59% (49-66) | 14% (10-16) | 39% (33-47) | 59% (52-67) |
+| 4 | other search, 50% | 42% (36-47) | 36% (27-44) | 27% (19-31) | 68% (61-75) | 54% (46-64) |
+| 4 | varied moves, 50% | 37% (31-43) | 21% (15-28) | 25% (17-29) | 68% (61-74) | 41% (34-51) |
+| 10 | same engine, 10% | 14% (9-18) | 29% (20-36) | 5% (3-7) | 15% (11-20) | 26% (19-34) |
+| 10 | same engine, 25% | 69% (58-76) | 95% (90-97) | 34% (23-44) | 84% (77-89) | 95% (91-97) |
+| 10 | other search, 25% | 25% (16-33) | 25% (16-32) | 12% (7-17) | 44% (34-56) | 38% (27-49) |
+| 10 | varied moves, 25% | 22% (14-29) | 15% (9-19) | 11% (6-17) | 44% (35-54) | 29% (19-39) |
+| 10 | none: 1800-2199 player on a "1000" account | 87% | 70% | 1% | 98% | 93% |
+
+- **As it is, the Strength Score is a poor detector online.** Average credit is nearly the same at every rating (0.71 at 800-999, 0.71 at 1800-1999, 0.73 at 2200-2399):
+  the rating explains 0% of the differences between single moves, rating and position together 23%. A simple position gives anyone a high score.
+- **Credit above expected is the best detector over several games when the cheater does not copy our engine's first choice.** Varied moves, 50%, four games: 30 points above Regan (23 to 38) and 46 above move evidence (38 to 53).
+- **Move evidence stays best against exact copying:** 19 points ahead (10 to 26) at 25% over four games. It only asks "was it the first choice?", so a cheater who varies escapes it.
+- **They complement each other.** The simple sum of the two is never far from the better one with the same engine, but loses part of the gain otherwise. A better way to combine them is still to be found.
+- **10% help stays nearly invisible** unless the engine is the same: 3 to 6% caught over ten games.
+- **The deep search does not prove itself here.** With the cheater on the deep engine, detectors using the deep search catch far more than with the quick search (move evidence, 25%, ten games: 95% against 28%).
+  But then cheater and detector use the very same search. The lesson is that **agreement between the two engines matters more than depth**, and that the results in [detectors-test.md](detectors-test.md) were optimistic.
+  A fair test of depth needs a cheater with a third engine, such as lc0.
+
+**Limits**
+- Several games of a "player" are games of different people with similar ratings, as in the first detector test. A real player's habits repeat, so real false positives could be higher.
+- 1,178 of the 2,239 games had enough moves for a verdict on a single game. A 0.1% line then rests on one or two players; those numbers are in the output file and too uncertain to use.
+- "Varied moves" is defined with the same values and winning-chance scale as our credit, which favours the score somewhat. For "other search", 6.9% of the moves were outside our five and got the value of the fifth, slightly generous to the score and to Regan.
+- Seven scores were compared on the same players. The players are ordinary accounts; some may have cheated.
+
 ## Next
-1. Use plain partial credit with deep values as our Strength Score.
-2. Test it as a detector on the online games, alone and next to Regan's method and move evidence.
-3. Try hard moves there again, after the correction layer for the human models.
+1. Use credit above expected and move evidence side by side; find a better way to combine them.
+2. Replace the position model by the corrected human models once the correction layer exists, and try hard moves again.
+3. Repeat with a cheater who uses another engine (lc0).

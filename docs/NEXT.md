@@ -35,7 +35,9 @@
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
 ## Suggested next steps (in order)
-0. **Strength Score:** partial credit with 300,000-node values explains 74% of their event scores; rewarding hard moves adds nothing (`docs/strength-score.md`). Deep search of the online games started 2026-12-25 (`deep_values_pass.py online --nodes 300000`; run again to continue if it stopped). Then: test the score as a detector there, and redo the detector tests with the deeper search (`best_move_pass.py` and `deep_values_pass.py`, sets `masters` and `online`).
+0. **Strength Score as a detector: done** (`docs/strength-score.md`). As it is, it catches little online. Minus what honest players earn in the same kind of position ("credit above expected"), it is the best of our detectors against cheaters who vary their moves; move evidence is best against exact copying. Left over:
+   - Artificial cheaters with another engine (lc0): our detectors look much better when the cheater uses our own search.
+   - Deep search of the masters' games, to redo the Niemann comparison: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py masters --nodes 300000` (about 3 hours).
 1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
    - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
    - Remove computers first. Use games from after July 2025, which none of the models was trained on.
