@@ -1,10 +1,27 @@
 # Where we left off (2026-12-25) and what to do next
 
+## Tomorrow (2026-12-26)
+Nothing is running; everything is committed. Details of each item are under "Suggested next steps".
+
+1. **Choose the trusted players for the correction layer (owner decides).** Claude prepares the options with their pros and cons: verified titled players for the top, and something else for lower ratings. Any new download needs approval first.
+2. **Build and test the correction layer** on Maia-3 + Otter (mandatory, step 1).
+3. **Fairer artificial cheater:** help from another engine (lc0) instead of our own search.
+4. **Combine credit above expected and move evidence** better than by adding them up.
+5. **When the Mac can work for about 3 hours:** deep search of the masters' games, then redo the Niemann comparison (command in step 0).
+6. **To discuss together:** the circular label (open question 1), before Phase 2 starts.
+
+## Summary of 2026-12-25
+- **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).
+- **Niemann:** games of 74 of the 75 events collected. Our index over all games is 50.0, where 50 is normal; not proof of honesty (`docs/niemann-games.md`, `docs/detectors-test.md`).
+- **Strength Score:** our formula explains 74% of the differences between Chess.com's event scores. As a detector it needs to be compared with the position (`docs/strength-score.md`).
+- **Human models:** Maia-3 tested on rapid and blitz, best in both; now the main model, with Otter second (`docs/otter-test.md`).
+- **Correction to earlier results:** detection rates were optimistic, because the artificial cheater used our own search. With 25% help over ten games, Regan and move evidence catch 25% when the search differs, against 69% and 95% when it is the same.
+
 ## State
 - Phases 0–1 done (scaffold, engines, literature review). Repo: `marcosmilzo/something-fishy` (private), project at `~/Projects/something-fishy` (moved out of iCloud).
 - Downloaded to `data/external/` (gitignored): ChessForensics code + paper, MaksymSakundiak/chess-anti-cheat, 0x64RT tosViolation PGN (May 2026, 995 MB, checksum OK). Re-fetch with `uv run python scripts/download/external_sources.py`. The two big HF datasets are deliberately **not** downloaded.
 - Stockfish benchmark done (`docs/literature/fast-tools.md`): node limits beat depth limits; 8 processes ≈ 4k games/hour on this M4.
-- Engine plan written (`docs/engine-pipeline.md`): Stockfish + **lc0** (second engine) + Maia-2, cheap pass on every position, deep pass on **critical** positions (≤40% budget).
+- Engine plan written (`docs/engine-pipeline.md`): Stockfish + **lc0** (second engine) + Maia-3 and Otter, cheap pass on every position, deep pass on **critical** positions (≤40% budget).
 - `chess-pro` skill built and tested (2026-12-22): explains positions using `scripts/position_facts.py` (Stockfish + Maia-1). Results: `docs/chess-pro-test.md`. Still to add: lc0's own network and Maia-2.
 - Fixed: the dump reader stopped after the first zstd frame (~4.7 MB), silently cutting off large samples. The 2,000-game sample is unaffected.
 - Regan's method and per-move evidence (ChessForensics' idea) rebuilt in Python and tested: `docs/detectors-test.md`.
