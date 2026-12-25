@@ -1,0 +1,48 @@
+# Code log
+
+Every script and module we wrote, what question it answers, and where its result is. **Look here before writing new code.**
+`tests/test_code_log.py` fails if a file is missing. Each file's first lines give the exact command.
+
+## Library (`src/fishy/`)
+| File | What it does |
+|---|---|
+| `ingest/lichess_dump.py` | Streams and filters games from a monthly Lichess dump |
+| `features/engine.py` | Stockfish numbers for each move |
+| `features/human.py` | Maia-1 move probabilities, through lc0 |
+| `features/otter.py` | Otter move probabilities, with clock and history |
+| `baselines/lichess_rules.py` | Lichess's rule-based flags in Python (AGPL-3.0) |
+
+## Tools and downloads
+| File | What it does |
+|---|---|
+| `scripts/sample_lichess.py` | Takes a sample of games from a month (`--speeds`, `--n`) |
+| `scripts/position_facts.py` | Measured facts about one position (used by the chess-pro skill) |
+| `scripts/download_maia.sh`, `scripts/download_otter.sh` | Model weights |
+| `scripts/download/external_sources.py` | Outside repositories and datasets, with checksums |
+| `scripts/download/lichess_anticheat.sh` | Irwin, Kaladin and Lichess's flagging code |
+| `scripts/download/niemann_report.sh` | Niemann report and FIDE decision (PDF) |
+| `scripts/download/regan_niemann.sh` | Ken Regan's screening scores for Niemann's events |
+
+## Analyses (`scripts/analysis/`)
+| Date | File | Question | Result |
+|---|---|---|---|
+| Dec 21 | `github_survey.py`, `fetch_readmes.py` (lists: `github_detection_repos.txt`, `github_followup_repos.txt`) | What exists on GitHub? | `docs/literature/` |
+| Dec 21 | `find_analysed_datasets.py`, `fetch_hf_cards.py`, `inspect_hf_rows.py`, `hf_parquet_schema.py` | Are there datasets already analysed by an engine? | `docs/literature/` |
+| Dec 21 | `external_sizes.py` | How big are the downloads, and is there room? | printed |
+| Dec 21 | `account_status_check.py` | Which players in a sample are marked accounts? | `docs/literature/lichess-data-and-labels.md` |
+| Dec 21 | `embedded_eval_share.py`, `eval_db_coverage.py` | Can we reuse Lichess's own evaluations? | `docs/literature/` |
+| Dec 21 | `stockfish_speed.py`, `stockfish_settings_bench.py` | Which engine settings are fast and good enough? | `docs/literature/fast-tools.md` |
+| Dec 22 | `chess_pro_test.py`, `chess_pro_prose_check.py` | Does the chess-pro skill give correct explanations? | `docs/chess-pro-test.md` |
+| Dec 22 | `check_dump_frames.py` | Why were large samples cut short? | fixed in `lichess_dump.py` |
+| Dec 25 | `otter_position16.py`, `human_models_by_clock.py`, `maia2_predict.py` | Otter against Maia-1 and Maia-2 | `docs/otter-test.md` |
+| Dec 25 | `lichess_rules_on_sample.py` | How often do Lichess's rules flag ordinary games? Which games are already analysed? | `docs/literature/lichess-irwin-kaladin.md` |
+| Dec 25 | `kaladin_inputs.py` | What does Kaladin look at? | `docs/literature/lichess-irwin-kaladin.md` |
+| Dec 25 | `read_page.py` (list: `fair_play_pages.txt`), `read_pdf.py` | Read web pages and PDFs, keeping a dated copy | `data/analysis/pages/` |
+| Dec 25 | `niemann_events_ocr.py` | Turn the events table (p. 52, an image) into data | `data/analysis/niemann/events.csv` |
+| Dec 25 | `strength_score_fit.py` | What does the Strength Score measure? | `docs/chesscom-critique.md` |
+| Dec 25 | `strength_vs_regan.py` | Do Chess.com and Regan agree on the same events? | `docs/chesscom-critique.md` |
+| Dec 25 | `chesscom_critique_numbers.py` | How much selective cheating is visible? What does a small error rate mean at their size? | `docs/chesscom-critique.md` |
+| Dec 25 | `hard_moves_by_clock.py`, `run_hard_moves.sh` | Does more time left help people find hard moves? | running |
+
+## Tests (`tests/`)
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_code_log.py`. Run with `uv run pytest`.

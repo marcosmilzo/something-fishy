@@ -5,6 +5,7 @@ Research project on detecting engine assistance in online chess. Python package:
 ## Where things are
 
 - [docs/NEXT.md](docs/NEXT.md): current state, open questions, next steps. Read it when starting or resuming work, and update it before the session ends.
+- [docs/CODE-LOG.md](docs/CODE-LOG.md): every script, what it answers, where its result is. Look here before writing new code.
 - [GLOSSARY.md](GLOSSARY.md): use these terms in docs, code and conversation. Update it when a term is agreed. Terms marked *(open)* are the owner's decision: settle them together before building on them.
 - [docs/PLAN.md](docs/PLAN.md): the original plan, kept as history. Phase status lives in `README.md`.
 - [docs/engine-pipeline.md](docs/engine-pipeline.md): read before touching engine analysis.
@@ -12,7 +13,8 @@ Research project on detecting engine assistance in online chess. Python package:
 
 ## Rules
 
-- **Scripts first.** Save every analysis, benchmark and API call as a script in `scripts/analysis/` (downloads in `scripts/download/`), then run the script. The owner wants every number reproducible.
+- **Scripts first.** All code that produces or checks something is a saved file before it runs: analyses, tests, benchmarks, API calls, reading a web page or PDF, one-off checks. Use `scripts/analysis/` (downloads in `scripts/download/`), a name that says what it answers, and a header with the question and the exact command. Inline code (`python -c`, heredocs) is only for editing files and listing them. The owner wants to come back to every number.
+- **Log the code.** Add each new file to [docs/CODE-LOG.md](docs/CODE-LOG.md) in the same change, with its question and where the result is. `tests/test_code_log.py` checks this.
 - **Ask before downloading** a dataset. Give its size and the free disk space; prefer streaming or querying remotely.
 - **Data, model weights and PDFs stay local.** They are gitignored; commit the script that recreates them. Papers go in `docs/literature/papers/`, listed in its README.
 - **State where a number comes from:** measured here (name the script and sample size), quoted from a source (link it), or estimated.

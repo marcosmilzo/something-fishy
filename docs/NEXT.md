@@ -23,6 +23,9 @@
 2. How much credit do near-equal moves share (how fast it falls with win probability)? Tune on the calibration run.
 3. Does more time left help people find hard only moves? The first test had too few cases with little time left (`docs/otter-test.md`). Needs a sample aimed at those positions, comparing equally hard ones.
 
+4. **How we want to work, given Chess.com's notes (to discuss):** account age as a feature, how many games before a decision, comparing players with their own past. See the end of `docs/literature/chesscom-fair-play.md`.
+5. Which ideas from `docs/chesscom-critique.md` to build first (suggested: 1, 3 and 5), and whether to build our own Strength Score as a baseline.
+
 ## Suggested next steps (in order)
 1. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
 2. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
@@ -33,6 +36,6 @@
 ## Reminders
 - Never build the dataset from games that already have `%eval`: Lichess analyses suspicious games more often (71% of games with very even move times against 21% of ordinary ones).
 - `src/fishy/baselines/lichess_rules.py` and its test are AGPL-3.0 (translated from Lichess).
-- Save every analysis/API step as a script in `scripts/analysis/` before running it.
+- Save all code as a script before running it, and add it to `docs/CODE-LOG.md`.
 - ChessForensics has no licence file: reimplement ideas, don't copy code.
 - Python stays the main language; Rust only if we ever parse whole Lichess months.

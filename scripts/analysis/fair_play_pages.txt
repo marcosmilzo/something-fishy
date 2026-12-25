@@ -1,0 +1,20 @@
+# Pages used in chesscom-fair-play.md, niemann-report.md and chesscom-critique.md. Read with read_page.py --list
+https://www.chess.com/fair-play
+https://www.chess.com/blog/FairPlay
+https://www.chess.com/blog/FairPlay/breaking-down-100-000-closures-a-month
+https://www.chess.com/blog/FairPlay/titled-review-process-explained
+https://www.chess.com/blog/FairPlay/proctor-eliminates-most-cheating-in-prize-events
+https://www.chess.com/blog/FairPlay/fair-play-update-january-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-march-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-april-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-may-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-june-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-october-2026
+https://www.chess.com/blog/FairPlay/fair-play-update-november-2026
+https://www.chess.com/blog/CHESScom/hans-niemann-report
+https://www.chess.com/blog/CHESScom/chess-com-concludes-legal-dispute-with-hans-niemann-niemann-to-return-to-chess-com
+https://www.chess.com/news/view/fide-finds-carlsen-not-guilty-in-niemann-case-fined-10-000-for-withdrawal
+https://www.fide.com/decision-on-the-magnus-carlsen-hans-niemann-case/
+https://cse.buffalo.edu/~regan/chess/fidelity/data/Niemann/ReadMe.txt
+https://en.chessbase.com/post/the-hans-niemann-case-numbers-what-they-reveal-and-what-they-do-not-reveal
+https://statmodeling.stat.columbia.edu/2021/04/22/chess-com-cheater-detection-bot-pisses-someone-off/

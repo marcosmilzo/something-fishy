@@ -26,7 +26,10 @@ July 2025: median of 52 games before closure; nearly 40% of closed accounts were
 
 **No false positive rate is published.** They granted 0.2% of about 28,000 appeals in early 2025, but that only counts people who appealed, judged by the same team.
 
-## Implications for us
+Outside reviews they cite: a Harvard statistician (2016) and US Chess (2020), on their [fair play page](https://www.chess.com/fair-play). We found no published results.
+Our criticisms and a reconstruction of the Strength Score: [chesscom-critique.md](../chesscom-critique.md).
+
+## Implications for us *(proposals, to discuss with the owner)*
 - New accounts are a large share of cheaters: keep account age as a feature, and do not take honest players only from old accounts.
 - We need to reach a decision within roughly 10–50 games.
 - Compare a player with **their own past**, not only with their rating.
