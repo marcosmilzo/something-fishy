@@ -31,6 +31,7 @@ Every script and module we wrote, what question it answers, and where its result
 | File | What it does |
 |---|---|
 | `scripts/sample_lichess.py` | Takes a sample of games from a month (`--speeds`, `--n`) |
+| `scripts/wait_until_idle.py` | Waits until it is late and the Mac is unused, to start a long search |
 | `scripts/position_facts.py` | Measured facts about one position (used by the chess-pro skill) |
 | `scripts/download_maia.sh`, `scripts/download_otter.sh` | Model weights |
 | `scripts/download/external_sources.py` | Outside repositories and datasets, with checksums |
@@ -95,6 +96,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `chessfraud_positions.py` | ChessFraud's decisions (open players) in the format of our engine passes | `data/analysis/detectors/chessfraud.parquet` |
 | Dec 26 | `critical_score_look.py` | Does the critical moment score notice the moment after a blunder? | `docs/critical-moments.md`: mostly not |
 | Dec 26 | `t1_match.py` | Can we reproduce Chess.com's best-move rate with settings we have? | `docs/strength-score.md`: 0.83, close to the limit |
+| Dec 26 | `stockfish_2022_files.py` | Which Stockfish versions existed at the time of the report, and how big are they? | Stockfish 15 (April 2022): source 0.7 MB, network 26 MB |
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 

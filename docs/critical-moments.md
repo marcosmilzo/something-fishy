@@ -31,10 +31,23 @@ A lead in the same direction from real cheating: in ChessFraud, help started aft
    After Rd2, only Nxe2+ punishes; Maia-1 gives it 1%, and every other main move lets White back to about 50%.
 2. `7r/pp2qpkr/2b3p1/3pPpPp/2pP1N1P/P1P2RP1/1P1Q4/5RK1 b - - 0 28`, clearly worse (17%) after a fall of 21 points. The three best moves cost the same. Version 1 scores it 0.1: missed, although a player would think hard here.
 
-## Candidates to add, each tested before it stays
-1. **Shock:** the winning chance has just moved a lot, either way. Costs nothing to compute.
-2. **Practical chances:** when worse, how much better can a move do against a *human* opponent than against an engine? Uses the human model for the opponent's reply. This is the "trick" idea; needs extra engine work.
-3. **Fortress:** hardest. Engines may call a position lost that cannot be won, so our engine cannot measure it well.
+## Composite score (owner's idea, 2026-12-26)
+Three kinds of critical moment, each with its own score, combined into one. The parts stay visible, so we can always say *why* a position counts as critical.
+
+| Part | Question | How we measure it | Status |
+|---|---|---|---|
+| **One move decides** | Can he lose a lot by not finding it? | version 1 above | computed |
+| **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | easy, no engine time |
+| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | needs extra engine work |
+
+Fortresses belong to the third part but come last: engines may call a position lost that cannot be won.
+
+**Weights come from data, not from us.** Expected: the first part is the strongest. A simple model learns from ChessFraud's open players how much each part helps to predict where help starts, always tested on players it has not seen.
+A part that adds nothing gets weight zero. Parts can also work together (a shift *and* one saving move), which a plain sum would miss, so that is tested too.
+
+**Two different jobs, kept apart:**
+1. *Where might he want help?* All three parts can speak here.
+2. *Is this move evidence?* Mostly the first part: finding the one hard move says a lot. After a shift or in a lost position several moves are equally good, so the move itself says little.
 
 ## Test
-Does help in ChessFraud (open players) start more often where the score is high, beyond what rating, move number and clock already say? Then the same for each candidate. Limits: volunteers who were allowed to cheat, 32 players, blitz.
+Does help in ChessFraud (open players) start more often where the score is high, beyond what rating, move number and clock already say? Then the same for each part and for the composite. Limits: volunteers who were allowed to cheat, 32 players, blitz.
