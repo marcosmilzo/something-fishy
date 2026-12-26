@@ -48,6 +48,7 @@ Nothing at the moment.
 | 2026-12-26 | Patterns are confirmed by rotating the open players in four fixed groups ([patterns.md](patterns.md)) | luck |
 | 2026-12-26 | From ChessFraud we learn only when and how help is used; honest play is learned from Lichess | volunteers were allowed to cheat |
 | 2026-12-26 | Between games: honest players first, with help inserted from a chosen date. Pilot approved: 30 trusted players, 100 blitz games each over 10 months ([between-games-plan.md](between-games-plan.md)) | the truth is known without marked accounts |
+| 2026-12-26 | The marked accounts' games of May 2026 (995 MB) are compressed as `.zst` once the deep searches are done; the original goes only after the copy is shown to unpack to the same file | saves space; our Lichess reader already reads `.zst` |
 | 2026-12-26 | The two Gigabase archives are kept | a larger honest group later |
 
 ### Models and engines
