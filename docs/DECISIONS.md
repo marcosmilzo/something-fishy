@@ -4,7 +4,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 **A decision is never edited away.** When it changes, add a new line and mark the old one "replaced by" with the date.
 
 ## Waiting for the owner (proposed, not decided)
-Nothing at the moment.
+- **When to build the pipeline** (proposed 2026-12-26): not the finished product yet. After the correction layer, a thin version for research: one command that takes one player's games and gives the saved tables and an answer, with the pieces we have. Each new piece is then added there and tested. An app or website for others would be a separate decision, after the final test on the locked players. Why: the correction layer and the labels can still change what goes in, but a common path keeps the pieces comparable.
 
 ## Decided
 
