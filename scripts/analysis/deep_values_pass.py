@@ -2,8 +2,6 @@
 
     caffeinate -i uv run python scripts/analysis/deep_values_pass.py niemann --nodes 300000     # about 90 minutes
 
-    ... niemann --workers 6 --engine data/external/stockfish15/stockfish --label sf15     # the 2022 engine
-
 Same idea as detector_positions.py (20,000 nodes), 15 times deeper, with clean engine memory for every position so that a rerun
 gives the same answer. Writes data/analysis/detectors/<set>_values_<nodes>.parquet: fen, played, moves, values, played_cp
 (centipawns for the mover, mate = 1000). Saves every 1,000 positions; run again to continue.
@@ -51,6 +49,7 @@ if __name__ == "__main__":
     ap.add_argument("--nodes", type=int, default=300_000)
     ap.add_argument("--engine", help="another Stockfish program; needs --label")
     ap.add_argument("--label", default="", help="added to the file name, such as sf15")
+    ap.add_argument("--save-every", type=int, default=1000, help="positions between two saves")
     ap.add_argument("--limit", type=int, help="only this many positions, for a trial")
     a = ap.parse_args()
     if bool(a.engine) != bool(a.label):
@@ -60,9 +59,11 @@ if __name__ == "__main__":
     todo = pl.read_parquet(D / f"{a.set}.parquet").select("fen", "played").unique().sort("fen", "played").join(done, on=["fen", "played"], how="anti")
     todo = todo.sample(fraction=1, shuffle=True, seed=0).rows()[: a.limit]
     with ProcessPoolExecutor(a.workers) as ex:
-        for i in range(0, len(todo), 1000):
-            block = todo[i : i + 1000]
-            rows = [r for part in ex.map(work, [(block[k : k + 25], a.nodes, a.engine) for k in range(0, len(block), 25)]) for r in part]
-            done = pl.concat([done, pl.DataFrame(rows, schema=SCHEMA, orient="row")])
-            done.write_parquet(path)
-            print(f"{len(done)} of {len(done) + len(todo) - i - len(block)} positions, {time.time() - start:.0f} s", flush=True)
+        # One continuous stream of small jobs: no core waits at the end of a block for the slowest one. Results arrive in the order of todo.
+        rows, total = [], len(done) + len(todo)
+        for part in ex.map(work, [(todo[k : k + 25], a.nodes, a.engine) for k in range(0, len(todo), 25)]):
+            rows += part
+            if len(rows) >= a.save_every or len(done) + len(rows) == total:
+                done, rows = pl.concat([done, pl.DataFrame(rows, schema=SCHEMA, orient="row")]), []
+                done.write_parquet(path)
+                print(f"{len(done)} of {total} positions, {time.time() - start:.0f} s", flush=True)
