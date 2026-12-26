@@ -16,6 +16,7 @@ Research project on detecting engine assistance in online chess. Python package:
 
 - **Scripts first.** All code that produces or checks something is a saved file before it runs: analyses, tests, benchmarks, API calls, reading a web page or PDF, one-off checks. Use `scripts/analysis/` (downloads in `scripts/download/`), a name that says what it answers, and a header with the question and the exact command. Inline code (`python -c`, heredocs) is only for editing files and listing them. The owner wants to come back to every number.
 - **Log the code.** Add each new file to [docs/CODE-LOG.md](docs/CODE-LOG.md) in the same change, with its question and where the result is. `tests/test_code_log.py` checks this.
+- **Security check before use:** everything downloaded, by Claude or the owner, is checked for what it does before it runs. Results and how to: [docs/security.md](docs/security.md). Run other people's code through `scripts/locked_run.sh`.
 - **Ask before downloading** a dataset. Give its size and the free disk space; prefer streaming or querying remotely.
 - **Data, model weights and PDFs stay local.** They are gitignored; commit the script that recreates them. Papers go in `docs/literature/papers/`, listed in its README.
 - **State where a number comes from:** measured here (name the script and sample size), quoted from a source (link it), or estimated.

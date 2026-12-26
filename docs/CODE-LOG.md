@@ -121,6 +121,13 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `own_past.py` | Does comparing a player with his own past catch more help than comparing him with others? | `docs/strength-jump.md` |
 | Dec 26 | `help_starts.py` | Does help start more often at critical moments, and do stronger players choose them better? | `docs/critical-moments.md` |
 | Dec 26 | `allie_look.py` | What is Allie, and could we test it here? Licence, sizes, training games | `docs/literature/github-and-datasets.md` |
+| Dec 26 | `scripts/download/allie.py` | Download of Allie 2.2: weights (736 MB, checksum) and the authors' code | `models/allie/` |
+| Dec 26 | `scripts/locked_run.sh` | Runs other people's code without internet or personal files; `--test` shows that the lock holds | `docs/security.md` |
+| Dec 26 | `pdf_active.py` | Two PDFs were flagged for scripts: are there any? | No, letters inside pictures: `docs/security.md` |
+| Dec 26 | `chessfraud_games_look.py`, `schemas_look.py` | Can whole ChessFraud games be rebuilt with both clocks? Which columns do the tables have? | Yes, all 654; on screen |
+| Dec 26 | `allie_predict.py` | Allie's chance for every move and expected thinking time; `--check` compares it with the authors' own answers | `data/analysis/allie/` |
+| Dec 26 | `allie_compare.py` | Is Allie a better human model than Maia-3 for us? | `data/analysis/allie/compare.txt` |
+| Dec 26 | `huggingface_chess.py`, `huggingface_cards.py` | Which tools on Hugging Face are like ours? | `docs/literature/github-and-datasets.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
 | Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |

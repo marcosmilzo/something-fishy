@@ -31,7 +31,9 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **Thinking time:** tested, real but weak in one game ([thinking-time.md](thinking-time.md)). Test it again when games of one player are combined.
 - **Strength jump (IPR), the owner's idea:** useful inside the detector as comparison with the player's own past, not for choosing who counts as a cheater. Tested on ChessFraud: no gain inside two evenings; needs dated games over months ([strength-jump.md](strength-jump.md)).
 - **Critical moments:** help starts more often where the stakes are high (small effect); no sign that stronger players choose better moments ([critical-moments.md](critical-moments.md)).
-- **Allie 2.2:** proposed as the next human model to test, not downloaded: 736 MB, MIT. Test it on Lichess games of July or September 2026; our November 2025 sample was in its training.
+- **Security check before use, always** (owner's rule, all projects): [security.md](security.md).
+- **Allie 2.2:** downloaded, checked and approved to run locked in. Test against Maia-3 on ChessFraud: `allie_predict.py`, then `allie_compare.py`. A fair Lichess test needs games of July 2026 (`allie-2.2-data`, 536 MB, ask first).
+- **Similar tools on Hugging Face:** list in [github-and-datasets.md](literature/github-and-datasets.md); Maia3-23M-ponder (109 MB) is the most interesting.
 
 **First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search queued behind the masters on 2026-12-26, `deep_values_pass.py blitz --nodes 300000 --workers 8`, run again to continue: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
 

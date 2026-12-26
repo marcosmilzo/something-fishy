@@ -1,0 +1,23 @@
+# Security check of what we download
+
+**Rule (owner, 2026-12-26):** whatever is downloaded is checked for what it does before it is used. It holds in every project on this Mac (`~/.claude/CLAUDE.md`) and a hook enforces it: `~/.claude/hooks/download_guard.py`, switched on in `~/.claude/settings.json`.
+
+## How it works
+1. The hook notices downloads and records them as unchecked. Unchecked files can be read but not run; new packages (`pip`, `uv`, `npm`) are stopped too, and so is downloading and running in one go.
+2. `check` reads every file without running it: internet use, other programs, passwords and keys, deleting, hidden code, model files that would run code when opened.
+3. The code that would run is read, then approved with a summary. Serious findings need the owner's yes. A changed file counts as unchecked again.
+4. Other people's code runs through `scripts/locked_run.sh`: no internet, no personal files, writing only into one folder.
+
+**Limits:** it recognises the usual ways to download and run, only inside Claude's commands. What the owner downloads in a browser is not noticed by itself: `add` or `check` it. A clean check lowers the risk, it does not prove safety. Packages already installed in `.venv` before this date were not checked; `uv.lock` fixes their versions and checksums.
+
+## Results, 2026-12-26: everything downloaded so far
+
+| What | Result |
+|---|---|
+| Allie 2.2 | **Approved, only locked in.** The six files we use were read in full: arithmetic on the weights, no internet, no writing. The bot, chat and training code was not read and is not run |
+| Maia-3, Maia-2 | **Approved.** Maia-3's code only computes chances; the weight files of both call nothing but PyTorch's own number loaders |
+| Otter, Maia-1 | Plain numbers, no code |
+| The owner's files: PDFs, games from ChessTempo and Gigabase | Clean. Two PDFs were flagged at first: chance letters inside pictures (`pdf_active.py`). The two Gigabase archives each hold one game file |
+| ChessFraud and Lichess tables, flagged games, Regan's file | Plain data |
+| Code of ChessFraud, ChessForensics, the anti-cheat project, Irwin, Kaladin, Lila | **Blocked.** We only read it. Irwin contains a compiled Stockfish, Kaladin model files that load other code |
+| Stockfish 15 | **Blocked,** no longer used. Built here from the official source, but a compiled program cannot be read |

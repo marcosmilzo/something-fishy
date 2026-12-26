@@ -58,8 +58,23 @@ The two Hugging Face datasets are not downloaded.
 | mauricett/lichess_sf | 99.2 GB | `fen/2023` 91.3 GB + `pgn/2023` 7.9 GB. Larger than this Mac's free space (~79 GB): stream from HF or use on a cloud machine |
 | shermansiu/lichess_games | 2,667 GB (370,687 files) | grows by year: 2013 ~1 GB → 2023 633 GB. Never download whole; only targeted months/Elo shards if ever needed |
 
-## Allie, the third human model (read 2026-12-26, `allie_look.py`; not tested here)
+## Allie, the third human model (read 2026-12-26, `allie_look.py`; security check in `docs/security.md`)
 [y0mingzhang/allie](https://github.com/y0mingzhang/allie), MIT. Predicts the move a person will make from the whole game, both ratings and **the clocks**, and also how long he will think. Bullet to classical.
 - **Version 2.2 (December 2026):** weights 736 MB, runs on a CPU. ChessFraud used the first version (2024).
 - **The authors' own test** (80,000 Lichess blitz positions, July 2026): the most likely move is the one played in 60.4% of cases, Maia-3 58.8%, first Allie 57.1%.
 - **For a fair test:** it trained on every Lichess month from May 2017 to August 2026 except July 2026, so our November 2025 sample does not count. ChessFraud was not played on Lichess.
+
+## Similar tools on Hugging Face (2026-12-26, `huggingface_chess.py`, `huggingface_cards.py`)
+Search by name: 379 models, 407 datasets and 270 demos about chess. Descriptions read for the 19 closest; numbers are the authors' own.
+
+| What | Size | Use for us |
+|---|---:|---|
+| [Maia3-23M-ponder](https://huggingface.co/UofTCSSLab/Maia3-23M-ponder) | 109 MB | **Most interesting.** Same team and size as our main model. The name suggests it knows thinking time; there is no description, so to be confirmed |
+| [Maia3-79M](https://huggingface.co/UofTCSSLab/Maia3-79M) | 316 MB | Larger Maia-3. The family reaches 57.1% on the authors' test |
+| [allie-2.2-data](https://huggingface.co/datasets/yimingzhang/allie-2.2-data) (CC0) | 536 MB | Ready test games of July 2026, the month Allie did not train on: a fair Lichess test |
+| [Maia4All](https://huggingface.co/datasets/lilvjosephtang/maia4all) (GPL-3.0) | 2.7 GB | Learns one player's style from few games: fits "compare with his own past" |
+| [maia3-training-data](https://huggingface.co/datasets/mcmcmcmc/maia3-training-data) (CC0) | 73 GB | Only for training our own network: not needed |
+| [Allie 2.1](https://huggingface.co/yimingzhang/allie-2.1) | 18.4 GB | Larger, and by its authors' account worse than 2.2: skip |
+| [human-chess-mlx](https://huggingface.co/sruly/human-chess-mlx) (AGPL-3.0) | 29 MB | Finds 31% of the moves: far behind |
+
+**Cheating detectors:** only three demos by one author ([1](https://huggingface.co/spaces/Lamtay111/chesscheat), [2](https://huggingface.co/spaces/Lamtay111/chesscheatingdetect), [3](https://huggingface.co/spaces/Lamtay1111/CHess_cheat1)): boosted trees on about 12,800 games, accuracy 88% and 77%. No false positive rate and no word on where the labels come from, so not comparable. CheatBench is about AI models cheating at chess, not people. The best public data on real cheating remains ChessFraud.
