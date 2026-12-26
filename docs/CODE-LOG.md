@@ -86,6 +86,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `niemann_deep_compare.py` | Does the 300,000-node search bring us closer to Regan's and Chess.com's numbers for Niemann's events? | Yes, most for Regan's index (0.48 to 0.71), `docs/detectors-test.md` |
 | Dec 26 | `chess_pro_maia3.py`, `scripts/maia3_position.py` | Can Maia-3 replace Maia-1 in the chess pro? Second file: Maia-3 for one position, run locked in | Yes: `docs/chess-pro-test.md` |
 | Dec 26 | `deep_values_same.py` | Does the deep search give the same answers after its script changed (no more waiting between blocks)? | Yes: 60 of 60 Niemann positions identical, on screen |
+| Dec 26 | `dated_pilot_games.py` | Prepares the pilot's 2,800 dated games for the models and the engine | `data/analysis/dated_pilot/games.parquet`, `positions.parquet` |
+| Dec 26 | `dated_pilot_models.py` | What do Allie and Maia-3 expect in the pilot games? Saves in parts, continues after an interruption | `data/analysis/dated_pilot/allie/`, `maia3/` |
+| Dec 26 | `dated_pilot_months.py` | Does Allie predict better in the months it was trained on? Reading fixed before the run | `data/analysis/dated_pilot/months.txt` |
 | Dec 26 | `deep_values_complete.py` | Is a finished deep search complete, with a usable value for every position? | on screen; see the result in `docs/NEXT.md` |
 | Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |
 | Dec 25 | `strength_score_hard_moves.py` | Does the Strength Score improve when hard moves earn more? | `docs/strength-score.md`: no |
