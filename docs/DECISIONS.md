@@ -8,6 +8,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 - **How the continuous score is used** (proposed 2026-12-26): next to the score we always show how much information it rests on, so that few games do not look like an average player. The threshold is chosen on honest Lichess players, at 1% and 0.1% false positives, and fixed before the 17 locked players are opened.
 - **How to be independent of the rating system** (proposed 2026-12-26): the score is in units of evidence (how much more likely with help than without), never in rating points. A site's rating is only a first guess of the player's level, translated to one common scale by a small part per site. Honest games from each site check that the score means the same there. Lichess is only the first site tested.
 - **Limits of the page** (proposed 2026-12-26): it calls the pipeline and has no logic of its own; it runs only on this Mac; only the mirror could ever be public.
+- **Test bench without the two sliders?** (the owner's doubt, 2026-12-26, to review with the mock-up on 2026-12-27): "helped moves per game" and "help starts at game" could make the tool depend on parameters. Proposed: the detector never receives them; the bench runs many kinds of help by itself, with the way help is used taken from ChessFraud, and shows what is noticed and what is missed.
 
 ## Decided
 
