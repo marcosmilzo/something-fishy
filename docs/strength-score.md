@@ -127,6 +127,18 @@ Share caught when 1% of honest players are wrongly flagged (95% range):
 - "Varied moves" is defined with the same values and winning-chance scale as our credit, which favours the score somewhat. For "other search", 6.9% of the moves were outside our five and got the value of the fifth, slightly generous to the score and to Regan.
 - Seven scores were compared on the same players. The players are ordinary accounts; some may have cheated.
 
+## What the missing 26% looks like (2026-12-26)
+`scripts/analysis/strength_score_missing.py`, output in `data/analysis/detectors/strength_missing.txt`. Every event is predicted by a line fitted on the other 73.
+
+- **In points:** their scores run from 67 to 100. Always guessing the average misses by 7.2 points, our formula by 3.7. "74% explained" compares the squares of those two numbers. 62% of the events are within 3 points, 80% within 5.
+- **Best lead: we do not reproduce their best-move rate.** Where their rate is higher than ours, their score is also higher than ours (correlation of the misses +0.45, 0.28 to 0.60). They use another engine setting, count other moves, or both.
+- **Counting other moves could matter:** leaving out a random quarter of the moves shifts our scores by 1.8 points.
+- **But simple rules for leaving moves out do not help:** 13 variants gave 66 to 76%, against 74% now. Counting only positions with more than 14 pieces gave 76%, well within luck.
+- Weighting moves by how much the choice matters is much worse (44%).
+- A higher rating goes with a higher score than ours (+0.28, 0.01 to 0.51).
+
+**How to go on:** first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
+
 ## Next
 1. Use credit above expected and move evidence side by side; find a better way to combine them.
 2. Replace the position model by the corrected human models once the correction layer exists, and try hard moves again.

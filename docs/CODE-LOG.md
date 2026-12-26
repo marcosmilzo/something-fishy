@@ -88,6 +88,10 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `strength_score_formula.py` | What exactly is our Strength Score formula? With one event worked out | `docs/strength-score.md` |
 | Dec 25 | `strength_score_detector.py` | Does the Strength Score catch artificial help online, also from cheaters who vary their moves? | `docs/strength-score.md`: only when compared with the position |
 | Dec 26 | `chessfraud_size.py` | How big is ChessFraud, file by file? | real games 2.16 MB, synthetic 69 MB, model data 9.6 GB |
+| Dec 26 | `scripts/download/chessfraud.py` | Download of the ChessFraud games, with checksum | `data/external/chessfraud/` |
+| Dec 26 | `chessfraud_split.py` | Which ChessFraud players are locked for the final test? | `configs/chessfraud_split.json` |
+| Dec 26 | `chessfraud_describe.py` | How did the ChessFraud volunteers use the engine (open players only)? | `docs/literature/chessfraud.md` |
+| Dec 26 | `strength_score_missing.py` | What does "74% explained" mean, and what hides in the rest? | `docs/strength-score.md` |
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 

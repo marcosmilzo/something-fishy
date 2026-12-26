@@ -3,7 +3,7 @@
 Linich, Lepin, Sakhovskiy, Toleutaeva, Lepa, Neznamov & Budennyy, "ChessFraud: Exploring the Capabilities of Human-Aligned Models for Cheating Detection in Online Chess", KDD 2026, Datasets and Benchmarks.
 [DOI 10.1145/3770855.3817587](https://doi.org/10.1145/3770855.3817587) · [data](https://huggingface.co/datasets/artemlepin/chess-fraud) (CC BY 4.0) · [code](https://github.com/artem-lepin-ml/chess-fraud) (GPL-3.0)
 
-**What we read (2026-12-26):** the abstract, the dataset card and the repository's front page (`chessfraud_size.py`, `chessfraud_repo.py`). **Not the full paper, and not the data.** Its results tables are still missing here.
+**What we read (2026-12-26):** the abstract, the dataset card and the repository's front page (`chessfraud_size.py`, `chessfraud_repo.py`). **Not the full paper:** its results tables are still missing here. The data was downloaded the same day (`scripts/download/chessfraud.py`).
 
 ## Why it matters to us
 It is the only public set we found where the truth is known move by move. Marked accounts only tell us that Lichess acted against someone, at some point, for some reason.
@@ -45,6 +45,25 @@ Split by player; no player is in both sets.
 1. Outside test for our detectors, never training data for the final model. Part of the players stays locked until the end.
 2. Test the owner's hypothesis: do stronger players ask for help at more critical moments?
 3. First thing to beat: plain engine agreement.
+
+## Our split (fixed 2026-12-26)
+By **player**, not by game: 32 open players (654 player-games), 17 locked (356), drawn inside groups of similar rating without looking at who cheated (`chessfraud_split.py`, `configs/chessfraud_split.json`).
+The locked players stay unopened until the final test. A game between an open and a locked player is cut in two: we use only the open player's own moves.
+
+## First look, open players only
+`chessfraud_describe.py`; decisions from half-move 21 on; 95% ranges from drawing players again.
+
+- **Mostly heavy help.** Of 249 assisted player-games, 110 have help on more than 75% of the decisions, and only 48 on 25% or less.
+- **Help comes in runs.** After an assisted move the next one is assisted 90% of the time, after an own move 18%.
+- **Help starts more often after the balance has moved.** When the winning chance changed by 5 points or less since the previous turn: 15% (12 to 20). When it had risen by more than 5: 25% (18 to 34).
+  When it had fallen by more than 15: 28% (17 to 42). The ranges touch, so this is a lead, not a result.
+- **No clear link** with how good the position is, how far the game has gone, or the clock.
+- **Stronger players cheated in fewer games** (correlation -0.42, -0.71 to -0.03), but not on fewer moves once they did (-0.04, -0.40 to +0.28).
+- **Assisted moves are not always the engine's first choice:** 72% followed the first line, 20% the second. Only 62% match Stockfish 17 at depth 15, against 43% of the moves in honest games.
+- Assisted moves were not slower or faster (median 3.3 s; honest games 3.0 s).
+- Three honest-labelled games contain an assisted move. To check in the paper.
+
+This says little yet about critical moments: it uses one evaluation per position. A real test needs our own five-line search and the human models.
 
 ## To complete with the full paper
 Results and false positive rates per method; how players were told to cheat; which games were left out and why; how good the opponents' accusations were.

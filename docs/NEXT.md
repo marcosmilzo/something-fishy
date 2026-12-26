@@ -15,14 +15,20 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **The Strength Score stays:** it is the core of objective 2, and "credit above expected" is a candidate part of objective 1.
 - **Parked, not dropped:** chat assistants, speedrun test, personal version per player, extra Maia-3 training.
 
+- **ChessFraud split:** by player, 32 open (65%) and 17 locked (35%), fixed in `configs/chessfraud_split.json`. Never look at the locked players before the final test.
+- **Blitz first,** rapid second; classical only for Niemann.
+- **A critical moment score for every position** (its definition is still open). Nothing about who cheats when is hard-coded.
+- **Look for several patterns:** help all the time, at critical moments, only when losing, and others the data shows. Each stays only if it adds something.
+- **Chess.com reconstruction:** try to improve on 74% before stopping (`docs/strength-score.md`, "What the missing 26% looks like").
+
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
 
 **Work in order**
-1. ChessFraud: get the table and the paper, describe the data, set a locked test part aside, run our existing detectors on it.
+1. ChessFraud: table, split and first description done. Next: deep search of its positions, then our existing detectors on the open players. The paper is still needed.
 2. Test the hypothesis above.
 3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
 4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
-5. When the Mac is free for about 3 hours: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
+5. Engine time, both resumable: ChessFraud's open players about 1.1 hours; the masters about 3.1 hours: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
 6. To discuss: the circular label (open question 1), before Phase 2.
 
 ## Summary of 2026-12-25
