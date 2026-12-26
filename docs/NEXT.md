@@ -49,7 +49,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 - Downloaded to `data/external/` (gitignored): ChessForensics code + paper, MaksymSakundiak/chess-anti-cheat, 0x64RT tosViolation PGN (May 2026, 995 MB, checksum OK). Re-fetch with `uv run python scripts/download/external_sources.py`. The two big HF datasets are deliberately **not** downloaded.
 - Stockfish benchmark done (`docs/literature/fast-tools.md`): node limits beat depth limits; 8 processes ≈ 4k games/hour on this M4.
 - Engine plan written (`docs/engine-pipeline.md`): Stockfish + **lc0** (second engine) + Maia-3 and Otter, cheap pass on every position, deep pass on **critical** positions (≤40% budget).
-- `chess-pro` skill built and tested (2026-12-22): explains positions using `scripts/position_facts.py` (Stockfish + Maia-1). Results: `docs/chess-pro-test.md`. Still to add: lc0's own network and Maia-2.
+- `chess-pro` skill built and tested (2026-12-22): explains positions using `scripts/position_facts.py` (Stockfish + Maia-3 since 2026-12-26). Results: `docs/chess-pro-test.md`. Still to add: lc0's own network and Maia-2.
 - Fixed: the dump reader stopped after the first zstd frame (~4.7 MB), silently cutting off large samples. The 2,000-game sample is unaffected.
 - Regan's method and per-move evidence (ChessForensics' idea) rebuilt in Python and tested: `docs/detectors-test.md`.
 - Cheating with a chat assistant (the Lacy case): `docs/literature/llm-assistance.md`.

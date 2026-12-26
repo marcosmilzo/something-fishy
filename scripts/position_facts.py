@@ -1,4 +1,4 @@
-"""Measured facts about one position: Stockfish, Maia-1 and the board itself.
+"""Measured facts about one position: Stockfish, Maia-3 and the board itself.
 
     uv run python scripts/position_facts.py "<FEN>" --rating 1500
     uv run python scripts/position_facts.py "<FEN>" --rating 1500 --line "Nf3 Nc6 Bb5"
@@ -15,7 +15,7 @@ import chess
 import chess.engine
 
 from fishy.features.engine import MATE_CP, open_stockfish
-from fishy.features.human import move_probabilities, nearest_maia, open_maia
+from fishy.features.human import human_chances
 
 
 def win_probability(cp: int) -> float:
@@ -110,9 +110,7 @@ def main() -> None:
         print(f"\nGame over: {board.result()} ({board.outcome().termination.name})")
         return
 
-    with open_maia(args.rating) as maia:
-        human = move_probabilities(maia, board)
-    net = nearest_maia(args.rating)
+    human = human_chances(board, args.rating)
     limit, short = chess.engine.Limit(nodes=args.nodes), chess.engine.Limit(nodes=args.nodes // 5)
     with open_stockfish(threads=4, hash_mb=256) as sf:
         # The single-line search is the most reliable number; the multi-line one splits its effort.
@@ -133,7 +131,7 @@ def main() -> None:
             print(f"  UNSTABLE: a second search prefers {board.san(multi_best)} at WP {multi_wp:.0f}%. "
                   "Rerun with --nodes 20000000 before relying on this.")
 
-        print(f"\nEngine's and humans' main moves, best first (human = Maia-{net} probability):")
+        print(f"\nEngine's and humans' main moves, best first (human = Maia-3's chance at rating {args.rating}):")
         for mv, (score, pv) in sorted(rows.items(), key=lambda kv: -kv[1][0].score(mate_score=MATE_CP * 100)):
             drop = max(0.0, wp(best_score) - wp(score))
             print(f"  {board.san(mv):<7} human {human[mv]:5.1%}   {show_eval(score):<22} costs {drop:2.0f} WP points   "
@@ -146,8 +144,8 @@ def main() -> None:
             print(f"\nIf {'White' if board.turn else 'Black'} passed, the opponent's best would be "
                   f"{extended(sf, passed, i['pv'], 5, args.nodes // 50)}  ({show_eval(i['score'].relative)} for the opponent)")
 
-    if args.rating not in range(1050, 1951):
-        print(f"\nNOTE: rating {args.rating} is outside Maia-1's 1100-1900 range; Maia-{net} was used instead.")
+    if args.rating not in range(800, 2600):
+        print(f"\nNOTE: we tested Maia-3 on players rated about 800 to 2600; at {args.rating} its chances are less certain.")
 
 
 if __name__ == "__main__":

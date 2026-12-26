@@ -1,6 +1,5 @@
 import io
 import shutil
-from pathlib import Path
 
 import chess
 import chess.engine
@@ -8,9 +7,7 @@ import chess.pgn
 import pytest
 
 from fishy.features.engine import analyse_game, open_stockfish
-from fishy.features.human import move_probabilities, nearest_maia, open_maia
-
-MAIA = Path(__file__).parents[1] / "models" / "maia" / "maia-1500.pb.gz"
+from fishy.features.human import MAIA3, human_chances, nearest_maia
 
 
 @pytest.mark.skipif(shutil.which("stockfish") is None, reason="stockfish not installed")
@@ -24,18 +21,7 @@ def test_stockfish_finds_blunder():
     assert by_move["d8h4"].top1_match
 
 
-@pytest.mark.skipif(shutil.which("lc0") is None or not MAIA.exists(), reason="lc0/maia missing")
-def test_maia_plays_a_legal_move():
-    eng = chess.engine.SimpleEngine.popen_uci([shutil.which("lc0"), f"--weights={MAIA}"])
-    try:
-        board = chess.Board()
-        res = eng.play(board, chess.engine.Limit(nodes=1))
-        assert res.move in board.legal_moves
-    finally:
-        eng.quit()
-
-
-@pytest.mark.skipif(shutil.which("lc0") is None or not MAIA.exists(), reason="lc0/maia missing")
+@pytest.mark.skipif(not MAIA3.exists() or shutil.which("sandbox-exec") is None, reason="Maia-3 or the macOS lock missing")
 @pytest.mark.parametrize(
     "fen",
     [
@@ -44,10 +30,9 @@ def test_maia_plays_a_legal_move():
         "8/P6k/8/8/8/8/6K1/8 w - - 0 1",  # promotions
     ],
 )
-def test_maia_probabilities_cover_every_legal_move(fen):
+def test_maia3_chances_cover_every_legal_move(fen):
     board = chess.Board(fen)
-    with open_maia(1500) as eng:
-        probs = move_probabilities(eng, board)
+    probs = human_chances(board, 1500)
     assert set(probs) == set(board.legal_moves)
     assert sum(probs.values()) == pytest.approx(1)
 

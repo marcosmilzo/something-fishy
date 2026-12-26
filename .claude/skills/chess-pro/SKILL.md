@@ -17,7 +17,7 @@ statement about the position has to be **grounded** in script output you have se
    uv run python scripts/position_facts.py "<FEN>" --rating <rating> 2>/dev/null
    ```
    It prints the board, attacked, undefended and pinned pieces, Stockfish's best moves, how likely
-   a human of that rating is to play each (Maia-1), and what the opponent threatens. If it prints
+   a human of that rating is to play each (Maia-3), and what the opponent threatens. If it prints
    nothing, rerun without `2>/dev/null` to see the error. If it prints `UNSTABLE`, rerun with the
    larger `--nodes` it suggests and use that result.
 3. **Check your idea.** Before explaining why a move works or fails, run the continuation you
@@ -44,6 +44,7 @@ what we already think, because anything it knows will colour the answer.
 ## Limits
 
 - The reading is commentary. Labels, features and results come from measurements only.
-- Difficulty comes from the human model, not from your impression. Maia-1 covers ratings
-  1100–1900; outside that, the script uses the nearest network and says so.
+- Difficulty comes from the human model, not from your impression. Maia-3 was tested on
+  ratings from about 800 to 2600; outside that, the script says so. When the game moves are known, pass them
+  with `--line` from the start position: Maia-3 predicts better when it sees them.
 - Accuracy test and known failure modes: `docs/chess-pro-test.md`.

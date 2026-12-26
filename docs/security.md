@@ -20,7 +20,8 @@
 | Maia-3, Maia-2 | **Approved.** Locked in like Allie since 2026-12-26, with identical answers (`locked_maia_check.py`). Maia-3's code only computes chances; the weight files of both call nothing but PyTorch's own number loaders |
 | Maia-3 "ponder" | Was approved (weights only). **Deleted** on 2026-12-26 (owner's decision); a new download needs a new check |
 | Test games of Allie's authors | Clean: every table holds only numbers |
-| Otter, Maia-1 | Plain numbers, no code |
+| Otter | Plain numbers, no code |
+| Maia-1 | Was plain numbers, no code. **Deleted** on 2026-12-26 (owner's decision) |
 | The owner's files: PDFs, games from ChessTempo and Gigabase | Clean. Two PDFs were flagged at first: chance letters inside pictures (`pdf_active.py`). The two Gigabase archives cannot be read by the scan because they are packed, so they stay "not approved"; their contents were listed (one game file each) and the unpacked games are clean. They are a backup and nothing uses them |
 | ChessFraud and Lichess tables, flagged games, Regan's file | Plain data |
 | Code of ChessFraud, ChessForensics, the anti-cheat project, Irwin, Kaladin, Lila | **Blocked.** We only read it. Irwin contains a compiled Stockfish, Kaladin model files that load other code |

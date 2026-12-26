@@ -33,6 +33,20 @@ The script gave 63% on position 14, where the reference says 89%. It now runs a 
 single-line search and warns when two searches disagree. Rerun on the same 20 positions, the largest
 error is 5 points. The agents were not retested with the new version.
 
+## Maia-3 replaces Maia-1 (2026-12-26, `chess_pro_maia3.py`, output `data/analysis/chess_pro_maia3.txt`)
+The "human" chances now come from Maia-3, run locked in. On 20,000 positions from real rapid games:
+
+| Rating | Maia-1: exact move | Maia-3, single position | Maia-3, with earlier moves | Gain in log loss, single position (95%) |
+|---|---:|---:|---:|---:|
+| All | 50.4% | 52.7% | 55.3% | +0.107 (+0.098 to +0.117) |
+| Under 1100 | 47.0% | 47.2% | 50.8% | +0.055 (+0.031 to +0.081) |
+| 1100-1999 | 50.9% | 53.5% | 55.9% | +0.112 (+0.101 to +0.122) |
+| 2000 and up | 52.3% | 56.4% | 58.5% | +0.177 (+0.136 to +0.218) |
+
+- **Fair comparison or better:** Maia-1 had the earlier moves here; in the chess pro it usually did not.
+- On the 20 test positions the two name the same most likely move in 13; the chance of the best move differs by 7 points (median), at most 24.
+- The agents' test above was done with Maia-1 and not repeated.
+
 ## Reproduce
 ```bash
 uv run python scripts/analysis/chess_pro_test.py select --out DIR

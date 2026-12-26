@@ -7,8 +7,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Tool | Role | Status (2026-12-25) |
 |---|---|---|
 | Stockfish | Strongest move and evaluation; every detector needs it | Working |
-| lc0 | Runs Maia-1; planned as second engine | Working for Maia-1; its own strong network not added |
-| Maia-1, Maia-2, Otter | How likely a human of this rating plays a move | All working; need a correction for strong players |
+| lc0 | Planned as second engine | Installed; its strong network not added (it ran Maia-1 until 2026-12-26) |
+| Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working; need a correction for strong players. Maia-1 deleted |
 | Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
 | Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
 | Strength Score reconstruction | Chess.com-like baseline | **Not built**: a hypothesis plus tests on 75 published scores |
@@ -20,7 +20,7 @@ Every script and module we wrote, what question it answers, and where its result
 |---|---|
 | `ingest/lichess_dump.py` | Streams and filters games from a monthly Lichess dump |
 | `features/engine.py` | Stockfish numbers for each move |
-| `features/human.py` | Maia-1 move probabilities, through lc0 |
+| `features/human.py` | Maia-3 move probabilities for one position, locked in; Maia-1 for old tests |
 | `features/otter.py` | Otter move probabilities, with clock and history |
 | `eval/patterns.py` | Corrections for looking at many patterns at once (`docs/patterns.md`) |
 | `features/choices.py` | Engine values of the options a player had (shared by the next two) |
@@ -84,6 +84,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `strength_score_versions.py` | Which version of the Strength Score follows Chess.com's best on unseen events? | `docs/strength-score.md` |
 | Dec 25 | `deep_values_pass.py` | What are the five best moves and the played move worth in a 300,000-node search? | `data/analysis/detectors/niemann_values_300000.parquet` |
 | Dec 26 | `niemann_deep_compare.py` | Does the 300,000-node search bring us closer to Regan's and Chess.com's numbers for Niemann's events? | Yes, most for Regan's index (0.48 to 0.71), `docs/detectors-test.md` |
+| Dec 26 | `chess_pro_maia3.py`, `scripts/maia3_position.py` | Can Maia-3 replace Maia-1 in the chess pro? Second file: Maia-3 for one position, run locked in | Yes: `docs/chess-pro-test.md` |
 | Dec 26 | `deep_values_same.py` | Does the deep search give the same answers after its script changed (no more waiting between blocks)? | Yes: 60 of 60 Niemann positions identical, on screen |
 | Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |
 | Dec 25 | `strength_score_hard_moves.py` | Does the Strength Score improve when hard moves earn more? | `docs/strength-score.md`: no |

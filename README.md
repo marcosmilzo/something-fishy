@@ -17,7 +17,7 @@ against the baselines.
 ```bash
 brew install uv stockfish lc0
 uv sync --extra ml          # torch is in the optional "ml" extra
-./scripts/download_maia.sh  # Maia-1 weights (1100–1900) -> models/maia/
+bash scripts/download/maia3.sh # Maia-3 (92 MB) -> models/maia3/
 ./scripts/download_otter.sh # Otter weights (61 MB) -> models/otter/
 uv run pytest
 ```
