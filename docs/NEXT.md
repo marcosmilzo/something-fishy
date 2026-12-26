@@ -13,7 +13,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 **Decisions, and proposals waiting for the owner: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 
 **Next steps, in order**
-1. **Pilot games:** security check of the files, then `dated_pilot_look.py` (complete and usable?).
+1. **Pilot games: done.** 28 players, 2,800 games, complete; nobody from 2400 up ([between-games-plan.md](between-games-plan.md)). Analysis is step 5.
 2. **When the masters are done:** repeat the Niemann comparison with the deep values (`detectors_test.py niemann` needs a deep version).
 3. **When the blitz games are done:** build and test the correction layer ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
 4. **When the 11 players are done:** `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.

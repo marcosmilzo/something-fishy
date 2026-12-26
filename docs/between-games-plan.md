@@ -1,12 +1,20 @@
 # Plan: dated games of the same players (2026-12-26)
 
-Pilot download approved by the owner and started on 2026-12-26 (`scripts/download/dated_pilot.py`, 30 trusted players our models never used). For the second diagram of [detector-design.md](detector-design.md).
+Pilot download approved by the owner and finished on 2026-12-26 (`scripts/download/dated_pilot.py`, 28 trusted players our models never used). For the second diagram of [detector-design.md](detector-design.md).
 
 **Question:** how much does an honest player change from month to month, and from how many games can we see a change?
 
 ## Why honest players first
 We need no labels of cheaters for this: we take trusted players and insert help from a chosen date, so we know the truth. Marked accounts come last, after we settle what counts as a label.
 Lichess shows neither when nor why an account was marked.
+
+## Pilot: what came in (2026-12-26)
+Measured with `scripts/analysis/dated_pilot_look.py`, output in `data/analysis/dated_pilot_look.txt`.
+- **Complete:** 28 players, 100 different rated blitz games each, 10 in each of 10 months, all with clocks; 75,663 moves to analyse. 52 players were asked; the others had a month with fewer than 10 games.
+- **28 instead of 30, nobody from 2400 up:** all 56 trusted blitz players of that rating were already used to fit or test our models. The pilot says nothing about the strongest players. Using them again would need a separate group, reported apart.
+- **A month's 10 games are often one or two sittings** (median 2 days; one day in 41% of the months), so a "month" partly measures how someone played that day.
+- **Ratings move:** median range 158 points in the 10 months, largest 336. Compare with players of the rating at that moment.
+- 68 games end before half-move 17 and have nothing to analyse.
 
 ## Steps
 | Step | What | Players x games | Download |

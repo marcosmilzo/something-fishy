@@ -22,7 +22,7 @@ for f in sorted(D.glob("*.pgn")):
         h, nodes = g.headers, list(g.mainline())
         assert not g.errors, (f.name, h["Site"], g.errors)
         assert f.stem.lower() in (h["White"].lower(), h["Black"].lower()), (f.name, h["Site"])
-        assert "rated" in h["Event"].lower()
+        assert "WhiteRatingDiff" in h and "BlackRatingDiff" in h, (f.name, h["Site"])  # rated; tournament games carry the tournament's name instead of "rated"
         assert h["Variant"] == "Standard"
         white = h["White"].lower() == f.stem.lower()
         rows.append({"player": f.stem, "band": tried[f.stem]["band"], "site": h["Site"], "day": h["UTCDate"], "month": h["UTCDate"][:7], "control": h["TimeControl"], "elo": int(h["WhiteElo" if white else "BlackElo"]),
@@ -36,3 +36,10 @@ print("time controls:", d["control"].value_counts(sort=True).head(8).rows())
 days = d.group_by("player", "month").agg(pl.col("day").n_unique())["day"]
 print(f"days on which a month's 10 games were played: median {days.median():.0f}; all on one day in {(days == 1).mean():.0%} of the months")
 print(f"rating range inside the 10 months: median {per['elo'].median():.0f} points, largest {per['elo'].max()}")
+
+# Why is a band empty? Trusted blitz players per band as the download script saw them, before and after leaving out players our models already used.
+t = pl.read_parquet("data/tables/trusted_players.parquet").filter("trusted")
+used = {p for f in ("blitz", "online") for p in pl.read_parquet(f"data/analysis/detectors/{f}.parquet")["player"].unique()}
+for s in sorted(t["set"].unique()):
+    x = t.filter(pl.col("set") == s).unique("player")
+    print(f"trusted, {s}: {dict(sorted(x['band'].value_counts().rows()))} | not used yet: {dict(sorted(x.filter(~pl.col('player').is_in(list(used)))['band'].value_counts().rows()))}")
