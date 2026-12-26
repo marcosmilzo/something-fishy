@@ -56,6 +56,7 @@ Nothing at the moment.
 |---|---|---|
 | 2026-12-26 | **Maia-3 always runs next to Allie,** on every set, and results are reported for both | a check that a result does not depend on one model; Maia-3 is fast, and was not trained on our honest games of November 2025 |
 | 2026-12-26 | *(Maia-3's part replaced by the line above, same day)* **Allie is the main human model.** Maia-3 for sets too large for Allie, and as a cross-check on the pilot. "Ponder" is dropped | Allie predicts human moves best in all eight groups of fresh Lichess games, but is about 12 times slower ([allie-test.md](allie-test.md)) |
+| 2026-12-26 | "Ponder" is deleted, its results and scripts stay; Maia-2 is kept | dropped; the download script can fetch it again |
 | 2026-12-26 | Wait with Maia4All; nothing is downloaded for now | needs many older games of the same players |
 | 2026-12-25 | *(main model replaced by Allie, 2026-12-26)* Maia-3 is the main human model, Otter the second opinion | best in rapid and blitz; Otter sees the clock ([otter-test.md](otter-test.md)) |
 | 2026-12-25 | Our own human model is a correction layer (mandatory), not a new network; extra Maia-3 training and a personal version are optional | |
