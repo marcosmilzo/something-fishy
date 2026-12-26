@@ -1,14 +1,29 @@
-# Where we left off (2026-12-25) and what to do next
+# Where we left off (2026-12-26) and what to do next
 
-## Tomorrow (2026-12-26)
-Nothing is running; everything is committed. Details of each item are under "Suggested next steps".
+## Regrouping (2026-12-26): goals and decisions
+Settled with the owner; the review continues, so the order of work below can still change.
 
-1. **Choose the trusted players for the correction layer (owner decides).** Claude prepares the options with their pros and cons: verified titled players for the top, and something else for lower ratings. Any new download needs approval first.
-2. **Build and test the correction layer** on Maia-3 + Otter (mandatory, step 1).
-3. **Fairer artificial cheater:** help from another engine (lc0) instead of our own search.
-4. **Combine credit above expected and move evidence** better than by adding them up.
-5. **When the Mac can work for about 3 hours:** deep search of the masters' games, then redo the Niemann comparison (command in step 0).
-6. **To discuss together:** the circular label (open question 1), before Phase 2 starts.
+**What this is for:** research good enough to publish or share, with every number checkable.
+
+**Two objectives**
+1. **Main: a new detection method.** Built on what we learned from Chess.com, Regan, Lichess and ChessForensics. Main idea to test: human models (Maia-3 and Otter) and critical moments catch cheaters that engine-only methods miss, at the same false positive rate.
+2. **Smaller: rebuild Chess.com's method** as far as published facts allow. This is why we work on Niemann's events and the Strength Score.
+
+**Decided**
+- **We judge the player,** by combining games, and inside each game the moves. Move and game results stay visible as the explanation.
+- **Real cheating comes first: ChessFraud.** 505 games at 5+0 between 49 volunteers, with every engine hint logged. All our detection rates so far come from cheating we inserted ourselves. The table is 2.16 MB (`chessfraud_size.py`); the full paper still has to be read (`docs/literature/chessfraud.md`). Its summary says simple engine agreement is a strong baseline: that is the first thing to beat.
+- **The Strength Score stays:** it is the core of objective 2, and "credit above expected" is a candidate part of objective 1.
+- **Parked, not dropped:** chat assistants, speedrun test, personal version per player, extra Maia-3 training.
+
+**Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
+
+**Work in order**
+1. ChessFraud: get the table and the paper, describe the data, set a locked test part aside, run our existing detectors on it.
+2. Test the hypothesis above.
+3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
+4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
+5. When the Mac is free for about 3 hours: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
+6. To discuss: the circular label (open question 1), before Phase 2.
 
 ## Summary of 2026-12-25
 - **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).

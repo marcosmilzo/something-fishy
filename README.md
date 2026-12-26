@@ -4,6 +4,10 @@
 dataset from the Lichess open database, and develop a new model or ensemble benchmarked
 against the baselines.
 
+## Objectives
+1. **A new detection method,** tested against real cheating and compared with existing methods.
+2. **A reconstruction of Chess.com's method** from published facts (smaller part).
+
 ## Deliverables
 1. **Literature review**: `docs/literature/` (one note per source + `review.md` synthesis)
 2. **Labelled dataset pipeline**: `src/fishy/ingest`, `src/fishy/label`, dataset card in `docs/data.md`
