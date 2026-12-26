@@ -1,5 +1,38 @@
 # Where we left off (2026-12-26) and what to do next
 
+## Start here
+
+**Where we are, on ChessFraud's 32 open players, one game at a time**
+| Score | AUC, any help | AUC, light help (up to 25% of moves) |
+|---|---:|---:|
+| Credit above expected | 81% | 58% |
+| **Help on or off** ([help-on-off.md](help-on-off.md)) | **86%** | **66%** |
+
+The 17 locked players confirm it once, with the finished detector. Everything below "Regrouping" is older background.
+
+**Decided with the owner on 2026-12-26**
+- **Security:** whatever comes in from outside is checked for what it does before use, always. Scripts we write ourselves are not downloads ([security.md](security.md)). Maia-3, Maia-2 and Allie run locked in.
+- **Strength Score, attempt 3:** reasonable results on the 11 players: write up and conclude. Works only for Niemann: discuss together. No new tuning.
+- **Pilot of dated games:** download approved: 30 trusted players, 100 blitz games each over 10 months ([between-games-plan.md](between-games-plan.md)). Honest players first, help inserted from a chosen date.
+- **Queue:** masters, then honest blitz games, then the 11 players. No other heavy work until it is done.
+
+**Proposed by Claude, not yet confirmed by the owner**
+- Allie as main human model, Maia-3 for very large sets, "ponder" dropped ([allie-test.md](allie-test.md)). Until confirmed, Maia-3 stays the main model.
+- Park the check "does the plan continue?": only 53 usable cases.
+- Wait with Maia4All (light version, 136 MB): it needs older games of the same players.
+
+**Next steps, in order**
+1. **Pilot games:** security check of the files, then `dated_pilot_look.py` (complete and usable?).
+2. **When the masters are done:** repeat the Niemann comparison with the deep values (`detectors_test.py niemann` needs a deep version).
+3. **When the blitz games are done:** build and test the correction layer ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
+4. **When the 11 players are done:** `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.
+5. **Analyse the pilot:** Maia-3, Allie and engine. First check whether 20,000 nodes give the same answers as 300,000. Compare the months Allie was trained on (to August, not July) with the others.
+6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
+7. **To discuss before any marked accounts:** what counts as a label (open question 1).
+8. Later: a cheater with another engine (lc0).
+
+**If a search stopped:** run it again, it continues: `deep_values_pass.py masters`, `blitz` or `peers`, each with `--nodes 300000 --workers 8`.
+
 ## Regrouping (2026-12-26): goals and decisions
 Settled with the owner; the review continues, so the order of work below can still change.
 
@@ -25,28 +58,6 @@ Settled with the owner; the review continues, so the order of work below can sti
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
 
 **The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).** The list below is what is in progress now.
-
-**Decided (2026-12-26, afternoon)**
-- **Strength Score, attempt 3:** if the frozen formula gives reasonable results on the 11 players, write up and conclude. If it works only for Niemann, discuss together before anything else.
-- **Thinking time:** tested, real but weak in one game ([thinking-time.md](thinking-time.md)). Test it again when games of one player are combined.
-- **Strength jump (IPR), the owner's idea:** useful inside the detector as comparison with the player's own past, not for choosing who counts as a cheater. Tested on ChessFraud: no gain inside two evenings; needs dated games over months ([strength-jump.md](strength-jump.md)).
-- **Critical moments:** help starts more often where the stakes are high (small effect); no sign that stronger players choose better moments ([critical-moments.md](critical-moments.md)).
-- **Security check before use, always** (owner's rule, all projects): [security.md](security.md).
-- **Help on or off** is our best score so far: [help-on-off.md](help-on-off.md). The dated-games plan waits for the owner: [between-games-plan.md](between-games-plan.md).
-- **Allie 2.2** beats Maia-3 on fresh Lichess games of September 2026 (both run here) and of July 2026, most of all with little time left ([allie-test.md](allie-test.md)). On ChessFraud it foresees honest moves better but does not catch help better; its thinking-time forecast makes our time score better (69% against 63% AUC); added to credit above expected it is a lead, not proven ([thinking-time.md](thinking-time.md)).
-- **Test games:** we use the authors' July set with the published answers, which costs no computing. 480 games of the September 2026 set (`strat-eval-v2`) are our own fresh test, run on 2026-12-26 (`lichess_test_run.sh`).
-- **Maia-3 "ponder"** sees the clock and foresees thinking time; better than the normal 23M, behind Allie. All three human models run locked in.
-- **Maia4All:** a light version of about 136 MB exists ([github-and-datasets.md](literature/github-and-datasets.md)); needs older games of the same players. Not downloaded.
-
-**First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search queued behind the masters on 2026-12-26, `deep_values_pass.py blitz --nodes 300000 --workers 8`, run again to continue: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
-
-**Work in order**
-1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players.
-2. Test the hypothesis above.
-3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
-4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
-5. Engine time, resumable: the masters, about 3.1 hours (`deep_values_pass.py masters --nodes 300000`), queued on 2026-12-26 after ChessFraud and Stockfish 15 (`search_queue.sh`, run again to continue): deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
-6. To discuss: the circular label (open question 1), before Phase 2.
 
 ## Summary of 2026-12-25
 - **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).
@@ -89,10 +100,10 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 5. Test how language models choose moves in stored positions? Needs paid access: the owner decides (`docs/literature/llm-assistance.md`).
 
-## Suggested next steps (in order)
+## Older list of steps (2026-12-25, background)
 0. **Strength Score as a detector: done** (`docs/strength-score.md`). As it is, it catches little online. Minus what honest players earn in the same kind of position ("credit above expected"), it is the best of our detectors against cheaters who vary their moves; move evidence is best against exact copying. Left over:
    - Artificial cheaters with another engine (lc0): our detectors look much better when the cheater uses our own search.
-   - Deep search of the masters' games, to redo the Niemann comparison: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py masters --nodes 300000` (about 3 hours).
+   - Deep search of the masters' games, to redo the Niemann comparison: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py masters --nodes 300000`.
 1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
    - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
    - Remove computers first. Use games from after July 2025, which none of the models was trained on.

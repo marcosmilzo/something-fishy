@@ -1,6 +1,6 @@
-# Plan: dated games of the same players (proposal, 2026-12-26)
+# Plan: dated games of the same players (2026-12-26)
 
-Not started; nothing downloaded. For the second diagram of [detector-design.md](detector-design.md).
+Pilot download approved by the owner and started on 2026-12-26 (`scripts/download/dated_pilot.py`, 30 trusted players our models never used). For the second diagram of [detector-design.md](detector-design.md).
 
 **Question:** how much does an honest player change from month to month, and from how many games can we see a change?
 
@@ -16,6 +16,7 @@ Lichess shows neither when nor why an account was marked.
 | 3. Marked accounts | same number, matched by rating and period; **label to be agreed first** | 100 x 200 = 20,000 | 48 MB |
 
 ## Time on this Mac (estimates from speeds measured on 2026-12-26)
+These assume a quiet Mac. With other work running, the engine took up to twice as long.
 | Work | Pilot | Full honest set |
 |---|---:|---:|
 | Download (Lichess allows up to 25 games per second, one request at a time) | about 10 minutes | about 45 minutes |

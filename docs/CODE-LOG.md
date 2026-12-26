@@ -139,6 +139,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `help_on_off.py` (with `fishy/eval/help_series.py`) | Does reading a game in order catch more help than adding up its moves? | `docs/help-on-off.md` |
 | Dec 26 | `plan_continues_cases.py` | Does ChessFraud have enough cases to test "does the plan continue?" | No, 53: `docs/detector-design.md` |
 | Dec 26 | `dated_games_estimate.py`, `lichess_games_limits.py` | Size and time of a set of dated Lichess games per player; Lichess's own speed limits | `docs/between-games-plan.md` |
+| Dec 26 | `scripts/download/dated_pilot.py`, `dated_pilot_look.py` | Pilot of dated games: 30 trusted players, 10 blitz games from each of 10 months; are they complete? | `data/raw/dated_pilot/`, `docs/between-games-plan.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
 | Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |
