@@ -57,7 +57,7 @@ Measured with `detectors_test.py online`: 2,239 Lichess players rated 800 and up
 - The honest predictions are well calibrated: where the model says 48.6%, players find the move 48.7% of the time.
 
 ## Niemann's 74 events
-Measured with `detectors_test.py niemann`: 616 games from 74 of the 75 events in the Chess.com report, against 1,308 classical games of other masters rated 2200 and up.
+Measured with `detectors_test.py niemann` (quick search, 20,000 nodes; the deep search is below): 611 games from 74 of the 75 events in the Chess.com report, against 1,308 classical games of other masters rated 2200 and up.
 
 - **All games together: index 50.0** (50 is normal). Performance 2480 against an average rating of 2473.
 - **No event passes our 1% line** for honest masters over 9 games (60.6). The highest is 59.4 (US Chess Masters 2018); across 74 events, one or two that high are expected by luck.
@@ -69,6 +69,26 @@ Measured with `detectors_test.py niemann`: 616 games from 74 of the 75 events in
 | Our best-move rate and Regan's | 0.53 (0.23 to 0.75), 38 events |
 | Our index and Regan's | 0.48 (0.19 to 0.72), 38 events |
 | Our index and Chess.com's overperformance | 0.41 (0.21 to 0.58), 74 events |
+
+### The same with a 300,000-node search (2026-12-26)
+Measured with `detectors_test.py niemann --deep` and `niemann_deep_compare.py`; output in `data/analysis/detectors/niemann_report_deep.txt` and `niemann_deep_compare.txt`. Same 611 games, 74 events and 1,308 games of other masters.
+
+- **All games together: index 47.6** (50 is normal; 50.0 with the quick search). Performance 2465 against an average rating of 2473.
+- **Each method now has one event just at or above our 1% line, and not the same one.** About 0.7 per method are expected by luck, so this is no sign of cheating:
+  - Regan's method: 12th Philadelphia Int 2018, index 61.98, line 61.96 (1.1% of the honest masters' units reach it). Move evidence there: 0.9 dB, far below its line.
+  - Move evidence: US Chess Masters 2018, 21.6 dB, line 11.8 (0.4% of honest units reach it). Its index, 60.9, is below the line. It is a short event (144 moves); the line comes from units of nine games.
+- As before, this is not proof of honesty: help on a few moves would not show.
+
+| Do our numbers follow the published ones? | Events | Quick | Deep | Gain (95% range) |
+|---|---:|---:|---:|---:|
+| **Our index and Regan's** | 38 | 0.48 | **0.71** | **+0.23 (+0.04 to +0.43)** |
+| **Move evidence and Chess.com's overperformance** | 74 | 0.25 | **0.42** | **+0.17 (+0.02 to +0.31)** |
+| Best-move rate and Chess.com's | 74 | 0.73 | 0.79 | +0.05 (-0.02 to +0.14) |
+| Best-move rate and Regan's | 38 | 0.53 | 0.64 | +0.11 (-0.09 to +0.33) |
+| Our index and Chess.com's overperformance | 74 | 0.41 | 0.49 | +0.08 (-0.05 to +0.21) |
+| Move evidence and Regan's index | 38 | 0.38 | 0.48 | +0.10 (-0.13 to +0.31) |
+
+All six move closer; two of the six gains are clear of chance taken one at a time. Part of the earlier disagreement was our own shallow search. Use the deep values from here on.
 
 ## Our engine search is too shallow
 `best_move_stability.py`: two runs on the same 7,931 positions named **the same best move only 67% of the time**. A match rate per event then moves by 3.0 points (standard deviation; at most 7.6).

@@ -83,6 +83,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `~/.claude/skills/jobs/watch_jobs.py` (outside this repository) | What is running right now? Live view for all projects, opened with `/jobs` | on screen |
 | Dec 25 | `strength_score_versions.py` | Which version of the Strength Score follows Chess.com's best on unseen events? | `docs/strength-score.md` |
 | Dec 25 | `deep_values_pass.py` | What are the five best moves and the played move worth in a 300,000-node search? | `data/analysis/detectors/niemann_values_300000.parquet` |
+| Dec 26 | `niemann_deep_compare.py` | Does the 300,000-node search bring us closer to Regan's and Chess.com's numbers for Niemann's events? | Yes, most for Regan's index (0.48 to 0.71), `docs/detectors-test.md` |
 | Dec 26 | `deep_values_same.py` | Does the deep search give the same answers after its script changed (no more waiting between blocks)? | Yes: 60 of 60 Niemann positions identical, on screen |
 | Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |
 | Dec 25 | `strength_score_hard_moves.py` | Does the Strength Score improve when hard moves earn more? | `docs/strength-score.md`: no |

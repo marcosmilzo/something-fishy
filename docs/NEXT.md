@@ -14,7 +14,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **Next steps, in order**
 1. **Pilot games: done.** 28 players, 2,800 games, complete; nobody from 2400 up ([between-games-plan.md](between-games-plan.md)). Analysis is step 5.
-2. **When the masters are done:** repeat the Niemann comparison with the deep values (`detectors_test.py niemann` needs a deep version).
+2. **Niemann with the deep values: done.** Closer to Regan's published index (0.71, was 0.48); one event per method at the 1% line, about what luck gives ([detectors-test.md](detectors-test.md)).
 3. **When the blitz games are done:** first Allie and Maia-3 on the pilot (from step 5): does Allie do better on months it was trained on? Our honest blitz games are from such a month ([correction-layer.md](correction-layer.md)). Then run Allie on the honest games, or on newer ones if it matters; build and test the correction layer for Allie and, separately, for Maia-3 ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
 4. **When the 11 players are done:** `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.
 5. **Analyse the pilot:** Maia-3, Allie and engine. First check whether 20,000 nodes give the same answers as 300,000. Compare the months Allie was trained on (to August, not July) with the others.
