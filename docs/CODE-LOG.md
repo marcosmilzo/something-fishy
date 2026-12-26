@@ -89,6 +89,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `dated_pilot_games.py` | Prepares the pilot's 2,800 dated games for the models and the engine | `data/analysis/dated_pilot/games.parquet`, `positions.parquet` |
 | Dec 26 | `dated_pilot_models.py` | What do Allie and Maia-3 expect in the pilot games? Saves in parts, continues after an interruption | `data/analysis/dated_pilot/allie/`, `maia3/` |
 | Dec 26 | `dated_pilot_months.py` | Does Allie predict better in the months it was trained on? Reading fixed before the run | `data/analysis/dated_pilot/months.txt` |
+| Dec 26 | `nodes_enough.py` | Is a quick engine search enough for the pilot? | No: `data/analysis/dated_pilot/nodes_enough.txt` |
 | Dec 26 | `deep_values_complete.py` | Is a finished deep search complete, with a usable value for every position? | on screen; see the result in `docs/NEXT.md` |
 | Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |
 | Dec 25 | `strength_score_hard_moves.py` | Does the Strength Score improve when hard moves earn more? | `docs/strength-score.md`: no |

@@ -18,7 +18,10 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 3. **Blitz search: done and complete** (49,680 positions, `deep_values_complete.py blitz`). Once the 11 players' search is done too: first Allie and Maia-3 on the pilot (from step 5): does Allie do better on months it was trained on? Our honest blitz games are from such a month ([correction-layer.md](correction-layer.md)). Then run Allie on the honest games, or on newer ones if it matters; build and test the correction layer for Allie and, separately, for Maia-3 ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
 4. **When the 11 players are done:** `deep_values_complete.py peers`, then `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.
    Then, once all three searches are done: compress `data/external/0x64RT-tosviolation/*.pgn` as `.zst`, compare checksums, remove the original, and update `external_sources.py` so that it accepts the packed file.
-5. **Analyse the pilot:** Maia-3, Allie and engine. First check whether 20,000 nodes give the same answers as 300,000. Compare the months Allie was trained on (to August, not July) with the others.
+5. **Analyse the pilot** (scripts ready, waiting for the 11 players' search):
+   - Models, saved in parts: `sh scripts/locked_run.sh data/analysis/dated_pilot .venv/bin/python scripts/analysis/dated_pilot_models.py maia3`, then `allie`; then `dated_pilot_months.py` compares the months Allie was trained on (to August, not July) with the others.
+   - Engine: **300,000 nodes.** A quick search is not enough: over 10 games its share of first-choice moves correlates only 0.73 with the deep one for ordinary players (0.95 was the line; quick search of 10,000 nodes; masters and Niemann at 20,000: 0.71 and 0.68). `nodes_enough.py`.
+   - Then the normal month-to-month change.
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
 7. **To discuss before any marked accounts:** what counts as a label (open question 1).
 8. Later: a cheater with another engine (lc0).
