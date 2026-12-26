@@ -20,7 +20,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 5. **Analyse the pilot** (both jobs started on 26 Dec at about 21:05):
    - Models, saved in parts: `sh scripts/locked_run.sh data/analysis/dated_pilot .venv/bin/python scripts/analysis/dated_pilot_models.py maia3`, then `allie`; then `dated_pilot_months.py` compares the months Allie was trained on (to August, not July) with the others.
    - Engine: `deep_values_pass.py pilot`, **300,000 nodes.** A quick search is not enough: over 10 games its share of first-choice moves correlates only 0.73 with the deep one for ordinary players (0.95 was the line; quick search of 10,000 nodes; masters and Niemann at 20,000: 0.71 and 0.68). `nodes_enough.py`.
-   - Then the normal month-to-month change.
+   - Then the normal month-to-month change, and after how many helped games a change is seen: `uv run python scripts/analysis/dated_pilot_change.py | tee data/analysis/dated_pilot/change.txt` (needs both models and the engine complete; tried on partial data).
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
 7. **To discuss before any marked accounts:** what counts as a label (open question 1).
 8. Later: a cheater with another engine (lc0).
