@@ -9,6 +9,37 @@ Per-move evidence is better at finding engine moves; Regan's method is better at
 **Update, same day:** repeated with a 300,000-node search, the Strength Score and cheaters who do *not* copy our engine's first choice: [strength-score.md](strength-score.md), "As a detector".
 The table below is optimistic: with 25% help over ten games, both methods fall to 25% caught when the cheater uses another search.
 
+## First test on real cheating: ChessFraud (2026-12-26)
+Measured with `detectors_real.py`: 32 open players, blitz 5+0, one game at a time. Models of honest play come from Lichess rapid players only.
+395 of 654 player-games have enough useful moves for every detector (223 honest, 172 helped); the other 40% get no verdict here.
+
+AUC = chance that a helped game scores above an honest one; 50% is guessing. Ranges: 95%, whole players drawn again.
+
+| Detector | AUC, all helped games | Caught, 5% of honest games flagged | Caught, 1% (rough) |
+|---|---:|---:|---:|
+| Best-move rate | 76% (71-81) | 35% (21-49) | 16% (1-30) |
+| Move evidence | 79% (73-84) | 44% (35-56) | 24% (11-47) |
+| Regan | 79% (73-84) | 42% (28-54) | 25% (8-45) |
+| Strength Score | 79% (74-85) | 44% (30-55) | 21% (11-40) |
+| **Credit above expected** | **81% (77-86)** | **49% (38-62)** | **34% (20-50)** |
+
+- **Credit above expected is the only one clearly better than the plain best-move rate:** +5.3 points of AUC (+1.7 to +9.0).
+- **How much help there was decides nearly everything.** Credit above expected: help on more than 75% of the moves 94% AUC (68 games), 25-75% 82% (63), up to 25% 58% (50 to 65; 41 games): little better than guessing.
+- **The line set on honest Lichess rapid players roughly carries over to blitz:** meant to flag 1%, it flags 0 to 2.2% of the honest ChessFraud games, depending on the detector.
+- 1% of 223 honest games is about two games, so that column is rough.
+
+### The check "fails enough?" (`fails_enough.py`, `fails_vs_credit.py`)
+At hard moments (a typical player would lose 5 points or more), compare what the player lost with what Maia-3 expects.
+- Helped moves lose 0.23 times the expected amount (0.15 to 0.34), honest games 1.13 (1.07 to 1.20).
+- It can score 591 of 641 player-games, more than the detectors above: AUC 77% (73-82).
+- On the same 381 games: credit above expected 81%, this check 78%, their plain sum 83%. The gain of the sum, +1.9 points (-0.5 to +4.3), is not certain. Under light help the check looks best (66%, 55 to 76, against 59%), also not certain with 41 games.
+- Both pass the rotation rule of [patterns.md](patterns.md): found in 4 of 4 turns, same direction in 4 of 4 unseen groups.
+
+### Maia-3 needs the correction layer
+Honest Lichess players, points lost at hard moments compared with Maia-3's expectation: 1.22 times at 800-1199, 1.18 at 1200-1599, 1.06 at 1600-1999, **0.92 (0.88 to 0.97) at 2000 and up**.
+Uncorrected, honest strong players would look a little suspicious and cheating by lower-rated players would be easier to miss. The check uses a simple line in rating as a stopgap.
+Part of the gap at low ratings comes from our five-line search: moves outside the five best are counted as the fifth in the expectation, but with their real cost when played.
+
 ## Online rapid games
 Measured with `detectors_test.py online`: 2,239 Lichess players rated 800 and up, one game each, November 2025. Models fitted on 1,343 players, tested on the other 896.
 **The cheating is artificial:** we replaced a share of the moves with the engine's first choice. Table: share caught when 1% of honest players are wrongly flagged.

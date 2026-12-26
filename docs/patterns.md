@@ -51,6 +51,6 @@ Correcting the first does nothing for the second.
 | Help starts more often after the winning chance has moved | higher | lead only (`chessfraud_describe.py`) |
 | Help starts more often where the stakes are high | higher | main question, not tested yet |
 | Stronger players ask for help at more critical moments (owner) | higher | main question, not tested yet |
-| Helped players fail less than expected at hard moments (chess pro) | lower loss | main question, running (`fails_enough.py`) |
+| Helped players fail less than expected at hard moments (chess pro) | lower loss | **confirmed** by rotation (`fails_vs_credit.py`); whether it adds to the best detector is open |
 | Level drops after a deep move when help stops (chess pro) | lower | not tested yet |
 | Stronger players cheat in fewer games | lower | seen without being planned: a lead |

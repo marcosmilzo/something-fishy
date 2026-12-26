@@ -88,14 +88,14 @@ One row per move, one per game, one per player. Each row names the engine, model
 ## Missing pieces, in order of work
 | # | Piece | State | Done when |
 |---|---|---|---|
-| 1 | Table of moves, games and players | **built** (`build_tables.py`), final run waits for the engine search; move evidence and Otter still to add | one command fills it for ChessFraud's open players |
-| 2 | Starting line: engine agreement, Regan, move evidence, credit above expected on ChessFraud | **built** (`detectors_real.py`), running | recall at 1% false positives on the open players |
+| 1 | Table of moves, games and players | **built** (`build_tables.py`) for ChessFraud's open players and the honest Lichess players; move evidence and Otter still to add | one command fills it for ChessFraud's open players |
+| 2 | Starting line: engine agreement, Regan, move evidence, credit above expected on ChessFraud | **done** (`detectors_real.py`): credit above expected is the score to beat, AUC 81% per game, 49% caught at 5% false positives ([detectors-test.md](detectors-test.md)) | recall at 1% false positives on the open players |
 | 3 | Correction layer for the human models | missing; needs trusted players (owner's decision) | expected and real find rates agree in every rating band |
 | 4 | Move evidence with human models and several good engine moves | engine-only version built | better than line 2, or dropped |
 | 5 | Critical score: shift, then tricks for a human opponent | version 1 built | help starts more often where it is high, on unseen players |
 | 6 | Clock and think time | **never tested, biggest gap** | adds recall beyond line 4 |
 | 7 | Help on or off, as a series | idea supported by data | adds recall beyond a plain sum |
-| 8 | Check: fails enough? | **first version built** (`fails_enough.py`), running | honest players pass at the expected rate |
+| 8 | Check: fails enough? | **first version works** (`fails_enough.py`): AUC 77% alone; its gain on top of credit above expected is not certain yet | honest players pass at the expected rate |
 | 9 | Check: does the plan continue? | missing, hardest to measure | same |
 | 10 | Between games: own past, periods, patterns | games can be added up; the rest is missing | needs many dated games per player from Lichess: ask before downloading |
 | 11 | Second engine (lc0) | installed, not used here | detection holds when the cheater uses another engine |

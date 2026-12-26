@@ -22,10 +22,10 @@ def load(name):
 
 
 def spread(d, f):
-    parts = d.partition_by("player")
+    parts = d.sort("player", "game", "ply").partition_by("player")
     v = [f(pl.concat([parts[i] for i in rng.integers(0, len(parts), len(parts))])) for _ in range(300)] if len(parts) < 100 else None
     if v is None:  # many players: add up per player first, which gives the same answer much faster
-        g = d.group_by("player").agg(pl.col("lost").sum(), pl.col("stakes").sum(), pl.len()).select("lost", "stakes", "len").to_numpy()
+        g = d.group_by("player").agg(pl.col("lost").sum(), pl.col("stakes").sum(), pl.len()).sort("player").select("lost", "stakes", "len").to_numpy()
         s = np.array([g[rng.integers(0, len(g), len(g))].sum(0) for _ in range(2000)])
         v = s[:, 0] / s[:, 1]
     return f"{np.nanpercentile(v, 2.5):.2f} to {np.nanpercentile(v, 97.5):.2f}"
@@ -56,18 +56,19 @@ expected = pl.col("stakes") * (line[0] + line[1] * pl.col("elo") / 1000)
 
 print("\n2. ChessFraud, open players: points lost / corrected expectation")
 real = real.with_columns(want=expected)
-share = real.group_by("game", "player").agg(pl.col("helped").cast(pl.Float64).mean().alias("share"))
-real = real.join(share, on=["game", "player"]).filter(pl.col("helped_game") | (pl.col("share") == 0))
+share = real.group_by("game", "player", maintain_order=True).agg(pl.col("helped").cast(pl.Float64).mean().alias("share"))
+real = real.join(share, on=["game", "player"], maintain_order="left").filter(pl.col("helped_game") | (pl.col("share") == 0))
 hard = real.filter(pl.col("stakes") >= HARD)
 for name, s in (("honest games", hard.filter(~pl.col("helped_game"))), ("own moves in helped games", hard.filter(pl.col("helped_game") & ~pl.col("helped"))), ("helped moves", hard.filter("helped"))):
     f = lambda d: d["lost"].sum() / d["want"].sum()
     print(f"  {name}: {f(s):.2f} ({spread(s, f)}), {len(s)} hard moments")
 
 games = hard.group_by("game", "player", maintain_order=True).agg(((pl.col("want") - pl.col("lost")).sum() / pl.len().sqrt()).alias("score"), pl.len().alias("n"), pl.col("helped_game").first(), pl.col("share").first())
+games.write_parquet("data/analysis/fails_enough_games.parquet")
 print(f"\n3. Alone, does it separate helped from honest games? {len(games)} of {real.select('game', 'player').n_unique()} player-games have a hard moment, {games['n'].median():.0f} on average (median)")
 for k in (1, 4):
     g = games.filter(pl.col("n") >= k)
-    parts = g.partition_by("player")
+    parts = g.sort("player", "game").partition_by("player")
 
     def f(d):
         return auc(d.filter("helped_game")["score"].to_numpy(), d.filter(~pl.col("helped_game"))["score"].to_numpy())

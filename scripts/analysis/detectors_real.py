@@ -6,6 +6,7 @@ Models of honest play are fitted on Lichess rapid players of November 2025 (nobo
 Limit: ChessFraud is blitz, the honest group rapid. So the line for "suspicious" is set in two ways:
   transferred   1% of unseen honest Lichess players flagged; we then see how many honest ChessFraud games it really flags
   own           1% or 5% of the honest ChessFraud games flagged (about 400 games, so 1% rests on 4 of them: rough)
+--scores-only: only write the score of every game (real_scores.parquet) and stop.
 Unit: one player in one game. AUC: chance that a helped game scores above an honest one (50% = useless).
 Ranges: 95%, drawing whole players again 1,000 times (models not refitted). Games with help on some moves but labelled honest are left out.
 """
@@ -83,6 +84,9 @@ def main():
     print(f"Honest group: {fit['player'].n_unique()} players to fit, {len(lichess)} unseen games to set the line")
     print(f"ChessFraud, open players: {len(label)} player-games, {len(s)} with enough useful moves; {len(good)} honest, {len(bad)} helped; {odd.sum()} odd ones left out; ratings {label['elo'].min()}-{label['elo'].max()}")
 
+    s.write_parquet(f"{D}/real_scores.parquet")
+    if "--scores-only" in sys.argv:
+        return
     kinds = {"all helped games": (0, 1.01), "help on up to 25% of moves": (0, 0.2501), "25-75%": (0.2501, 0.75), "more than 75%": (0.75, 1.01)}
     groups = {k: v for k, v in s.partition_by("player", as_dict=True).items()}
     keys = list(groups)

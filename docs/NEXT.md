@@ -26,7 +26,7 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 **The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).** The list below is what is in progress now.
 
-**Running (2026-12-26):** `first_pieces.sh` fills the tables, then writes `real_cheating.txt` and `fails_enough.txt`. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
+**First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer, then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
 
 **Work in order**
 1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players. The paper is still needed.

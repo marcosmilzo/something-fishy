@@ -103,6 +103,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `build_tables.py` | One table with every variable: moves, games, players | `data/tables/` |
 | Dec 26 | `detectors_real.py` | Do our detectors work on real cheating? | `data/analysis/detectors/real_cheating.txt` |
 | Dec 26 | `fails_enough.py` | Do players go wrong at hard moments as often as they should? | `data/analysis/fails_enough.txt` |
+| Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |
 | Dec 26 | `rotation_check.py` | How strict is confirming by turns? | `docs/patterns.md` |
