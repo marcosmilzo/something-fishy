@@ -57,3 +57,9 @@ The two Hugging Face datasets are not downloaded.
 | 0x64RT/lichess_tosViolation_dataset | 0.99 GB | one PGN via Git LFS (994,875,835 bytes, matches its README) |
 | mauricett/lichess_sf | 99.2 GB | `fen/2023` 91.3 GB + `pgn/2023` 7.9 GB. Larger than this Mac's free space (~79 GB): stream from HF or use on a cloud machine |
 | shermansiu/lichess_games | 2,667 GB (370,687 files) | grows by year: 2013 ~1 GB → 2023 633 GB. Never download whole; only targeted months/Elo shards if ever needed |
+
+## Allie, the third human model (read 2026-12-26, `allie_look.py`; not tested here)
+[y0mingzhang/allie](https://github.com/y0mingzhang/allie), MIT. Predicts the move a person will make from the whole game, both ratings and **the clocks**, and also how long he will think. Bullet to classical.
+- **Version 2.2 (December 2026):** weights 736 MB, runs on a CPU. ChessFraud used the first version (2024).
+- **The authors' own test** (80,000 Lichess blitz positions, July 2026): the most likely move is the one played in 60.4% of cases, Maia-3 58.8%, first Allie 57.1%.
+- **For a fair test:** it trained on every Lichess month from May 2017 to August 2026 except July 2026, so our November 2025 sample does not count. ChessFraud was not played on Lichess.

@@ -51,3 +51,19 @@ A part that adds nothing gets weight zero. Parts can also work together (a shift
 
 ## Test
 Does help in ChessFraud (open players) start more often where the score is high, beyond what rating, move number and clock already say? Then the same for each part and for the composite. Limits: volunteers who were allowed to cheat, 32 players, blitz.
+
+## Result (2026-12-26, `help_starts.py`, output `data/analysis/help_starts.txt`)
+3,053 moments in 223 helped games of 30 open players, where the previous move was the player's own. Help starts in 17% of them. Compared inside the same game, after move number, clock and winning chance; four questions corrected together.
+
+| Question | Change in the chance that help starts | p, corrected | Same direction in the four groups |
+|---|---:|---:|---:|
+| **Higher stakes (one standard step)** | **+3.7 points (+1.8 to +5.6)** | 0.001 | 4 of 4 |
+| Winning chance fell by 10 more points | +2.0 (-0.4 to +5.0) | 0.32 | 4 of 4 |
+| Winning chance rose by 10 more points | +2.1 (-0.6 to +6.1) | 0.34 | 2 of 4 |
+| Stakes matter more for stronger players (300 points higher) | -0.1 (-1.6 to +1.4) | 0.94 | 2 of 4 |
+
+- **Help starts more often where more is at stake: supported.** But the effect is small: 16% of the moments with the lowest stakes, 20% of those with the highest. Most help starts at ordinary moments.
+- **Stronger players choosing more critical moments: no sign of it,** and the range leaves room only for a small effect.
+- **After a big fall (more than 15 points) help starts 36% of the time** (24 to 48; 156 moments) against 15% when little changed. The straight-line test above does not confirm it: a lead.
+- These players had orders to cheat, nothing to lose, and advice to use help "moderately". Real cheaters may choose differently.
+- Maia-3 is not corrected yet (piece 3); repeat when it is.

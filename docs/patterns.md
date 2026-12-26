@@ -49,11 +49,12 @@ Correcting the first does nothing for the second.
 | Help comes in runs inside a game | after a helped move, help is likelier | supported, open players (`help_runs.py`) |
 | Help continues less after the opponent's mistake | lower | lead only: ranges touch |
 | Help starts more often after the winning chance has moved | higher | lead only (`chessfraud_describe.py`) |
-| Help starts more often where the stakes are high | higher | main question, not tested yet |
-| Stronger players ask for help at more critical moments (owner) | higher | main question, not tested yet |
+| Help starts more often where the stakes are high | higher | **supported**, small effect (`help_starts.py`): 16% to 20% |
+| Stronger players ask for help at more critical moments (owner) | higher | **no sign of it** in ChessFraud (`help_starts.py`) |
 | Helped players fail less than expected at hard moments (chess pro) | lower loss | **confirmed** by rotation (`fails_vs_credit.py`); whether it adds to the best detector is open |
 | Level drops after a deep move when help stops (chess pro) | lower | not tested yet |
 | Stronger players cheat in fewer games | lower | **dropped:** the number of cheated games was ordered (4 to 8 per tournament) |
 | Thinking time is more even with help | lower spread | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
 | Helped players slow down less when a move is hard | lower slope | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
 | Playing strength (IPR) jumps in helped games (owner) | higher | seen in 14 of 14 players (`ipr_jump.py`); luck alone is large below 10 games |
+| Comparing with his own past catches more help (owner) | higher | no gain in ChessFraud, and a loss for those who always cheat (`own_past.py`); needs games spread over months |

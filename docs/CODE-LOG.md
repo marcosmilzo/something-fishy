@@ -118,6 +118,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `chessfraud_method.py` | How did the ChessFraud authors collect games and test detectors? Reads their public code | `docs/literature/chessfraud.md` |
 | Dec 26 | `clock_data_look.py`, `think_time.py` | Does thinking time give away engine help, and does it add to our best detector? | `docs/thinking-time.md` |
 | Dec 26 | `ipr_jump.py` | Does playing strength (Regan's IPR) jump when a player gets help? | `docs/strength-jump.md` |
+| Dec 26 | `own_past.py` | Does comparing a player with his own past catch more help than comparing him with others? | `docs/strength-jump.md` |
+| Dec 26 | `help_starts.py` | Does help start more often at critical moments, and do stronger players choose them better? | `docs/critical-moments.md` |
+| Dec 26 | `allie_look.py` | What is Allie, and could we test it here? Licence, sizes, training games | `docs/literature/github-and-datasets.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
 | Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |
