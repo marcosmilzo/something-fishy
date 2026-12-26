@@ -17,14 +17,14 @@ split = json.load(open("configs/chessfraud_split.json"))  # noqa: SIM115
 df = pl.read_parquet("data/external/chessfraud/full.parquet").filter(pl.col("player_id").is_in(split["open"]))
 df = df.with_columns(chance=100 / (1 + (-0.00368208 * pl.col("eval_before")).exp()), helped=pl.col("is_cheating_move").cast(pl.Float64), hint=pl.col("player_hint_shown").cast(pl.Float64))
 used = df.filter("is_used")
-games = used.group_by("game_id").agg(pl.col("player_id", "player_elo", "is_cheating_player_game", "assistance_search_depth").first(), pl.len().alias("n"), pl.col("helped").mean().alias("share"), pl.col("helped").sum().alias("k"))
+games = used.group_by("game_id", maintain_order=True).agg(pl.col("player_id", "player_elo", "is_cheating_player_game", "assistance_search_depth").first(), pl.len().alias("n"), pl.col("helped").mean().alias("share"), pl.col("helped").sum().alias("k"))
 print(f"{df['player_id'].n_unique()} players, {df['game_id'].n_unique()} player-games ({len(games)} with decisions), {len(df)} moves, {len(used)} decisions")
 allg = df.group_by("game_id").agg(pl.col("is_cheating_player_game").first(), pl.len().alias("moves"), pl.col("helped").sum().alias("k"))
 print(f"assisted: {allg['is_cheating_player_game'].mean():.1%} of player-games, {df['helped'].mean():.1%} of moves, {used['helped'].mean():.1%} of decisions")
 print(f"label check: honest games with an assisted move {allg.filter(~pl.col('is_cheating_player_game'))['k'].gt(0).sum()}; assisted games without one {allg.filter('is_cheating_player_game')['k'].eq(0).sum()}")
 
 print("\nPlayers: rating, player-games, assisted, share of decisions assisted in those games")
-per = games.group_by("player_id").agg(pl.col("player_elo").mean(), pl.len().alias("games"), pl.col("is_cheating_player_game").mean().alias("assisted"),
+per = games.group_by("player_id", maintain_order=True).agg(pl.col("player_elo").mean(), pl.len().alias("games"), pl.col("is_cheating_player_game").mean().alias("assisted"),
                                       pl.col("share").filter(pl.col("is_cheating_player_game")).mean().alias("share")).sort("player_elo")
 for x in per.iter_rows(named=True):
     print(f"  {x['player_elo']:>5.0f} {x['games']:>4} {x['assisted']:>5.0%} {x['share'] if x['share'] is not None else float('nan'):>5.0%}")
@@ -51,7 +51,7 @@ def table(name, col, cuts):
     print(f"\nHelp starts, by {name} (decisions after an own move, assisted games)")
     for lo, hi in pairwise(cuts):
         s = start.filter((pl.col(col) >= lo) & (pl.col(col) < hi))
-        g = s.group_by("player_id").agg(pl.col("helped").sum().alias("a"), pl.len().alias("b")).select("a", "b").to_numpy()
+        g = s.group_by("player_id", maintain_order=True).agg(pl.col("helped").sum().alias("a"), pl.len().alias("b")).select("a", "b").to_numpy()
         if len(g) < 5:
             continue
         i = rng.integers(0, len(g), (4000, len(g)))
