@@ -15,7 +15,7 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **The Strength Score stays:** it is the core of objective 2, and "credit above expected" is a candidate part of objective 1.
 - **Parked, not dropped:** chat assistants, speedrun test, personal version per player, extra Maia-3 training.
 
-- **ChessFraud split:** by player, 32 open (65%) and 17 locked (35%), fixed in `configs/chessfraud_split.json`. Never look at the locked players before the final test.
+- **ChessFraud split:** by player, 32 open (65%) and 17 locked (35%), fixed in `configs/chessfraud_split.json`. Never look at the locked players before the final test. Patterns are found and checked by rotating the open players in four fixed groups (`docs/patterns.md`).
 - **Blitz first,** rapid second; classical only for Niemann.
 - **A critical moment score for every position** (a composite of three parts with weights learned from data: `docs/critical-moments.md`). Nothing about who cheats when is hard-coded.
 - **Look for several patterns:** help all the time, at critical moments, only when losing, and others the data shows. Each stays only if it adds something.

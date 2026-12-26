@@ -104,6 +104,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `detectors_real.py` | Do our detectors work on real cheating? | `data/analysis/detectors/real_cheating.txt` |
 | Dec 26 | `fails_enough.py` | Do players go wrong at hard moments as often as they should? | `data/analysis/fails_enough.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
+| Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |
+| Dec 26 | `rotation_check.py` | How strict is confirming by turns? | `docs/patterns.md` |
 | Dec 26 | `lucky_patterns.py` | How many patterns do we find by luck, and does the correction stop them? | `docs/patterns.md` |
 | Dec 26 | `help_runs.py` | Does help come in runs, and does the opponent's reply change it? | `docs/detector-design.md`; `data/analysis/help_runs.txt` |
 | Dec 26 | `search_queue.sh` | Runs the agreed deep searches one after another | the `*_values_300000*` files; `data/analysis/detectors/engine_2022.txt` |

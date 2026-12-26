@@ -11,6 +11,16 @@ Measured with invented variables on ChessFraud's real structure (`lucky_patterns
 
 The price: among 100 variables, a real but small effect (0.3 standard deviations) is still found in 52% of searches; from 0.5 on, always.
 
+How strict is confirming by turns (rule 5)? `rotation_check.py`, 200 searches each with 100 variables, one of them real:
+
+| Size of the real effect (standard deviations) | Confirmed | A meaningless variable confirmed too |
+|---:|---:|---:|
+| 0.3 | 27% | none in 200 |
+| 0.5 | 94% | none in 200 |
+| 0.8 | 100% | none in 200 |
+
+So luck hardly ever passes, but small effects are often missed: "not confirmed" does not mean "not there".
+
 ## Two different problems
 1. **Is this pattern real?** We try many variables on the same data.
 2. **Is this player suspicious?** The detector looks at many moments, periods and players. Each look is another chance for a false accusation.
@@ -22,7 +32,10 @@ Correcting the first does nothing for the second.
 2. **Few main questions, many side ones.** Main questions get the strict correction (Holm). For a broad first look we accept that about 10% of the kept leads are luck (Benjamini-Hochberg), and call them leads.
 3. **Shuffle, not formulas.** `fishy.eval.patterns.screen` shuffles which games were helped, inside each player, and asks how large the best of *all* variables gets by luck. This handles variables that overlap, and moves of one player are never treated as independent.
 4. **Size before significance.** We report how big an effect is, with its range. A tiny real effect does not enter the detector.
-5. **Confirm on other players.** Search on the 32 open players; confirm on players not used for the search. The 17 locked players are opened **once**, for the final detector, not once per pattern.
+5. **Confirm by taking turns (owner's decision, 2026-12-26).** The 32 open players form four fixed groups of 8 with similar ratings (`configs/chessfraud_rotation.json`). Find a pattern on three groups, check it on the fourth, four times.
+   **Confirmed** = passes the strict correction in at least three turns *and* points the same way in all four left-out groups (`fishy.eval.patterns.rotate`).
+   The 17 locked players are opened **once**, for the final detector, not once per pattern.
+   Limit: the turns share players, so this is weaker than new players. Patterns we already saw on all open players (first look, runs) were not found this way.
 6. **A reason in chess terms.** Without one, a pattern needs stronger confirmation.
 
 ## Rules for accusing a player

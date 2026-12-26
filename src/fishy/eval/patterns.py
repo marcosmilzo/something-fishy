@@ -61,3 +61,22 @@ def screen(x: np.ndarray, label: np.ndarray, player: np.ndarray, shuffles: int =
     best = np.abs(fake).max(1)
     return {"effect": real, "p": (1 + (np.abs(fake) >= np.abs(real)).sum(0)) / (shuffles + 1),
             "p_all": (1 + (best[:, None] >= np.abs(real)).sum(0)) / (shuffles + 1)}
+
+
+def rotate(x: np.ndarray, label: np.ndarray, player: np.ndarray, group: np.ndarray, shuffles: int = 2000, seed: int = 0) -> dict[str, np.ndarray]:
+    """Find patterns on all groups of players but one, check them on that one, and take turns.
+
+    ``found``: in how many turns the variable passed the strict correction. ``agree``: in how many of the left-out groups it pointed the
+    same way as in the other groups. ``unseen``: its average size there (positive = same way). ``confirmed``: found in all turns but at
+    most one, and the same way in every left-out group. The rule is fixed here so that it cannot be bent after seeing a result.
+    """
+    names = np.unique(group)
+    found, ahead = [], []
+    for g in names:
+        out = group == g
+        r = screen(x[~out], label[~out], player[~out], shuffles, seed)
+        found.append(r["p_all"] < 0.05)
+        ahead.append(np.sign(r["effect"]) * screen(x[out], label[out], player[out], 1, seed)["effect"])
+    found, ahead = np.sum(found, 0), np.array(ahead)
+    agree = (ahead > 0).sum(0)
+    return {"found": found, "agree": agree, "unseen": ahead.mean(0), "confirmed": (found >= len(names) - 1) & (agree == len(names))}
