@@ -1,7 +1,7 @@
 # Correction layer for the human models (started 2026-12-26)
 
 **Why:** Maia-3 misjudges honest players by rating. At hard moments they lose 1.22 times what it expects at 800-1199, and 0.92 times at 2000 and up ([detectors-test.md](detectors-test.md)). Uncorrected, strong honest players look suspicious.
-**What it does:** corrects the chances of Allie, our main human model since 2026-12-26 ([DECISIONS.md](DECISIONS.md)), and of Maia-3 where that is used, for rating, clock left and how hard the move is, so that "20%" really means 20%.
+**What it does:** corrects the chances of Allie, our main human model since 2026-12-26 ([DECISIONS.md](DECISIONS.md)), and separately of Maia-3, which always runs next to it, for rating, clock left and how hard the move is, so that "20%" really means 20%.
 **Done when:** on players it has not seen, expected and real agree within the 95% range in every rating band, rapid and blitz.
 
 ## Whom we trust
