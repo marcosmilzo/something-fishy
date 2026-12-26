@@ -54,7 +54,7 @@ The locked players stay unopened until the final test. A game between an open an
 `chessfraud_describe.py`; decisions from half-move 21 on; 95% ranges from drawing players again.
 
 - **Mostly heavy help.** Of 249 assisted player-games, 110 have help on more than 75% of the decisions, and only 48 on 25% or less.
-- **Help comes in runs.** After an assisted move the next one is assisted 90% of the time, after an own move 18%.
+- **Help comes in runs.** After an assisted move the next one is assisted 90% of the time, after an own move 18%. Partly because some games have more help than others, but not only: shuffled inside each game the gap shrinks from 71 to about 35 points (`help_runs.py`).
 - **Help starts more often after the balance has moved.** When the winning chance changed by 5 points or less since the previous turn: 15% (12 to 20). When it had risen by more than 5: 25% (18 to 34).
   When it had fallen by more than 15: 28% (17 to 42). The ranges touch, so this is a lead, not a result.
 - **No clear link** with how good the position is, how far the game has gone, or the clock.

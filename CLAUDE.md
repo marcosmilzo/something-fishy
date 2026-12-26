@@ -8,6 +8,7 @@ Research project on detecting engine assistance in online chess. Python package:
 - [docs/CODE-LOG.md](docs/CODE-LOG.md): every script, what it answers, where its result is. Look here before writing new code.
 - [GLOSSARY.md](GLOSSARY.md): use these terms in docs, code and conversation. Update it when a term is agreed. Terms marked *(open)* are the owner's decision: settle them together before building on them.
 - [docs/PLAN.md](docs/PLAN.md): the original plan, kept as history. Phase status lives in `README.md`.
+- [docs/detector-design.md](docs/detector-design.md): the detector we are building, its rules, the missing pieces and their order. Read before working on any part of it.
 - [docs/engine-pipeline.md](docs/engine-pipeline.md): read before touching engine analysis.
 - [docs/literature/review.md](docs/literature/review.md): read before choosing features, labels, models or metrics.
 

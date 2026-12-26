@@ -1,0 +1,103 @@
+# The detector: how the pieces fit together (agreed 2026-12-26)
+
+The main plan for objective 1. It says what each tool is for, what is missing and in which order we build it. Terms: `GLOSSARY.md`.
+
+**Main question, for every move: how much more likely is this move with help than without?**
+The answers are added up over the game and over the player's games. We judge the **player**, never a single move or game.
+
+## Rules
+1. **A high critical moment score is never evidence by itself.** Everyone meets hard moments; it only says where help would be useful.
+2. **Save every variable for every move,** also for the moves that do not count as evidence. Patterns may only show over many games.
+3. **A pattern found by looking is a lead, not a result.** With many variables some will match by luck, so each is confirmed on players it was not found on.
+4. **Start simple, add one piece at a time.** The start is plain engine agreement. A piece stays only if it raises recall at the same false positive rate, on unseen players.
+5. **Do not count one clue three times.** Regan, move evidence and Strength Score all rest on engine analysis, so their results are not added as if they were independent.
+6. **Always show the moments behind an answer.**
+
+## Inside one game
+```mermaid
+flowchart TD
+    G["One game: moves, ratings, clock"] --> M
+    subgraph M["For every move, in order"]
+        H["Human models: honest choice?"] --> E["Move evidence"]
+        S["Engines: helped choice?"] --> E
+        K["Critical score: help wanted here?"] --> E
+        C["Clock: does the time fit?"] --> E
+        O["Opponent's reply changes the position"] --> H
+    end
+    M --> R["Help on or off? The game as a series"]
+    M --> F["Check: fails enough?"]
+    M --> P["Check: does the plan continue?"]
+    M --> T["Check: overall strength"]
+    R --> X["Game record: every variable saved"]
+    F --> X
+    P --> X
+    T --> X
+```
+
+### The game is a time series
+Each move depends on the ones before it, and the opponent has a say in between. So we read the game in order and estimate at each move whether help is probably **on** or **off**.
+
+Why (`scripts/analysis/help_runs.py`, ChessFraud, open players):
+
+| Games with some help, not on every decision | After a helped move | After an own move |
+|---|---:|---:|
+| Real order (218 games): next decision helped | 88% | 18% |
+| Same games, order shuffled | 73% | 38% |
+
+Part of the difference comes from some games having more help than others, but not all: no shuffle out of 2,000 came near the real gap.
+Limit: volunteers who were allowed to cheat. Real cheaters may switch more often, so the switching rates must not be fixed from this set alone.
+
+### The opponent's reply
+- **For move evidence** it is already included: the reply creates a new position, and everything is measured again from there.
+- **For "does the plan continue?"** it matters a lot. After an unexpected or weak reply, changing plan is normal. So we only compare what follows a deep move when the opponent answered roughly as expected, and always with honest players in the same situation.
+- **For help on/off** we see at most a small effect. Help continued after 89% (87 to 90) of ordinary replies, 84% (79 to 88) of small mistakes and 81% (72 to 91) of big ones; it started equally often (18%, 18%, 14%). A lead, not a result.
+
+### The separate checks
+- **Fails enough?** Does the player go wrong at hard moments as often as people of this level do? The human model gives the expected number.
+- **Does the plan continue?** Does the level drop right after a deep move, more than for honest players? Finds people who were handed one move; misses people who keep the engine on.
+- **Overall strength** (credit above expected, Regan). Finds help that does not look like our engine, such as a strong friend.
+
+## Between games of the same player
+```mermaid
+flowchart TD
+    A["Game records, in date order"] --> B["Normal level at this rating and time control"]
+    A --> D["The player's own past"]
+    A --> E["Repeated patterns"]
+    B --> S["Player's series: when did something change?"]
+    D --> S
+    E --> S
+    S --> Q["Enough information?"]
+    Q --> V["Suspicious / nothing unusual / not enough information, with the moments"]
+```
+- **Others at this level:** is the player unusual for the rating and time control? Also works for someone who cheated from the first game.
+- **Own past:** did something change, and when? Fails for someone who always cheated; a serious improver also changes, but usually gradually. To test, not to assume.
+- **Repeated patterns:** help mostly when losing, at critical moments, in certain time controls, against stronger opponents, for a whole game and then not at all. Rule 3 applies.
+- **The games are a series too:** help may start in one period. Evidence is added up by period as well as overall. Looking at many periods creates more false alarms, so the threshold must include that.
+- **Account age** only decides whom to check first.
+- ChessFraud cannot test this part: it does not say in which order the games were played, and it has few games per player.
+
+## What we save
+One row per move, one per game, one per player. Each row names the engine, model and code version.
+
+| Row | Variables |
+|---|---|
+| **Move** | position, move played, opponent's reply, ply, ratings; clock left, think time; five best moves and values; win probability before and after; chance of every move from Maia-3 and Otter; critical score, each part apart; move evidence; chance that help is on; used as evidence or not, and why |
+| **Game** | date, time control, opponent, colour, result; evidence total and strongest run; share of moves with help probably on; expected and real mistakes at hard moments; level after deep moves; credit above expected; number of useful moves |
+| **Player** | games and dates; comparison with others and with own past; periods; patterns; the answer, and the moments behind it |
+
+## Missing pieces, in order of work
+| # | Piece | State | Done when |
+|---|---|---|---|
+| 1 | Table of moves, games and players | engine values exist, scattered over files | one command fills it for ChessFraud's open players |
+| 2 | Starting line: engine agreement, Regan, move evidence, credit above expected on ChessFraud | detectors built, never run on real cheating | recall at 1% false positives on the open players |
+| 3 | Correction layer for the human models | missing; needs trusted players (owner's decision) | expected and real find rates agree in every rating band |
+| 4 | Move evidence with human models and several good engine moves | engine-only version built | better than line 2, or dropped |
+| 5 | Critical score: shift, then tricks for a human opponent | version 1 built | help starts more often where it is high, on unseen players |
+| 6 | Clock and think time | **never tested, biggest gap** | adds recall beyond line 4 |
+| 7 | Help on or off, as a series | idea supported by data | adds recall beyond a plain sum |
+| 8 | Check: fails enough? | missing | honest players pass at the expected rate |
+| 9 | Check: does the plan continue? | missing, hardest to measure | same |
+| 10 | Between games: own past, periods, patterns | games can be added up; the rest is missing | needs many dated games per player from Lichess: ask before downloading |
+| 11 | Second engine (lc0) | installed, not used here | detection holds when the cheater uses another engine |
+
+Final test: once, on ChessFraud's 17 locked players. With so few honest player-games a 1% false positive rate is only a rough number there, so false positives are measured on Lichess players.

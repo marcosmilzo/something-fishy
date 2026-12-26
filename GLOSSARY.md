@@ -81,6 +81,10 @@ _Avoid_: engine user
 Assistance used on only a few moves of a game, usually the ones that decide it. The hard and realistic case.
 _Avoid_: partial assistance, toggling
 
+**Help run**:
+Consecutive moves of one player during which help is probably on. We estimate it from the moves in order, not from one move.
+_Avoid_: streak
+
 ## What makes a position matter
 
 **Unreliable position**:

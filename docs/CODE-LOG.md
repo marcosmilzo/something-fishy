@@ -98,6 +98,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `t1_match.py` | Can we reproduce Chess.com's best-move rate with settings we have? | `docs/strength-score.md`: 0.83, close to the limit |
 | Dec 26 | `stockfish_2022_files.py` | Which Stockfish versions existed at the time of the report, and how big are they? | Stockfish 15 (April 2022): source 0.7 MB, network 26 MB |
 | Dec 26 | `scripts/download/stockfish_2022.sh` | Download and build of Stockfish 15, with checksum | `data/external/stockfish15/` |
+| Dec 26 | `help_runs.py` | Does help come in runs, and does the opponent's reply change it? | `docs/detector-design.md`; `data/analysis/help_runs.txt` |
 | Dec 26 | `search_queue.sh` | Runs the agreed deep searches one after another | the `*_values_300000*` files; `data/analysis/detectors/engine_2022.txt` |
 | Dec 26 | `engine_2022_compare.py` | Does a Stockfish from 2022 come closer to Chess.com's numbers than today's? | waiting for the search; today's engine against itself gives a gain of 0, as it must |
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
