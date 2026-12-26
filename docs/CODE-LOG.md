@@ -22,6 +22,7 @@ Every script and module we wrote, what question it answers, and where its result
 | `features/engine.py` | Stockfish numbers for each move |
 | `features/human.py` | Maia-1 move probabilities, through lc0 |
 | `features/otter.py` | Otter move probabilities, with clock and history |
+| `eval/patterns.py` | Corrections for looking at many patterns at once (`docs/patterns.md`) |
 | `features/choices.py` | Engine values of the options a player had (shared by the next two) |
 | `baselines/regan.py` | Regan's choice model, z-tests and performance rating |
 | `baselines/move_evidence.py` | Evidence added up move by move (ChessForensics' method) |
@@ -98,6 +99,12 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `t1_match.py` | Can we reproduce Chess.com's best-move rate with settings we have? | `docs/strength-score.md`: 0.83, close to the limit |
 | Dec 26 | `stockfish_2022_files.py` | Which Stockfish versions existed at the time of the report, and how big are they? | Stockfish 15 (April 2022): source 0.7 MB, network 26 MB |
 | Dec 26 | `scripts/download/stockfish_2022.sh` | Download and build of Stockfish 15, with checksum | `data/external/stockfish15/` |
+| Dec 26 | `position_history.py` | Which moves led to each decision? Input for the human models | `data/analysis/detectors/human/<set>_positions.parquet` |
+| Dec 26 | `build_tables.py` | One table with every variable: moves, games, players | `data/tables/` |
+| Dec 26 | `detectors_real.py` | Do our detectors work on real cheating? | `data/analysis/detectors/real_cheating.txt` |
+| Dec 26 | `fails_enough.py` | Do players go wrong at hard moments as often as they should? | `data/analysis/fails_enough.txt` |
+| Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
+| Dec 26 | `lucky_patterns.py` | How many patterns do we find by luck, and does the correction stop them? | `docs/patterns.md` |
 | Dec 26 | `help_runs.py` | Does help come in runs, and does the opponent's reply change it? | `docs/detector-design.md`; `data/analysis/help_runs.txt` |
 | Dec 26 | `search_queue.sh` | Runs the agreed deep searches one after another | the `*_values_300000*` files; `data/analysis/detectors/engine_2022.txt` |
 | Dec 26 | `engine_2022_compare.py` | Does a Stockfish from 2022 come closer to Chess.com's numbers than today's? | waiting for the search; today's engine against itself gives a gain of 0, as it must |
@@ -105,4 +112,4 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`. Run with `uv run pytest`.
