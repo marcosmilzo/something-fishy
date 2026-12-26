@@ -4,7 +4,7 @@
 - FIDE Ethics Commission decision, 15 pages (Dec 2023): `papers/fide-edc-carlsen-niemann-2023.pdf`, from [FIDE](https://www.fide.com/decision-on-the-magnus-carlsen-hans-niemann-case/).
 - Fetch both with `scripts/download/niemann_report.sh`. Read 2026-12-25.
 
-About 20 pages are text; the rest is charts, a table of events, and emails. It is **not** a dataset: there are no games, moves or per-move numbers.
+About 20 pages are text; the rest is charts, a table of events, and emails. There are no games, moves or per-move numbers, but Strength Scores of other players are in tables and charts: see below.
 
 ## What was claimed, admitted and found
 | Question | Chess.com (2022) | Others |
@@ -22,6 +22,23 @@ test how improbable the result is; check browser behaviour; **compare time used 
 - **Leaving the window ("toggling"):** the letter to Niemann (p. 58) says he played "much better while toggling to a different screen". Same signal as Lichess's blurs.
 - **Score alone does not decide.** 24 grandmasters who confessed had Strength Scores from 69.91 to 103.27 (Table 2). Niemann's 2020 score was 85.50.
 - **Classical is out of scope:** their system covers 1 to 60 minutes per game. For longer games "the line can get very hard to draw".
+
+## Whose Strength Scores does it show? (read 2026-12-26)
+Names on the charts read with `scripts/analysis/strength_score_charts.py`. **Owner's rule: we use tournament (over-the-board) scores only.**
+
+| Where | Players | What | Played where | Use |
+|---|---|---|---|---|
+| Appendix X.3, p. 52 | Niemann | exact score of 75 events | tournaments | yes, used |
+| Table 3, pp. 11-12 | Niemann and 11 others | exact scores, start (2014) and end (2022) | classical tournaments, stated | yes; how start and end were computed is not explained |
+| Figure H, p. 16 | Niemann and 12 others | overall score since 2022 against 2500+, 87 to 93, as bars | "all OTB games", stated; speed not stated | yes, read from the picture |
+| Appendix X.2, pp. 37-49 | the same 13 | one dot per event, by age; dot size = number of moves | event scores in the over-the-board section | yes, read from the picture |
+| Appendix X.1, pp. 23-35 | the same 13 | distribution of scores per game | over-the-board section; the chart itself does not say it | shape only |
+| Appendix X.2, p. 50 | Igors Rausis | one dot per event, by month | not stated on the chart, and the text never mentions him | **check first** |
+| Figure A, p. 12 | also Bobby Fischer | improvement only, no score | over the board, stated | no |
+| Table 2, pp. 9-10 | 24 unnamed grandmasters | exact scores | scores when their Chess.com accounts were closed: online | **no** |
+
+The 13: Niemann, Abdusattorov, Carlsen, Deac, Erigaisi, Esipenko, Firouzja, Gukesh, Keymer, Nihal Sarin, Praggnanandhaa, van Foreest, Xiong. Carlsen is not in Table 3.
+**Chance for attempt 3:** freeze our formula, fitted on Niemann only, and test it on these players. Their games should be in the Gigabase archives we already have.
 
 ## Weak points
 1. **No false positive rate.** Table 2 lists only people who confessed. It says nothing about honest players with the same scores.
