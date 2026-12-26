@@ -165,6 +165,16 @@ Share caught when 1% of honest players are wrongly flagged (95% range):
 - **Our guess from attempt 1 was wrong:** matching the version of the time does not help.
 - It does not show which engine they used. At equal nodes the older engine is weaker, so its first choice may be further from a long search than today's; they may have searched much longer. The two engines agree on the best move in only 67% of positions.
 
+**Did we overfit to today's engine?** Tested with `engine_overfit_check.py`: each engine chooses its own settings (60 combinations of credit rate and first counted move), always without seeing the event it is judged on.
+
+| Engine | Our setting | Chooses its own, blindly | Fit on half of the events, test on the other half |
+|---|---:|---:|---:|
+| Stockfish today | 74% (63 to 81) | 73% (62 to 81) | 72% (55 to 80) |
+| Stockfish 15 | 65% (51 to 75) | 65% (50 to 74) | 62% (39 to 74) |
+
+The settings are not the reason: today's engine keeps its result, Stockfish 15 gains nothing from its own settings, and today's engine wins in 96% of the random halves.
+What this cannot rule out: everything rests on **one player and 74 events**, and we tried several searches on them. The formula may not hold for other players. Decision: Stockfish 15 is dropped.
+
 **How to go on** (written before attempt 1): first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
 
 ## Next

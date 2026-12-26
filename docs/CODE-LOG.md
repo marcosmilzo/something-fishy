@@ -115,6 +115,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `lucky_patterns.py` | How many patterns do we find by luck, and does the correction stop them? | `docs/patterns.md` |
 | Dec 26 | `help_runs.py` | Does help come in runs, and does the opponent's reply change it? | `docs/detector-design.md`; `data/analysis/help_runs.txt` |
 | Dec 26 | `search_queue.sh` | Runs the agreed deep searches one after another | the `*_values_300000*` files; `data/analysis/detectors/engine_2022.txt` |
+| Dec 26 | `engine_overfit_check.py` | Did we tune the Strength Score to today's engine? | No: `docs/strength-score.md` |
 | Dec 26 | `engine_2022_compare.py` | Does a Stockfish from 2022 come closer to Chess.com's numbers than today's? | No: 0.75 against 0.83, `docs/strength-score.md` |
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
