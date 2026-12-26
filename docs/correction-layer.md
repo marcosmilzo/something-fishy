@@ -26,11 +26,18 @@ All from games already on disk (November 2025, after Maia-3's training period): 
 - **Blitz** (`blitz_positions.py`): 1656 players, one game each, 49,680 positions: 400 per band up to 2399, all 56 from 2400, titled players included. Half for fitting, half for testing, by player.
 - Engine search of the blitz set: about 3 hours on 8 cores (estimate), queued on 2026-12-26 after the masters. Maia-3: done.
 
-## Open problem: Allie has probably seen these games (2026-12-26)
+## Settled: Allie has probably seen these games, and it does not matter (2026-12-26)
 Allie was trained on every Lichess month from May 2017 to August 2026 except July 2026 ([github-and-datasets.md](literature/github-and-datasets.md)); our honest games are from November 2025. On games it knows, Allie may look better than it is, and a correction learned there could be wrong on new games.
-**Check first, with the pilot:** is Allie closer to the moves played in the months it was trained on (February to June, August) than in the others (July, September to November), for the same players, and more so than Maia-3?
-- No difference: keep the November 2025 games.
-- Difference: fit and test Allie's correction on games from after August 2026. That needs a new download, so ask the owner.
+**Checked with the pilot:** is Allie closer to the moves played in the months it was trained on (February to June, August) than in the others (July, September to November), for the same players, and more so than Maia-3?
+**No difference that matters, so the November 2025 games stay** (reading fixed before the run: whole range within ±0.02). `dated_pilot_months.py`, output in `data/analysis/dated_pilot/months.txt`; 28 players, 75,663 moves, 95% ranges from drawing the players again.
+
+| Allie's lead over Maia-3 (log loss) | Trained months minus the others |
+|---|---:|
+| All ten months | -0.002 (-0.008 to +0.005) |
+| July against June and August only | -0.004 (-0.018 to +0.009) |
+
+Allie names the exact move in 59 to 61% of positions in every month, Maia-3 in 57 to 59%; Allie leads by 0.07 to 0.08 log loss in all ten.
+Limits: blitz players below 2400 only, and months of 2026, while our honest games are from 2025.
 
 Maia-3's correction does not have this problem.
 
