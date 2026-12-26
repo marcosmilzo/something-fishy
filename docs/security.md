@@ -8,6 +8,8 @@
 3. The code that would run is read, then approved with a summary. Serious findings need the owner's yes. A changed file counts as unchecked again.
 4. Other people's code runs through `scripts/locked_run.sh`: no internet, no personal files, writing only into one folder.
 
+**What counts:** only what comes in from outside. Scripts written here are not checked, also when they download something; what they bring in is (owner, 2026-12-26). `own` takes a file of ours off the list if it got there by mistake, and always asks the owner.
+
 **Limits:** it recognises the usual ways to download and run, only inside Claude's commands. What the owner downloads in a browser is not noticed by itself: `add` or `check` it. A clean check lowers the risk, it does not prove safety. Packages already installed in `.venv` before this date were not checked; `uv.lock` fixes their versions and checksums.
 
 ## Results, 2026-12-26: everything downloaded so far
@@ -15,9 +17,11 @@
 | What | Result |
 |---|---|
 | Allie 2.2 | **Approved, only locked in.** The six files we use were read in full: arithmetic on the weights, no internet, no writing. The bot, chat and training code was not read and is not run |
-| Maia-3, Maia-2 | **Approved.** Maia-3's code only computes chances; the weight files of both call nothing but PyTorch's own number loaders |
+| Maia-3, Maia-2 | **Approved.** Locked in like Allie since 2026-12-26, with identical answers (`locked_maia_check.py`). Maia-3's code only computes chances; the weight files of both call nothing but PyTorch's own number loaders |
+| Maia-3 "ponder" | **Approved.** Weights only, same loaders as Maia-3; no new code needed |
+| Test games of Allie's authors | Clean: every table holds only numbers |
 | Otter, Maia-1 | Plain numbers, no code |
-| The owner's files: PDFs, games from ChessTempo and Gigabase | Clean. Two PDFs were flagged at first: chance letters inside pictures (`pdf_active.py`). The two Gigabase archives each hold one game file |
+| The owner's files: PDFs, games from ChessTempo and Gigabase | Clean. Two PDFs were flagged at first: chance letters inside pictures (`pdf_active.py`). The two Gigabase archives cannot be read by the scan because they are packed, so they stay "not approved"; their contents were listed (one game file each) and the unpacked games are clean. They are a backup and nothing uses them |
 | ChessFraud and Lichess tables, flagged games, Regan's file | Plain data |
 | Code of ChessFraud, ChessForensics, the anti-cheat project, Irwin, Kaladin, Lila | **Blocked.** We only read it. Irwin contains a compiled Stockfish, Kaladin model files that load other code |
 | Stockfish 15 | **Blocked,** no longer used. Built here from the official source, but a compiled program cannot be read |

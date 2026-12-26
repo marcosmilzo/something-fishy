@@ -32,8 +32,10 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **Strength jump (IPR), the owner's idea:** useful inside the detector as comparison with the player's own past, not for choosing who counts as a cheater. Tested on ChessFraud: no gain inside two evenings; needs dated games over months ([strength-jump.md](strength-jump.md)).
 - **Critical moments:** help starts more often where the stakes are high (small effect); no sign that stronger players choose better moments ([critical-moments.md](critical-moments.md)).
 - **Security check before use, always** (owner's rule, all projects): [security.md](security.md).
-- **Allie 2.2:** downloaded, checked and approved to run locked in. Test against Maia-3 on ChessFraud: `allie_predict.py`, then `allie_compare.py`. A fair Lichess test needs games of July 2026 (`allie-2.2-data`, 536 MB, ask first).
-- **Similar tools on Hugging Face:** list in [github-and-datasets.md](literature/github-and-datasets.md); Maia3-23M-ponder (109 MB) is the most interesting.
+- **Allie 2.2** beats Maia-3 on Lichess blitz of July 2026, most of all with little time left ([allie-test.md](allie-test.md)). Test on ChessFraud running: `allie_predict.py`, then `allie_compare.py`.
+- **Test games:** we use the authors' July set with the published answers, which costs no computing. The September 2026 set (`strat-eval-v2`) stays untouched for a fresh test of our own.
+- **Maia-3 "ponder"** sees the clock and foresees thinking time; better than the normal 23M, behind Allie. All three human models run locked in.
+- **Maia4All:** a light version of about 136 MB exists ([github-and-datasets.md](literature/github-and-datasets.md)); needs older games of the same players. Not downloaded.
 
 **First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search queued behind the masters on 2026-12-26, `deep_values_pass.py blitz --nodes 300000 --workers 8`, run again to continue: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
 

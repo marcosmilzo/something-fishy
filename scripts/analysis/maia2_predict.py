@@ -6,7 +6,8 @@
 
 Downloads the weights once from the authors' Google Drive (checksum verified by the maia2 package).
 
-    uv run --script scripts/analysis/maia2_predict.py POSITIONS.parquet OUT.parquet [rapid|blitz]
+    uv run --script scripts/analysis/maia2_predict.py POSITIONS.parquet OUT.parquet [rapid|blitz]     # only the first time, for the download
+    sh scripts/locked_run.sh OUTPUT_FOLDER maia2 scripts/analysis/maia2_predict.py ...                 # from then on: locked in
 """
 
 import json

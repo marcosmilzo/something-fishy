@@ -69,12 +69,19 @@ Search by name: 379 models, 407 datasets and 270 demos about chess. Descriptions
 
 | What | Size | Use for us |
 |---|---:|---|
-| [Maia3-23M-ponder](https://huggingface.co/UofTCSSLab/Maia3-23M-ponder) | 109 MB | **Most interesting.** Same team and size as our main model. The name suggests it knows thinking time; there is no description, so to be confirmed |
+| [Maia3-23M-ponder](https://huggingface.co/UofTCSSLab/Maia3-23M-ponder) | 109 MB | **Downloaded and tested:** Maia-3 that sees time control and clock and foresees thinking time (`docs/allie-test.md`) |
 | [Maia3-79M](https://huggingface.co/UofTCSSLab/Maia3-79M) | 316 MB | Larger Maia-3. The family reaches 57.1% on the authors' test |
 | [allie-2.2-data](https://huggingface.co/datasets/yimingzhang/allie-2.2-data) (CC0) | 536 MB | Ready test games of July 2026, the month Allie did not train on: a fair Lichess test |
-| [Maia4All](https://huggingface.co/datasets/lilvjosephtang/maia4all) (GPL-3.0) | 2.7 GB | Learns one player's style from few games: fits "compare with his own past" |
+| [Maia4All](https://huggingface.co/datasets/lilvjosephtang/maia4all) (GPL-3.0) | 2.7 GB, **about 136 MB needed** | Learns one player's style from few games: fits "compare with his own past". Details below |
 | [maia3-training-data](https://huggingface.co/datasets/mcmcmcmc/maia3-training-data) (CC0) | 73 GB | Only for training our own network: not needed |
 | [Allie 2.1](https://huggingface.co/yimingzhang/allie-2.1) | 18.4 GB | Larger, and by its authors' account worse than 2.2: skip |
 | [human-chess-mlx](https://huggingface.co/sruly/human-chess-mlx) (AGPL-3.0) | 29 MB | Finds 31% of the moves: far behind |
 
 **Cheating detectors:** only three demos by one author ([1](https://huggingface.co/spaces/Lamtay111/chesscheat), [2](https://huggingface.co/spaces/Lamtay111/chesscheatingdetect), [3](https://huggingface.co/spaces/Lamtay1111/CHess_cheat1)): boosted trees on about 12,800 games, accuracy 88% and 77%. No false positive rate and no word on where the labels come from, so not comparable. CheatBench is about AI models cheating at chess, not people. The best public data on real cheating remains ChessFraud.
+
+### Maia4All, the light version (`maia4all_look.py`)
+- **How it works:** the network stays as it is; each player gets 128 numbers that describe his style, started from the most similar of 1,100 known players and then adjusted to his own games.
+- **What we need:** the network (94 MB) and the part that finds similar players (42 MB). The rest is training data (2.2 GB), the authors' test players and older versions. Their last step mixes in the plain Maia-2 of 2022 (280 MB more); without it the published numbers are not reached exactly.
+- **Gain, their test:** with 800 of a player's own moves (about 25 games) the exact move goes from 52.2% to 53.5%, with 20,000 moves to 54.2%. It is built on Maia-2, so in level it stays behind Maia-3 and Allie: the idea matters more than the model.
+- **For us:** ChessFraud has about 20 games per player, partly with help: too few. It needs older games of the same players.
+- **Alternatives:** [chess-personalization](https://huggingface.co/bobren/chess-personalization) (506 MB, Apache-2.0) calls its own personal part experimental and advises against decisions about individuals; [personalized-chess-pretrained](https://huggingface.co/datasets/etaishi/personalized-chess-pretrained) (24 MB) finds 31% of the moves.

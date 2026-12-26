@@ -128,6 +128,12 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `allie_predict.py` | Allie's chance for every move and expected thinking time; `--check` compares it with the authors' own answers | `data/analysis/allie/` |
 | Dec 26 | `allie_compare.py` | Is Allie a better human model than Maia-3 for us? | `data/analysis/allie/compare.txt` |
 | Dec 26 | `huggingface_chess.py`, `huggingface_cards.py` | Which tools on Hugging Face are like ours? | `docs/literature/github-and-datasets.md` |
+| Dec 26 | `huggingface_files.py`, `maia4all_look.py` | How big is each file, and is there a lighter way to get Maia4All? | `docs/literature/github-and-datasets.md` |
+| Dec 26 | `scripts/download/ponder_and_test_games.py` | Download of Maia-3 "ponder" and the test games of Allie's authors (204 MB) | `models/maia3-ponder/`, `data/external/allie-2.2-data/` |
+| Dec 26 | `locked_maia_check.py` | Do Maia-3 and Maia-2 answer the same when locked in? | Yes, identical on 500 positions: `docs/security.md` |
+| Dec 26 | `july_table.py`, `july_order_look.py` | The 80,000 Lichess positions of July 2026 as one table with clocks and published answers | `data/analysis/july/positions.parquet` |
+| Dec 26 | `july_compare.py` | Where is Allie better than Maia-3, and where does the clock matter? | `docs/allie-test.md` |
+| Dec 26 | `ponder_predict.py` | What is Maia-3 "ponder", and is it better? | `docs/allie-test.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
 | Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |

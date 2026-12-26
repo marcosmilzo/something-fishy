@@ -1,6 +1,7 @@
 """Maia-3 (23M) move probabilities for a positions parquet with columns fen, history, elo, opp_elo.
 
     bash scripts/download/maia3.sh                                                              # first
+    Run it locked in, like all code of others: sh scripts/locked_run.sh OUTPUT_FOLDER .venv/bin/python scripts/analysis/maia3_predict.py ...
     uv run python scripts/analysis/maia3_predict.py --check                                     # same answers as the authors' own engine?
     uv run python scripts/analysis/maia3_predict.py POSITIONS.parquet OUT.parquet [--no-history]
 
