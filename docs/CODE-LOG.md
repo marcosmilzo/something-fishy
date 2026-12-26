@@ -90,7 +90,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `dated_pilot_models.py` | What do Allie and Maia-3 expect in the pilot games? Saves in parts, continues after an interruption | `data/analysis/dated_pilot/allie/`, `maia3/` |
 | Dec 26 | `dated_pilot_months.py` | Does Allie predict better in the months it was trained on? Reading fixed before the run | No difference that matters: `docs/correction-layer.md` |
 | Dec 26 | `allie_blitz.py` | What does Allie expect in the honest blitz games? For its correction layer | `data/analysis/allie/blitz.parquet` |
-| Dec 26 | `dated_pilot_change.py` | How much does an honest player change from month to month, and after how many helped games is a change seen? Reading fixed before the run | `data/analysis/dated_pilot/change.txt` |
+| Dec 26 | `dated_pilot_change.py` | How much does an honest player change from month to month, and after how many helped games is a change seen? Reading fixed before the run | No clear monthly change; half of the moves helped is seen after about 10 games, a tenth never: `docs/between-games-plan.md` |
 | Dec 26 | `nodes_enough.py` | Is a quick engine search enough for the pilot? | No: `data/analysis/dated_pilot/nodes_enough.txt` |
 | Dec 26 | `deep_values_complete.py` | Is a finished deep search complete, with a usable value for every position? | on screen; see the result in `docs/NEXT.md` |
 | Dec 25 | `human_difficulty.py` | How likely would a player of his rating find each move (Maia-1, Otter; Maia-2 through `maia2_predict.py`)? | `data/analysis/detectors/human/` |

@@ -16,6 +16,45 @@ Measured with `scripts/analysis/dated_pilot_look.py`, output in `data/analysis/d
 - **Ratings move:** median range 158 points in the 10 months, largest 336. Compare with players of the rating at that moment.
 - 68 games end before half-move 17 and have nothing to analyse.
 
+## Pilot: result (2026-12-27)
+`scripts/analysis/dated_pilot_change.py`, output in `data/analysis/dated_pilot/change.txt`; the reading was fixed before the run. 28 players, 2,726 games, 74,724 moves.
+Each move is compared with what is expected in that position: credit above expected, and the engine's first choice against Allie's and Maia-3's chance for it. The human models are not corrected yet, so only a player's change counts here, not the level.
+
+### Honest players show no clear change from month to month
+| Measure | Luck in a month's 10 games | Real change between months (95%) |
+|---|---:|---|
+| Credit above expected | 0.020 | +0.010 (-0.010 to +0.017) |
+| First choice against Allie | 0.018 | +0.006 (-0.008 to +0.011) |
+| First choice against Maia-3 | 0.019 | +0.008 (-0.007 to +0.014) |
+
+- A negative number means "less than luck would give". No range excludes 0, and all stay below the luck of 10 games.
+- **Not proof of no change.** For credit, a real change almost as large as that luck (0.017) is still possible. It would matter when many games are added up, because luck shrinks and a real change does not.
+- Games of the same day are not more alike than others of that month, and there is no slow drift over the ten months.
+- **Control:** with a made-up monthly change of 0.030 added, the same code finds 0.029 to 0.030 (`change_planted.txt`).
+
+### After how many helped games is a change seen?
+Help is inserted from a chosen game on: a share of the moves becomes one of the engine's five that costs at most 3 points of winning chance. The detector knows neither the date nor the share; it tries every moment.
+Share of players noticed when 1% of honest players would be flagged (95% range):
+
+| Helped games | Moves helped | Credit above expected | First choice against Allie | against Maia-3 |
+|---:|---:|---:|---:|---:|
+| 10 | 10% | 2% (0-6) | 3% (0-9) | 3% (0-9) |
+| 10 | 25% | 15% (8-24) | 18% (9-29) | 16% (7-26) |
+| 10 | 50% | 93% (88-97) | 66% (53-77) | 61% (49-73) |
+| 20 | 25% | 54% (39-68) | 36% (24-48) | 33% (21-46) |
+| 30 | 25% | 71% (58-84) | 44% (31-57) | 40% (27-53) |
+| 50 | 10% | 6% (2-12) | 7% (2-14) | 6% (1-12) |
+| 50 | 25% | 77% (65-88) | 47% (34-61) | 39% (27-51) |
+
+- **Half of the moves:** seen after about 10 games. **A quarter:** about 20 games for half of the players. **A tenth:** practically invisible, even over 50 games.
+- Credit above expected is best with much help. This cheater varies its moves on the same winning-chance scale as our credit, and uses our own engine search, so **these numbers are optimistic**, for credit most of all.
+- **The 1% line cannot be checked with 28 players.** It comes from the same games in shuffled order. In real order 0 of 28 cross it for credit and 1 of 28 for each human model, where 0.3 is expected.
+- Only the change against the player's own past is tested. Someone who always cheated is not found this way.
+- Help is spread at random and the rating does not rise with it. Real help comes in runs and at certain moments; the way of helping should come from ChessFraud.
+
+### What this means for step 2
+100 more players would still be too few to check a 1% line (1 false alarm expected). More players with fewer games each serve that better; the proposal is in [DECISIONS.md](DECISIONS.md).
+
 ## Steps
 | Step | What | Players x games | Download |
 |---|---|---:|---:|
@@ -35,7 +74,7 @@ These assume a quiet Mac. With other work running, the engine took up to twice a
 
 Counting 30 analysed positions per game for the player we study. Disk: under 1 GB with all results (estimate). Free: 67 GB.
 Download times include pauses between requests and are guesses above the pure transfer (2 and 13 minutes).
-Before step 2: check on data we already have whether 20,000 nodes give the same answers as 300,000; if so, the full set takes one night instead of two or three.
+Checked: a quick search does not give the same answers as 300,000 nodes (`nodes_enough.py`), so the deep search stays.
 
 ## Who
 4,530 trusted players are ready (`trusted_players.parquet`); 4,366 have at least 1,000 rated games. From 2400 up there are only 67.

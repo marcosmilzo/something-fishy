@@ -1,4 +1,4 @@
-# Where we left off (2026-12-26) and what to do next
+# Where we left off (2026-12-27) and what to do next
 
 ## Start here
 
@@ -17,16 +17,13 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 2. **Niemann with the deep values: done.** Closer to Regan's published index (0.71, was 0.48); one event per method at the 1% line, about what luck gives ([detectors-test.md](detectors-test.md)).
 3. **Blitz search: done and complete** (49,680 positions, `deep_values_complete.py blitz`). Allie does not do better on months it was trained on, so our honest games stay ([correction-layer.md](correction-layer.md)). Allie on the honest blitz games: `sh scripts/locked_run.sh data/analysis/allie .venv/bin/python scripts/analysis/allie_blitz.py`, done and complete (`data/analysis/allie/blitz.parquet`). Next: build and test the correction layer for Allie and, separately, for Maia-3 ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
 4. **Strength Score: done, third and last attempt.** The formula fitted on Niemann explains 73% (54 to 84) of the differences between the scores of 11 other players, unchanged ([strength-score.md](strength-score.md)). Marked accounts' games are packed as `.zst` (181 MB instead of 995).
-5. **Analyse the pilot** (both jobs started on 26 Dec at about 21:05):
-   - Models, saved in parts: `sh scripts/locked_run.sh data/analysis/dated_pilot .venv/bin/python scripts/analysis/dated_pilot_models.py maia3`, then `allie`; then `dated_pilot_months.py` compares the months Allie was trained on (to August, not July) with the others.
-   - Engine: `deep_values_pass.py pilot`, **300,000 nodes.** A quick search is not enough: over 10 games its share of first-choice moves correlates only 0.73 with the deep one for ordinary players (0.95 was the line; quick search of 10,000 nodes; masters and Niemann at 20,000: 0.71 and 0.68). `nodes_enough.py`.
-   - Then the normal month-to-month change, and after how many helped games a change is seen: `uv run python scripts/analysis/dated_pilot_change.py | tee data/analysis/dated_pilot/change.txt` (needs both models and the engine complete; tried on partial data).
+5. **Pilot: done** ([between-games-plan.md](between-games-plan.md)). Honest players show no clear change from month to month. Help on half of the moves is seen after about 10 games, on a quarter after about 20 to 30, on a tenth not even after 50. Optimistic: the made-up cheater uses our own engine search.
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
 7. **To discuss before any marked accounts:** what counts as a label (open question 1).
 8. Later: a cheater with another engine (lc0).
 9. **The page with four tools** as tabs: decided, mock-up with invented numbers in `docs/mockup/index.html`. Real data only once the pipeline exists; test bench first.
 
-**If the search stopped:** run it again, it continues: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py pilot`, with `--nodes 300000 --workers 8`.
+**No jobs are running.** To go through with the owner on 27 Dec: the mock-up with its two sliders, what counts as a label for marked accounts, the size of the full honest set. Next piece of work: the correction layer, for Allie and separately for Maia-3; all its blitz data is on disk.
 
 ## Regrouping (2026-12-26): goals
 

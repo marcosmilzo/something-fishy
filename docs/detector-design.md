@@ -96,7 +96,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 | 7 | Help on or off, as a series | **first version is our best score** ([help-on-off.md](help-on-off.md)): AUC 86% per game, 66% with light help; the order alone adds little | adds recall beyond a plain sum |
 | 8 | Check: fails enough? | **first version works** (`fails_enough.py`): AUC 77% alone; its gain on top of credit above expected is not certain yet | honest players pass at the expected rate |
 | 9 | Check: does the plan continue? | **parked** (owner, 2026-12-26): ChessFraud has 53 usable cases, enough only for very large effects (`plan_continues_cases.py`) | same |
-| 10 | Between games: own past, periods, patterns ([between-games-plan.md](between-games-plan.md)) | games can be added up; own past tested on ChessFraud: no gain inside two evenings ([strength-jump.md](strength-jump.md)); the rest is missing | needs many dated games per player from Lichess: ask before downloading |
+| 10 | Between games: own past, periods, patterns ([between-games-plan.md](between-games-plan.md)) | games can be added up; own past tested on ChessFraud: no gain inside two evenings ([strength-jump.md](strength-jump.md)); the rest is missing | honest pilot done: no clear monthly change, light help stays invisible; full set waits for the owner |
 | 11 | Second engine (lc0) | installed, not used here | detection holds when the cheater uses another engine |
 
 Final test: once, on ChessFraud's 17 locked players. With so few honest player-games a 1% false positive rate is only a rough number there, so false positives are measured on Lichess players.
