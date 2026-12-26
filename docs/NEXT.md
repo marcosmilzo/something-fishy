@@ -29,7 +29,8 @@ Settled with the owner; the review continues, so the order of work below can sti
 2. Test the hypothesis above.
 3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
 4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
-5. Engine time, resumable: the masters, about 3.1 hours (`deep_values_pass.py masters --nodes 300000`), agreed for the evening of 2026-12-26: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
+   Second attempt at Chess.com's method, right after the ChessFraud search: the same Niemann positions with Stockfish 15 (command in `engine_2022_compare.py`).
+5. Engine time, resumable: the masters, about 3.1 hours (`deep_values_pass.py masters --nodes 300000`), agreed for the evening of 2026-12-26 (from 19:00: starts if the Mac is free for an hour, asks first if it is in use): deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
 6. To discuss: the circular label (open question 1), before Phase 2.
 
 ## Summary of 2026-12-25
