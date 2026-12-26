@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Mock-up of the page with the four tools. Question: is this the right shape? EVERY NUMBER AND PLAYER IS INVENTED. Open in a browser; no internet needed. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>something-fishy: mock-up</title>
+<script>
+// Theme: the last choice made here, otherwise the Mac's own setting
+let saved=null;try{saved=localStorage.theme}catch{}
+document.documentElement.dataset.theme=saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")
+</script>
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--ink:#17211f;--mute:#5d6b67;--line:#d7dfdc;--a:#0b6e69;--b:#b4531a;--soft:#e2efed;--l:#e6e9dd;--d:#7d9a8c;color-scheme:light}
+[data-theme=dark]{--bg:#121817;--card:#1a2321;--ink:#e6edeb;--mute:#9aaaa5;--line:#31403c;--a:#5cc2b9;--b:#eb9358;--soft:#213632;--l:#c9d1c3;--d:#64806f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px}h1{font-size:20px;margin:0}h2{font-size:22px;margin:0 0 4px}h3{font-size:15px;margin:0 0 8px}p{margin:0 0 14px}.m{color:var(--mute)}
+.warn{border:1px solid var(--b);color:var(--b);border-radius:6px;padding:4px 10px;font-size:13px;display:inline-block;margin:10px 0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}#theme{display:flex;align-items:center;gap:8px;padding:6px 0}.knob{width:36px;height:20px;border-radius:10px;background:var(--mute);position:relative}.knob:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--card)}[aria-checked=true] .knob{background:var(--a)}[aria-checked=true] .knob:after{left:19px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}[role=tab]{padding:9px 14px;color:var(--mute);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--a);font-weight:600}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px;min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.side{display:grid;grid-template-columns:220px 1fr;gap:16px}
+@media(max-width:760px){.two,.side{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border-radius:6px}.row:hover,.row.on{background:var(--soft)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color:var(--a)}input[type=text],select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.go{background:var(--a);color:var(--card);border-radius:6px;padding:8px 14px}form{display:flex;flex-wrap:wrap;gap:8px}svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font-size:12px}
+.strip{display:flex;gap:3px;margin:8px 0 12px}.strip button{flex:1;padding:0;height:30px;border-radius:3px;background:var(--line);min-width:0}.strip .h{background:var(--b)}.strip .on{outline:2px solid var(--ink);outline-offset:1px}
+.board{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));max-width:290px;aspect-ratio:1;border:1px solid var(--line)}.board i{font:normal 26px/1 "Apple Symbols",serif;display:grid;place-items:center;position:relative;color:#111}.board small{position:absolute;left:2px;bottom:1px;font:9px system-ui}.hit{box-shadow:inset 0 0 0 3px var(--b)}
+ul{margin:0;padding-left:18px}[hidden]{display:none!important}
+</style></head><body><main>
+<header><h1>something-fishy</h1><button id="theme" role="switch"><span class="knob"></span>Dark mode</button></header><div class="warn">Mock-up: every player and number here is invented</div>
+<div role="tablist"></div>
+<section id="bench"><h2>Test bench</h2><p class="m">Put help into an honest player's games and see when the score notices.</p>
+<div class="side"><div class="card"><label>Helped moves per game: <b id="hv"></b><input id="hm" type="range" min="0" max="12" value="3"></label><label>Help starts at game: <b id="sv"></b><input id="st" type="range" min="1" max="90" value="40"></label></div>
+<div class="card"><h3 id="bt"></h3><div id="bc"></div><p class="m" style="margin:8px 0 0">Dashed: the line that 1% of honest players would cross. Orange: games with inserted help.</p></div></div></section>
+<section id="desk"><h2>Review desk</h2><p class="m">Whom to look at first, and why. The score is evidence to examine, not a verdict.</p>
+<div class="card"><form><input type="text" aria-label="Username" placeholder="Username"><select aria-label="Site"><option>Lichess</option><option>Chess.com</option></select><select aria-label="Period"><option>Last 3 months</option><option>Last 12 months</option></select><button class="go">Check games</button><span id="fm" class="m" role="status"></span></form></div>
+<div class="side"><div class="card"><h3>To review</h3><div id="pl"></div></div><div>
+<div class="card"><h3 id="pn"></h3><div id="pr"></div><div id="pc"></div></div>
+<div class="two"><div class="card"><h3>Points towards help</h3><ul id="pf"></ul></div><div class="card"><h3>Points away from help</h3><ul id="pa"></ul></div></div>
+<div class="two"><div class="card"><h3>Games, by how much they add</h3><div id="gl"></div></div><div class="card"><h3 id="gn"></h3><p class="m" style="margin:0">The player's moves in order. Orange: help probably on. Click one.</p><div class="strip" id="gs"></div><div class="board" id="b1"></div><p id="mt" style="margin:10px 0 0"></p></div></div>
+</div></div></section>
+<section id="group"><h2>Group view</h2><p class="m">Some players always score high by luck. Does this group have more of them than expected?</p>
+<div class="card"><label>False alarms we accept: <b id="fv"></b><input id="fa" type="range" min="1" max="50" value="10"></label><h3 id="gt"></h3><div id="gc"></div></div></section>
+<section id="mirror"><h2>Mirror</h2><p class="m">Your own critical moments. No suspicion score here.</p>
+<div class="two"><div class="card"><h3>Recent critical moments</h3><div id="ml"></div></div><div class="card"><div class="board" id="b2"></div><p id="mm" style="margin:10px 0 0"></p></div></div></section>
+</main><script>
+const $=i=>document.getElementById(i),rnd=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9E3779B9|0)>>>0)/2**32
+const bell=r=>{let t=0;for(let i=0;i<12;i++)t+=r();return t-6}
+// dark mode switch
+const root=document.documentElement,sw=$("theme"),show=()=>sw.setAttribute("aria-checked",root.dataset.theme=="dark");show()
+sw.onclick=()=>{root.dataset.theme=root.dataset.theme=="dark"?"light":"dark";try{localStorage.theme=root.dataset.theme}catch{};show()}
+// tabs
+const T=[["bench","Test bench"],["desk","Review desk"],["group","Group view"],["mirror","Mirror"]],tl=document.querySelector("[role=tablist]")
+function tab(k){T.forEach(([id])=>{$(id).hidden=id!=k;const b=$("t-"+id);b.setAttribute("aria-selected",id==k);b.tabIndex=id==k?0:-1})}
+T.forEach(([id,n],i)=>{const b=document.createElement("button");b.id="t-"+id;b.role="tab";b.textContent=n;b.setAttribute("aria-controls",id);b.onclick=()=>tab(id);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=T[(i+d+4)%4][0];tab(k);$("t-"+k).focus()}};tl.append(b);$(id).setAttribute("role","tabpanel")})
+// line chart of a running score
+function line(v,cut,from){const W=700,H=230,lo=Math.min(-4,...v),hi=Math.max(12,...v),x=i=>40+i*(W-50)/(v.length-1),y=q=>H-26-(q-lo)*(H-40)/(hi-lo),path=(a,o)=>a.map((q,i)=>(i?"L":"M")+x(i+o).toFixed(1)+" "+y(q).toFixed(1)).join("")
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Score over games"><line x1="40" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${cut?`<line x1="40" x2="${W-10}" y1="${y(cut)}" y2="${y(cut)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`:""}<path d="${path(v,0)}" fill="none" stroke="var(--a)" stroke-width="2.5"/>${from<v.length?`<path d="${path(v.slice(from),from)}" fill="none" stroke="var(--b)" stroke-width="2.5"/>`:""}<text x="4" y="${y(0)+4}">0</text>${cut?`<text x="4" y="${y(cut)+4}">${cut}</text>`:""}<text x="40" y="${H-6}">Game 1</text><text x="${W-10}" y="${H-6}" text-anchor="end">Game ${v.length}</text></svg>`}
+function run(seed,help,start,n=100){const r=rnd(seed);let s=0;return Array.from({length:n},(_,i)=>s=Math.max(-3,s-.12+.55*bell(r)+(i>=start?help*.13:0)))}
+function bench(){const h=+$("hm").value,s=+$("st").value,v=run(7,h,s-1),k=v.findIndex((q,i)=>i>=s-1&&q>8);$("hv").textContent=h;$("sv").textContent=s;$("bc").innerHTML=line(v,8,h?s-1:999)
+$("bt").textContent=!h?"No help inserted: this is the honest player":k<0?"Not noticed in these 100 games":`Noticed after ${k-s+2} helped games`}
+$("hm").oninput=$("st").oninput=bench
+// board from a FEN
+const G={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟",K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙"}
+function board(el,fen,hits){let n=0;el.innerHTML=fen.split(" ")[0].replace(/\d/g,d=>".".repeat(d)).replace(/\//g,"").split("").map(c=>{const f=n%8,r=8-(n++>>3),q="abcdefgh"[f]+r;return `<i class="${hits.includes(q)?"hit":""}" style="background:var(--${(f+r)%2?"d":"l"})">${G[c]||""}<small>${r==1?"abcdefgh"[f]:""}${f==0?r:""}</small></i>`}).join("");el.setAttribute("role","img");el.setAttribute("aria-label","Chess position")}
+const F="6k1/5ppp/8/8/8/8/r4PPP/3R2K1 w - - 0 1"
+// review desk
+const P=[{n:"Player A",s:9.4,w:2.1,g:140,h:4,at:60,f:["Hard moves found more often than honest players of this level","Help comes in runs, mostly from losing positions","Change starts around game 60"],a:["Thinking time looks normal","Won only 54% of these games"]},{n:"Player B",s:5.8,w:4.9,g:18,h:4,at:3,f:["Three very accurate games in a row"],a:["Only 18 games: little information","Most of those positions were easy"]},{n:"Player C",s:3.1,w:1.6,g:210,h:1,at:120,f:["Level rises over the period"],a:["The rise is gradual, as in serious study","Misses hard moves at the expected rate"]},{n:"Player D",s:-.6,w:1.4,g:180,h:0,at:999,f:["Nothing stands out"],a:["Hard moves, time and level all as expected"]}]
+const sg=x=>(x>0?"+":"")+x.toFixed(1)
+function pick(el,items,cb){el.innerHTML="";items.forEach((h,i)=>{const b=document.createElement("button");b.className="row";b.innerHTML=h;b.onclick=()=>{[...el.children].forEach(c=>c.classList.toggle("on",c==b));cb(i)};el.append(b)});el.children[0].click()}
+function player(i){const p=P[i],x=q=>20+(q+4)*660/20;$("pn").textContent=`${p.n}: score ${sg(p.s)}, from ${p.g} games`
+$("pr").innerHTML=`<svg viewBox="0 0 700 46" role="img" aria-label="Score with its range"><line x1="20" x2="680" y1="16" y2="16" stroke="var(--line)" stroke-width="2"/><line x1="${x(p.s-p.w)}" x2="${x(p.s+p.w)}" y1="16" y2="16" stroke="var(--a)" stroke-width="8" stroke-linecap="round" opacity=".4"/><circle cx="${x(p.s)}" cy="16" r="7" fill="var(--a)"/><text x="20" y="40">less than expected</text><text x="${x(0)+60}" y="40">0: like honest players</text><text x="680" y="40" text-anchor="end">more help-like</text></svg>`
+$("pc").innerHTML=line(run(i+20,p.h,p.at,p.g),0,p.at);for(const[k,l]of[["pf",p.f],["pa",p.a]])$(k).innerHTML=l.map(t=>`<li>${t}</li>`).join("")
+const r=rnd(i+50),gs=[2.4,1.7,.9,.1,-.4].map((q,j)=>({t:`Game ${Math.max(1,Math.round(p.g*(.95-j*.17)))}`,q:q*(p.s+2)/11,c:[1,3,12,40,60][j]}))
+pick($("gl"),gs.map(g=>`<span>${g.t}<br><span class="m">${g.c} in 100 honest games are like this</span></span><b class="num">${sg(g.q)}</b>`),j=>game(gs[j],r,j))}
+function game(g,r,j){$("gn").textContent=g.t;const a=j>2?99:4+Math.floor(r()*5),L=Array.from({length:22},(_,i)=>i>=a&&i<a+9-j*2);$("gs").innerHTML="";L.forEach((h,i)=>{const b=document.createElement("button");b.className=h?"h":"";b.setAttribute("aria-label","Move "+(i+10)+(h?", help probably on":""));b.onclick=()=>{[...$("gs").children].forEach(c=>c.classList.toggle("on",c==b));$("mt").innerHTML=`<b>Move ${i+10}</b> (the same example position for every move). Played: rook from d1 to d8, checkmate. The engine's first choice, but 97% of players at this level find it (Allie; Maia-3: 96%), in 3 seconds. <b>It adds almost nothing.</b>`};$("gs").append(b)});$("gs").children[Math.min(a,21)].click()}
+board($("b1"),F,["d1","d8"]);pick($("pl"),P.map(p=>`<span>${p.n}<br><span class="m">${p.g} games</span></span><b class="num">${sg(p.s)}</b>`),player)
+document.querySelector("form").onsubmit=e=>{e.preventDefault();$("fm").textContent="In the real page the check would start now."}
+// group view
+const R=rnd(3),S=Array.from({length:200},()=>bell(R)).concat(3.4,3.9)
+function group(){const f=+$("fa").value/1000;let lo=0,hi=5;for(let i=0;i<40;i++){const z=(lo+hi)/2,t=1/(1+.2316419*z),q=Math.exp(-z*z/2)/2.506628*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));q>f?lo=z:hi=z}
+const n=S.filter(s=>s>lo).length,e=S.length*f,c={},x=s=>30+(s+4)*640/8.4;$("fv").textContent=(f*100).toFixed(1)+"%";$("gt").textContent=`${n} of ${S.length} players above the line; luck alone would give about ${e.toFixed(1)}`
+$("gc").innerHTML=`<svg viewBox="0 0 700 240" role="img" aria-label="Scores of all players">${S.map(s=>{const k=Math.round(s*5);c[k]=(c[k]||0)+1;return `<circle cx="${x(k/5).toFixed(1)}" cy="${212-c[k]*9}" r="4" fill="var(--${s>lo?"b":"a"})"/>`}).join("")}<line x1="${x(lo)}" x2="${x(lo)}" y1="10" y2="212" stroke="var(--mute)" stroke-dasharray="5 5"/><line x1="20" x2="690" y1="212" y2="212" stroke="var(--line)"/><text x="20" y="232">lower score</text><text x="690" y="232" text-anchor="end">higher score</text></svg>`}
+$("fa").oninput=group
+// mirror
+const M=[["Mate on the back rank","Found",97,3],["Same idea, 8 seconds left","Missed",71,2],["Same idea, after a long defence","Found",88,14]]
+pick($("ml"),M.map(m=>`<span>${m[0]}<br><span class="m">found by ${m[2]}% at your level</span></span><b>${m[1]}</b>`),i=>{const m=M[i];$("mm").innerHTML=`<b>${m[1]}.</b> White to move: rook from d1 to d8 is checkmate, because the king has no way out behind its own pawns. You took ${m[3]} seconds.`})
+board($("b2"),F,["d1","d8"]);bench();group();tab("bench")
+</script></body></html>

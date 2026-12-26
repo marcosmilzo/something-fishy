@@ -22,6 +22,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
 7. **To discuss before any marked accounts:** what counts as a label (open question 1).
 8. Later: a cheater with another engine (lc0).
+9. **The page with four tools** as tabs: decided, mock-up with invented numbers in `docs/mockup/index.html`. Real data only once the pipeline exists; test bench first.
 
 **If a search stopped:** run it again, it continues: `deep_values_pass.py peers` (the other two are finished), with `--nodes 300000 --workers 8`.
 

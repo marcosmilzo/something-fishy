@@ -153,5 +153,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
+## Page (`docs/mockup/`)
+`index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
+
 ## Tests (`tests/`)
 `test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`. Run with `uv run pytest`.
