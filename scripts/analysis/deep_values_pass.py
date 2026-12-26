@@ -44,7 +44,8 @@ def work(job):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("set", choices=("niemann", "masters", "online"))
+    ap.add_argument("set", choices=("niemann", "masters", "online", "chessfraud"))
+    ap.add_argument("--workers", type=int, default=8, help="processor cores to use")
     ap.add_argument("--nodes", type=int, default=300_000)
     ap.add_argument("--limit", type=int, help="only this many positions, for a trial")
     a = ap.parse_args()
@@ -52,7 +53,7 @@ if __name__ == "__main__":
     done = pl.read_parquet(path) if path.exists() else pl.DataFrame(schema=SCHEMA)
     todo = pl.read_parquet(D / f"{a.set}.parquet").select("fen", "played").unique().sort("fen", "played").join(done, on=["fen", "played"], how="anti")
     todo = todo.sample(fraction=1, shuffle=True, seed=0).rows()[: a.limit]
-    with ProcessPoolExecutor(8) as ex:
+    with ProcessPoolExecutor(a.workers) as ex:
         for i in range(0, len(todo), 1000):
             block = todo[i : i + 1000]
             rows = [r for part in ex.map(work, [(block[k : k + 25], a.nodes) for k in range(0, len(block), 25)]) for r in part]

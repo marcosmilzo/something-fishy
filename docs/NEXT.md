@@ -17,18 +17,19 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 - **ChessFraud split:** by player, 32 open (65%) and 17 locked (35%), fixed in `configs/chessfraud_split.json`. Never look at the locked players before the final test.
 - **Blitz first,** rapid second; classical only for Niemann.
-- **A critical moment score for every position** (its definition is still open). Nothing about who cheats when is hard-coded.
+- **A critical moment score for every position** (version 1 and first look: `docs/critical-moments.md`). Nothing about who cheats when is hard-coded.
 - **Look for several patterns:** help all the time, at critical moments, only when losing, and others the data shows. Each stays only if it adds something.
-- **Chess.com reconstruction:** try to improve on 74% before stopping (`docs/strength-score.md`, "What the missing 26% looks like").
+- **What we learn from ChessFraud:** only when and how help is used. Honest play is learned from Lichess.
+- **Chess.com reconstruction:** at most three serious attempts to improve on 74%, then write up and stop. Attempt 1 done: their best-move rate is reproduced at 0.83, close to the limit (`docs/strength-score.md`, "What the missing 26% looks like").
 
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
 
 **Work in order**
-1. ChessFraud: table, split and first description done. Next: deep search of its positions, then our existing detectors on the open players. The paper is still needed.
+1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players. The paper is still needed.
 2. Test the hypothesis above.
 3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
 4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
-5. Engine time, both resumable: ChessFraud's open players about 1.1 hours; the masters about 3.1 hours: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
+5. Engine time, resumable: the masters, about 3.1 hours (`deep_values_pass.py masters --nodes 300000`), planned for a night: deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
 6. To discuss: the circular label (open question 1), before Phase 2.
 
 ## Summary of 2026-12-25

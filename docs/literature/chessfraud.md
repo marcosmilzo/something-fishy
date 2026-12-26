@@ -42,7 +42,7 @@ Split by player; no player is in both sets.
 - It is blitz. Our detectors were tested on rapid so far.
 
 ## How we use it
-1. Outside test for our detectors, never training data for the final model. Part of the players stays locked until the end.
+1. The open players teach us only when and how help is used; honest play is learned from Lichess. The locked players are the final test.
 2. Test the owner's hypothesis: do stronger players ask for help at more critical moments?
 3. First thing to beat: plain engine agreement.
 

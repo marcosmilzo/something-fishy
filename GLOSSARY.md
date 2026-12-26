@@ -91,6 +91,10 @@ _Avoid_: measurement-critical
 How much the result depends on this one move: the difference in **win probability** between the **best move** and the moves an **honest player** of that rating would typically choose.
 _Avoid_: importance, stakes-critical
 
+**Critical moment score**:
+The **stakes** of a position as a number: the winning chance a typical player of that rating would lose there on average. Version 1, agreed 2026-12-26; it may gain more ingredients once they are tested.
+_Avoid_: difficulty
+
 **Evidence**:
 How much a played move shifts belief towards assistance: how likely an **assisted player** is to play it, compared with an **honest player** of the same rating, with the same **clock left** and **think time**. It can also point towards honesty.
 _Avoid_: suspicion, proof

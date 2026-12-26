@@ -137,7 +137,22 @@ Share caught when 1% of honest players are wrongly flagged (95% range):
 - Weighting moves by how much the choice matters is much worse (44%).
 - A higher rating goes with a higher score than ours (+0.28, 0.01 to 0.51).
 
-**How to go on:** first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
+### Attempt 1 at their best-move rate: we are close to the limit
+`scripts/analysis/t1_match.py`, output in `data/analysis/detectors/t1_match.txt`. Their rate averages 55.6% over the 74 events.
+
+| Our setting, all moves from move 9 | Level | Correlation (95%) | Typical difference |
+|---|---:|---|---:|
+| 20,000 nodes | 54.3% | 0.74 (0.61 to 0.83) | 3.7 points |
+| 100,000 nodes, one line | 57.5% | 0.79 (0.71 to 0.86) | 3.7 |
+| **300,000 nodes** | **55.0%** | **0.83 (0.76 to 0.89)** | **2.8** |
+| 300,000 nodes, near-equal moves count too (within 0.5 points) | 66.6% | 0.71 (0.60 to 0.80) | 11.6 |
+
+- **They count the first choice only,** as far as we can see: every looser rule is worse, and gives a much higher level.
+- **No rule for leaving out moves helps.** 120 settings were tried; choosing among them does not improve events not used for the choice.
+- **What is left is mostly the engine's own instability.** Two of our own searches differ from each other by 2.3 points per event; our best one differs from theirs by 2.8.
+- So the exact engine matters more than cleverer rules. Next attempt: a Stockfish version from the time of the report (2022).
+
+**How to go on** (written before attempt 1): first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
 
 ## Next
 1. Use credit above expected and move evidence side by side; find a better way to combine them.

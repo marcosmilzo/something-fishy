@@ -92,6 +92,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `chessfraud_split.py` | Which ChessFraud players are locked for the final test? | `configs/chessfraud_split.json` |
 | Dec 26 | `chessfraud_describe.py` | How did the ChessFraud volunteers use the engine (open players only)? | `docs/literature/chessfraud.md` |
 | Dec 26 | `strength_score_missing.py` | What does "74% explained" mean, and what hides in the rest? | `docs/strength-score.md` |
+| Dec 26 | `chessfraud_positions.py` | ChessFraud's decisions (open players) in the format of our engine passes | `data/analysis/detectors/chessfraud.parquet` |
+| Dec 26 | `critical_score_look.py` | Does the critical moment score notice the moment after a blunder? | `docs/critical-moments.md`: mostly not |
+| Dec 26 | `t1_match.py` | Can we reproduce Chess.com's best-move rate with settings we have? | `docs/strength-score.md`: 0.83, close to the limit |
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
