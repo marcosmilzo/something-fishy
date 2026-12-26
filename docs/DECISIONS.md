@@ -59,6 +59,7 @@ Nothing at the moment.
 | 2026-12-25 | *(main model replaced by Allie, 2026-12-26)* Maia-3 is the main human model, Otter the second opinion | best in rapid and blitz; Otter sees the clock ([otter-test.md](otter-test.md)) |
 | 2026-12-25 | Our own human model is a correction layer (mandatory), not a new network; extra Maia-3 training and a personal version are optional | |
 | 2026-12-22 | lc0 is the second engine | |
+| 2026-12-26 | The Stockfish 15 program is deleted; its results and scripts stay | not used and never approved; its download script can rebuild it |
 | 2026-12-26 | Stockfish 15 (2022) is dropped | it fits Chess.com's scores worse than our engine |
 
 ### Strength Score

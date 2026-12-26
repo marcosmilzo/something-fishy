@@ -24,4 +24,4 @@
 | The owner's files: PDFs, games from ChessTempo and Gigabase | Clean. Two PDFs were flagged at first: chance letters inside pictures (`pdf_active.py`). The two Gigabase archives cannot be read by the scan because they are packed, so they stay "not approved"; their contents were listed (one game file each) and the unpacked games are clean. They are a backup and nothing uses them |
 | ChessFraud and Lichess tables, flagged games, Regan's file | Plain data |
 | Code of ChessFraud, ChessForensics, the anti-cheat project, Irwin, Kaladin, Lila | **Blocked.** We only read it. Irwin contains a compiled Stockfish, Kaladin model files that load other code |
-| Stockfish 15 | **Blocked,** no longer used. Built here from the official source, but a compiled program cannot be read |
+| Stockfish 15 | **Deleted** on 2026-12-26 (owner's decision); it was never approved. If it is downloaded again, it needs a new check |

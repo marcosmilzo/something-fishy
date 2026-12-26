@@ -101,7 +101,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `critical_score_look.py` | Does the critical moment score notice the moment after a blunder? | `docs/critical-moments.md`: mostly not |
 | Dec 26 | `t1_match.py` | Can we reproduce Chess.com's best-move rate with settings we have? | `docs/strength-score.md`: 0.83, close to the limit |
 | Dec 26 | `stockfish_2022_files.py` | Which Stockfish versions existed at the time of the report, and how big are they? | Stockfish 15 (April 2022): source 0.7 MB, network 26 MB |
-| Dec 26 | `scripts/download/stockfish_2022.sh` | Download and build of Stockfish 15, with checksum | `data/external/stockfish15/` |
+| Dec 26 | `scripts/download/stockfish_2022.sh` | Download and build of Stockfish 15, with checksum | `data/external/stockfish15/` (deleted 2026-12-26, results kept) |
 | Dec 26 | `position_history.py` | Which moves led to each decision? Input for the human models | `data/analysis/detectors/human/<set>_positions.parquet` |
 | Dec 26 | `build_tables.py` | One table with every variable: moves, games, players | `data/tables/` |
 | Dec 26 | `detectors_real.py` | Do our detectors work on real cheating? | `data/analysis/detectors/real_cheating.txt` |
