@@ -1,0 +1,34 @@
+# Correction layer for the human models (started 2026-12-26)
+
+**Why:** Maia-3 misjudges honest players by rating. At hard moments they lose 1.22 times what it expects at 800-1199, and 0.92 times at 2000 and up ([detectors-test.md](detectors-test.md)). Uncorrected, strong honest players look suspicious.
+**What it does:** corrects Maia-3's and Otter's chances for rating, clock left and how hard the move is, so that "20%" really means 20%.
+**Done when:** on players it has not seen, expected and real agree within the 95% range in every rating band, rapid and blitz.
+
+## Whom we trust
+A player counts as trusted if one of these holds (`trusted_players.py`; accounts looked up on 2026-12-26 with `scripts/download/lichess_accounts.py`):
+- **Long-standing:** account at least a year old on the day of the game (1 November 2025), open and unmarked today, over a year later, with at least 500 games of standard chess.
+- **Titled:** a chess title shown by Lichess, open and unmarked, not a computer.
+
+Neither rule looks at how well anyone played, so the detector's own signals do not enter. **Trusted does not mean proven honest:** cheaters who were never caught can be among them.
+
+| Rating | Rapid: trusted of all | Blitz: trusted of all |
+|---|---:|---:|
+| 800-1199 | 193 of 600 | 536 of 846 |
+| 1200-1599 | 356 of 600 | 935 of 1200 |
+| 1600-1999 | 431 of 600 | 1000 of 1200 |
+| 2000-2399 | 303 of 436 | 715 of 871 |
+| 2400+ | 11 of 37 | 56 of 68 |
+| **Total** | **1294** | **3242** |
+
+## The set
+All from games already on disk (November 2025, after Maia-3's training period): nothing to download.
+- **Rapid:** the 1294 trusted players, already analysed by engine and Maia-3.
+- **Blitz** (`blitz_positions.py`): 1656 players, one game each, 49,680 positions: 400 per band up to 2399, all 56 from 2400, titled players included. Half for fitting, half for testing, by player.
+- Engine search of the blitz set: about 3 hours on 8 cores (estimate). Maia-3: about 10 minutes.
+
+## Limits
+- **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.
+- Few players from 2400 up (11 rapid, 56 blitz): the correction is weak there.
+- Requiring 500 games leaves out newcomers, above all at 800-1199. The correction describes experienced players; new accounts need a separate check.
+- All blitz and rapid games start on one day, and early in it, so some parts of the world are over-represented.
+- One game per player: nothing here shows how a player varies between games.

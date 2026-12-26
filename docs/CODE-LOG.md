@@ -103,6 +103,10 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `build_tables.py` | One table with every variable: moves, games, players | `data/tables/` |
 | Dec 26 | `detectors_real.py` | Do our detectors work on real cheating? | `data/analysis/detectors/real_cheating.txt` |
 | Dec 26 | `fails_enough.py` | Do players go wrong at hard moments as often as they should? | `data/analysis/fails_enough.txt` |
+| Dec 26 | `scripts/download/lichess_accounts.py` | Public account details of our Lichess players: age, marks, titles, number of games | `data/external/lichess/accounts.parquet` |
+| Dec 26 | `lichess_account_fields.py` | Which details does Lichess's list-of-users answer contain? | on screen: games per type, no total |
+| Dec 26 | `trusted_players.py` | Whom can we trust as honest, and is that enough for the correction layer? | `docs/correction-layer.md`; `data/tables/trusted_players.parquet` |
+| Dec 26 | `blitz_positions.py` | The honest blitz set for the correction layer | `data/analysis/detectors/blitz.parquet` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |

@@ -90,7 +90,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 |---|---|---|---|
 | 1 | Table of moves, games and players | **built** (`build_tables.py`) for ChessFraud's open players and the honest Lichess players; move evidence and Otter still to add | one command fills it for ChessFraud's open players |
 | 2 | Starting line: engine agreement, Regan, move evidence, credit above expected on ChessFraud | **done** (`detectors_real.py`): credit above expected is the score to beat, AUC 81% per game, 49% caught at 5% false positives ([detectors-test.md](detectors-test.md)) | recall at 1% false positives on the open players |
-| 3 | Correction layer for the human models | missing; needs trusted players (owner's decision) | expected and real find rates agree in every rating band |
+| 3 | Correction layer for the human models | trusted players chosen, set ready ([correction-layer.md](correction-layer.md)); blitz engine search and the layer itself missing | expected and real find rates agree in every rating band |
 | 4 | Move evidence with human models and several good engine moves | engine-only version built | better than line 2, or dropped |
 | 5 | Critical score: shift, then tricks for a human opponent | version 1 built | help starts more often where it is high, on unseen players |
 | 6 | Clock and think time | **never tested, biggest gap** | adds recall beyond line 4 |
