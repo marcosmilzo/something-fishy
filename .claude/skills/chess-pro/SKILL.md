@@ -29,7 +29,11 @@ statement about the position has to be **grounded** in script output you have se
    - **My reading:** the plan, the tempting alternative and why it falls short, and what makes
      the best move easy or hard to see. Say plainly where you are unsure.
 
-For follow-up questions, repeat steps 2–4 on the new position or line.
+5. **Draw every position you mention** as a real board (`show_widget`, drawn from the FEN by code), with the side to
+   move, coordinates and the key moves marked. The reader does not read FEN: put moves in plain words
+   ("rook from d1 to d8"), and give the FEN only if asked.
+
+For follow-up questions, repeat steps 2–5 on the new position or line.
 
 ## Blind review
 
