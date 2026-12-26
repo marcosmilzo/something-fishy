@@ -64,6 +64,6 @@ Does help in ChessFraud (open players) start more often where the score is high,
 
 - **Help starts more often where more is at stake: supported.** But the effect is small: 16% of the moments with the lowest stakes, 20% of those with the highest. Most help starts at ordinary moments.
 - **Stronger players choosing more critical moments: no sign of it,** and the range leaves room only for a small effect.
-- **After a big fall (more than 15 points) help starts 36% of the time** (24 to 48; 156 moments) against 15% when little changed. The straight-line test above does not confirm it: a lead.
+- **After a big fall (more than 15 points) help starts 36% of the time** (25 to 49; 156 moments) against 15% when little changed. The straight-line test above does not confirm it: a lead.
 - These players had orders to cheat, nothing to lose, and advice to use help "moderately". Real cheaters may choose differently.
 - Maia-3 is not corrected yet (piece 3); repeat when it is.
