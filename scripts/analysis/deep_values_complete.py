@@ -1,6 +1,6 @@
 """Is a finished deep search complete: every position of the set searched once, with a usable value for each?
 
-    uv run python scripts/analysis/deep_values_complete.py blitz        # or peers, masters, niemann, online, chessfraud
+    uv run python scripts/analysis/deep_values_complete.py blitz        # or peers, masters, niemann, online, chessfraud, pilot
 """
 
 import sys

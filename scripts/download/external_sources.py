@@ -1,6 +1,7 @@
 """Download external sources into data/external/ (gitignored).
 
 Repos are shallow-cloned (code is NOT executed). Large files are verified by SHA-256.
+A file packed afterwards with scripts/pack_checked.sh (FILE.zst) counts as present: its unpacked content is verified.
 
     uv run python scripts/download/external_sources.py            # all
     uv run python scripts/download/external_sources.py chessforensics tosviolation
@@ -15,6 +16,7 @@ import sys
 from pathlib import Path
 
 import httpx
+import zstandard
 from tqdm import tqdm
 
 OUT = Path("data/external")
@@ -48,8 +50,9 @@ def clone(name: str, url: str) -> None:
 
 
 def sha256(path: Path) -> str:
+    """Checksum of the content; a .zst file is unpacked on the way."""
     h = hashlib.sha256()
-    with open(path, "rb") as fh:
+    with open(path, "rb") as raw, (zstandard.ZstdDecompressor().stream_reader(raw, read_across_frames=True) if path.suffix == ".zst" else raw) as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -59,6 +62,10 @@ def fetch(name: str, spec: dict) -> None:
     dest = OUT / spec["dest"]
     if dest.exists() and dest.stat().st_size == spec["size"] and sha256(dest) == spec["sha256"]:
         print(f"[skip] {name}: already downloaded and verified")
+        return
+    packed = dest.with_name(dest.name + ".zst")
+    if packed.exists() and sha256(packed) == spec["sha256"]:
+        print(f"[skip] {name}: present as {packed.name}, unpacked content verified")
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(OUT).free < spec["size"] * 1.2:

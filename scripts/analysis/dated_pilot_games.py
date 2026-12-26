@@ -3,7 +3,8 @@
     uv run python scripts/analysis/dated_pilot_games.py
 
 Player's moves from half-move 17 on, as in the other sets. Clocks are seconds left after each move; `clock` is what the player had before moving.
-Writes data/analysis/dated_pilot/games.parquet and positions.parquet.
+Writes data/analysis/dated_pilot/games.parquet and positions.parquet, and data/analysis/detectors/pilot.parquet for the engine
+(deep_values_pass.py pilot): the same positions without forced moves, which the engine measures never count.
 """
 
 import io
@@ -38,4 +39,7 @@ games, positions = pl.DataFrame(games), pl.DataFrame(positions)
 assert not games.select("game", "player").is_duplicated().any()
 games.write_parquet(OUT / "games.parquet")
 positions.write_parquet(OUT / "positions.parquet")
+engine = positions.filter(pl.col("n_legal") > 1)
+engine.drop("history").write_parquet("data/analysis/detectors/pilot.parquet")
 print(f"{games.height} games of {games['player'].n_unique()} players, {positions.height} positions; played by two pilot players: {games['game'].is_duplicated().sum() // 2}")
+print(f"for the engine: {engine.height} positions, {engine.select('fen', 'played').n_unique()} different")

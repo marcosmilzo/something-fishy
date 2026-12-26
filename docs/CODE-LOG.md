@@ -11,7 +11,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working; need a correction for strong players. Maia-1 deleted |
 | Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
 | Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
-| Strength Score reconstruction | Chess.com-like baseline | **Not built**: a hypothesis plus tests on 75 published scores |
+| Strength Score reconstruction | Chess.com-like baseline | Rebuilt as our own formula; explains 73 to 74% of their published scores, 12 players (`docs/strength-score.md`) |
 | Regan's method | Classic statistical baseline | Rebuilt from his papers in `baselines/regan.py`; his own code is not public |
 | ChessForensics | Per-move evidence | Our own version from the paper's equations in `baselines/move_evidence.py`; their code has no licence and is not copied |
 
@@ -86,7 +86,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `niemann_deep_compare.py` | Does the 300,000-node search bring us closer to Regan's and Chess.com's numbers for Niemann's events? | Yes, most for Regan's index (0.48 to 0.71), `docs/detectors-test.md` |
 | Dec 26 | `chess_pro_maia3.py`, `scripts/maia3_position.py` | Can Maia-3 replace Maia-1 in the chess pro? Second file: Maia-3 for one position, run locked in | Yes: `docs/chess-pro-test.md` |
 | Dec 26 | `deep_values_same.py` | Does the deep search give the same answers after its script changed (no more waiting between blocks)? | Yes: 60 of 60 Niemann positions identical, on screen |
-| Dec 26 | `dated_pilot_games.py` | Prepares the pilot's 2,800 dated games for the models and the engine | `data/analysis/dated_pilot/games.parquet`, `positions.parquet` |
+| Dec 26 | `dated_pilot_games.py` | Prepares the pilot's 2,800 dated games for the models and the engine | `data/analysis/dated_pilot/games.parquet`, `positions.parquet`; `data/analysis/detectors/pilot.parquet` |
 | Dec 26 | `dated_pilot_models.py` | What do Allie and Maia-3 expect in the pilot games? Saves in parts, continues after an interruption | `data/analysis/dated_pilot/allie/`, `maia3/` |
 | Dec 26 | `dated_pilot_months.py` | Does Allie predict better in the months it was trained on? Reading fixed before the run | `data/analysis/dated_pilot/months.txt` |
 | Dec 26 | `nodes_enough.py` | Is a quick engine search enough for the pilot? | No: `data/analysis/dated_pilot/nodes_enough.txt` |
@@ -150,7 +150,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `scripts/download/dated_pilot.py`, `dated_pilot_look.py` | Pilot of dated games: 30 trusted players, 10 blitz games from each of 10 months; are they complete? | `data/raw/dated_pilot/`, `docs/between-games-plan.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
-| Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |
+| Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Yes, 73% explained: `docs/strength-score.md`, attempt 3 |
+| Dec 26 | `scripts/pack_checked.sh` | Does a file packed as `.zst` unpack to exactly the same file? Removes the original only then | On screen; used for the marked accounts' games |
 | Dec 26 | `strength_score_charts.py` | Whose Strength Scores does the Niemann report show? Reads the names in its charts | `docs/literature/niemann-report.md` |
 | Dec 26 | `engine_overfit_check.py` | Did we tune the Strength Score to today's engine? | No: `docs/strength-score.md` |
 | Dec 26 | `engine_2022_compare.py` | Does a Stockfish from 2022 come closer to Chess.com's numbers than today's? | No: 0.75 against 0.83, `docs/strength-score.md` |

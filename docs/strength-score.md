@@ -3,7 +3,9 @@
 Measured with `scripts/analysis/strength_score_versions.py` on 616 of Niemann's classical games, 74 events, 22,313 decisions.
 Best move: 100,000 nodes. Values of the other moves: 20,000 nodes, five lines, so still noisy.
 
-**In short:** partial credit for near-equal moves with a deep search explains **74%** of the differences between their event scores. Rewarding hard moves adds nothing. See round two below.
+**Conclusion (2026-12-26):** a simple formula, partial credit for near-equal moves after a deep search, reproduces most of Chess.com's Strength Score in classical games.
+Fitted on Niemann alone, it explains **74%** of the differences between his event scores and, unchanged, **73%** (54 to 84) between those of 11 other players. Typical error: about 3.5 points.
+This was the third and last attempt; the formula stays as it is. Rewarding hard moves adds nothing.
 
 **As a detector:** the score as it is catches little online. Compared with what honest players earn in the same kind of position, it catches cheaters who vary their moves better than Regan's method or move evidence. See "As a detector" below.
 
@@ -185,6 +187,22 @@ What this cannot rule out: everything rests on **one player and 74 events**, and
 - **Test** (`peer_strength_test.py`): share explained by the frozen formula, against rating alone and best-move rate (their lines also from Niemann).
   Success: clearly above 0 and above rating alone, ranges included. The other 195 tournaments stay unused, for a check if we ever change the formula.
 - **Limits:** all young, very strong players, classical games; the dots do not say which games Chess.com used, so some of ours may differ from theirs.
+
+### Result: the formula holds for other players
+`peer_strength_test.py`, output in `data/analysis/detectors/peer_strength.txt`. 154 tournaments, 11 players, 47,358 moves. All three lines are fitted on Niemann only; 95% ranges.
+
+| | Share explained | Correlation | Correlation inside a player | Average error | Typical error |
+|---|---:|---:|---:|---:|---:|
+| **Our formula** | **73%** (54 to 84) | 0.85 (0.75 to 0.92) | 0.85 (0.71 to 0.93) | -0.1 | 3.5 |
+| Best-move rate | 25% (-17 to 47) | 0.63 | 0.65 | -2.6 | 5.8 |
+| Rating alone | 23% (4 to 35) | 0.49 | 0.45 | -0.3 | 5.9 |
+
+- **Success by the rule set beforehand:** clearly above 0 and above rating alone, by 49 points (31 to 68). It also beats best-move rate, by 48 points (25 to 84).
+- **No shift:** on average our scores are 0.1 points below theirs, so the two constants fitted on Niemann also fit players they have never seen.
+- **It follows a player's good and bad tournaments,** not only who is stronger.
+- **Not equally well for everyone:** correlation is 0.73 to 0.97 for nine players, 0.59 for Van Foreest and 0.15 for Xiong (14 tournaments each, so uncertain). The largest misses are 9 to 11 points.
+  Possible reasons, not tested: luck, or games of ours that differ from the ones Chess.com counted.
+- **What it does not show:** that this is their exact formula, that it works for rapid, blitz or weaker players, or that a high score means cheating.
 
 **How to go on** (written before attempt 1): first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
 

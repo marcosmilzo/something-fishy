@@ -15,19 +15,18 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 **Next steps, in order**
 1. **Pilot games: done.** 28 players, 2,800 games, complete; nobody from 2400 up ([between-games-plan.md](between-games-plan.md)). Analysis is step 5.
 2. **Niemann with the deep values: done.** Closer to Regan's published index (0.71, was 0.48); one event per method at the 1% line, about what luck gives ([detectors-test.md](detectors-test.md)).
-3. **Blitz search: done and complete** (49,680 positions, `deep_values_complete.py blitz`). Once the 11 players' search is done too: first Allie and Maia-3 on the pilot (from step 5): does Allie do better on months it was trained on? Our honest blitz games are from such a month ([correction-layer.md](correction-layer.md)). Then run Allie on the honest games, or on newer ones if it matters; build and test the correction layer for Allie and, separately, for Maia-3 ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
-4. **When the 11 players are done:** `deep_values_complete.py peers`, then `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.
-   Then, once all three searches are done: compress `data/external/0x64RT-tosviolation/*.pgn` as `.zst`, compare checksums, remove the original, and update `external_sources.py` so that it accepts the packed file.
-5. **Analyse the pilot** (scripts ready, waiting for the 11 players' search):
+3. **Blitz search: done and complete** (49,680 positions, `deep_values_complete.py blitz`). First Allie and Maia-3 on the pilot (from step 5): does Allie do better on months it was trained on? Our honest blitz games are from such a month ([correction-layer.md](correction-layer.md)). Then run Allie on the honest games, or on newer ones if it matters; build and test the correction layer for Allie and, separately, for Maia-3 ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
+4. **Strength Score: done, third and last attempt.** The formula fitted on Niemann explains 73% (54 to 84) of the differences between the scores of 11 other players, unchanged ([strength-score.md](strength-score.md)). Marked accounts' games are packed as `.zst` (181 MB instead of 995).
+5. **Analyse the pilot** (both jobs started on 26 Dec at about 21:05):
    - Models, saved in parts: `sh scripts/locked_run.sh data/analysis/dated_pilot .venv/bin/python scripts/analysis/dated_pilot_models.py maia3`, then `allie`; then `dated_pilot_months.py` compares the months Allie was trained on (to August, not July) with the others.
-   - Engine: **300,000 nodes.** A quick search is not enough: over 10 games its share of first-choice moves correlates only 0.73 with the deep one for ordinary players (0.95 was the line; quick search of 10,000 nodes; masters and Niemann at 20,000: 0.71 and 0.68). `nodes_enough.py`.
+   - Engine: `deep_values_pass.py pilot`, **300,000 nodes.** A quick search is not enough: over 10 games its share of first-choice moves correlates only 0.73 with the deep one for ordinary players (0.95 was the line; quick search of 10,000 nodes; masters and Niemann at 20,000: 0.71 and 0.68). `nodes_enough.py`.
    - Then the normal month-to-month change.
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
 7. **To discuss before any marked accounts:** what counts as a label (open question 1).
 8. Later: a cheater with another engine (lc0).
 9. **The page with four tools** as tabs: decided, mock-up with invented numbers in `docs/mockup/index.html`. Real data only once the pipeline exists; test bench first.
 
-**If a search stopped:** run it again, it continues: `deep_values_pass.py peers` (the other two are finished), with `--nodes 300000 --workers 8`.
+**If the search stopped:** run it again, it continues: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py pilot`, with `--nodes 300000 --workers 8`.
 
 ## Regrouping (2026-12-26): goals
 
@@ -44,13 +43,13 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 ## Summary of 2026-12-25
 - **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).
 - **Niemann:** games of 74 of the 75 events collected. Our index over all games is 50.0, where 50 is normal; not proof of honesty (`docs/niemann-games.md`, `docs/detectors-test.md`).
-- **Strength Score:** our formula explains 74% of the differences between Chess.com's event scores. As a detector it needs to be compared with the position (`docs/strength-score.md`).
+- **Strength Score:** our formula explains 74% of the differences between Niemann's event scores and 73% between those of 11 other players. As a detector it needs to be compared with the position (`docs/strength-score.md`).
 - **Human models:** Maia-3 tested on rapid and blitz, best in both; main model until 2026-12-26, when Allie replaced it (`docs/otter-test.md`, `docs/allie-test.md`).
 - **Correction to earlier results:** detection rates were optimistic, because the artificial cheater used our own search. With 25% help over ten games, Regan and move evidence catch 25% when the search differs, against 69% and 95% when it is the same.
 
 ## State
 - Phases 0–1 done (scaffold, engines, literature review). Repo: `marcosmilzo/something-fishy` (private), project at `~/Projects/something-fishy` (moved out of iCloud).
-- Downloaded to `data/external/` (gitignored): ChessForensics code + paper, MaksymSakundiak/chess-anti-cheat, 0x64RT tosViolation PGN (May 2026, 995 MB, checksum OK). Re-fetch with `uv run python scripts/download/external_sources.py`. The two big HF datasets are deliberately **not** downloaded.
+- Downloaded to `data/external/` (gitignored): ChessForensics code + paper, MaksymSakundiak/chess-anti-cheat, 0x64RT tosViolation PGN (May 2026, packed as `.zst`, 181 MB, content checksum OK). Re-fetch with `uv run python scripts/download/external_sources.py`. The two big HF datasets are deliberately **not** downloaded.
 - Stockfish benchmark done (`docs/literature/fast-tools.md`): node limits beat depth limits; 8 processes ≈ 4k games/hour on this M4.
 - Engine plan written (`docs/engine-pipeline.md`): Stockfish + **lc0** (second engine) + Maia-3 and Otter, cheap pass on every position, deep pass on **critical** positions (≤40% budget).
 - `chess-pro` skill built and tested (2026-12-22): explains positions using `scripts/position_facts.py` (Stockfish + Maia-3 since 2026-12-26). Results: `docs/chess-pro-test.md`. Still to add: lc0's own network and Maia-2.

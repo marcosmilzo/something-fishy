@@ -44,7 +44,7 @@ def work(job):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("set", choices=("niemann", "masters", "online", "chessfraud", "blitz", "peers"))
+    ap.add_argument("set", choices=("niemann", "masters", "online", "chessfraud", "blitz", "peers", "pilot"))
     ap.add_argument("--workers", type=int, default=8, help="processor cores to use")
     ap.add_argument("--nodes", type=int, default=300_000)
     ap.add_argument("--engine", help="another Stockfish program; needs --label")
