@@ -5,6 +5,7 @@ Research project on detecting engine assistance in online chess. Python package:
 ## Where things are
 
 - [docs/NEXT.md](docs/NEXT.md): current state, open questions, next steps. Read it when starting or resuming work, and update it before the session ends.
+- [docs/DECISIONS.md](docs/DECISIONS.md): what the owner decided, and what waits for their yes. Read it before proposing or changing a direction.
 - [docs/CODE-LOG.md](docs/CODE-LOG.md): every script, what it answers, where its result is. Look here before writing new code.
 - [GLOSSARY.md](GLOSSARY.md): use these terms in docs, code and conversation. Update it when a term is agreed. Terms marked *(open)* are the owner's decision: settle them together before building on them.
 - [docs/PLAN.md](docs/PLAN.md): the original plan, kept as history. Phase status lives in `README.md`.
@@ -15,6 +16,7 @@ Research project on detecting engine assistance in online chess. Python package:
 ## Rules
 
 - **Scripts first.** All code that produces or checks something is a saved file before it runs: analyses, tests, benchmarks, API calls, reading a web page or PDF, one-off checks. Use `scripts/analysis/` (downloads in `scripts/download/`), a name that says what it answers, and a header with the question and the exact command. Inline code (`python -c`, heredocs) is only for editing files and listing them. The owner wants to come back to every number.
+- **Record decisions apart.** When the owner decides something, write it in [docs/DECISIONS.md](docs/DECISIONS.md) in the same turn, with date and reason; other docs link to it. Your own proposals go under "Waiting for the owner" until they say yes. A changed decision gets a new line, and the old one is marked "replaced by".
 - **Log the code.** Add each new file to [docs/CODE-LOG.md](docs/CODE-LOG.md) in the same change, with its question and where the result is. `tests/test_code_log.py` checks this.
 - **Security check before use:** everything downloaded, by Claude or the owner, is checked for what it does before it runs. Results and how to: [docs/security.md](docs/security.md). Run other people's code through `scripts/locked_run.sh`.
 - **Ask before downloading** a dataset. Give its size and the free disk space; prefer streaming or querying remotely.

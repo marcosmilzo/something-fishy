@@ -1,0 +1,78 @@
+# Decisions
+
+Only what the owner has decided or agreed to, newest first. Results, plans and open work live elsewhere: [NEXT.md](NEXT.md).
+**A decision is never edited away.** When it changes, add a new line and mark the old one "replaced by" with the date.
+
+## Waiting for the owner (proposed, not decided)
+| Proposed | What | Why |
+|---|---|---|
+| 2026-12-26 | Allie becomes the main human model, Maia-3 for very large sets, "ponder" dropped | Allie predicts best in all eight groups of fresh Lichess games, but is much slower ([allie-test.md](allie-test.md)) |
+| 2026-12-26 | Park the check "does the plan continue?" | ChessFraud has only 53 usable cases |
+| 2026-12-26 | Wait with Maia4All (light version, 136 MB) | needs older games of the same players |
+| 2026-12-26 | Comparison with others is always kept; a player's own past may only add suspicion, never remove it | the own past fails for someone who always cheated ([strength-jump.md](strength-jump.md)) |
+
+## Decided
+
+### Goal and scope
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | Research good enough to publish or share, every number checkable | purpose of the project |
+| 2026-12-26 | Two objectives: (1) main, a new detection method with human models and critical moments; (2) smaller, rebuild Chess.com's Strength Score as far as published facts allow | |
+| 2026-12-26 | Blitz first, rapid second; classical only for Niemann | |
+| 2026-12-25 | Online fast games first, classical later | |
+| 2026-12-26 | Parked, not dropped: chat assistants, speedrun test, personal version per player, extra Maia-3 training | |
+
+### How we judge
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | We judge the **player**, by combining games and, inside each game, the moves; the moments behind an answer are always shown | |
+| 2026-12-26 | A high critical moment score is never evidence by itself | everyone meets hard moments |
+| 2026-12-26 | A game is read as a series, with help on or off | help comes in runs |
+| 2026-12-26 | Nothing about who cheats when is hard-coded; we look for several patterns and each stays only if it adds something | |
+| 2026-12-26 | Every variable is saved, for every move | patterns may only show over many games |
+| 2026-12-25 | Compare players with their own past **and** with others at their rating | the past alone fails for someone who always cheated or studies seriously |
+| 2026-12-25 | No fixed number of games; three answers: suspicious, nothing unusual, not enough information | |
+| 2026-12-25 | Account age decides whom to check first; it is never evidence | |
+
+### Critical moments
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | Every position gets a critical moment score: three parts scored apart, weights learned from data ([critical-moments.md](critical-moments.md)) | |
+| 2026-12-22 | Two definitions, critical-E and critical-ES, compared on data before we choose | |
+| 2026-12-22 | Near-equal engine moves share the credit | |
+| 2026-12-22 | Time counts: the clock can change whether a position is critical, thinking time changes the evidence | |
+| 2026-12-22 | "Unreliable" positions are a separate question, only about computing | |
+
+### Data and tests
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | Real cheating first: ChessFraud | the only public set where the truth is known move by move |
+| 2026-12-26 | ChessFraud split by player: 32 open, 17 locked. The locked ones are opened once, for the finished detector | |
+| 2026-12-26 | Patterns are confirmed by rotating the open players in four fixed groups ([patterns.md](patterns.md)) | luck |
+| 2026-12-26 | From ChessFraud we learn only when and how help is used; honest play is learned from Lichess | volunteers were allowed to cheat |
+| 2026-12-26 | Between games: honest players first, with help inserted from a chosen date. Pilot approved: 30 trusted players, 100 blitz games each over 10 months ([between-games-plan.md](between-games-plan.md)) | the truth is known without marked accounts |
+| 2026-12-26 | The two Gigabase archives are kept | a larger honest group later |
+
+### Models and engines
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-25 | Maia-3 is the main human model, Otter the second opinion | best in rapid and blitz; Otter sees the clock ([otter-test.md](otter-test.md)) |
+| 2026-12-25 | Our own human model is a correction layer (mandatory), not a new network; extra Maia-3 training and a personal version are optional | |
+| 2026-12-22 | lc0 is the second engine | |
+| 2026-12-26 | Stockfish 15 (2022) is dropped | it fits Chess.com's scores worse than our engine |
+
+### Strength Score
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | At most three serious attempts, then write up and stop. The third is the last: the frozen formula on 11 other players | against tuning until it fits |
+| 2026-12-26 | If the third gives reasonable results: conclude. If it works only for Niemann: discuss together. No new tuning | |
+| 2026-12-26 | Only over-the-board tournament games count | that is what the published scores measure |
+
+### How we work
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-26 | Decisions are kept in this file, apart from the notes | they are too important to get lost |
+| 2026-12-26 | Whatever comes in from outside is checked for what it does before use, in all projects; scripts we write are not downloads ([security.md](security.md)) | |
+| 2026-12-26 | Maia-3, Maia-2 and Allie run locked in, without internet or personal files | |
+| 2026-12-26 | Search queue: masters, then honest blitz games, then the 11 players | the blitz games serve the main objective |
+| 2026-12-21 | All code is saved as a script before it runs, and logged in [CODE-LOG.md](CODE-LOG.md) | every number can be traced |

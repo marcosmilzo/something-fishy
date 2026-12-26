@@ -10,16 +10,7 @@
 
 The 17 locked players confirm it once, with the finished detector. Everything below "Regrouping" is older background.
 
-**Decided with the owner on 2026-12-26**
-- **Security:** whatever comes in from outside is checked for what it does before use, always. Scripts we write ourselves are not downloads ([security.md](security.md)). Maia-3, Maia-2 and Allie run locked in.
-- **Strength Score, attempt 3:** reasonable results on the 11 players: write up and conclude. Works only for Niemann: discuss together. No new tuning.
-- **Pilot of dated games:** download approved: 30 trusted players, 100 blitz games each over 10 months ([between-games-plan.md](between-games-plan.md)). Honest players first, help inserted from a chosen date.
-- **Queue:** masters, then honest blitz games, then the 11 players. No other heavy work until it is done.
-
-**Proposed by Claude, not yet confirmed by the owner**
-- Allie as main human model, Maia-3 for very large sets, "ponder" dropped ([allie-test.md](allie-test.md)). Until confirmed, Maia-3 stays the main model.
-- Park the check "does the plan continue?": only 53 usable cases.
-- Wait with Maia4All (light version, 136 MB): it needs older games of the same players.
+**Decisions, and proposals waiting for the owner: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 
 **Next steps, in order**
 1. **Pilot games:** security check of the files, then `dated_pilot_look.py` (complete and usable?).
@@ -33,8 +24,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **If a search stopped:** run it again, it continues: `deep_values_pass.py masters`, `blitz` or `peers`, each with `--nodes 300000 --workers 8`.
 
-## Regrouping (2026-12-26): goals and decisions
-Settled with the owner; the review continues, so the order of work below can still change.
+## Regrouping (2026-12-26): goals
 
 **What this is for:** research good enough to publish or share, with every number checkable.
 
@@ -42,22 +32,9 @@ Settled with the owner; the review continues, so the order of work below can sti
 1. **Main: a new detection method.** Built on what we learned from Chess.com, Regan, Lichess and ChessForensics. Main idea to test: human models (Maia-3 and Otter) and critical moments catch cheaters that engine-only methods miss, at the same false positive rate.
 2. **Smaller: rebuild Chess.com's method** as far as published facts allow. This is why we work on Niemann's events and the Strength Score.
 
-**Decided**
-- **We judge the player,** by combining games, and inside each game the moves. Move and game results stay visible as the explanation.
-- **Real cheating comes first: ChessFraud.** 505 games at 5+0 between 49 volunteers, with every engine hint logged. All our detection rates so far come from cheating we inserted ourselves. The table is 2.16 MB (`chessfraud_size.py`); full paper read on 2026-12-26 (`docs/literature/chessfraud.md`): on real games none of their networks beats plain engine agreement.
-- **The Strength Score stays:** it is the core of objective 2, and "credit above expected" is a candidate part of objective 1.
-- **Parked, not dropped:** chat assistants, speedrun test, personal version per player, extra Maia-3 training.
-
-- **ChessFraud split:** by player, 32 open (65%) and 17 locked (35%), fixed in `configs/chessfraud_split.json`. Never look at the locked players before the final test. Patterns are found and checked by rotating the open players in four fixed groups (`docs/patterns.md`).
-- **Blitz first,** rapid second; classical only for Niemann.
-- **A critical moment score for every position** (a composite of three parts with weights learned from data: `docs/critical-moments.md`). Nothing about who cheats when is hard-coded.
-- **Look for several patterns:** help all the time, at critical moments, only when losing, and others the data shows. Each stays only if it adds something.
-- **What we learn from ChessFraud:** only when and how help is used. Honest play is learned from Lichess.
-- **Chess.com reconstruction:** at most three serious attempts to improve on 74%, then write up and stop. Attempts 1 and 2 done: their best-move rate is reproduced at 0.83, close to the limit, and Stockfish 15 from 2022 is worse (0.75; 65% instead of 74%). One attempt left: test the frozen formula on the 12 other named players with tournament scores in the same report ([strength-score.md](strength-score.md), attempt 3); search queued on 26 Dec behind the blitz games, then run `peer_strength_test.py` (`docs/strength-score.md`, "What the missing 26% looks like").
-
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
 
-**The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).** The list below is what is in progress now.
+**The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).**
 
 ## Summary of 2026-12-25
 - **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).
@@ -75,22 +52,6 @@ Settled with the owner; the review continues, so the order of work below can sti
 - Fixed: the dump reader stopped after the first zstd frame (~4.7 MB), silently cutting off large samples. The 2,000-game sample is unaffected.
 - Regan's method and per-move evidence (ChessForensics' idea) rebuilt in Python and tested: `docs/detectors-test.md`.
 - Cheating with a chat assistant (the Lacy case): `docs/literature/llm-assistance.md`.
-
-## Decided (2026-12-22)
-- Two definitions of a critical position, **critical-E** (evidence) and **critical-ES** (evidence × stakes), compared on data before we choose. See `GLOSSARY.md` and `docs/engine-pipeline.md`.
-- Near-equal engine moves share the credit.
-- Time counts: clock left can change whether a position is critical; think time changes the evidence of the move.
-- "Unreliable" positions (ChessForensics' rules) are a separate, compute-only question.
-
-## Decided (2026-12-25)
-- **Maia-3 is the main human model, Otter the second opinion,** above all in time trouble. This replaces "no default". Maia-3 predicts best in rapid and blitz and is fairest to strong players; it cannot see the clock, Otter can (`docs/otter-test.md`).
-- **Our own human model: a correction layer, not a new network.** Mandatory: the correction layer (step 1 below). Not mandatory: extra training for Maia-3, and a personal version per player.
-- **Online fast games first.** Classical is left for a later stage.
-- **Account age** decides whom to check first; it is never evidence of cheating.
-- **No fixed number of games.** Three possible answers: "suspicious", "nothing unusual", "not enough information".
-- **Compare players with their own past and with others at their rating.** The past alone fails for someone who always cheated or who starts studying seriously.
-- **Speedrun test (later):** run the detector on new accounts that a known GM or IM used to climb from a low rating. Honest, very strong and rising fast: a hard test for false positives.
-- **Rebuild the Strength Score** together, tested on the 75 published event scores. We have 616 games from 74 events (`docs/niemann-games.md`).
 
 ## Open questions
 1. **Circular label (to discuss together, before Phase 2):** `docs/literature/lichess-data-and-labels.md` proposes "strong positive = marked account + elevated engine agreement". That builds the detector's own signal into the label. Find an independent way to grade positives. New input: marks come partly from Lichess's own timing and accuracy rules, and Irwin's filtered training has the same circularity (`docs/literature/lichess-irwin-kaladin.md`).
