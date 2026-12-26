@@ -3,7 +3,7 @@
 Linich, Lepin, Sakhovskiy, Toleutaeva, Lepa, Neznamov & Budennyy, "ChessFraud: Exploring the Capabilities of Human-Aligned Models for Cheating Detection in Online Chess", KDD 2026, Datasets and Benchmarks.
 [DOI 10.1145/3770855.3817587](https://doi.org/10.1145/3770855.3817587) · [data](https://huggingface.co/datasets/artemlepin/chess-fraud) (CC BY 4.0) · [code](https://github.com/artem-lepin-ml/chess-fraud) (GPL-3.0)
 
-**What we read (2026-12-26):** the abstract, the dataset card and the repository's front page (`chessfraud_size.py`, `chessfraud_repo.py`). **Not the full paper:** its results tables are still missing here. The data was downloaded the same day (`scripts/download/chessfraud.py`).
+**What we read (2026-12-26):** the full paper (`papers/chessfraud-kdd2026.pdf`, 12 pages), the dataset card, and the public code and notebooks (`chessfraud_method.py`, `chessfraud_repo.py`). Per-player results in the notebooks were not opened, because 17 players are locked. The data was downloaded the same day (`scripts/download/chessfraud.py`).
 
 ## Why it matters to us
 It is the only public set we found where the truth is known move by move. Marked accounts only tell us that Lichess acted against someone, at some point, for some reason.
@@ -25,14 +25,46 @@ It is the only public set we found where the truth is known move by move. Marked
 12,000 player-games from Lichess blitz, March 2025, ratings up to 2200. For each position they give the move that Stockfish (several depths), lc0, Maia-1, Maia-2 or Allie would have played instead. 69 MB, plus 9.4 GB of model data that we do not need.
 Split by player; no player is in both sets.
 
-## What they found (abstract only)
-- Simple engine agreement "remain[s] a strong baseline".
-- Detectors trained on the inner representations of human-like models add a complementary signal.
+## How the games were collected (paper, section 3 and appendix C.4)
+- Two online arenas of 120 minutes, 5+0, on the authors' own site; 39 and 38 participants, 49 different people, members of two Moscow chess clubs (a university and a bank).
+- Paid $36.50 for at least 12 games, whatever the result.
+- **Everybody had to cheat in 4 to 8 games per tournament** and chose which ones. No limit on the number of moves.
+- Told to avoid suspicion: not the first line many moves in a row, help "moderately", not on opening moves.
+- Search depth (12, 14, 16 or 18) drawn at random **per game**. The player chose how many lines to see (up to 5), each up to nine half-moves long.
+- After every game both players had to say whether the opponent had cheated. Games under 20 full moves were removed.
+- A *game* counts as cheated once a hint was requested; 9% of the hints were not followed.
+
+## Their detectors and results on the real games
+Trained only on the artificial games, tested on the real ones. Macro-F1: average of how well both classes are found; a random guess gives 0.50 per move.
+
+| Per game (Table 5) | Honest games left alone | Helped games caught | Macro-F1 |
+|---|---:|---:|---:|
+| **More than half of the moves are Stockfish's first choice** | 77% | 62% | **0.70** |
+| The opponent's accusation | 71% | 52% | 0.62 |
+| Neural network on Allie's inner values | 57% | 52% | 0.54 |
+| Neural network on Maia-2's inner values | 48% | 58% | 0.52 |
+| Irwin (Lichess's old detector) | 58% | 47% | 0.52 |
+
+| Per move (Table 4) | Macro-F1 |
+|---|---:|
+| The opponent's accusation | 0.61 |
+| Allie + nine simple signals (engine agreement, loss, ratings, thinking time) | 0.59 |
+| Engine's first choice | 0.58 |
+| Allie alone / Maia-2 alone | 0.53 / 0.51 |
+
+- **On real games none of their networks beats plain engine agreement,** and every method in the table flags at least 23% of the honest games. They report no result at a low false positive rate.
+- Artificial training transfers badly: the best move detector falls from 0.71 to 0.59.
+- Human-like models are harder to catch as helpers: caught less often than Stockfish or lc0 for every rating group (Figure 8).
+- Help pays most for weak players: +0.63 points per game up to 1400, +0.05 above 2200.
+- Players start getting help about equally often in winning, equal and losing positions. They looked only at the evaluation, not at how critical the position was.
+- Thinking time: median 2.6 s for honest moves, 3.4 s for helped ones; "strongly overlap". Not compared with the difficulty of the move.
+- The notebook's repeat of the per-game baseline gives slightly lower numbers (74%, 62%, 0.68): it does not leave out the opening.
 
 ## Assessment
 **Strong points:** real decisions about when to ask for help, logged by the software instead of guessed; open data and licence.
 
 **Cautions**
+- **The number of cheated games was ordered** (4 to 8 per tournament), so *how often* a player cheats here says nothing about real life. Our finding that stronger players cheated in fewer games may only reflect that rule and must not be used.
 - The volunteers were allowed to cheat and risked nothing. Real cheaters may hide more, or choose other moments.
 - 49 players is few. About 600 honest player-games mean that a 1% false positive rate rests on about 6 games; 0.1% cannot be measured.
 - 40% assisted player-games is far above real life, so "how many flags are right" in this set says nothing about real play.
@@ -61,9 +93,7 @@ The locked players stay unopened until the final test. A game between an open an
 - **Stronger players cheated in fewer games** (correlation -0.42, -0.71 to -0.03), but not on fewer moves once they did (-0.04, -0.40 to +0.28).
 - **Assisted moves are not always the engine's first choice:** 72% followed the first line, 20% the second. Only 62% match Stockfish 17 at depth 15, against 43% of the moves in honest games.
 - Assisted moves were not slower or faster (median 3.3 s; honest games 3.0 s).
-- Three honest-labelled games contain an assisted move. To check in the paper.
+- Three honest-labelled games contain an assisted move. The paper does not explain them; we leave them out.
 
 This says little yet about critical moments: it uses one evaluation per position. A real test needs our own five-line search and the human models.
 
-## To complete with the full paper
-Results and false positive rates per method; how players were told to cheat; which games were left out and why; how good the opponents' accusations were.

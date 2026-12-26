@@ -53,4 +53,7 @@ Correcting the first does nothing for the second.
 | Stronger players ask for help at more critical moments (owner) | higher | main question, not tested yet |
 | Helped players fail less than expected at hard moments (chess pro) | lower loss | **confirmed** by rotation (`fails_vs_credit.py`); whether it adds to the best detector is open |
 | Level drops after a deep move when help stops (chess pro) | lower | not tested yet |
-| Stronger players cheat in fewer games | lower | seen without being planned: a lead |
+| Stronger players cheat in fewer games | lower | **dropped:** the number of cheated games was ordered (4 to 8 per tournament) |
+| Thinking time is more even with help | lower spread | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
+| Helped players slow down less when a move is hard | lower slope | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
+| Playing strength (IPR) jumps in helped games (owner) | higher | seen in 14 of 14 players (`ipr_jump.py`); luck alone is large below 10 games |

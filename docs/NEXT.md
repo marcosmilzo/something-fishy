@@ -11,7 +11,7 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 **Decided**
 - **We judge the player,** by combining games, and inside each game the moves. Move and game results stay visible as the explanation.
-- **Real cheating comes first: ChessFraud.** 505 games at 5+0 between 49 volunteers, with every engine hint logged. All our detection rates so far come from cheating we inserted ourselves. The table is 2.16 MB (`chessfraud_size.py`); the full paper still has to be read (`docs/literature/chessfraud.md`). Its summary says simple engine agreement is a strong baseline: that is the first thing to beat.
+- **Real cheating comes first: ChessFraud.** 505 games at 5+0 between 49 volunteers, with every engine hint logged. All our detection rates so far come from cheating we inserted ourselves. The table is 2.16 MB (`chessfraud_size.py`); full paper read on 2026-12-26 (`docs/literature/chessfraud.md`): on real games none of their networks beats plain engine agreement.
 - **The Strength Score stays:** it is the core of objective 2, and "credit above expected" is a candidate part of objective 1.
 - **Parked, not dropped:** chat assistants, speedrun test, personal version per player, extra Maia-3 training.
 
@@ -26,10 +26,15 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 **The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).** The list below is what is in progress now.
 
+**Decided (2026-12-26, afternoon)**
+- **Strength Score, attempt 3:** if the frozen formula gives reasonable results on the 11 players, write up and conclude. If it works only for Niemann, discuss together before anything else.
+- **Thinking time:** tested, real but weak in one game ([thinking-time.md](thinking-time.md)). Test it again when games of one player are combined.
+- **Strength jump (IPR), the owner's idea:** useful inside the detector as comparison with the player's own past, not for choosing who counts as a cheater ([strength-jump.md](strength-jump.md)).
+
 **First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search queued behind the masters on 2026-12-26, `deep_values_pass.py blitz --nodes 300000 --workers 8`, run again to continue: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
 
 **Work in order**
-1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players. The paper is still needed.
+1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players.
 2. Test the hypothesis above.
 3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
 4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.

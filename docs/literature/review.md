@@ -9,7 +9,7 @@ Status: Phase 1 complete (2026-12-21). Per-source notes:
 - [chesscom-fair-play.md](chesscom-fair-play.md): what Chess.com discloses
 - [lichess-data-and-labels.md](lichess-data-and-labels.md): data sources and the label problem
 - [github-and-datasets.md](github-and-datasets.md): GitHub projects and public datasets
-- [chessfraud.md](chessfraud.md): **ChessFraud**, real games with every engine hint logged (full paper still to read)
+- [chessfraud.md](chessfraud.md): **ChessFraud**, real games with every engine hint logged (full paper read 2026-12-26)
 - [chessforensics.md](chessforensics.md): evidence added up move by move
 
 ## Landscape
@@ -59,5 +59,5 @@ Status: Phase 1 complete (2026-12-21). Per-source notes:
 - Laarhoven & Ponukumati 2022: only the abstract.
 - "A Neural Network Approach to Chess Cheat Detection" (2025) and "Chess Rating Estimation from Moves and Clock Times Using a CNN-LSTM" (2025): paywalled.
 - Patria et al. 2021: primary source not found.
-- ChessFraud paper (KDD 2026): only the abstract and the authors' own documentation, see [chessfraud.md](chessfraud.md). **Next to read.**
+- ChessFraud paper (KDD 2026): read in full on 2026-12-26, see [chessfraud.md](chessfraud.md).
 If you can get PDFs of any of these (e.g. through a university library), drop them in and the notes can be completed.

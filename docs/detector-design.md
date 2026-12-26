@@ -93,7 +93,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 | 3 | Correction layer for the human models | trusted players chosen, set ready ([correction-layer.md](correction-layer.md)); blitz engine search and the layer itself missing | expected and real find rates agree in every rating band |
 | 4 | Move evidence with human models and several good engine moves | engine-only version built | better than line 2, or dropped |
 | 5 | Critical score: shift, then tricks for a human opponent | version 1 built | help starts more often where it is high, on unseen players |
-| 6 | Clock and think time | **never tested, biggest gap** | adds recall beyond line 4 |
+| 6 | Clock and think time | **tested per game** ([thinking-time.md](thinking-time.md)): two confirmed patterns, no gain over line 2 yet; to test again over several games | adds recall beyond line 4 |
 | 7 | Help on or off, as a series | idea supported by data | adds recall beyond a plain sum |
 | 8 | Check: fails enough? | **first version works** (`fails_enough.py`): AUC 77% alone; its gain on top of credit above expected is not certain yet | honest players pass at the expected rate |
 | 9 | Check: does the plan continue? | missing, hardest to measure | same |
