@@ -2,6 +2,7 @@
 
     sh scripts/locked_run.sh data/analysis/july .venv/bin/python scripts/analysis/ponder_predict.py look            # what does the file expect?
     sh scripts/locked_run.sh data/analysis/july .venv/bin/python scripts/analysis/ponder_predict.py run [N]         # N positions, default 8,000
+    sh scripts/locked_run.sh data/analysis/lichess_test .venv/bin/python scripts/analysis/ponder_predict.py predict POSITIONS.parquet OUT.parquet
 
 The file came without a description. The authors' Maia-3 code has places for time control, clock and thinking time, off in the published models.
 "run" tries it with the true clocks, with the clocks of other positions (does it use them?) and in other units, because the unit is not documented.
@@ -36,8 +37,9 @@ if sys.argv[1] == "look":
 assert not missing
 assert not unexpected
 model = model.to(DEVICE).eval()
-n = int(sys.argv[2]) if len(sys.argv) > 2 else 8000
-d = pl.read_parquet("data/analysis/july/positions.parquet").with_row_index("row").filter(pl.col("clock") >= 0).sample(n, seed=0).sort("row")
+PREDICT = sys.argv[1] == "predict"
+n = int(sys.argv[2]) if len(sys.argv) > 2 and not PREDICT else 8000
+d = pl.read_parquet(sys.argv[2]) if PREDICT else pl.read_parquet("data/analysis/july/positions.parquet").with_row_index("row").filter(pl.col("clock") >= 0).sample(n, seed=0).sort("row")
 rows = d.to_dicts()
 other = d.sample(fraction=1, shuffle=True, seed=1).select("base", "inc", "clock").to_dicts()
 
@@ -72,6 +74,12 @@ def test(part, clocks, unit, keep=False):
     return loss, top, think, chances
 
 
+if PREDICT:
+    start, clocks = time.time(), [r | {"clock": max(r["clock"], 0)} for r in rows]
+    loss, top, think, chances = test(rows, clocks, 100, keep=True)
+    d.select("played").with_columns(pl.Series("ponder", chances), pl.Series("ponder_loss", loss), pl.Series("ponder_top", top), pl.Series("ponder_think", think)).write_parquet(sys.argv[3])
+    print(f"Maia-3 ponder: {len(rows)} positions, exact move {sum(top) / len(rows):.1%}, log loss {sum(loss) / len(rows):.3f}, {time.time() - start:.0f} s")
+    raise SystemExit
 few, start = min(1500, n), time.time()
 for unit in (1, 60, 100, 1000):
     loss, top, think, _ = test(rows[:few], rows[:few], unit)

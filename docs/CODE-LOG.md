@@ -134,6 +134,11 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `july_table.py`, `july_order_look.py` | The 80,000 Lichess positions of July 2026 as one table with clocks and published answers | `data/analysis/july/positions.parquet` |
 | Dec 26 | `july_compare.py` | Where is Allie better than Maia-3, and where does the clock matter? | `docs/allie-test.md` |
 | Dec 26 | `ponder_predict.py` | What is Maia-3 "ponder", and is it better? | `docs/allie-test.md` |
+| Dec 26 | `lichess_test_games.py`, `allie_lichess.py`, `lichess_test_run.sh`, `lichess_test_compare.py` | Maia-3, ponder and Allie on fresh Lichess games of September 2026, all run here | `docs/allie-test.md`, `data/analysis/lichess_test/compare.txt` |
+| Dec 26 | `think_time_allie.py`, `time_score.py` | Is thinking longer or shorter than Allie expects a sign of help? | `docs/thinking-time.md` |
+| Dec 26 | `help_on_off.py` (with `fishy/eval/help_series.py`) | Does reading a game in order catch more help than adding up its moves? | `docs/help-on-off.md` |
+| Dec 26 | `plan_continues_cases.py` | Does ChessFraud have enough cases to test "does the plan continue?" | No, 53: `docs/detector-design.md` |
+| Dec 26 | `dated_games_estimate.py`, `lichess_games_limits.py` | Size and time of a set of dated Lichess games per player; Lichess's own speed limits | `docs/between-games-plan.md` |
 | Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
 | Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
 | Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |
@@ -144,4 +149,4 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`. Run with `uv run pytest`.

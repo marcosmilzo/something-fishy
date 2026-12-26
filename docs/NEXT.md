@@ -32,8 +32,9 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **Strength jump (IPR), the owner's idea:** useful inside the detector as comparison with the player's own past, not for choosing who counts as a cheater. Tested on ChessFraud: no gain inside two evenings; needs dated games over months ([strength-jump.md](strength-jump.md)).
 - **Critical moments:** help starts more often where the stakes are high (small effect); no sign that stronger players choose better moments ([critical-moments.md](critical-moments.md)).
 - **Security check before use, always** (owner's rule, all projects): [security.md](security.md).
-- **Allie 2.2** beats Maia-3 on Lichess blitz of July 2026, most of all with little time left ([allie-test.md](allie-test.md)). Test on ChessFraud running: `allie_predict.py`, then `allie_compare.py`.
-- **Test games:** we use the authors' July set with the published answers, which costs no computing. The September 2026 set (`strat-eval-v2`) stays untouched for a fresh test of our own.
+- **Help on or off** is our best score so far: [help-on-off.md](help-on-off.md). The dated-games plan waits for the owner: [between-games-plan.md](between-games-plan.md).
+- **Allie 2.2** beats Maia-3 on fresh Lichess games of September 2026 (both run here) and of July 2026, most of all with little time left ([allie-test.md](allie-test.md)). On ChessFraud it foresees honest moves better but does not catch help better; its thinking-time forecast makes our time score better (69% against 63% AUC); added to credit above expected it is a lead, not proven ([thinking-time.md](thinking-time.md)).
+- **Test games:** we use the authors' July set with the published answers, which costs no computing. 480 games of the September 2026 set (`strat-eval-v2`) are our own fresh test, run on 2026-12-26 (`lichess_test_run.sh`).
 - **Maia-3 "ponder"** sees the clock and foresees thinking time; better than the normal 23M, behind Allie. All three human models run locked in.
 - **Maia4All:** a light version of about 136 MB exists ([github-and-datasets.md](literature/github-and-datasets.md)); needs older games of the same players. Not downloaded.
 

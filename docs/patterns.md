@@ -47,14 +47,17 @@ Correcting the first does nothing for the second.
 | Idea | Expected | Status |
 |---|---|---|
 | Help comes in runs inside a game | after a helped move, help is likelier | supported, open players (`help_runs.py`) |
+| Reading the game in order (help on or off) catches more help than adding up the same evidence, most with light help | higher recall | against adding up: **yes** (+5.9 points of AUC, +3.0 to +9.1); the order alone: not shown (+0.8, -0.3 to +1.9) ([help-on-off.md](help-on-off.md)) |
 | Help continues less after the opponent's mistake | lower | lead only: ranges touch |
 | Help starts more often after the winning chance has moved | higher | lead only (`chessfraud_describe.py`) |
 | Help starts more often where the stakes are high | higher | **supported**, small effect (`help_starts.py`): 16% to 20% |
 | Stronger players ask for help at more critical moments (owner) | higher | **no sign of it** in ChessFraud (`help_starts.py`) |
 | Helped players fail less than expected at hard moments (chess pro) | lower loss | **confirmed** by rotation (`fails_vs_credit.py`); whether it adds to the best detector is open |
-| Level drops after a deep move when help stops (chess pro) | lower | not tested yet |
+| Level drops after a deep move when help stops (chess pro) | lower | not tested: only 53 usable cases (`plan_continues_cases.py`); parked until dated games exist |
 | Stronger players cheat in fewer games | lower | **dropped:** the number of cheated games was ordered (4 to 8 per tournament) |
-| Thinking time is more even with help | lower spread | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
-| Helped players slow down less when a move is hard | lower slope | **confirmed** by rotation (`think_time.py`); adds nothing yet to the best detector |
+| Thinking time is more even with help | lower spread | **confirmed** by rotation with our expected time (`think_time.py`), **not** with Allie's (`think_time_allie.py`) |
+| Helped players slow down less when a move is hard | lower slope | **confirmed** by rotation, twice: with our expected time (`think_time.py`) and more strongly with Allie's (`think_time_allie.py`) |
+| Thinking time compared with what **Allie** expects gives help away better than with our own expected time | higher AUC alone; adds to credit above expected, most over several games | alone: **yes**, 69% against 63%; added to credit: lead only (+2.5 points, -0.0 to +4.9); over several games: not shown (`think_time_allie.py`) |
+| Helped players use times that are unlikely for a human in that position (Allie) | higher | not confirmed (`think_time_allie.py`) |
 | Playing strength (IPR) jumps in helped games (owner) | higher | seen in 14 of 14 players (`ipr_jump.py`); luck alone is large below 10 games |
 | Comparing with his own past catches more help (owner) | higher | no gain in ChessFraud, and a loss for those who always cheat (`own_past.py`); needs games spread over months |

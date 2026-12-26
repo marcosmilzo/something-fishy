@@ -16,16 +16,11 @@ import chess
 import numpy as np
 import polars as pl
 from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from time_score import VARS, auc, turns, variables
 
 from fishy.eval.patterns import rotate
 
 rng, D = np.random.default_rng(0), "data/analysis/detectors"
-VARS = {"level": "slower than expected on average", "spread": "how uneven his extra time is", "follows": "slows down when a move is hard (slope)",
-        "instant": "share of moves within 1 second", "easy": "extra time on obvious moves (Maia-3 80% or more)", "hard": "extra time when much is at stake, minus the rest",
-        "memory": "slow or fast moves come in runs", "quality": "more time goes with better moves (correlation)"}
 
 
 def seconds(d, inc=0.0):
@@ -42,10 +37,6 @@ def position(d, base):
     return np.c_[np.array(rows, float), d["clock_before"].to_numpy(), d["ply"].to_numpy(), d["elo"].to_numpy(), base]
 
 
-def auc(v, h):
-    return ((v[:, None] > h).mean() + (v[:, None] >= h).mean()) / 2
-
-
 b = pl.concat([pl.read_parquet(f"{D}/blitz.parquet"), pl.read_parquet(f"{D}/human/blitz_maia3.parquet")], how="horizontal")
 b = b.filter(pl.col("event").is_in(["180+0", "300+0"]), pl.col("clock_before") >= pl.col("clock_after"))
 x, y, fit = position(b, b["event"].str.head(3).cast(pl.Float64).to_numpy()), np.log(seconds(b) + 0.5), (b["part"] == "fit").to_numpy()
@@ -60,19 +51,6 @@ want = model.predict(xm)
 m = m.with_columns(t=pl.Series(t), y=pl.Series(np.log(t + 0.5)), want=pl.Series(want), top=pl.Series(xm[:, 0])).with_columns(r=pl.col("y") - pl.col("want"))
 
 
-def variables(g):
-    r, w, yy = g["r"].to_numpy(), g["want"].to_numpy(), g["y"].to_numpy()
-    easy, hard = g["top"].to_numpy() >= 0.8, (g["stakes"].fill_null(0) >= 5).to_numpy()
-    lost = g["lost"].to_numpy().astype(float)
-    ok = np.isfinite(lost)
-
-    def cor(a, c):
-        return np.corrcoef(a, c)[0, 1] if len(a) >= 8 and np.std(a) > 0 and np.std(c) > 0 else np.nan
-
-    return [r.mean(), r.std(), np.polyfit(w, yy, 1)[0] if np.std(w) > 0 else np.nan, (g["t"] <= 1).mean(), r[easy].mean() if easy.sum() >= 3 else np.nan,
-            r[hard].mean() - r[~hard].mean() if hard.sum() >= 3 and (~hard).sum() >= 3 else np.nan, cor(r[:-1], r[1:]), -cor(r[ok], lost[ok])]
-
-
 rows = []
 for (game, player), g in m.group_by(["game", "player"], maintain_order=True):
     share = g["helped"].mean()
@@ -81,6 +59,7 @@ for (game, player), g in m.group_by(["game", "player"], maintain_order=True):
 d = pl.DataFrame(rows, schema=["game", "player", "bad", "share", "n", *VARS], orient="row").with_columns(pl.col(list(VARS)).fill_nan(None))
 print(f"\nChessFraud: {len(d)} player-games, {(~d['bad']).sum()} honest, {d['bad'].sum()} helped; missing values filled with the honest median:", {c: d[c].null_count() for c in VARS if d[c].null_count()})
 d = d.with_columns([pl.col(c).fill_null(d.filter(~pl.col("bad"))[c].median()) for c in VARS])
+m.write_parquet("data/analysis/think_time_moves.parquet")
 own = m.join(d.select("game", "player", "bad"), on=["game", "player"])
 print("\nTime compared with an honest Lichess player in the same kind of position (1.00 = as expected), by how obvious the move is:")
 for name, k in (("obvious (Maia-3 80%+)", pl.col("top") >= 0.8), ("in between", (pl.col("top") < 0.8) & (pl.col("top") >= 0.4)), ("open choice (below 40%)", pl.col("top") < 0.4)):
@@ -96,14 +75,6 @@ print("\n| Variable | Helped games higher or lower | Found (of 4) | Same way in 
 for i, (c, text) in enumerate(VARS.items()):
     up = d.filter(pl.col("bad"))[c].mean() > d.filter(~pl.col("bad"))[c].mean()
     print(f"| {text} | {'higher' if up else 'lower'} | {res['found'][i]} | {res['agree'][i]} | {res['unseen'][i]:+.2f} | {'**confirmed**' if res['confirmed'][i] else 'not confirmed'} |")
-
-
-def turns(z, label, grp):
-    out = np.empty(len(z))
-    for g in np.unique(grp):
-        clf = make_pipeline(StandardScaler(), LogisticRegression(alpha=10, class_weight="balanced")).fit(z[grp != g], label[grp != g])
-        out[grp == g] = clf.decision_function(z[grp == g])
-    return out
 
 
 credit = pl.read_parquet(f"{D}/real_scores.parquet").with_columns(pl.col("player").cast(pl.String)).select("game", "player", "match", "credit_vs")
