@@ -1,7 +1,7 @@
 # Correction layer for the human models (started 2026-12-26)
 
 **Why:** Maia-3 misjudges honest players by rating. At hard moments they lose 1.22 times what it expects at 800-1199, and 0.92 times at 2000 and up ([detectors-test.md](detectors-test.md)). Uncorrected, strong honest players look suspicious.
-**What it does:** corrects Maia-3's and Otter's chances for rating, clock left and how hard the move is, so that "20%" really means 20%.
+**What it does:** corrects the chances of Allie, our main human model since 2026-12-26 ([DECISIONS.md](DECISIONS.md)), and of Maia-3 where that is used, for rating, clock left and how hard the move is, so that "20%" really means 20%.
 **Done when:** on players it has not seen, expected and real agree within the 95% range in every rating band, rapid and blitz.
 
 ## Whom we trust
@@ -25,6 +25,14 @@ All from games already on disk (November 2025, after Maia-3's training period): 
 - **Rapid:** the 1294 trusted players, already analysed by engine and Maia-3.
 - **Blitz** (`blitz_positions.py`): 1656 players, one game each, 49,680 positions: 400 per band up to 2399, all 56 from 2400, titled players included. Half for fitting, half for testing, by player.
 - Engine search of the blitz set: about 3 hours on 8 cores (estimate), queued on 2026-12-26 after the masters. Maia-3: done.
+
+## Open problem: Allie has probably seen these games (2026-12-26)
+Allie was trained on every Lichess month from May 2017 to August 2026 except July 2026 ([github-and-datasets.md](literature/github-and-datasets.md)); our honest games are from November 2025. On games it knows, Allie may look better than it is, and a correction learned there could be wrong on new games.
+**Check first, with the pilot:** is Allie closer to the moves played in the months it was trained on (February to June, August) than in the others (July, September to November), for the same players, and more so than Maia-3?
+- No difference: keep the November 2025 games.
+- Difference: fit and test Allie's correction on games from after August 2026. That needs a new download, so ask the owner.
+
+Maia-3's correction does not have this problem.
 
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.

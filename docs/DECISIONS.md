@@ -4,12 +4,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 **A decision is never edited away.** When it changes, add a new line and mark the old one "replaced by" with the date.
 
 ## Waiting for the owner (proposed, not decided)
-| Proposed | What | Why |
-|---|---|---|
-| 2026-12-26 | Allie becomes the main human model, Maia-3 for very large sets, "ponder" dropped | Allie predicts best in all eight groups of fresh Lichess games, but is much slower ([allie-test.md](allie-test.md)) |
-| 2026-12-26 | Park the check "does the plan continue?" | ChessFraud has only 53 usable cases |
-| 2026-12-26 | Wait with Maia4All (light version, 136 MB) | needs older games of the same players |
-| 2026-12-26 | Comparison with others is always kept; a player's own past may only add suspicion, never remove it | the own past fails for someone who always cheated ([strength-jump.md](strength-jump.md)) |
+Nothing at the moment.
 
 ## Decided
 
@@ -20,6 +15,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 | 2026-12-26 | Two objectives: (1) main, a new detection method with human models and critical moments; (2) smaller, rebuild Chess.com's Strength Score as far as published facts allow | |
 | 2026-12-26 | Blitz first, rapid second; classical only for Niemann | |
 | 2026-12-25 | Online fast games first, classical later | |
+| 2026-12-26 | Parked: the check "does the plan continue?" | ChessFraud has only 53 usable cases, enough only for very large effects |
 | 2026-12-26 | Parked, not dropped: chat assistants, speedrun test, personal version per player, extra Maia-3 training | |
 
 ### How we judge
@@ -30,6 +26,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 | 2026-12-26 | A game is read as a series, with help on or off | help comes in runs |
 | 2026-12-26 | Nothing about who cheats when is hard-coded; we look for several patterns and each stays only if it adds something | |
 | 2026-12-26 | Every variable is saved, for every move | patterns may only show over many games |
+| 2026-12-26 | The comparison with others is always kept; a player's own past may only add suspicion, never remove it | someone who always cheated looks normal next to their own past ([strength-jump.md](strength-jump.md)) |
 | 2026-12-25 | Compare players with their own past **and** with others at their rating | the past alone fails for someone who always cheated or studies seriously |
 | 2026-12-25 | No fixed number of games; three answers: suspicious, nothing unusual, not enough information | |
 | 2026-12-25 | Account age decides whom to check first; it is never evidence | |
@@ -56,7 +53,9 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Models and engines
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-25 | Maia-3 is the main human model, Otter the second opinion | best in rapid and blitz; Otter sees the clock ([otter-test.md](otter-test.md)) |
+| 2026-12-26 | **Allie is the main human model.** Maia-3 for sets too large for Allie, and as a cross-check on the pilot. "Ponder" is dropped | Allie predicts human moves best in all eight groups of fresh Lichess games, but is about 12 times slower ([allie-test.md](allie-test.md)) |
+| 2026-12-26 | Wait with Maia4All; nothing is downloaded for now | needs many older games of the same players |
+| 2026-12-25 | *(main model replaced by Allie, 2026-12-26)* Maia-3 is the main human model, Otter the second opinion | best in rapid and blitz; Otter sees the clock ([otter-test.md](otter-test.md)) |
 | 2026-12-25 | Our own human model is a correction layer (mandatory), not a new network; extra Maia-3 training and a personal version are optional | |
 | 2026-12-22 | lc0 is the second engine | |
 | 2026-12-26 | Stockfish 15 (2022) is dropped | it fits Chess.com's scores worse than our engine |

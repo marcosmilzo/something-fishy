@@ -81,7 +81,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 
 | Row | Variables |
 |---|---|
-| **Move** | position, move played, opponent's reply, ply, ratings; clock left, think time; five best moves and values; win probability before and after; chance of every move from Maia-3 and Otter; critical score, each part apart; move evidence; chance that help is on; used as evidence or not, and why |
+| **Move** | position, move played, opponent's reply, ply, ratings; clock left, think time; five best moves and values; win probability before and after; chance of every move from Allie (main) and Maia-3; critical score, each part apart; move evidence; chance that help is on; used as evidence or not, and why |
 | **Game** | date, time control, opponent, colour, result; evidence total and strongest run; share of moves with help probably on; expected and real mistakes at hard moments; level after deep moves; credit above expected; number of useful moves |
 | **Player** | games and dates; comparison with others and with own past; periods; patterns; the answer, and the moments behind it |
 
@@ -96,7 +96,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 | 6 | Clock and think time | **tested per game** ([thinking-time.md](thinking-time.md)): two confirmed patterns, no gain over line 2 yet; to test again over several games | adds recall beyond line 4 |
 | 7 | Help on or off, as a series | **first version is our best score** ([help-on-off.md](help-on-off.md)): AUC 86% per game, 66% with light help; the order alone adds little | adds recall beyond a plain sum |
 | 8 | Check: fails enough? | **first version works** (`fails_enough.py`): AUC 77% alone; its gain on top of credit above expected is not certain yet | honest players pass at the expected rate |
-| 9 | Check: does the plan continue? | proposed to park: ChessFraud has 53 usable cases, enough only for very large effects (`plan_continues_cases.py`) | same |
+| 9 | Check: does the plan continue? | **parked** (owner, 2026-12-26): ChessFraud has 53 usable cases, enough only for very large effects (`plan_continues_cases.py`) | same |
 | 10 | Between games: own past, periods, patterns ([between-games-plan.md](between-games-plan.md)) | games can be added up; own past tested on ChessFraud: no gain inside two evenings ([strength-jump.md](strength-jump.md)); the rest is missing | needs many dated games per player from Lichess: ask before downloading |
 | 11 | Second engine (lc0) | installed, not used here | detection holds when the cheater uses another engine |
 

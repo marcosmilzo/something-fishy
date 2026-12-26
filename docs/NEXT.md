@@ -10,12 +10,12 @@
 
 The 17 locked players confirm it once, with the finished detector. Everything below "Regrouping" is older background.
 
-**Decisions, and proposals waiting for the owner: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
+**Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 
 **Next steps, in order**
 1. **Pilot games: done.** 28 players, 2,800 games, complete; nobody from 2400 up ([between-games-plan.md](between-games-plan.md)). Analysis is step 5.
 2. **When the masters are done:** repeat the Niemann comparison with the deep values (`detectors_test.py niemann` needs a deep version).
-3. **When the blitz games are done:** build and test the correction layer ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
+3. **When the blitz games are done:** first Allie and Maia-3 on the pilot (from step 5): does Allie do better on months it was trained on? Our honest blitz games are from such a month ([correction-layer.md](correction-layer.md)). Then run Allie on the honest games, or on newer ones if it matters; build and test the correction layer for Allie ([correction-layer.md](correction-layer.md)); repeat the critical-moment test with it; then move evidence with human models.
 4. **When the 11 players are done:** `uv run python scripts/analysis/peer_strength_test.py | tee data/analysis/detectors/peer_strength.txt`, write up in [strength-score.md](strength-score.md), conclude or discuss.
 5. **Analyse the pilot:** Maia-3, Allie and engine. First check whether 20,000 nodes give the same answers as 300,000. Compare the months Allie was trained on (to August, not July) with the others.
 6. **Combine** help on or off, "fails enough?" and several games into one answer per player.
@@ -29,7 +29,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 **What this is for:** research good enough to publish or share, with every number checkable.
 
 **Two objectives**
-1. **Main: a new detection method.** Built on what we learned from Chess.com, Regan, Lichess and ChessForensics. Main idea to test: human models (Maia-3 and Otter) and critical moments catch cheaters that engine-only methods miss, at the same false positive rate.
+1. **Main: a new detection method.** Built on what we learned from Chess.com, Regan, Lichess and ChessForensics. Main idea to test: human models (Allie, with Maia-3 for very large sets) and critical moments catch cheaters that engine-only methods miss, at the same false positive rate.
 2. **Smaller: rebuild Chess.com's method** as far as published facts allow. This is why we work on Niemann's events and the Strength Score.
 
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
@@ -40,7 +40,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 - **Detectors:** Regan's method and move evidence rebuilt in Python and tested (`docs/detectors-test.md`).
 - **Niemann:** games of 74 of the 75 events collected. Our index over all games is 50.0, where 50 is normal; not proof of honesty (`docs/niemann-games.md`, `docs/detectors-test.md`).
 - **Strength Score:** our formula explains 74% of the differences between Chess.com's event scores. As a detector it needs to be compared with the position (`docs/strength-score.md`).
-- **Human models:** Maia-3 tested on rapid and blitz, best in both; now the main model, with Otter second (`docs/otter-test.md`).
+- **Human models:** Maia-3 tested on rapid and blitz, best in both; main model until 2026-12-26, when Allie replaced it (`docs/otter-test.md`, `docs/allie-test.md`).
 - **Correction to earlier results:** detection rates were optimistic, because the artificial cheater used our own search. With 25% help over ten games, Regan and move evidence catch 25% when the search differs, against 69% and 95% when it is the same.
 
 ## State
@@ -65,9 +65,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 0. **Strength Score as a detector: done** (`docs/strength-score.md`). As it is, it catches little online. Minus what honest players earn in the same kind of position ("credit above expected"), it is the best of our detectors against cheaters who vary their moves; move evidence is best against exact copying. Left over:
    - Artificial cheaters with another engine (lc0): our detectors look much better when the cheater uses our own search.
    - Deep search of the masters' games, to redo the Niemann comparison: `caffeinate -i uv run python scripts/analysis/deep_values_pass.py masters --nodes 300000`.
-1. **Correction layer for the human models (mandatory).** Combine Maia-3 and Otter and correct their chances for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
+1. **Correction layer for the human models (mandatory).** Correct the chances of Allie (main model since 2026-12-26), and of Maia-3 where it is used, for rating, clock left and how hard the move is, so that "20%" really means 20%. Open question 3 is the reason.
    - Learn it from players we have good reason to trust (such as verified titled players); test it on other players. Undetected cheaters in the training group would teach it that cheating is normal.
-   - Remove computers first. Use games from after July 2025, which none of the models was trained on.
+   - Remove computers first. Use games the model was not trained on: after July 2025 for Maia-3; for Allie July 2026 or after August 2026.
    - Done when, on unseen players, expected and real find rates agree within the 95% interval in every rating band, 2000+ included, for rapid and blitz.
 2. Switch `src/fishy/features/engine.py` defaults to node limits (pass 1: few nodes, MultiPV 5, node count to be benchmarked; pass 2: 50k nodes, MultiPV 5) and a pool of 8 single-threaded engines.
 3. Write `src/fishy/features/schedule.py` (pass-1 results → critical-E, critical-ES and unreliable plies, thresholds in YAML) with unit tests on hand-picked positions.
