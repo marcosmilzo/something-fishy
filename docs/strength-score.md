@@ -175,6 +175,17 @@ Share caught when 1% of honest players are wrongly flagged (95% range):
 The settings are not the reason: today's engine keeps its result, Stockfish 15 gains nothing from its own settings, and today's engine wins in 96% of the random halves.
 What this cannot rule out: everything rests on **one player and 74 events**, and we tried several searches on them. The formula may not hold for other players. Decision: Stockfish 15 is dropped.
 
+## Attempt 3: the frozen formula on 11 other players (set up 26 Dec 2026, before any engine result)
+**Question:** does the formula fitted on Niemann alone reproduce Chess.com's scores of other players? Nothing is refitted: rate 4, from move 9, −65.1 + 179.7 × credit.
+
+- **Their scores:** read from the dot charts in the report (`strength_score_dots.py`), typical reading error 0.01 points on 43 of Niemann's events.
+- **Games:** slow over-the-board games only, from Gigabase 2015-2022 (`gigabase_peers.py`). Rapid, blitz and online events are filtered out by name, time control and games per day.
+- **Matching** (`match_peer_events.py`): by date and number of games only, never by our own score. 349 tournaments, 2,964 games. Unclear dots are dropped.
+- **Test set** (`peer_positions.py`): 14 tournaments per player at random, 154 tournaments, 1,313 games, 47,358 moves.
+- **Test** (`peer_strength_test.py`): share explained by the frozen formula, against rating alone and best-move rate (their lines also from Niemann).
+  Success: clearly above 0 and above rating alone, ranges included. The other 195 tournaments stay unused, for a check if we ever change the formula.
+- **Limits:** all young, very strong players, classical games; the dots do not say which games Chess.com used, so some of ours may differ from theirs.
+
 **How to go on** (written before attempt 1): first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
 
 ## Next

@@ -115,6 +115,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `lucky_patterns.py` | How many patterns do we find by luck, and does the correction stop them? | `docs/patterns.md` |
 | Dec 26 | `help_runs.py` | Does help come in runs, and does the opponent's reply change it? | `docs/detector-design.md`; `data/analysis/help_runs.txt` |
 | Dec 26 | `search_queue.sh` | Runs the agreed deep searches one after another | the `*_values_300000*` files; `data/analysis/detectors/engine_2022.txt` |
+| Dec 26 | `report_images.py`, `strength_score_dots.py` | What Strength Scores do the dot charts show, and how exactly can we read them? | `data/analysis/niemann/peer_scores.csv` |
+| Dec 26 | `gigabase_peers.py`, `peer_events_look.py`, `match_peer_events.py` | Which tournament belongs to which dot? | `data/analysis/niemann/peer_events.csv`, `docs/strength-score.md` |
+| Dec 26 | `peer_positions.py`, `peer_strength_test.py` | Does the formula fitted on Niemann reproduce the scores of 11 other players? | Search queued; `docs/strength-score.md`, attempt 3 |
 | Dec 26 | `strength_score_charts.py` | Whose Strength Scores does the Niemann report show? Reads the names in its charts | `docs/literature/niemann-report.md` |
 | Dec 26 | `engine_overfit_check.py` | Did we tune the Strength Score to today's engine? | No: `docs/strength-score.md` |
 | Dec 26 | `engine_2022_compare.py` | Does a Stockfish from 2022 come closer to Chess.com's numbers than today's? | No: 0.75 against 0.83, `docs/strength-score.md` |

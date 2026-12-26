@@ -38,7 +38,8 @@ Names on the charts read with `scripts/analysis/strength_score_charts.py`. **Own
 | Table 2, pp. 9-10 | 24 unnamed grandmasters | exact scores | scores when their Chess.com accounts were closed: online | **no** |
 
 The 13: Niemann, Abdusattorov, Carlsen, Deac, Erigaisi, Esipenko, Firouzja, Gukesh, Keymer, Nihal Sarin, Praggnanandhaa, van Foreest, Xiong. Carlsen is not in Table 3.
-**Chance for attempt 3:** freeze our formula, fitted on Niemann only, and test it on these players. Their games should be in the Gigabase archives we already have.
+**Chance for attempt 3:** freeze our formula, fitted on Niemann only, and test it on these players. Done for 11 of them, see attempt 3 in [strength-score.md](../strength-score.md); Carlsen's chart covers 2002-2009, before our archives start.
+The dots can be read to about 0.01 points (`strength_score_dots.py`, checked on 43 of Niemann's events); a dot sits on the last day of the tournament, 2 days before to 3 after.
 
 ## Weak points
 1. **No false positive rate.** Table 2 lists only people who confessed. It says nothing about honest players with the same scores.
