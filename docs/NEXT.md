@@ -26,7 +26,7 @@ Settled with the owner; the review continues, so the order of work below can sti
 
 **The design of the detector and its missing pieces, in order: [detector-design.md](detector-design.md).** The list below is what is in progress now.
 
-**First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search of about 3 hours to be agreed: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
+**First results on real cheating (2026-12-26):** [detectors-test.md](detectors-test.md). Credit above expected is the score to beat; light help (up to 25% of the moves) is still close to guessing, so that is the target. Next: correction layer (trusted players and blitz set ready, engine search queued behind the masters on 2026-12-26, `deep_values_pass.py blitz --nodes 300000 --workers 8`, run again to continue: [correction-layer.md](correction-layer.md)), then move evidence with human models. Rules against lucky patterns, and the register of ideas: [patterns.md](patterns.md).
 
 **Work in order**
 1. ChessFraud: table, split and first description done. Deep search of the open players' positions started 2026-12-26 (`deep_values_pass.py chessfraud --nodes 300000 --workers 6`, run again to continue). Then the test in `docs/critical-moments.md` and our existing detectors on the open players. The paper is still needed.

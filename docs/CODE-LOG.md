@@ -32,6 +32,7 @@ Every script and module we wrote, what question it answers, and where its result
 | File | What it does |
 |---|---|
 | `scripts/sample_lichess.py` | Takes a sample of games from a month (`--speeds`, `--n`) |
+| `scripts/run_after.sh` | Runs a command when a running program has ended |
 | `scripts/wait_until_idle.py` | From 19:00, says when the Mac is free for a long search, or that someone is using it and must be asked first |
 | `scripts/position_facts.py` | Measured facts about one position (used by the chess-pro skill) |
 | `scripts/download_maia.sh`, `scripts/download_otter.sh` | Model weights |

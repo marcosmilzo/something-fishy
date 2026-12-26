@@ -24,7 +24,7 @@ Neither rule looks at how well anyone played, so the detector's own signals do n
 All from games already on disk (November 2025, after Maia-3's training period): nothing to download.
 - **Rapid:** the 1294 trusted players, already analysed by engine and Maia-3.
 - **Blitz** (`blitz_positions.py`): 1656 players, one game each, 49,680 positions: 400 per band up to 2399, all 56 from 2400, titled players included. Half for fitting, half for testing, by player.
-- Engine search of the blitz set: about 3 hours on 8 cores (estimate). Maia-3: about 10 minutes.
+- Engine search of the blitz set: about 3 hours on 8 cores (estimate), queued on 2026-12-26 after the masters. Maia-3: done.
 
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.
