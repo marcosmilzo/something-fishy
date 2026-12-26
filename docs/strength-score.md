@@ -152,6 +152,19 @@ Share caught when 1% of honest players are wrongly flagged (95% range):
 - **What is left is mostly the engine's own instability.** Two of our own searches differ from each other by 2.3 points per event; our best one differs from theirs by 2.8.
 - So the exact engine matters more than cleverer rules. Next attempt: a Stockfish version from the time of the report (2022).
 
+### Attempt 2: a Stockfish from 2022 comes less close, not closer
+`engine_2022_compare.py`: same 74 events, 22,313 moves, 300,000 nodes and rules; only the engine changes to Stockfish 15 (April 2022).
+
+| Engine | Correlation with their best-move rate | Typical difference | Share of their event score explained |
+|---|---:|---:|---:|
+| **Stockfish today** | **0.83** (0.76 to 0.89) | 2.8 | **74%** (63 to 81) |
+| Stockfish 15 | 0.75 (0.65 to 0.83) | 3.8 | 65% (51 to 75) |
+| Average of both | 0.81 (0.74 to 0.87) | 3.0 | 72% (60 to 80) |
+
+- The loss is probably not luck: -0.08 (-0.14 to -0.01) in correlation, -8 points (-16 to -2) in the score.
+- **Our guess from attempt 1 was wrong:** matching the version of the time does not help.
+- It does not show which engine they used. At equal nodes the older engine is weaker, so its first choice may be further from a long search than today's; they may have searched much longer. The two engines agree on the best move in only 67% of positions.
+
 **How to go on** (written before attempt 1): first reproduce their published best-move rate for the 74 events (engine version, depth, which moves count), and only then touch the score. That gives a second published number per event to check against, which protects us from fitting luck.
 
 ## Next

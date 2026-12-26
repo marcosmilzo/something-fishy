@@ -20,7 +20,7 @@ Settled with the owner; the review continues, so the order of work below can sti
 - **A critical moment score for every position** (a composite of three parts with weights learned from data: `docs/critical-moments.md`). Nothing about who cheats when is hard-coded.
 - **Look for several patterns:** help all the time, at critical moments, only when losing, and others the data shows. Each stays only if it adds something.
 - **What we learn from ChessFraud:** only when and how help is used. Honest play is learned from Lichess.
-- **Chess.com reconstruction:** at most three serious attempts to improve on 74%, then write up and stop. Attempt 1 done: their best-move rate is reproduced at 0.83, close to the limit (`docs/strength-score.md`, "What the missing 26% looks like").
+- **Chess.com reconstruction:** at most three serious attempts to improve on 74%, then write up and stop. Attempts 1 and 2 done: their best-move rate is reproduced at 0.83, close to the limit, and Stockfish 15 from 2022 is worse (0.75; 65% instead of 74%). One attempt left (`docs/strength-score.md`, "What the missing 26% looks like").
 
 **Owner's hypothesis, to test:** strong players sense critical moments and cheat there; casual players use an engine in other situations too. First test: in ChessFraud, do higher-rated players ask for hints in more critical positions? The volunteers were allowed to cheat, so their habits may differ from real cheaters.
 
@@ -33,7 +33,6 @@ Settled with the owner; the review continues, so the order of work below can sti
 2. Test the hypothesis above.
 3. Correction layer for the human models (step 1 under "Suggested next steps"); then human models inside a detector for the first time.
 4. Fairer artificial cheater with another engine (lc0); better combination of credit above expected and move evidence.
-   Second attempt at Chess.com's method, right after the ChessFraud search: the same Niemann positions with Stockfish 15 (command in `engine_2022_compare.py`).
 5. Engine time, resumable: the masters, about 3.1 hours (`deep_values_pass.py masters --nodes 300000`), queued on 2026-12-26 after ChessFraud and Stockfish 15 (`search_queue.sh`, run again to continue): deep search of the masters' games. Niemann's own games are done; the masters are the honest group they are compared with (objective 2).
 6. To discuss: the circular label (open question 1), before Phase 2.
 
