@@ -66,8 +66,7 @@ flowchart TD
     B --> S["Player's series: when did something change?"]
     D --> S
     E --> S
-    S --> Q["Enough information?"]
-    Q --> V["Suspicious / nothing unusual / not enough information, with the moments"]
+    S --> V["Continuous score for the player, with the moments behind it"]
 ```
 - **Others at this level:** is the player unusual for the rating and time control? Also works for someone who cheated from the first game.
 - **Own past:** did something change, and when? Fails for someone who always cheated; a serious improver also changes, but usually gradually. To test, not to assume.
@@ -83,7 +82,7 @@ One row per move, one per game, one per player. Each row names the engine, model
 |---|---|
 | **Move** | position, move played, opponent's reply, ply, ratings; clock left, think time; five best moves and values; win probability before and after; chance of every move from Allie (main) and Maia-3; critical score, each part apart; move evidence; chance that help is on; used as evidence or not, and why |
 | **Game** | date, time control, opponent, colour, result; evidence total and strongest run; share of moves with help probably on; expected and real mistakes at hard moments; level after deep moves; credit above expected; number of useful moves |
-| **Player** | games and dates; comparison with others and with own past; periods; patterns; the answer, and the moments behind it |
+| **Player** | games and dates; comparison with others and with own past; periods; patterns; the continuous score, and the moments behind it |
 
 ## Missing pieces, in order of work
 | # | Piece | State | Done when |

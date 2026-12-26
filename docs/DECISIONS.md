@@ -4,7 +4,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 **A decision is never edited away.** When it changes, add a new line and mark the old one "replaced by" with the date.
 
 ## Waiting for the owner (proposed, not decided)
-- **When to build the pipeline** (proposed 2026-12-26): not the finished product yet. After the correction layer, a thin version for research: one command that takes one player's games and gives the saved tables and an answer, with the pieces we have. Each new piece is then added there and tested. An app or website for others would be a separate decision, after the final test on the locked players. Why: the correction layer and the labels can still change what goes in, but a common path keeps the pieces comparable.
+- **When to build the pipeline** (proposed 2026-12-26): not the finished product yet. After the correction layer, a thin version for research: one command that takes one player's games and gives the saved tables and a continuous score, with the pieces we have. Each new piece is then added there and tested. An app or website for others would be a separate decision, after the final test on the locked players. Why: the correction layer and the labels can still change what goes in, but a common path keeps the pieces comparable.
+- **How the continuous score is used** (proposed 2026-12-26): next to the score we always show how much information it rests on, so that few games do not look like an average player. The threshold is chosen on honest Lichess players, at 1% and 0.1% false positives, and fixed before the 17 locked players are opened.
 
 ## Decided
 
@@ -21,6 +22,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### How we judge
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | **The detector gives each player a continuous score.** The threshold is chosen only afterwards | keeps all the information; the threshold depends on how many false alarms we accept |
 | 2026-12-26 | We judge the **player**, by combining games and, inside each game, the moves; the moments behind an answer are always shown | |
 | 2026-12-26 | A high critical moment score is never evidence by itself | everyone meets hard moments |
 | 2026-12-26 | A game is read as a series, with help on or off | help comes in runs |
@@ -28,7 +30,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 | 2026-12-26 | Every variable is saved, for every move | patterns may only show over many games |
 | 2026-12-26 | The comparison with others is always kept; a player's own past may only add suspicion, never remove it | someone who always cheated looks normal next to their own past ([strength-jump.md](strength-jump.md)) |
 | 2026-12-25 | Compare players with their own past **and** with others at their rating | the past alone fails for someone who always cheated or studies seriously |
-| 2026-12-25 | No fixed number of games; three answers: suspicious, nothing unusual, not enough information | |
+| 2026-12-25 | *(the three answers replaced on 2026-12-26 by the continuous score, first line of this table; "no fixed number of games" stays)* No fixed number of games; three answers: suspicious, nothing unusual, not enough information | |
 | 2026-12-25 | Account age decides whom to check first; it is never evidence | |
 
 ### Critical moments
