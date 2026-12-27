@@ -87,7 +87,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 
 ## Mistakes that taught us something
 - **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.
-- **A very strong player on a new account can look like a cheater.** Our main score says "better than this rating", not "had help". Comparing important moments with ordinary ones seems to tell the two apart, but we still have to test that with real strong players.
+- **A very strong player on a new account can look like a cheater.** Our main score says "better than this rating", not "had help". Comparing important moments with ordinary ones helps, but not enough: with real strong players shown 400 points too low, our main score flagged about half of the accounts, the comparison 13 to 15 of 100. That is still too many.
 - **Fake cheaters are too easy to catch.** If the pretend cheater uses the same computer analysis as the detector, one method caught 95 of 100. With a slightly different analysis it caught 25. We fell for a version of this ourselves: our first pretend cheater chose moves no person would think of, and we "caught" 98 of 100. With realistic help it was 29 to 49.
 
 ## What we do not know yet

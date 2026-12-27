@@ -44,7 +44,7 @@ By rating it flags 1.5%, 1.9%, 0.3% and 0.5% of honest games (800, 1200, 1600, 2
 On the ten-month pilot, with realistic help: a quarter of the moves over 20 games is noticed for 84 to 97% of the players, a tenth over 50 games for 29 to 49%. Details and the mistake we caught: [between-games-plan.md](between-games-plan.md).
 
 ## Cautions
-- **It also flags honest players who are much stronger than their account** (400 points: up to 83% after 50 games). It measures "better than this rating", not help. The contrast between critical and ordinary moments separates the two better: [critical-moments.md](critical-moments.md).
+- **It also flags honest players who are much stronger than their account** (400 points: about half of the real strong accounts after 50 games). It measures "better than this rating", not help. The contrast between critical and ordinary moments separates the two better, but not well enough alone: [critical-moments.md](critical-moments.md).
 - **One game is still not enough for light help:** 9 of 10 lightly helped games pass.
 - ChessFraud's helpers used a Stockfish, and so do we. A cheater with another engine (lc0) will look less suspicious; not tested.
 - The volunteers were told to cheat. The same open players were used for many tests; the 17 locked players decide.

@@ -130,6 +130,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `dated_pilot_evidence.py` | Does move evidence notice hidden help over several games earlier than credit? `--helper person` or `real` for realistic help | Yes: `docs/between-games-plan.md`; `data/analysis/dated_pilot/evidence*.txt` |
 | Dec 27 | `helper_realism.py` | Is our made-up help as easy to see as real help? | No, the first helper was far too easy: `data/analysis/helper_realism.txt` |
 | Dec 27 | `selective_cheater.py`, `tests/test_selective_cheater.py` | Help on only 1 to 3 moves per game, at critical or random moments: what does it gain, do we notice it, and is a stronger honest player mistaken for it? Uses `dated_pilot_models.py maia3 --stronger 400` | `docs/critical-moments.md`; `data/analysis/selective/` |
+| Dec 27 | `help_starts_shift.py` | Composite critical score, part 2: does help start more after the winning chance shifted, and does adding it to stakes predict help better? | `docs/critical-moments.md`; `data/analysis/help_starts_shift.txt` |
+| Dec 27 | `understated_rating.py` | Does the contrast leave real honest players alone who are 400 points stronger than their account? Uses `allie_blitz.py --lower 400` | `docs/critical-moments.md`; `data/analysis/understated/result.txt` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |

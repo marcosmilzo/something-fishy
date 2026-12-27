@@ -51,6 +51,8 @@ Correcting the first does nothing for the second.
 | Help continues less after the opponent's mistake | lower | lead only: ranges touch |
 | Help starts more often after the winning chance has moved | higher | lead only (`chessfraud_describe.py`) |
 | Help starts more often where the stakes are high | higher | **supported**, small effect (`help_starts.py`): 16% to 20% |
+| **Composite, part 2:** help starts more often right after a big fall of his winning chance (15 points or more since his previous turn), beyond stakes, move number, clock and winning chance. Reason: a shock is when a person wants help (owner's composite, 2026-12-26). Written down 2026-12-27 before the test; the lead came from the same players, so it must pass the rotation | higher | **not confirmed** by rotation, 0 of 4 turns (`help_starts_shift.py`) |
+| The same after a big rise (the opponent's mistake: how do I punish it?) | higher | **not confirmed** by rotation, 0 of 4 turns (`help_starts_shift.py`) |
 | Stronger players ask for help at more critical moments (owner) | higher | **no sign of it** in ChessFraud (`help_starts.py`) |
 | Helped players fail less than expected at hard moments (chess pro) | lower loss | **confirmed** by rotation (`fails_vs_credit.py`); whether it adds to the best detector is open |
 | Level drops after a deep move when help stops (chess pro) | lower | not tested: only 53 usable cases (`plan_continues_cases.py`); parked until dated games exist |

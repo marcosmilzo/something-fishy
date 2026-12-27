@@ -37,7 +37,7 @@ Three kinds of critical moment, each with its own score, combined into one. The 
 | Part | Question | How we measure it | Status |
 |---|---|---|---|
 | **One move decides** | Can he lose a lot by not finding it? | version 1 above | computed |
-| **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | easy, no engine time |
+| **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | tested 2026-12-27: not confirmed, adds nothing to part 1 |
 | **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | needs extra engine work |
 
 Fortresses belong to the third part but come last: engines may call a position lost that cannot be won.
@@ -87,6 +87,35 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 - Consequence for the detector: use both, side by side. All moves: is he better than his account? Contrast: better exactly when it counts?
 - Limits: made-up help; ranking the most critical moment needs the whole game, which a real cheater does not have; the opponent's replies do not change; 28 players cannot confirm a 1% line. In real order 2 of the 28 honest players crossed the line of "only critical" when compared with their own past (0.3 expected), so that line may be too low.
 
+## Composite, part 2: the ground has shifted (2026-12-27): not confirmed
+`help_starts_shift.py`, output `data/analysis/help_starts_shift.txt`; registered and reading fixed before the run. 2,277 moments in 204 helped ChessFraud games, 30 open players, positions not yet decided.
+
+| Help starts more often after | Extra chance, everything else equal | Turns passed | Left-out groups, same direction |
+|---|---:|---:|---:|
+| a fall of 15 points or more (133 moments) | +3.2 points (-4.1 to +10.5) | 0 of 4 | 3 of 4 |
+| a rise of 15 points or more (63 moments) | +5.5 points (-3.1 to +18.1) | 0 of 4 | 3 of 4 |
+
+- **The striking 36% against 15% does not hold up:** compared inside the same game and at equal stakes, clock and winning chance, little is left. The ranges still allow an effect of about 10 points: too few big shifts to rule it out.
+- **Added to stakes it does not help:** of two moments of the same game, stakes alone pick the one where help started 58.2% of the time (50% = luck), with the shift added 57.9% (equal weights, -0.3, range -2.6 to +2.6) or 58.5% (learned weights, +0.3, -1.4 to +2.5).
+- Learned weights are not better than equal ones, so equal weights are used, as fixed beforehand.
+- The shift stays in the composite as a visible part without proof that it matters. ChessFraud's volunteers had orders to cheat and nothing to lose, so a real shock may work differently.
+
+## Real strong players on a low account (2026-12-27): the contrast does not pass
+`scripts/analysis/understated_rating.py`, output `data/analysis/understated/result.txt`; reading fixed before the run. Real trusted players, one blitz game each, both ratings shown to the models 400 points too low. Accounts of 50 games are put together from single games of different players of similar strength. Line at 1%.
+
+| True rating | Players | All moves, Allie / Maia-3 | Contrast, Allie / Maia-3 |
+|---|---:|---:|---:|
+| 1200-1599 | 392 | 3% / 11% | 13% / 3% |
+| 1600-1999 | 400 | 13% / 29% | 1% / 3% |
+| 2000-2399 | 400 | 43% / 50% | 12% / 14% |
+| **2400-2799** | 434 | 41% / 59% | **15% (6 to 32) / 13% (4 to 27)** |
+
+- **By the limit set beforehand (at most 10%), the contrast fails with both models.** The ranges are wide and include 10%, so it is close, but it cannot be used alone to tell a strong player from a selective cheater.
+- Why: stronger players really are a little better exactly at critical moments (+0.05 per game above normal, both ranges above zero).
+- It is still much fairer than counting all moves, which flags about half of the strong accounts. The simulated player had given 83% (Allie) and 34% (Maia-3): one too high, the other too low.
+- **Idea for a remedy, not tested:** do not take the account's rating as given. Ask which honest rating explains his ordinary moves best, then whether his critical moments fit *that* rating.
+- Limits: such an account is an average person and hides that individuals differ; opponents were as strong as the player.
+
 ## How far we really are (2026-12-27, after the owner's question)
 **Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
 - **Never tested:** the other two parts (the ground has shifted; choosing how to suffer) and their combination; critical-E against critical-ES; the score inside the detector. (The cheater who gets help *only* at critical moments: tested since, section above.)
@@ -94,9 +123,9 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 
 Next, in this order (agreed 2026-12-27):
 1. **The selective cheater: done.** Honest games, help on only 1, 2 or 3 moves per game, at the most critical moments against random ones. How much winning chance does it buy, and after how many games do we notice?
-2. **The contrast: first version done, promising.** Still to do: check it with real strong players' games shown with a rating 400 points lower. Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
+2. **The contrast: first version done, promising.** Checked with real strong players: not good enough alone (section above). Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
 3. **The composite score** (agreed 2026-12-26, see above; the owner reminded us 2026-12-27). Everything tested so far, the selective cheater included, uses only its first part, *one move decides*. Build the other two, *the ground has shifted* and *choosing how to suffer* (needs extra engine work), and test how hidden the good move is and the clock as further ingredients. Weights from data, parts stay visible. Judge each part by whether it predicts where help starts and whether it makes 1 and 2 work better. Weights learned from ChessFraud describe volunteers, so also test equal weights.
-4. **Shock:** confirm the lead that help starts after a big fall, by the rotation rule.
+4. **Shock: done, not confirmed** (section above).
 
 ## Test
 Does help in ChessFraud (open players) start more often where the score is high, beyond what rating, move number and clock already say? Then the same for each part and for the composite. Limits: volunteers who were allowed to cheat, 32 players, blitz.
