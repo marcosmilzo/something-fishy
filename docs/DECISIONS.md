@@ -10,7 +10,6 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 - **Limits of the page** (proposed 2026-12-26): it calls the pipeline and has no logic of its own; it runs only on this Mac; only the mirror could ever be public.
 - **Test bench without the two sliders?** (the owner's doubt, 2026-12-26, to review with the mock-up on 2026-12-27): "helped moves per game" and "help starts at game" could make the tool depend on parameters. Proposed: the detector never receives them; the bench runs many kinds of help by itself, with the way help is used taken from ChessFraud, and shows what is noticed and what is missed.
 - **Size of the full honest set** (proposed 2026-12-27): 300 players with 100 dated blitz games each instead of 100 players with 200, because checking a 1% false alarm rate needs many players more than many games. About 72 MB to download (estimate from the pilot). First improve the detector on the pilot, then download.
-- **Judge a player at the level he shows, not at his account's rating** (proposed 2026-12-27): find the honest rating that explains his ordinary moves best, then ask whether the critical moments fit it. Reason: our best score flags about half of the real strong players on a low account ([critical-moments.md](critical-moments.md)).
 
 ## Decided
 
@@ -44,6 +43,9 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Critical moments
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **Playing style** may enter a player's history and drift over time. A drastic change adds a little suspicion only when the main evidence rises too; **style never flags anyone alone, and never clears anyone** | a coach, a new opening or a shared account can change it honestly; a selective cheater keeps his own style |
+| 2026-12-27 | **Style, first test:** can 28 honest players be matched from their first five months to their last five by their choices alone? Trades, pawns, risk first; lower and higher ratings both. If not clearly better than guessing, we stop there | without a stable style, "drastic change" means nothing ([playing-style.md](playing-style.md)) |
+| 2026-12-27 | **Judge a player at the level he shows, not at his account's rating:** which honest rating explains his moves best, and does anything remain that no honest rating explains? Built before part 3 of the composite | our best score flags about half of the real strong players on a low account ([critical-moments.md](critical-moments.md)) |
 | 2026-12-27 | **Go deep on critical moments,** in the order of [critical-moments.md](critical-moments.md): the selective cheater, the contrast, a better definition, the shock | so far only one definition with one question was tested |
 | 2026-12-26 | Every position gets a critical moment score: three parts scored apart, weights learned from data ([critical-moments.md](critical-moments.md)) | |
 | 2026-12-22 | Two definitions, critical-E and critical-ES, compared on data before we choose | |

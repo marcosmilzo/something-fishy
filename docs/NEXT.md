@@ -13,6 +13,10 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **Post about the work so far (drafts, 27 Dec):** [simple](post/simple.md) and [technical](post/technical.md). Update both when a headline number changes. Shared only after the final test on the 17 locked players ([DECISIONS.md](DECISIONS.md)). The owner likes how it is written. In the final version each result links to its section in our notes, so the notes must then be readable for outsiders.
 
+**Playing style: tested, stopped** ([playing-style.md](playing-style.md)): 1 of 28 players matched, as by guessing.
+
+**Running (27 Dec):** `sh scripts/analysis/shown_level_run.sh` (continues where it stopped), then `shown_level.py allie` and `maia3`: judging a player at the level he shows. Reading is in the script header.
+
 **Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 
 **Next steps, in order**
