@@ -41,6 +41,44 @@ Limits: blitz players below 2400 only, and months of 2026, while our honest game
 
 Maia-3's correction does not have this problem.
 
+## Result for blitz (2026-12-27)
+**Allie needs no correction for blitz up to 2399. Maia-3 does, and its correction works, with one miss. From 2400 up, not solved.** Strictly, "done" is not reached yet: no model is right in *every* rating group.
+
+How it works (`src/fishy/models/correction.py`): every legal move's chance is reweighted by how likely the model finds it, what it costs, and whether the engine lists it, depending on rating and clock. Form and strength were chosen on the fitting players only: `correction_blitz.py choose`. Then tested once on 812 other players, 16,259 positions; reading fixed beforehand (`correction_blitz.py test`, output `data/analysis/correction/blitz.txt`).
+
+Real / expected, 1.00 = right, 95% ranges. "Finds" = plays the engine's first choice. "Loses" = winning chance lost at hard moments (stakes of 5 points or more).
+
+| Rating | Allie as it is: finds | Allie as it is: loses | Maia-3 as it is: finds | Maia-3 corrected: finds | Maia-3 as it is: loses | Maia-3 corrected: loses |
+|---|---:|---:|---:|---:|---:|---:|
+| 800-1199 | 1.01 (0.98 to 1.05) | 1.01 (0.95 to 1.06) | **1.06** (1.02 to 1.09) | 1.00 (0.97 to 1.04) | **0.94** (0.88 to 0.99) | 1.02 (0.95 to 1.08) |
+| 1200-1599 | 1.00 (0.97 to 1.03) | **1.05** (1.00 to 1.11) | 1.03 (1.00 to 1.06) | 0.99 (0.96 to 1.02) | 1.02 (0.97 to 1.07) | **1.09** (1.03 to 1.15) |
+| 1600-1999 | 1.02 (0.99 to 1.05) | 1.00 (0.94 to 1.05) | **1.05** (1.02 to 1.08) | 1.01 (0.98 to 1.04) | 0.97 (0.90 to 1.03) | 1.04 (0.97 to 1.11) |
+| 2000-2399 | 1.00 (0.98 to 1.03) | 0.94 (0.87 to 1.00) | **1.04** (1.01 to 1.07) | 1.00 (0.97 to 1.02) | **0.87** (0.81 to 0.94) | 0.97 (0.90 to 1.04) |
+| 2400+ (28 players) | **1.09** (1.03 to 1.15) | too few | **1.12** (1.05 to 1.19) | 1.07 (1.00 to 1.13) | too few | too few |
+
+Bold = 1.00 is outside the range (before rounding). With ten ranges per model, about one such miss in every second model is luck even when everything is right.
+
+- **Allie:** the chosen layer changes almost nothing, and does not predict the unseen players better (log loss 1.2327 before, 1.2328 after). When it says 29%, players find the move 31% of the time; 50% is 50%, 93% is 94%. The one miss below 2400 is just outside its range.
+- **Maia-3:** predicts unseen players slightly better (log loss 1.3002 to 1.2976, gain 0.0010 to 0.0042). Finding the best move is now right up to 2399; the losses of strong players too. At 1200-1599 it became worse: they lose 9% more than expected.
+- **From 2400 up both models expect too little** of honest players: they find the best move 9 to 12% more often. A detector using the models there would suspect honest strong players. 28 fitting players cannot teach the layer this.
+- **With 30 to 60 seconds left** players find the best move 8% (Allie) to 9% (Maia-3 corrected) more often than expected. One of five clock groups, not a main number: a lead.
+- A third of the blitz positions are already decided (more than 6 pawns) and left out.
+- Losses count a move outside the engine's five as the fifth, both in what is expected and in what was lost. The earlier 1.22 at 800-1199 ([detectors-test.md](detectors-test.md)) used the real cost for the move played, and rapid games, so it cannot be compared with this table.
+- One rerun after the test: moves outside the five first counted as the *worst* of the five instead of the *fifth* (the agreed definition). Conclusions are the same; first output in `blitz_worst_of_five.txt`.
+
+### On ChessFraud (32 open players, `critical_corrected.py`)
+| | Maia-3 as it is | Maia-3 corrected | Allie as it is |
+|---|---:|---:|---:|
+| Honest games: lost / expected at hard moments | 0.87 (0.81 to 0.93) | 0.96 (0.90 to 1.02) | 0.95 (0.90 to 1.00) |
+| Helped moves: the same | 0.22 | 0.24 | 0.24 |
+| "Fails enough?" alone, AUC per game | 77.2% | 76.9% | 77.1% |
+
+**The correction makes the expectation fairer, not the detection better.** Honest games come out close to 1.00 without the stopgap line, on people the layer never saw. Telling helped from honest games stays the same. The critical-moment test is unchanged too ([critical-moments.md](critical-moments.md)).
+
+### Still missing
+- **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.
+- **2400 and up:** needs more honest strong players; a download, so the owner decides.
+
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.
 - Few players from 2400 up (11 rapid, 56 blitz): the correction is weak there.

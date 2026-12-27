@@ -8,7 +8,7 @@ Every script and module we wrote, what question it answers, and where its result
 |---|---|---|
 | Stockfish | Strongest move and evaluation; every detector needs it | Working |
 | lc0 | Planned as second engine | Installed; its strong network not added (it ran Maia-1 until 2026-12-26) |
-| Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working; need a correction for strong players. Maia-1 deleted |
+| Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working. Blitz: Allie is right up to 2399, Maia-3 needs its correction layer; both too low from 2400. Maia-1 deleted |
 | Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
 | Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
 | Strength Score reconstruction | Chess.com-like baseline | Rebuilt as our own formula; explains 73 to 74% of their published scores, 12 players (`docs/strength-score.md`) |
@@ -22,6 +22,7 @@ Every script and module we wrote, what question it answers, and where its result
 | `features/engine.py` | Stockfish numbers for each move |
 | `features/human.py` | Maia-3 move probabilities for one position, locked in; Maia-1 for old tests |
 | `features/otter.py` | Otter move probabilities, with clock and history |
+| `models/correction.py` | Correction layer: makes a human model's chances hold for this rating and clock (`docs/correction-layer.md`) |
 | `eval/patterns.py` | Corrections for looking at many patterns at once (`docs/patterns.md`) |
 | `features/choices.py` | Engine values of the options a player had (shared by the next two) |
 | `baselines/regan.py` | Regan's choice model, z-tests and performance rating |
@@ -118,6 +119,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `lichess_account_fields.py` | Which details does Lichess's list-of-users answer contain? | on screen: games per type, no total |
 | Dec 26 | `trusted_players.py` | Whom can we trust as honest, and is that enough for the correction layer? | `docs/correction-layer.md`; `data/tables/trusted_players.parquet` |
 | Dec 26 | `blitz_positions.py` | The honest blitz set for the correction layer | `data/analysis/detectors/blitz.parquet` |
+| Dec 27 | `correction_blitz.py` | Does the correction layer make Allie and Maia-3 right for honest blitz players of every rating? | `docs/correction-layer.md`; `data/analysis/correction/blitz.txt`; layers in `models/correction/` |
+| Dec 27 | `critical_corrected.py` | Do the corrected models improve "fails enough?" and the critical-moment test? (second one: `help_starts.py --stakes`) | No, but honest games come out fairer: `docs/correction-layer.md`; `data/analysis/correction/critical.txt` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |
@@ -164,4 +167,4 @@ Every script and module we wrote, what question it answers, and where its result
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`. Run with `uv run pytest`.

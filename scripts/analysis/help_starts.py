@@ -9,10 +9,12 @@ Four main questions, corrected together (Holm):
   stakes      starts more often where a typical player of his rating would lose more (one move decides; logarithm, because of a few huge values)
   up / down   starts more often after his winning chance rose / fell since his previous turn
   rating      the link with stakes is stronger for higher-rated players (owner's hypothesis)
+``--stakes NAME`` repeats it with other stakes from critical_corrected.py (allie, allie_corrected, maia3_corrected); written to screen.
 p: starts shuffled inside each game 5,000 times. Ranges: 95%, whole players drawn again 2,000 times. Then the direction in each of the four groups.
 """
 
 import json
+import sys
 
 import numpy as np
 import polars as pl
@@ -21,6 +23,11 @@ from fishy.eval.patterns import holm
 
 rng = np.random.default_rng(0)
 m = pl.read_parquet("data/tables/chessfraud_moves.parquet").sort("game", "player", "ply")
+if "--stakes" in sys.argv:
+    name = sys.argv[sys.argv.index("--stakes") + 1]
+    other = pl.read_parquet("data/analysis/correction/chessfraud_stakes.parquet").select("game", "player", "ply", pl.col(f"stakes_{name}").alias("stakes"))
+    m = m.drop("stakes").join(other, on=["game", "player", "ply"], how="left", maintain_order="left")
+    print(f"stakes from: {name}")
 own = pl.col("helped").shift(1).over("game", "player") == False
 m = m.with_columns(free=own, share=pl.col("helped").cast(pl.Float64).mean().over("game", "player"))
 d = m.filter(pl.col("free"), pl.col("helped_game"), pl.col("share") > 0, pl.col("stakes").is_not_null(), pl.col("shift").is_not_null())
