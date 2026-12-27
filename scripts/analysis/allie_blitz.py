@@ -1,6 +1,7 @@
 """What does Allie expect in the honest blitz games? Needed to fit and test its correction layer (docs/correction-layer.md).
 
     sh scripts/locked_run.sh data/analysis/allie .venv/bin/python scripts/analysis/allie_blitz.py        # --parts N for a trial
+    sh scripts/locked_run.sh data/analysis/allie .venv/bin/python scripts/analysis/allie_blitz.py --set strong      # the players from 2400 up
 
 Always inside locked_run.sh (docs/security.md). Same games and players as blitz_positions.py, with both players' clocks, read as in allie_predict.py.
 The games are from November 2025, a month Allie was trained on; the pilot showed that this makes no difference that matters (dated_pilot_months.py).
@@ -20,13 +21,15 @@ import polars as pl
 from allie_predict import WEIGHTS, read, reference
 
 OUT, KEYS, SIZE, start = Path("data/analysis/allie"), ["game", "player", "ply"], 100, time.time()
-PARTS = OUT / "blitz_parts"
+NAME = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "blitz"
+PGN = {"blitz": "data/raw/sample_2025-11_10000_blitz.pgn", "strong": "data/raw/strong_blitz/games.pgn"}[NAME]
+PARTS = OUT / f"{NAME}_parts"
 PARTS.mkdir(exist_ok=True)
 limit = int(sys.argv[sys.argv.index("--parts") + 1]) if "--parts" in sys.argv else None
-wanted = pl.read_parquet("data/analysis/detectors/blitz.parquet")
+wanted = pl.read_parquet(f"data/analysis/detectors/{NAME}.parquet")
 chosen = set(wanted.select("game", "player").iter_rows())
 games = []
-for text in ("\n" + Path("data/raw/sample_2025-11_10000_blitz.pgn").read_text()).split("\n[Event ")[1:]:
+for text in ("\n" + Path(PGN).read_text()).split("\n[Event ")[1:]:
     tag = dict(re.findall(r'^\[(\w+) "([^"]*)"\]', text, re.MULTILINE))
     for side, colour in enumerate(("White", "Black")):
         if (tag["Site"], tag[colour]) in chosen:
@@ -48,6 +51,6 @@ if len(files) == len(firsts):
     assert not d.select(KEYS).is_duplicated().any()
     both = wanted.select(*KEYS, "played").join(d, on=KEYS, how="left")
     assert both["allie"].null_count() == 0 and (both["played"] == both["played_right"]).all(), "moves do not line up with blitz.parquet"
-    d.write_parquet(OUT / "blitz.parquet")
+    d.write_parquet(OUT / f"{NAME}.parquet")
     p = [json.loads(x) for x in both["allie"]]
-    print(f"COMPLETE: {len(d)} moves, all {len(wanted)} positions of blitz.parquet covered; exact move there {sum(max(q, key=q.get) == m for q, m in zip(p, both['played'], strict=True)) / len(p):.1%}")
+    print(f"COMPLETE: {len(d)} moves, all {len(wanted)} positions of {NAME}.parquet covered; exact move there {sum(max(q, key=q.get) == m for q, m in zip(p, both['played'], strict=True)) / len(p):.1%}")

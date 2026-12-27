@@ -49,11 +49,13 @@ if __name__ == "__main__":
     blitz = blitz_candidates()
     blitz.write_parquet(OUT / "blitz_candidates.parquet")
     rapid = pl.read_parquet("data/analysis/detectors/online.parquet")["player"].unique().to_list()
-    names = sorted({p.lower() for p in blitz["player"].to_list() + rapid})
+    strong = Path("data/raw/strong_blitz/players.parquet")  # strong_blitz.py, players from 2400 up
+    strong = pl.read_parquet(strong)["player"].to_list() if strong.exists() else []
+    names = sorted({p.lower() for p in blitz["player"].to_list() + rapid + strong})
     path = OUT / "accounts.parquet"
     done = pl.read_parquet(path) if path.exists() else pl.DataFrame(schema=SCHEMA)
     todo = sorted(set(names) - set(done["id"]))
-    print(f"{len(names)} players: {len(rapid)} rapid, {len(blitz)} blitz; {len(todo)} still to ask")
+    print(f"{len(names)} players: {len(rapid)} rapid, {len(blitz)} blitz, {len(strong)} strong blitz; {len(todo)} still to ask")
     for i in range(0, len(todo), 300):
         part = todo[i : i + 300]
         r = httpx.post("https://lichess.org/api/users", content=",".join(part), headers={"Content-Type": "text/plain", "Accept": "application/json", "User-Agent": "chess research script"}, timeout=60)

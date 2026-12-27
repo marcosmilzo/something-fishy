@@ -10,24 +10,20 @@ Neither rule looks at how well anyone played, so the detector's own signals do n
 Writes data/tables/trusted_players.parquet. Engine time: 69,766 rapid positions of 2,273 player-games took about 4 hours on 8 cores.
 """
 
-from datetime import UTC, datetime
-
 import polars as pl
 
-GAME_DAY = datetime(2025, 11, 1, tzinfo=UTC).timestamp() * 1000
-YEAR, GAMES = 365.25 * 86400e3, 500
+from fishy.label.trusted import trust
+
 BANDS = [1200, 1600, 2000, 2400]
 LABELS = ["800-1199", "1200-1599", "1600-1999", "2000-2399", "2400+"]
 
 acc = pl.read_parquet("data/external/lichess/accounts.parquet")
-title = pl.col("title").is_not_null() & (pl.col("title") != "BOT")
-fine = pl.col("created").is_not_null() & ~pl.col("marked") & ~pl.col("closed") & (pl.col("title").fill_null("") != "BOT")
-acc = acc.with_columns(titled=fine & title, long=fine & (pl.col("created") <= GAME_DAY - YEAR) & (pl.col("rated_games") >= GAMES))
+acc = trust(acc)
 rapid = pl.read_parquet("data/analysis/detectors/online.parquet").group_by("player").agg(pl.col("elo").first(), pl.col("game").first()).with_columns(set=pl.lit("rapid"))
 blitz = pl.read_parquet("data/external/lichess/blitz_candidates.parquet").select("player", "elo", "game").with_columns(set=pl.lit("blitz"))
 d = pl.concat([rapid, blitz]).with_columns(id=pl.col("player").str.to_lowercase()).join(acc, on="id", how="left", maintain_order="left").with_columns(
     band=pl.Series([LABELS[sum(e >= b for b in BANDS)] for e in pl.concat([rapid, blitz])["elo"]]))
-d = d.with_columns(trusted=pl.col("titled") | pl.col("long"))
+d = d.select(pl.exclude("trusted"), "trusted")
 for name in ("rapid", "blitz"):
     s = d.filter(pl.col("set") == name)
     print(f"\n{name}: {len(s)} players\n| Rating | Players | Marked | Closed or not found | Too new or too few games | Trusted | of whom titled |\n|---|---:|---:|---:|---:|---:|---:|")

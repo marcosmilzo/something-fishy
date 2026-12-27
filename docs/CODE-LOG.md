@@ -23,6 +23,8 @@ Every script and module we wrote, what question it answers, and where its result
 | `features/human.py` | Maia-3 move probabilities for one position, locked in; Maia-1 for old tests |
 | `features/otter.py` | Otter move probabilities, with clock and history |
 | `models/correction.py` | Correction layer: makes a human model's chances hold for this rating and clock (`docs/correction-layer.md`) |
+| `models/human_evidence.py` | Move evidence with a human model: chance with help against honest chance (`docs/human-evidence.md`) |
+| `label/trusted.py` | Whom we trust as honest (`docs/correction-layer.md`) |
 | `eval/patterns.py` | Corrections for looking at many patterns at once (`docs/patterns.md`) |
 | `features/choices.py` | Engine values of the options a player had (shared by the next two) |
 | `baselines/regan.py` | Regan's choice model, z-tests and performance rating |
@@ -122,6 +124,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `correction_blitz.py` | Does the correction layer make Allie and Maia-3 right for honest blitz players of every rating? | `docs/correction-layer.md`; `data/analysis/correction/blitz.txt`; layers in `models/correction/` |
 | Dec 27 | `critical_corrected.py` | Do the corrected models improve "fails enough?" and the critical-moment test? (second one: `help_starts.py --stakes`) | No, but honest games come out fairer: `docs/correction-layer.md`; `data/analysis/correction/critical.txt` |
 | Dec 27 | `strong_players_estimate.py` | How much to download for enough honest blitz players from 2400 up? | on screen; `docs/correction-layer.md` |
+| Dec 27 | `scripts/download/strong_blitz.py` | One blitz game each of 480 more players from 2400 up (124 MB read, 1.5 MB kept) | `data/raw/strong_blitz/` |
+| Dec 27 | `strong_positions.py` | Their trusted ones as a set for the correction layer (`correction_blitz.py --strong`, `allie_blitz.py --set strong`) | `data/analysis/detectors/strong.parquet` |
+| Dec 27 | `human_evidence_test.py` | Does move evidence with human models beat our other scores? | Yes: `docs/human-evidence.md`; `data/analysis/human_evidence.txt` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |
@@ -168,4 +173,4 @@ Every script and module we wrote, what question it answers, and where its result
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`. Run with `uv run pytest`.

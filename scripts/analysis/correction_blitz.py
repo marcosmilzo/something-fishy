@@ -15,6 +15,11 @@ Two main numbers in five rating groups, for each model:
 even for a perfect layer, so a miss is shown and named, not explained away. A range wider than 0.80 to 1.25 is "too few players to say".
 Losses: a move outside the engine's five counts as the fifth, both in what is expected and in what was really lost.
 Side numbers: by clock left, by how likely the model says the best move is ("20% means 20%"), and log loss.
+
+``--strong`` (2026-12-27, written before its result): the same with 381 more trusted players from 2400 up (strong_positions.py), split in the same way.
+Layers are saved as blitz_strong_<model>.json, output goes to data/analysis/correction/blitz_strong.txt. Only the group from 2400 up decides, both main
+numbers: right as it is -> no correction there; right only when corrected -> the layer is used from 2400 up; neither -> "cannot judge" stays.
+The 28 old test players of that group were seen before; they are about one in eight of the new test group.
 """
 
 import sys
@@ -32,16 +37,24 @@ BANDS = [(800, 1200), (1200, 1600), (1600, 2000), (2000, 2400), (2400, 3000)]
 MODELS = ("allie", "maia3")
 
 
-def load(part: str) -> pl.DataFrame:
-    d = pl.read_parquet(D / "blitz.parquet").with_columns(maia3=pl.read_parquet(D / "human/blitz_maia3.parquet")["maia3"])
-    same = pl.read_parquet(D / "human/blitz_positions.parquet")
+STRONG = "--strong" in sys.argv
+LAYER = "blitz_strong" if STRONG else "blitz"
+
+
+def load(part: str, name: str = "blitz") -> pl.DataFrame:
+    d = pl.read_parquet(D / f"{name}.parquet").with_columns(maia3=pl.read_parquet(D / f"human/{name}_maia3.parquet")["maia3"])
+    same = pl.read_parquet(D / f"human/{name}_positions.parquet")
     assert (d["game"] == same["game"]).all()
     assert (d["ply"] == same["ply"]).all()
     n = len(d)
-    d = d.join(pl.read_parquet("data/analysis/allie/blitz.parquet").select(*KEYS, "allie"), on=KEYS, how="inner")
-    d = d.join(pl.read_parquet(D / "blitz_values_300000.parquet").unique(["fen", "played"]), on=["fen", "played"], how="inner")
+    d = d.join(pl.read_parquet(f"data/analysis/allie/{name}.parquet").select(*KEYS, "allie"), on=KEYS, how="inner")
+    d = d.join(pl.read_parquet(D / f"{name}_values_300000.parquet").unique(["fen", "played"]), on=["fen", "played"], how="inner")
     assert len(d) == n
     return d.filter(pl.col("part") == part, pl.col("values").list.first().abs() <= 600).sort(KEYS)
+
+
+def everybody(part: str) -> pl.DataFrame:
+    return pl.concat([load(part), load(part, "strong")]).sort(KEYS) if STRONG else load(part)
 
 
 def options(d: pl.DataFrame, model: str) -> Options:
@@ -62,7 +75,7 @@ def left_out(job) -> float:
 
 
 def choose() -> None:
-    d = load("fit")
+    d = everybody("fit")
     people = d["player"].unique().sort().to_numpy()
     fold = dict(zip(people, np.random.default_rng(0).permutation(len(people)) % 5, strict=True))
     fold = np.array([fold[p] for p in d["player"]])
@@ -78,7 +91,7 @@ def choose() -> None:
         for form in FORMS:
             print(f"  {form}: " + ", ".join(f"pull {p}: {results[form, p]:.4f}" for p in (1, 10, 100)), flush=True)
         form, pull = min(results, key=results.get)
-        Correction(form, pull).fit(o).save(SAVE / f"blitz_{model}.json", model=model, fitted_on="blitz.parquet, part fit", positions=len(d), players=len(people))
+        Correction(form, pull).fit(o).save(SAVE / f"{LAYER}_{model}.json", model=model, fitted_on=f"{LAYER}, part fit", positions=len(d), players=len(people))
         print(f"  chosen: {form}, pull {pull}")
 
 
@@ -95,7 +108,7 @@ def cell(r) -> str:
 
 
 def test() -> None:
-    d, rng = load("test"), np.random.default_rng(0)
+    d, rng = everybody("test"), np.random.default_rng(0)
     who = d["player"].rank("dense").to_numpy().astype(int) - 1
     n = who.max() + 1
     draws = rng.multinomial(n, np.ones(n) / n, 2000).astype(float)
@@ -103,7 +116,7 @@ def test() -> None:
     print(f"test players: {n}, {len(d)} positions; '?' = range too wide to say, 'miss' = 1.00 outside the range")
     for model in MODELS:
         o = options(d, model)
-        new = Correction.load(SAVE / f"blitz_{model}.json").chances(o)
+        new = Correction.load(SAVE / f"{LAYER}_{model}.json").chances(o)
         found, lost = o.first[o.played], o.cost[o.played]
         versions = {"as it is": o.chance, "corrected": new}
         loss = {k: log_loss(o, v) for k, v in versions.items()}
