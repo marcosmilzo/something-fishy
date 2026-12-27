@@ -51,8 +51,17 @@ Lines come from made-up honest accounts of other Lichess players of nearly the s
 
 ### What it means
 - **Several games are what makes the score strong:** 53% of helped single games are above the line, 85% of accounts with three helped games.
-- **Order is a trade:** it costs a little if help is scattered and gains a lot if light help comes in runs. In ChessFraud help does come in runs ([detector-design.md](detector-design.md)), but those are volunteers. My rule looked only at the possible harm, not at the gain. Changing it after seeing the result would be bending it, so the owner decides ([DECISIONS.md](DECISIONS.md)).
+- **Order is a trade:** it costs a little if help is scattered and gains a lot if light help comes in runs. In ChessFraud help does come in runs ([detector-design.md](detector-design.md)), but those are volunteers. My rule looked only at the possible harm, not at the gain. **The owner decided on 2026-12-27 to keep the order,** as an exception made after seeing the result ([DECISIONS.md](DECISIONS.md)).
 - **Thinking time stays out.** It says something alone (three games: AUC 74%) but adds nothing to the moves, and it can point at honest people: one honest player alone got +5.9 from it. It is still saved for every game.
+
+### Critical decision, may change: order
+Keeping the order assumes that help comes in runs. **Look at it again for:**
+- **Very high rated players.** The owner expects them to need only one move at the right time. One helped move has no neighbours, so order cannot help there and probably costs a little. Nobody in the pilot is above 2434, so this is an expectation, not a result.
+- **Anyone who takes one or two moves per game,** at any rating.
+- **Real cheaters who scatter their help** more than ChessFraud's volunteers.
+
+What we know so far ([critical-moments.md](critical-moments.md)): one careful move per game, chosen by feel, is nearly invisible (about 1 player in 8 after 50 games, counting all moves without order), so dropping the order would not solve it. In ChessFraud there was no sign that stronger players choose more critical moments, but they are volunteers and that says little about very strong players.
+**Test to do before the freeze:** the player score with and without order at 1 and 2 helped moves per game, at the most critical moments and by feel, also for players from 2400 up. If order loses there, use a separate score for that situation instead of one rule for everybody.
 
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
