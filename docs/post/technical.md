@@ -25,7 +25,7 @@ We score each move by the log-likelihood ratio between an assisted player and an
 |---|---|---|---|
 | H1 | Engine agreement separates assisted from honest games | yes, weakly at low assistance | AUC 0.76; best baseline 0.81, and 0.58 at ≤25% assistance |
 | H2 | A human move model as the null improves detection | **supported** | AUC 0.90 / 0.73 |
-| H3 | The human models are calibrated for honest players | Allie yes below 2400; Maia-3 after correction, with one miss; no at 2400+ | find ratio 1.00–1.02; 1.09 at 2400+ |
+| H3 | The human models are calibrated for honest players | Allie yes below 2400 (one marginal miss); at 2400+ only after correction; Maia-3 only after correction | find ratio 1.00–1.02; at 2400+ 1.05 raw, 1.01 corrected |
 | H4 | Assistance starts at high-stakes moments | supported, small | +3.7 points per SD |
 | H4b | Stronger players choose more critical moments | no evidence | −0.1 points (−1.6 to +1.4) |
 | H5 | Time use reveals assistance | pattern confirmed, added value not | AUC 0.69 alone |
@@ -83,7 +83,7 @@ Ratio of observed to expected on 812 unseen honest players, one blitz game each 
 | 2000–2399 | 1.00 (0.98–1.03) | 1.04 (1.01–1.07) | 1.00 (0.97–1.02) |
 | 2400+ (n = 28) | **1.09 (1.03–1.15)** | **1.12 (1.05–1.19)** | 1.07 (1.00–1.13) |
 
-The correction is a ridge-penalised conditional logit over legal moves (log-probability, cost and engine-rank terms, interacted with rating and clock), selected by cross-validation on the fitting players. For Allie it changes nothing. Corrected Maia-3 still misses on loss at hard moments at 1200–1599 (1.09, 1.03–1.15). Calibration does not change detection (AUC of the H6 check 0.77 before and after). The detector abstains at 2400+; 381 more trusted players from that range are being analysed.
+The correction is a ridge-penalised conditional logit over legal moves (log-probability, cost and engine-rank terms, interacted with rating and clock), selected by cross-validation on the fitting players. For Allie it changes nothing below 2400. Corrected Maia-3 still misses on loss at hard moments at 1200–1599 (1.09, 1.03–1.15). Calibration does not change detection (AUC of the H6 check 0.77 before and after). A second test added 381 trusted players rated 2400+ (1,003 test players, 220 of them 2400+). There, raw Allie is off in finds (1.05, 1.03–1.07) and losses at hard moments (0.87, 0.82–0.93); corrected it is not (1.01, 0.99–1.03; 0.97, 0.90–1.03). Corrected Maia-3 likewise (0.99; 0.99). The detection results in this post still cover players below 2400 only.
 
 Allie's training data includes the month of our honest games. A test over ten months, against Maia-3 as control, found no advantage on trained months: −0.002 log loss (−0.008 to +0.005).
 
@@ -133,7 +133,7 @@ As a detector of online assistance the raw score is poor, because position diffi
 
 ## Next
 1. Critical moments in depth: assistance on 1–3 high-stakes moves per game, and the within-player contrast between high- and low-stakes evidence.
-2. Calibration at 2400+ with the enlarged sample; rapid.
+2. Rapid; detection at 2400+.
 3. An lc0-assisted synthetic cheater.
 4. One final evaluation on the 17 locked players, with everything frozen.
 

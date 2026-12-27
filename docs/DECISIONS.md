@@ -11,6 +11,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 - **Test bench without the two sliders?** (the owner's doubt, 2026-12-26, to review with the mock-up on 2026-12-27): "helped moves per game" and "help starts at game" could make the tool depend on parameters. Proposed: the detector never receives them; the bench runs many kinds of help by itself, with the way help is used taken from ChessFraud, and shows what is noticed and what is missed.
 - **Size of the full honest set** (proposed 2026-12-27): 300 players with 100 dated blitz games each instead of 100 players with 200, because checking a 1% false alarm rate needs many players more than many games. About 72 MB to download (estimate from the pilot). First improve the detector on the pilot, then download.
 - **Deep dive on critical moments** (proposed 2026-12-27, after the owner's remark that there is more to achieve): the four steps in [critical-moments.md](critical-moments.md), starting with a cheater who gets help on 1 to 3 critical moves per game.
+- **Lift "cannot judge" from 2400 up in blitz** (proposed 2026-12-27): with 381 more strong players the corrected Allie and Maia-3 are right there on 220 unseen players ([correction-layer.md](correction-layer.md)). Use Allie as it is below 2400 and corrected from 2400 up.
 
 ## Decided
 

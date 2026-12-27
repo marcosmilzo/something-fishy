@@ -8,7 +8,7 @@ Every script and module we wrote, what question it answers, and where its result
 |---|---|---|
 | Stockfish | Strongest move and evaluation; every detector needs it | Working |
 | lc0 | Planned as second engine | Installed; its strong network not added (it ran Maia-1 until 2026-12-26) |
-| Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working. Blitz: Allie is right up to 2399, Maia-3 needs its correction layer; both too low from 2400. Maia-1 deleted |
+| Allie, Maia-3 (older: Maia-2, Otter) | How likely a human of this rating plays a move | All working. Blitz: Allie is right up to 2399; from there it needs its correction layer, Maia-3 needs it everywhere. Maia-1 deleted |
 | Lichess rules (step 1) | Flags single games | Our Python version works; no window-leaving data, so weaker than the original |
 | Irwin (step 2), Kaladin (step 3) | Lichess's neural networks | Their code and weights are on disk; **never run**. Kaladin needs window-leaving data for 10 of 26 inputs |
 | Strength Score reconstruction | Chess.com-like baseline | Rebuilt as our own formula; explains 73 to 74% of their published scores, 12 players (`docs/strength-score.md`) |

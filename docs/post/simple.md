@@ -46,7 +46,7 @@ It learned nothing from cheaters. It only knows what people normally play and wh
 
 ### 3. "The human models are fair to honest players"
 **Why:** if a model thinks people are worse than they are, honest good players look like cheaters. That is the worst mistake a method like this can make.
-**Result:** we checked on 812 players the method had not seen. For fast games, Allie is right for players rated up to about 2400. Above that, both models expect too little of people. So for now our answer for the strongest players is **"cannot judge"**.
+**Result:** we checked on about 1,000 players the method had not seen. For fast games, Allie is right for players rated up to about 2400. Above that, both models expected too little of people, so honest strong players would have looked suspicious. We collected games of 381 more strong players and built a correction. On strong players it had not seen, the expectations are now right.
 
 ### 4. "People cheat at the moments that matter most"
 **Why:** a smart cheater would not ask for help on every move, only when it counts.
@@ -95,7 +95,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 
 ## What comes next
 1. Look much deeper at critical moments: can we catch someone who gets help only once or twice per game, when it matters most?
-2. Find out whether it can be made fair for the strongest players.
+2. Test the method on slower games.
 3. Try a cheater who uses a different chess program.
 4. Then, once, open the 17 locked players and see if it all holds.
 

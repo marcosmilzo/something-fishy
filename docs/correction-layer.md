@@ -42,7 +42,7 @@ Limits: blitz players below 2400 only, and months of 2026, while our honest game
 Maia-3's correction does not have this problem.
 
 ## Result for blitz (2026-12-27)
-**Allie needs no correction for blitz up to 2399. Maia-3 does, and its correction works, with one miss. From 2400 up, not solved.** Strictly, "done" is not reached yet: no model is right in *every* rating group.
+**Allie needs no correction for blitz up to 2399. Maia-3 does, and its correction works, with one miss. From 2400 up both need it, and with it both are right (second test, below).** Strictly, "done" is not reached yet: no model is right in *every* rating group.
 
 How it works (`src/fishy/models/correction.py`): every legal move's chance is reweighted by how likely the model finds it, what it costs, and whether the engine lists it, depending on rating and clock. Form and strength were chosen on the fitting players only: `correction_blitz.py choose`. Then tested once on 812 other players, 16,259 positions; reading fixed beforehand (`correction_blitz.py test`, output `data/analysis/correction/blitz.txt`).
 
@@ -75,9 +75,23 @@ Bold = 1.00 is outside the range (before rounding). With ten ranges per model, a
 
 **The correction makes the expectation fairer, not the detection better.** Honest games come out close to 1.00 without the stopgap line, on people the layer never saw. Telling helped from honest games stays the same. The critical-moment test is unchanged too ([critical-moments.md](critical-moments.md)).
 
+### From 2400 up: solved by the correction (2026-12-27)
+381 more trusted players (`strong_blitz.py`, `strong_positions.py`), one game each, split in halves like the others. Fitted on 1,000 players, tested on 1,003, of whom 220 rated 2400 and up; reading fixed before the run (`correction_blitz.py choose --strong`, `test --strong`; output `data/analysis/correction/blitz_strong.txt`).
+
+| 2400 and up, real / expected | As it is | Corrected |
+|---|---:|---:|
+| Allie: finds the best move | **1.05** (1.03 to 1.07) | 1.01 (0.99 to 1.03) |
+| Allie: loses at hard moments | **0.87** (0.82 to 0.93) | 0.97 (0.90 to 1.03) |
+| Maia-3: finds | **1.09** (1.06 to 1.11) | 0.99 (0.97 to 1.01) |
+| Maia-3: loses | **0.81** (0.75 to 0.86) | 0.99 (0.92 to 1.06) |
+
+- **Both models are wrong there as they are, and right with the layer.** By the rule set beforehand, the layer is used from 2400 up. Lifting "cannot judge" waits for the owner ([DECISIONS.md](DECISIONS.md)).
+- Below 2400 Allie stays as it is: the new layer gains nothing there. Its one miss (1200-1599, losses 1.05) remains.
+- With 30 to 60 seconds left people still find the best move 5 to 6% more often than expected, with either model. The lead from the first test is confirmed on a set that includes the first one; not explained yet.
+- Not tested: the detector itself from 2400 up (ChessFraud has only a few such players), and anything above about 2700.
+
 ### Still missing
 - **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.
-- **2400 and up:** the detector says "cannot judge" there for now ([DECISIONS.md](DECISIONS.md)). For 400 trusted players, like the other groups, about 71,000 blitz games of a Lichess month must be read through, more because strong players repeat (`strong_players_estimate.py`: 56 in our first 10,000). Streamed, roughly 100 to 200 MB of traffic (rough estimate, not measured); keeping one game each, about 1 MB on disk. Then account look-ups, engine search and both human models. Waits for the owner's yes.
 
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.
