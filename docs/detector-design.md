@@ -75,6 +75,57 @@ flowchart TD
 - **Account age** only decides whom to check first.
 - ChessFraud cannot test this part: it does not say in which order the games were played, and it has few games per player.
 
+## What we tested and left out
+Asked for by the owner on 2026-12-27: the ideas that did not make it stay visible, with the reason. "Not confirmed" does not mean "not there": small effects can be missed ([patterns.md](patterns.md)).
+
+```mermaid
+flowchart LR
+    subgraph IN["In the detector"]
+        E["Move evidence: Allie, Maia-3 next to it"] --> O["Order of the moves (critical decision, may change)"]
+        O --> P["Several games: one score per player"]
+        S["Stakes: where help is wanted"]
+    end
+    subgraph WAIT["Waiting or parked"]
+        C2["Second score: only the critical moves"]
+        L["Shown level as a safeguard"]
+        PL["Does the plan continue?"]
+        FE["Fails enough?"]
+    end
+    subgraph OUT["Tested and left out"]
+        T["Thinking time"]
+        ST["Playing style"]
+        SH["The ground has shifted"]
+        SU["Choosing how to suffer"]
+        CO["Contrast alone"]
+        CR["Credit above expected as main score"]
+        LR["Shown level instead of the rating"]
+        OP["Jump in playing strength"]
+    end
+    T -.->|adds nothing over the moves| P
+    ST -.->|too faint| P
+    OP -.->|luck is as large| P
+    CR -.->|move evidence is better| E
+    LR -.->|misses careful cheaters| E
+    SH -.->|not confirmed| S
+    SU -.->|not confirmed| S
+    CO -.->|flags strong honest players| C2
+    classDef out stroke-dasharray: 5 5
+    class T,ST,SH,SU,CO,CR,LR,OP out
+```
+
+| Idea | What we expected | What came out | Decision |
+|---|---|---|---|
+| **Thinking time** | help makes time more even and less tied to difficulty | true (confirmed pattern), but adds nothing to the moves over 1 or 3 games, and 2 of 28 honest players would be flagged | out of the score, still saved ([player-score.md](player-score.md), [thinking-time.md](thinking-time.md)) |
+| **Playing style** | a player has a lasting style; a sudden change is suspicious | strong players have a faint one: 3 of 24 masters and 1 of 15 online players recognised, 5 needed | out ([playing-style.md](playing-style.md)) |
+| **The ground has shifted** (composite, part 2) | help starts right after a shock | not confirmed, adds nothing to stakes | weight zero ([critical-moments.md](critical-moments.md)) |
+| **Choosing how to suffer** (composite, part 3) | when worse, help starts where the choice matters most | not confirmed: +0.3 points (Allie), +1.1 (Maia-3), both ranges include zero | weight zero ([critical-moments.md](critical-moments.md)) |
+| **Contrast alone** | a selective cheater is better only when it counts, a strong player everywhere | flags 13 to 15% of strong honest players on a low account, limit 10% | not usable alone ([critical-moments.md](critical-moments.md)) |
+| **Shown level instead of the account's rating** | protects strong players and still sees cheaters | protects them (1% and 6%), but notices only 25% of careful cheaters with Maia-3, 50% needed | does not replace the rating; waiting as a safeguard ([critical-moments.md](critical-moments.md)) |
+| **Credit above expected as main score** | counts near-equal moves fairly | AUC 81% per game against 90% for move evidence | replaced ([human-evidence.md](human-evidence.md)) |
+| **Jump in playing strength** | the level jumps when help starts | it does for all 14 players, but luck alone makes jumps almost as large | not used ([strength-jump.md](strength-jump.md)) |
+| **Strong players cheat at more critical moments** | they sense where it counts | no sign in ChessFraud, whose volunteers say little about masters | open, not built in ([critical-moments.md](critical-moments.md)) |
+| **Does the plan continue?** | the level drops after one deep, borrowed move | not tested: only 53 usable cases | parked, not dropped ([DECISIONS.md](DECISIONS.md)) |
+
 ## What we save
 One row per move, one per game, one per player. Each row names the engine, model and code version.
 
