@@ -58,7 +58,7 @@ Real / expected, 1.00 = right, 95% ranges. "Finds" = plays the engine's first ch
 
 Bold = 1.00 is outside the range (before rounding). With ten ranges per model, about one such miss in every second model is luck even when everything is right.
 
-- **Allie:** the chosen layer changes almost nothing, and does not predict the unseen players better (log loss 1.2327 before, 1.2328 after). When it says 29%, players find the move 31% of the time; 50% is 50%, 93% is 94%. The one miss below 2400 is just outside its range.
+- **Allie** (used as it is up to 2399, decided 2026-12-27)**:** the chosen layer changes almost nothing, and does not predict the unseen players better (log loss 1.2327 before, 1.2328 after). When it says 29%, players find the move 31% of the time; 50% is 50%, 93% is 94%. The one miss below 2400 is just outside its range.
 - **Maia-3:** predicts unseen players slightly better (log loss 1.3002 to 1.2976, gain 0.0010 to 0.0042). Finding the best move is now right up to 2399; the losses of strong players too. At 1200-1599 it became worse: they lose 9% more than expected.
 - **From 2400 up both models expect too little** of honest players: they find the best move 9 to 12% more often. A detector using the models there would suspect honest strong players. 28 fitting players cannot teach the layer this.
 - **With 30 to 60 seconds left** players find the best move 8% (Allie) to 9% (Maia-3 corrected) more often than expected. One of five clock groups, not a main number: a lead.
@@ -77,7 +77,7 @@ Bold = 1.00 is outside the range (before rounding). With ten ranges per model, a
 
 ### Still missing
 - **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.
-- **2400 and up:** needs more honest strong players; a download, so the owner decides.
+- **2400 and up:** the detector says "cannot judge" there for now ([DECISIONS.md](DECISIONS.md)). For 400 trusted players, like the other groups, about 71,000 blitz games of a Lichess month must be read through, more because strong players repeat (`strong_players_estimate.py`: 56 in our first 10,000). Streamed, roughly 100 to 200 MB of traffic (rough estimate, not measured); keeping one game each, about 1 MB on disk. Then account look-ups, engine search and both human models. Waits for the owner's yes.
 
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.

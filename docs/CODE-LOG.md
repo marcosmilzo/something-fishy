@@ -121,6 +121,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `blitz_positions.py` | The honest blitz set for the correction layer | `data/analysis/detectors/blitz.parquet` |
 | Dec 27 | `correction_blitz.py` | Does the correction layer make Allie and Maia-3 right for honest blitz players of every rating? | `docs/correction-layer.md`; `data/analysis/correction/blitz.txt`; layers in `models/correction/` |
 | Dec 27 | `critical_corrected.py` | Do the corrected models improve "fails enough?" and the critical-moment test? (second one: `help_starts.py --stakes`) | No, but honest games come out fairer: `docs/correction-layer.md`; `data/analysis/correction/critical.txt` |
+| Dec 27 | `strong_players_estimate.py` | How much to download for enough honest blitz players from 2400 up? | on screen; `docs/correction-layer.md` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |
