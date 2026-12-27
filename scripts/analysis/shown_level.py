@@ -26,7 +26,7 @@ import numpy as np
 import polars as pl
 from correction_blitz import KEYS
 from dated_pilot_evidence import NEAR, pilot, score_b
-from selective_cheater import FINDABLE, OTHER, TOP, per_game, rank_in_game, read
+from selective_cheater import FINDABLE, TOP, per_game, rank_in_game, read
 from understated_rating import GROUPS, NEAREST, positions
 
 from fishy.models.correction import Options, blitz_chances, win
@@ -34,6 +34,7 @@ from fishy.models.human_evidence import MODEL_WRONG, RATES, evidence_of_all
 from fishy.models.shown_level import LEVELS, account_score, between, level_shown
 
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "allie"
+OTHER = {"allie": "maia3", "maia3": "allie"}[MODEL]  # the cheater chooses with the model the detector does not use
 GAMES, ACCOUNTS, REDRAWS, DRAWS = 50, 1000, 200, 10
 OUT, SHARE = Path("data/analysis/shown_level"), np.array(RATES)[:, None, None]
 OLD, NEW = ["all moves", "critical", "contrast"], ["level, critical", "level, all"]
@@ -43,7 +44,8 @@ def raised(name: str, up: int) -> pl.DataFrame:
     old = Path("data/analysis/dated_pilot/maia3_plus400")
     folder = old if (MODEL, name, up) == ("maia3", "pilot", 400) else OUT / f"{MODEL}_{name}_{up}"
     assert folder == old or (folder / "COMPLETE").exists(), f"{folder} not complete"
-    return pl.concat([pl.read_parquet(f, columns=[*KEYS, MODEL]) for f in sorted(folder.glob("part_*.parquet"))]).rename({MODEL: f"up{up}"})
+    d = pl.concat([pl.read_parquet(f, columns=[*KEYS, MODEL]) for f in sorted(folder.glob("part_*.parquet"))]).rename({MODEL: f"up{up}"})
+    return d.unique(KEYS, keep="first", maintain_order=True)  # a continued run read some positions twice: shown_level_fill.py
 
 
 class Games:
@@ -109,7 +111,7 @@ def main():
     base = pl.concat([pl.read_parquet(f, columns=[*KEYS, MODEL]) for f in sorted(Path(f"data/analysis/dated_pilot/{MODEL}").glob("part_*.parquet"))])
     d = whole[keep].join(base, on=KEYS, how="inner", maintain_order="left").with_columns(shown=pl.col("elo")).rename({"clock": "clock_before"})
     real = Games(d, "pilot", True)
-    other_stakes, other = (x[keep] for x in read(OTHER[MODEL]))
+    other_stakes, other = (x[keep] for x in read(OTHER))
 
     raw = honest.scores(np.zeros(len(honest.gid), int), np.zeros(honest.n))["contrast"]
     fit = np.polyfit(honest.shown[raw[1] > 0], raw[0][0][raw[1] > 0], 1)
@@ -125,7 +127,7 @@ def main():
         got = [judge(ref, draw(honest.shown, rng.choice(targets, ACCOUNTS), np.arange(honest.n)), spread) for _ in range(6)]
         return {k: np.quantile(np.concatenate([x[k] for x in got]), 0.99) for k in names}, got[0]
 
-    print(f"# {MODEL}: {honest.n} reference games, {low.n} games shown 400 points too low, {real.n} pilot games")
+    print(f"# {MODEL}, cheater chooses with {OTHER}: {honest.n} reference games, {low.n} games shown 400 points too low, {real.n} pilot games")
     print("\n## Strong honest players on a low account: above the 1% line (%), 50 games\n| True rating | Level found above the account | " + " | ".join(names) + " |\n|---|---:|" + "---:|" * len(names))
     verdict = {}
     for a, b in GROUPS:

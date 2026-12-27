@@ -133,6 +133,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `help_starts_shift.py` | Composite critical score, part 2: does help start more after the winning chance shifted, and does adding it to stakes predict help better? | `docs/critical-moments.md`; `data/analysis/help_starts_shift.txt` |
 | Dec 27 | `shown_level_models.py`, `shown_level_run.sh` | What would Allie and Maia-3 expect if the player were 400 or 800 points stronger than his account? | `data/analysis/shown_level/` |
 | Dec 27 | `style_match.py` | Do honest players have a stable playing style? Matches 28 players between two halves of ten months by their choices among equally good moves | `docs/playing-style.md`; `data/analysis/style/match.txt` |
+| Dec 27 | `style_strong_look.py`, `style_strong.py`, `features/style.py`, `tests/test_style.py` | Do strong players have a lasting style, with 17 habits and more games? 24 masters, 15 online players | Too faint to use: `docs/playing-style.md`; `data/analysis/style/strong.txt` |
+| Dec 27 | `style_strong_checks.py` | Is the trace of style really style, or rating and openings? | `data/analysis/style/strong_checks.txt` |
+| Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |
 | Dec 27 | `allie_speed.py` | Can Allie read games faster with the same answers? | Yes: on the processor, 0.5 instead of 1.1 s per game, answers within 0.003; two copies at once are slower than one |
 | Dec 27 | `understated_rating.py` | Does the contrast leave real honest players alone who are 400 points stronger than their account? Uses `allie_blitz.py --lower 400` | `docs/critical-moments.md`; `data/analysis/understated/result.txt` |
@@ -182,4 +185,4 @@ Every script and module we wrote, what question it answers, and where its result
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`, `test_style.py`. Run with `uv run pytest`.
