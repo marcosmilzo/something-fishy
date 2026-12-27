@@ -90,6 +90,28 @@ Bold = 1.00 is outside the range (before rounding). With ten ranges per model, a
 - With 30 to 60 seconds left people still find the best move 5 to 6% more often than expected, with either model. The lead from the first test is confirmed on a set that includes the first one; not explained yet.
 - Not tested: the detector itself from 2400 up (ChessFraud has only a few such players), and anything above about 2700.
 
+### Chess.com, Titled Tuesday with Proctor: no rating group passes (2026-12-28)
+Do the models, with the Lichess correction, fit strong Chess.com players? 538 players, 1,028 games, half for choosing a rating shift, half for the test; reading fixed before the run (`titled_tuesday_check.py`, output `data/analysis/titled_tuesday/check.txt`). A group passes if, with the shift chosen on the first half, 1.00 is inside both ranges and both ranges lie within 0.80 to 1.25.
+
+Real / expected on the test half. Bold = 1.00 is outside the range as printed.
+
+| Chess.com rating | Test players | Allie: shift | Allie: finds | Allie: loses | Maia-3: shift | Maia-3: finds | Maia-3: loses |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| below 2500 | 60 | 0 | 1.01 (0.96 to 1.05) | 0.91 (0.78 to 1.03) | 0 | 1.01 (0.97 to 1.05) | 0.91 (0.79 to 1.03) |
+| 2500-2799 | 60 | -150 | **1.05** (1.01 to 1.10) | **0.85** (0.75 to 0.97) | -150 | **1.07** (1.02 to 1.12) | 0.86 (0.74 to 1.00) |
+| 2800-2999 | 60 | -150 | 1.03 (1.00 to 1.07) | **0.90** (0.81 to 0.99) | -300 | **1.05** (1.01 to 1.09) | **0.82** (0.73 to 0.91) |
+| 3000-3199 | 50 | -150 | **1.04** (1.01 to 1.07) | **0.73** (0.64 to 0.82) | -300 | **1.05** (1.01 to 1.08) | **0.69** (0.60 to 0.79) |
+| 3200 and up | 39 | -300 | **1.08** (1.06 to 1.10) | **0.73** (0.66 to 0.80) | -450 | **1.10** (1.08 to 1.12) | **0.72** (0.66 to 0.79) |
+
+- **From 3000 up both models are clearly wrong, in the dangerous direction:** these players find the best move more often, and lose about 30% less at hard moments, than expected. Our score would suspect them. By the owner's decision ([DECISIONS.md](DECISIONS.md)) players from 3200 up count as honest, so this is a fault of our tool, not a sign against them.
+- **Below 2500 is "not shown", not "wrong":** 1.00 is inside every range, but the ranges for losses reach just below 0.80. More games could settle it.
+- **Moving the rating does not repair it.** The shift that best predicts the exact moves is downward, and from 2500 to 2999 it makes the expected finds and losses fit slightly worse than the rating as it is. With the rating as it is, Allie has 1.00 inside both ranges in all three groups below 3000. That was not the rule set beforehand, so it is a lead, not a pass.
+- A likely reason at the top, not tested: the correction was learned on Lichess players and treats everyone from 2600 up as 2600.
+- The output marks a range that reaches outside 0.80 to 1.25 with "?" even when it also misses 1.00, so it shows fewer misses than there are. The verdicts are not affected; the table above marks them all.
+- Limits: one or two games per player below 3200, six above; Proctor makes honest play likely, not certain.
+
+**So our score judges nobody on Chess.com yet.** Proposed next: a correction of its own for Chess.com (waiting for the owner, [DECISIONS.md](DECISIONS.md)).
+
 ### Still missing
 - **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.
 

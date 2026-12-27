@@ -2,7 +2,7 @@
 
 *Stockfish, but suspicious.* A research project: can you tell from the moves when an online chess player gets help from a computer, **without accusing honest players?**
 
-Built with public data and one laptop. State: 27 December 2026. Work in progress; nothing here is proof against a person.
+Built with public data and one laptop. State: 28 December 2026. Work in progress; nothing here is proof against a person.
 
 ## The idea
 Good players often play the engine's move simply because they are good, and some moves everybody finds. So we do not ask "was it the best move?" but:
@@ -40,6 +40,7 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 ### What does not work yet
 - **Careful cheaters who take one or two moves per game** are mostly missed, at every rating.
 - **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
+- **On Chess.com** our score judges nobody yet: from 3000 up the human models clearly expect too little of honest players, and below that the fit is not shown ([correction-layer.md](docs/correction-layer.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
 - Tested on blitz; rapid comes next.
 
@@ -51,7 +52,7 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Human models tested, with a correction for strong players in blitz ([correction-layer.md](docs/correction-layer.md))
 - [x] Move evidence, and one score per player
 - [ ] Larger honest set from Lichess: 279 trusted players, first round done, more games running
-- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, check of the human models running
+- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models checked: no rating group passes, they need their own correction there
 - [ ] A cheater with another engine (lc0); rapid games
 - [ ] Final test, once, on 17 locked ChessFraud players
 - [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
