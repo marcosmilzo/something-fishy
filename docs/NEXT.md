@@ -21,7 +21,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **One score per player: built and tested** ([player-score.md](player-score.md)). Move evidence over several games works: 0 of 28 honest players flagged, a quarter of the moves over 20 games noticed for 93% (Allie) and 90% (Maia-3); real help over three games 85% above the line. Thinking time is out. **Order inside the game stays: a critical decision that may change** (owner, [DECISIONS.md](DECISIONS.md)), to look at again for very high rated players and for one helped move per game.
 
-**Next:** test the player score with and without order at 1 and 2 helped moves per game, also from 2400 up ([player-score.md](player-score.md)); the shown level as a possible safeguard (waiting for the owner). Then the line on honest Lichess players (the 300 × 100 set needs the owner's yes), an lc0 cheater, Allie on rapid.
+**One or two helped moves per game, also from 2400 up: tested** ([player-score.md](player-score.md)). Order does not lose by the rule and stays. A second score on critical moves only sees one-move cheaters far better, but its line from 2400 up is not reliable: too few honest strong players.
+
+**Next:** the larger honest set, now with enough players from 2400 up (needs the owner's yes); the second score and the shown level as a possible safeguard (waiting for the owner). Then the line on honest Lichess players (the 300 × 100 set needs the owner's yes), an lc0 cheater, Allie on rapid.
 
 **Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 

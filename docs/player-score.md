@@ -61,7 +61,28 @@ Keeping the order assumes that help comes in runs. **Look at it again for:**
 - **Real cheaters who scatter their help** more than ChessFraud's volunteers.
 
 What we know so far ([critical-moments.md](critical-moments.md)): one careful move per game, chosen by feel, is nearly invisible (about 1 player in 8 after 50 games, counting all moves without order), so dropping the order would not solve it. In ChessFraud there was no sign that stronger players choose more critical moments, but they are volunteers and that says little about very strong players.
-**Test to do before the freeze:** the player score with and without order at 1 and 2 helped moves per game, at the most critical moments and by feel, also for players from 2400 up. If order loses there, use a separate score for that situation instead of one rule for everybody.
+**Tested the same day:** next section. The decision stands for now.
+
+### One or two helped moves per game, also from 2400 up (2026-12-27)
+`scripts/analysis/player_score_few_moves.py`, outputs `data/analysis/player_score/few_moves_allie.txt` and `few_moves_maia3.txt`. Accounts of 100 games, help in the last 50. Reading fixed before the run: order *loses* in a group if, over the four careful cases, it costs at least 5 points and the whole range is below zero.
+
+| Order: gain or cost, in points of players noticed | Allie | Maia-3 |
+|---|---:|---:|
+| **Pilot (28 players), careful cheater: main number** | +2 (-4 to +7) | -4 (-9 to -0) |
+| **From 2400 up (436 games), careful cheater: main number** | -0 (-8 to +7) | -0 (-5 to +9) |
+| Pilot: 1 critical move per game, less careful | -8 (-18 to +0) | **-17 (-31 to -5)** |
+| From 2400 up: 1 critical move per game, less careful | -12 (-26 to -0) | -13 (-22 to -0) |
+| Pilot: a tenth of the moves in runs, less careful | **+20 (+13 to +27)** | **+24 (+16 to +31)** |
+| From 2400 up: the same | +26 (-8 to +41) | +18 (-14 to +36) |
+
+*Careful*: only takes moves a player of his rating finds at least 1 time in 10. *Less careful* ("person"): any near-equal move.
+
+- **By the rule, order does not lose in either group: the decision stands.** The ranges from 2400 up are wide, so a cost or a gain of up to about 8 points is still possible there.
+- **The owner's concern is partly right** (side result): against someone who takes one critical move per game and is less careful, order costs 8 to 17 points, in both groups and with both models.
+- **For the careful one-move cheater, order is not the problem.** From 2400 up he is noticed 4 to 12% of the time with Allie, and 5 to 15% without order: missed either way.
+- **Counting only the 3 most critical moves sees one-move cheaters far better:** pilot, careful, most critical moment 91% against 29% (Allie), 57% against 14% (Maia-3), with 0 of 28 honest players flagged. By feel it does not help in the pilot (13% and 7%). It misses help in runs (4% and 0% if careful), so it can only be a second score, not a replacement.
+- **From 2400 up that second score cannot be trusted yet:** its line should flag 1% of honest accounts but flags 5% (1 to 19) with Allie and 17% (1 to 27) with Maia-3. Its high numbers there are therefore too kind. Reason: about 218 honest games for the line, one per player.
+- Limits: accounts from 2400 up are put together from different people's games, and games come back more than once; half of them median 2464 or lower, so this says little about masters; made-up help.
 
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
