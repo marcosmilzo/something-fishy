@@ -38,7 +38,7 @@ Three kinds of critical moment, each with its own score, combined into one. The 
 |---|---|---|---|
 | **One move decides** | Can he lose a lot by not finding it? | version 1 above | computed |
 | **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | tested 2026-12-27: not confirmed, adds nothing to part 1 |
-| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | needs extra engine work |
+| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | sample ready (`suffer_sample.py`), engine step waits for Allie |
 
 Fortresses belong to the third part but come last: engines may call a position lost that cannot be won.
 

@@ -29,6 +29,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### How we judge
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **Labels for marked accounts:** every marked account counts, sorted into groups by facts unrelated to move quality (such as how soon after the last games it was marked, if that can be found out, and many very quick losses). Results are reported per group and say "marked", never "cheater" | choosing only accounts that play like an engine would build our own signal into the label. Remaining limit: Lichess's marks partly come from its own accuracy and timing checks |
 | 2026-12-26 | **The detector gives each player a continuous score.** The threshold is chosen only afterwards | keeps all the information; the threshold depends on how many false alarms we accept |
 | 2026-12-26 | We judge the **player**, by combining games and, inside each game, the moves; the moments behind an answer are always shown | |
 | 2026-12-26 | A high critical moment score is never evidence by itself | everyone meets hard moments |
