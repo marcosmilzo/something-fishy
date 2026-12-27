@@ -1,0 +1,104 @@
+# Can you tell when a chess player gets help from a computer?
+
+*Draft, 27 December 2026. The version with methods and full numbers is [technical.md](technical.md).*
+
+A free chess program on a phone plays better than the world champion. So online, anyone can cheat: look at the phone, play its move. Sites close many accounts for this, but they publish little about how they decide, or how often they are wrong.
+
+We wanted to see how far you can get with public data and one laptop. This is what we tried, why, and what came out.
+
+**The short version**
+- Our best method compares each move with what a real person of that level would play. It works better than the older methods we tested.
+- Someone who gets help on most moves is fairly easy to spot. Someone who gets help on one move in ten is close to invisible, even over 50 games.
+- Nothing here is proof against a person. A score can only say: look closer.
+
+## The basic problem
+Good players often play the computer's move, simply because they are good. And some moves are so obvious that everybody finds them. So "he played the best move" tells you little.
+
+The useful question is: **how surprising is this move for a person of this level?** Finding one deeply hidden move says more than finding ten obvious ones.
+
+## How we tested
+To know whether a method works, you need games where you know the truth. Two kinds helped us:
+
+- **Real help.** Researchers let 49 volunteers cheat on purpose in online tournaments, and recorded every hint they used. The data is called ChessFraud. We work with 32 of these players. The other 17 stay locked away for one final test.
+- **Honest games.** Thousands of games from Lichess, a free chess site, by players with old accounts that were never flagged. We cannot be certain that all of them are honest.
+
+We give each game a score. Then we ask: if you pick one helped game and one honest game at random, how often does the helped one score higher? **50 out of 100 is a coin flip, 100 is perfect.**
+
+For the important tests we wrote down what would count as success before looking at the result. Otherwise it is easy to fool yourself.
+
+## What we tested
+
+### 1. "Cheaters play like the computer"
+**Why:** it is the classic idea, and the one to beat.
+**Result:** partly true. Counting how often someone plays the computer's first choice gives 76 out of 100. The best of the older-style scores, which looks at how good each move is compared with what is normal in that position, gives 81. But for games with only a little help it falls to 58, not much better than a coin flip.
+
+### 2. "Knowing what a human would play helps"
+**Why:** a hidden move should count more than an obvious one. There are now programs trained on millions of human games that predict what a *person* would play, not what is best. We used two of them, Allie and Maia-3.
+**Result:** yes, and this is our best result.
+
+| How well it separates helped from honest games | Any help | Only a little help |
+|---|---:|---:|
+| Coin flip | 50 | 50 |
+| Best older-style score | 81 | 58 |
+| **Our method with a human model** | **90** | **73** |
+
+It learned nothing from cheaters. It only knows what people normally play and what the computer recommends. When we set the alarm so that about 1 in 100 honest Lichess games would trigger it, it raised no alarm on 200 honest games from the experiment, and caught about half of the helped ones. Of the games with only a little help, it caught one in ten.
+
+### 3. "The human models are fair to honest players"
+**Why:** if a model thinks people are worse than they are, honest good players look like cheaters. That is the worst mistake a method like this can make.
+**Result:** we checked on 812 players the method had not seen. For fast games, Allie is right for players rated up to about 2400. Above that, both models expect too little of people. So for now our answer for the strongest players is **"cannot judge"**.
+
+### 4. "People cheat at the moments that matter most"
+**Why:** a smart cheater would not ask for help on every move, only when it counts.
+**Result:** true, but the effect is small. Help started at 16 of 100 ordinary moments and at 20 of 100 very important ones. We also expected stronger players to choose their moments better. We found no sign of that.
+
+One hint for later: right after things went badly wrong, help started more than twice as often. We have not confirmed that yet.
+
+### 5. "Thinking time gives cheaters away"
+**Why:** people think longer when a move is hard. Someone who waits for a computer may not.
+**Result:** the pattern is real. Helped players slow down less when a move is hard. But the clock alone gives only 69 out of 100, and it is not yet proven that it adds something to the other clues.
+
+### 6. "Helped players make fewer mistakes than they should"
+**Why:** everyone goes wrong in difficult positions. Someone who never does is unusual.
+**Result:** true. At difficult moments, helped moves lost only about a quarter of what we would expect from a person. On its own this gives 77 out of 100.
+
+### 7. "Compare players with their own past"
+**Why:** a sudden jump in strength looks suspicious, whatever the player's level.
+**Result:** mixed. In the experiment it did not help, and it made things worse for people who always cheat, because their past looks just as strong. But that experiment lasted only two evenings.
+So we also followed 28 honest players over ten months. Their play showed no clear change from month to month. That is encouraging: a big change would stand out. A small one could still hide in the luck.
+
+### 8. "With enough games, even a little help shows"
+**Why:** one game is often too short to say anything.
+**Result:** only partly. We took honest games and secretly added help from a certain date:
+
+| Moves with help | Players noticed after 10 games | After 50 games |
+|---|---:|---:|
+| Half | 93 of 100 | nearly all |
+| One in four | 15 of 100 | 77 of 100 |
+| One in ten | 2 of 100 | 6 of 100 |
+
+This used the older-style score. We have not repeated it with our new method yet.
+
+### 9. "Can we rebuild Chess.com's secret score?"
+**Why:** Chess.com has a "Strength Score" that says how strongly someone played. They published results, but not the formula. In 2022 they released a report about the grandmaster Hans Niemann with many of these scores. We used it to test our formula, not to judge him.
+**Result:** a simple formula gets close. Each move earns points, and nearly-best moves earn nearly full points. It explains about 74% of the differences between Niemann's tournaments. Without changing anything, it explains 73% for 11 other top players. So the score can largely be rebuilt. We cannot know whether it is their exact formula.
+On its own, such a score is a poor cheating detector: easy positions give everyone a high score.
+
+## Mistakes that taught us something
+- **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.
+- **Fake cheaters are too easy to catch.** If the pretend cheater uses the same computer analysis as the detector, one method caught 95 of 100. With a slightly different analysis it caught 25. Many impressive numbers may have this problem, including some of ours.
+
+## What we do not know yet
+- Our best result comes from only 30 volunteers, who were *told* to cheat. Real cheaters may behave differently.
+- They used the same family of chess program as our detector. Someone with another program may be harder to catch.
+- We tested mostly fast games of 3 to 5 minutes per player.
+- We cannot yet promise a false alarm rate low enough to accuse anyone.
+
+## What comes next
+1. Test the new method over several games of the same player.
+2. Find out whether it can be made fair for the strongest players.
+3. Try a cheater who uses a different chess program.
+4. Then, once, open the 17 locked players and see if it all holds.
+
+## Thanks to
+The authors of [ChessFraud](https://huggingface.co/datasets/artemlepin/chess-fraud), [Allie](https://github.com/y0mingzhang/allie) and [Maia](https://github.com/CSSLab/maia3), the [Lichess open database](https://database.lichess.org/), the makers of Stockfish, and Ken Regan, whose papers started much of this field.
