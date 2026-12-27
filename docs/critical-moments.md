@@ -38,7 +38,7 @@ Three kinds of critical moment, each with its own score, combined into one. The 
 |---|---|---|---|
 | **One move decides** | Can he lose a lot by not finding it? | version 1 above | computed |
 | **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | tested 2026-12-27: not confirmed, adds nothing to part 1 |
-| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | sample done (section below), boards with the owner |
+| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | tested 2026-12-27: not confirmed, weight zero |
 
 Fortresses belong to the third part but come last: engines may call a position lost that cannot be won.
 
@@ -139,6 +139,21 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 - **Choice** (best practical value minus the average of the options): middle 3.9 points of winning chance, 1 in 10 above 12.2. The trickiest move is not the engine's best in 40% of the positions.
 - **Cost:** 0.88 s per search of 300,000 positions, 0.29 s for 100,000. The small one orders the positions nearly the same (0.87), but single values can move a lot, so the large one is the safer choice. All 3,108 positions need about 13,700 searches.
 - Weak points: Maia-3 does not see the clock; "engine value" is against the best of the likely replies only; an option that costs up to 10 points may still count as tricky, so it can be a gamble.
+
+## Composite, part 3: choosing how to suffer (2026-12-27): not confirmed
+`help_starts_suffer.py` (values: `suffer_full.py`, `suffer_allie.py`), output `data/analysis/suffer/help_starts.txt`; reading fixed and registered in [patterns.md](patterns.md) before the values existed. 2,453 moments in 210 helped games of 30 open players; in 638 he is worse but not lost, help starts in 117 of them. The owner had seen sample boards and agreed that they show what is meant.
+
+| Replies from | Extra chance that help starts, per standard step of choice | Turns passed | Left-out groups higher |
+|---|---:|---:|---:|
+| Allie (knows the clock) | +0.3 points (-2.1 to +2.5) | 0 of 4 | 3 of 4 |
+| Maia-3 | +1.1 points (-1.7 to +3.8) | 0 of 4 | 3 of 4 |
+
+- **Not confirmed.** The test works: planted help of +5 points per step is found, and none when nothing is planted (`help_starts_invented*.txt`, one draw each). So an effect of that size is unlikely; one below about 2.5 points (Allie) could still hide.
+- **The second reading said "adds to stakes" (+3.3 points, +0.1 to +6.3), and it is misleading.** Choice is zero where he is not worse, so adding it also adds "he is worse". Giving every worse position the same value gains as much (+3.2); choice beyond that adds +0.1 (-1.8 to +1.8). Found afterwards with `help_starts_worse.py`; the measure was badly chosen, not the idea confirmed.
+- **Lead, nothing more:** help may start more often simply when he is behind (+3.2, -0.5 to +6.8).
+- **So the composite is stakes alone:** parts 2 and 3 get weight zero, by the rule agreed beforehand. The selective cheater was already tested with exactly that score, so nothing has to be repeated.
+- Limits: volunteers who were ordered to cheat and mostly helped themselves heavily. A real cheater who only asks when in trouble may behave differently; no data we have shows that. Only 638 of the 3,108 worse positions were computed, because help cannot start in the others.
+- Changed against the sample before the run: the move he played is no longer added to the options (it would have raised the score exactly where nobody helped).
 
 ## How far we really are (2026-12-27, after the owner's question)
 **Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
