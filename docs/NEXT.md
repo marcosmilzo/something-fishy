@@ -19,7 +19,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **Composite critical score: finished** ([critical-moments.md](critical-moments.md)). Part 3, choosing how to suffer: not confirmed; part 2 neither. The composite is stakes alone, already used in the selective-cheater test.
 
-**Next:** combine the pieces that work into one score per player (move evidence with Allie, order inside the game, time, several games), with the shown level as a possible safeguard (waiting for the owner). Then the line on honest Lichess players (the 300 × 100 set needs the owner's yes), an lc0 cheater, Allie on rapid.
+**One score per player: built and tested** ([player-score.md](player-score.md)). Move evidence over several games works: 0 of 28 honest players flagged, a quarter of the moves over 20 games noticed for 93% (Allie) and 90% (Maia-3); real help over three games 85% above the line. Thinking time is out. Order inside the game is out by the fixed rule, but gains a lot when help comes in runs: the owner decides whether it stays.
+
+**Next:** the owner's answer on order; the shown level as a possible safeguard (waiting for the owner). Then the line on honest Lichess players (the 300 × 100 set needs the owner's yes), an lc0 cheater, Allie on rapid.
 
 **Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 

@@ -1,0 +1,63 @@
+# One score per player (started 2026-12-27)
+
+**Question:** how much likelier are all of this player's games with help than without?
+One continuous number per player, in units of evidence. The threshold is chosen only afterwards ([DECISIONS.md](DECISIONS.md)).
+Code: `src/fishy/models/player_score.py`, test: `scripts/analysis/player_score_test.py`.
+
+## How the pieces fit together
+| Piece | How it goes in | Learned from cheaters? |
+|---|---|---|
+| Move evidence with Allie (Maia-3 corrected next to it) | log(chance of the move with help / without), every move not yet decided | no |
+| Order inside a game | help comes in runs; averaged over 13 habits of switching help on and off | no |
+| Several games | help on from some game until the last; averaged over every possible starting game (5 games or more), and over the habits | no |
+| Thinking time | one number per player: how much he slows down when a move calls for thought, against Allie's expected time. Only this one of the eight time signs, because it was confirmed twice | yes, one number: how much weaker this is with help (ChessFraud, always learned on the other three groups) |
+
+Averaging over what we do not know (since when, how often, how long) is the price for looking everywhere: no extra false alarms from picking the best period.
+Thinking time gets a limit: honest players differ from each other for good, so more games never make it count without end.
+Left out: critical moments (stakes beat counting all moves only against a cheater who hits the very top moments), shift, choosing how to suffer, playing style, credit above expected (the same engine clue again, rule 5). The shown level waits for the owner.
+
+## What it must achieve (fixed 2026-12-27, before any result)
+1. **It works as a player score:** of the 28 honest pilot players at most 1 is above the 1% line with all 100 games, and help on a quarter of the moves over 20 games is noticed for at least 80%, with Allie and with Maia-3.
+2. **Order stays** unless it does harm: help at random moments (a quarter over 20 games, a tenth over 50) must not be noticed less, that is the whole 95% range of the difference below zero in neither.
+3. **Thinking time stays only if it helps:** ChessFraud, accounts of 3 games, AUC with time minus without: the whole 95% range above zero, AND at most 1 of the 28 honest pilot players above the line with it.
+Lines come from made-up honest accounts of other Lichess players of nearly the same rating.
+
+## Result (2026-12-27)
+`data/analysis/player_score/test.txt`. Honest: 28 Lichess pilot players (up to 100 dated blitz games each). Real help: ChessFraud's 32 open players, 172 helped and 223 honest games.
+
+| Fixed goal | Allie | Maia-3 | |
+|---|---:|---:|---|
+| Honest players above the 1% line (at most 1 of 28) | 0 | 0 | **met** |
+| A quarter of the moves helped, 20 games: noticed (at least 80%) | 93% (87 to 98) | 90% (81 to 96) | **met** |
+| Order does no harm when help is at random | 3 to 4 points less | 1 to 7 points less | **not met: out by the rule** |
+| Thinking time adds with 3 games, and at most 1 honest player above the line | -1.7 points (-4.6 to +0.0); 2 players | -1.2 (-3.6 to +0.0); 2 players | **not met: out** |
+
+### Players noticed at the 1% line (made-up help, in brackets the rough 0.1% line)
+| Help | Moves helped | Games | Allie, in order | Allie, without order | Maia-3, in order | Maia-3, without order |
+|---|---:|---:|---:|---:|---:|---:|
+| at random | 10% | 50 | 62% (37) | 66% (47) | 49% (27) | 56% (32) |
+| at random | 25% | 20 | 93% (80) | 96% (88) | 90% (70) | 91% (77) |
+| at random | 50% | 10 | 100% (96) | 99% (98) | 99% (92) | 99% (94) |
+| in runs | 10% | 50 | **87% (75)** | 64% (45) | **79% (65)** | 53% (32) |
+| in runs | 25% | 20 | 97% (91) | 94% (82) | 94% (88) | 90% (74) |
+| in runs | 50% | 10 | 99% (96) | 98% (93) | 99% (93) | 96% (89) |
+
+### Real help (ChessFraud), Allie in order
+| | AUC | Helped above the 1% line | Honest above it |
+|---|---:|---:|---:|
+| One game | 89% (85 to 94) | 53% | 0% |
+| One game, light help (up to 25% of moves) | 72% (66 to 80) | 15% | 0% |
+| Three games of one player | 97% (94 to 100) | 85% | 0% |
+
+### What it means
+- **Several games are what makes the score strong:** 53% of helped single games are above the line, 85% of accounts with three helped games.
+- **Order is a trade:** it costs a little if help is scattered and gains a lot if light help comes in runs. In ChessFraud help does come in runs ([detector-design.md](detector-design.md)), but those are volunteers. My rule looked only at the possible harm, not at the gain. Changing it after seeing the result would be bending it, so the owner decides ([DECISIONS.md](DECISIONS.md)).
+- **Thinking time stays out.** It says something alone (three games: AUC 74%) but adds nothing to the moves, and it can point at honest people: one honest player alone got +5.9 from it. It is still saved for every game.
+
+### Cautions
+- The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
+- 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
+- The lines come from accounts put together from other players' single games, without personal habits.
+- The same 32 open players were used for many earlier tests. The locked 17 decide.
+- Honest players much stronger than their account are still flagged ([human-evidence.md](human-evidence.md)); not tested here.
+- **A mistake on the way:** the first run counted the noise in thinking time per game instead of per move. A unit test caught it and the run was repeated with the same pass mark. Only the thinking-time numbers changed; both runs put time out.

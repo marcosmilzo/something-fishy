@@ -138,6 +138,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `suffer_sample.py`, `suffer_boards.py` | Critical score, part 3, a small sample: which move gives a human opponent the most ways to go wrong, and what does the engine work cost? | `docs/critical-moments.md`; `data/analysis/suffer/` |
 | Dec 27 | `suffer_full.py`, `suffer_allie.py`, `suffer_full_run.sh`, `help_starts_suffer.py` | Critical score, part 3: does help start more often where it matters how he suffers, and does it add to stakes? | `docs/critical-moments.md`; `data/analysis/suffer/help_starts.txt` |
 | Dec 27 | `help_starts_worse.py` | Does "stakes + choice" gain from how he suffers, or only from being worse? | Only from being worse: `data/analysis/suffer/help_starts_worse.txt` |
+| Dec 27 | `models/player_score.py`, `tests/test_player_score.py`, `player_score_test.py` | One score per player from all his games: does it work, and do the order of moves and thinking time earn their place? | `docs/player-score.md`; `data/analysis/player_score/test.txt` |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |
 | Dec 27 | `allie_speed.py` | Can Allie read games faster with the same answers? | Yes: on the processor, 0.5 instead of 1.1 s per game, answers within 0.003; two copies at once are slower than one |
@@ -188,4 +189,4 @@ Every script and module we wrote, what question it answers, and where its result
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`, `test_style.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`, `test_player_score.py`, `test_style.py`. Run with `uv run pytest`.
