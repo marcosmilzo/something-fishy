@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 
-from fishy.models.correction import Correction, Options
+from fishy.models.correction import Correction, Options, blitz_chances
 
 
 def invented(n=4000, seed=0):
@@ -55,3 +55,17 @@ def test_save_and_load(tmp_path):
     c.save(tmp_path / "c.json", model="invented")
     assert np.allclose(Correction.load(tmp_path / "c.json").chances(o), c.chances(o))
     assert np.allclose(o.add(c.chances(o)), 1)
+
+
+def test_allie_is_corrected_only_from_2400(tmp_path):
+    rng, o = invented(1000)
+    o.rating[:500] = 2500
+    play(rng, o, o.chance)
+    c = Correction("rating", 1)
+    c.fit(o)
+    c.weights = c.weights + 0.2
+    c.save(tmp_path / "blitz_strong_allie.json")
+    new, high = blitz_chances(o, "allie", tmp_path), (o.rating >= 2400)[o.position]
+    assert np.allclose(new[~high], o.chance[~high])
+    assert np.abs(new[high] - o.chance[high]).max() > 0.01
+    assert np.allclose(o.add(new), 1)

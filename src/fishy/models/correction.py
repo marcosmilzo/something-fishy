@@ -144,3 +144,12 @@ class Correction:
     def load(cls, path: Path) -> Correction:
         d = json.loads(path.read_text())
         return cls(d["form"], d["pull"], np.array(d["weights"]))
+
+
+def blitz_chances(o: Options, model: str, folder: Path = Path("models/correction")) -> np.ndarray:
+    """The chances to use for blitz, as decided on 2026-12-27: Allie as it is below 2400 and corrected from 2400 up; Maia-3 always corrected."""
+    if model not in ("allie", "maia3"):
+        raise ValueError(model)
+    high = (o.rating >= 2400)[o.position]
+    low = o.chance if model == "allie" else Correction.load(folder / "blitz_maia3.json").chances(o)
+    return np.where(high, Correction.load(folder / f"blitz_strong_{model}.json").chances(o), low) if high.any() else low

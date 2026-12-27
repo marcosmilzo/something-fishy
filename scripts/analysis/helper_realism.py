@@ -39,6 +39,6 @@ print("| Moves | n | Evidence, average | middle | strong (above 2) | against hel
 for name, k in groups.items():
     x = e[k]
     print(f"| {name} | {len(k)} | {x.mean():+.2f} | {np.median(x):+.2f} | {(x > 2).mean():.0%} | {(x < -2).mean():.0%} | {(o.chance[k] < 0.01).mean():.0%} | {o.outside[k].mean():.0%} |")
-out = d.select(*KEYS).with_columns(allie=pl.Series(e[o.played]), maia3=pl.Series(em[m.played]), first=pl.Series(o.add(o.chance * o.first)), helped=pl.Series(helped))
+out = d.select(*KEYS).with_columns(allie=pl.Series(e[o.played]), maia3=pl.Series(em[m.played]), first=pl.Series(o.add(o.chance * o.first)), stakes=pl.Series(o.stakes()), helped=pl.Series(helped))
 out.filter("helped").join(above, on=KEYS, how="inner").write_parquet("data/analysis/real_helped_moves.parquet")
 print(f"\nreal helped moves saved: {out.filter('helped').join(above, on=KEYS, how='inner').height} of {helped.sum()}")

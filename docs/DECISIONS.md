@@ -10,8 +10,6 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 - **Limits of the page** (proposed 2026-12-26): it calls the pipeline and has no logic of its own; it runs only on this Mac; only the mirror could ever be public.
 - **Test bench without the two sliders?** (the owner's doubt, 2026-12-26, to review with the mock-up on 2026-12-27): "helped moves per game" and "help starts at game" could make the tool depend on parameters. Proposed: the detector never receives them; the bench runs many kinds of help by itself, with the way help is used taken from ChessFraud, and shows what is noticed and what is missed.
 - **Size of the full honest set** (proposed 2026-12-27): 300 players with 100 dated blitz games each instead of 100 players with 200, because checking a 1% false alarm rate needs many players more than many games. About 72 MB to download (estimate from the pilot). First improve the detector on the pilot, then download.
-- **Deep dive on critical moments** (proposed 2026-12-27, after the owner's remark that there is more to achieve): the four steps in [critical-moments.md](critical-moments.md), starting with a cheater who gets help on 1 to 3 critical moves per game.
-- **Lift "cannot judge" from 2400 up in blitz** (proposed 2026-12-27): with 381 more strong players the corrected Allie and Maia-3 are right there on 220 unseen players ([correction-layer.md](correction-layer.md)). Use Allie as it is below 2400 and corrected from 2400 up.
 
 ## Decided
 
@@ -45,6 +43,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Critical moments
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **Go deep on critical moments,** in the order of [critical-moments.md](critical-moments.md): the selective cheater, the contrast, a better definition, the shock | so far only one definition with one question was tested |
 | 2026-12-26 | Every position gets a critical moment score: three parts scored apart, weights learned from data ([critical-moments.md](critical-moments.md)) | |
 | 2026-12-22 | Two definitions, critical-E and critical-ES, compared on data before we choose | |
 | 2026-12-22 | Near-equal engine moves share the credit | |
@@ -65,8 +64,9 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Models and engines
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **Blitz from 2400 up can be judged:** Allie with its correction there, as it is below. Maia-3 corrected everywhere | on 220 unseen strong players both are right once corrected ([correction-layer.md](correction-layer.md)) |
 | 2026-12-27 | **Allie is used without a correction for blitz up to 2399;** Maia-3 keeps its layer. The check stays mandatory for every new kind of game | on 812 unseen players the layer changes nothing for Allie ([correction-layer.md](correction-layer.md)) |
-| 2026-12-27 | **From 2400 up in blitz the detector says "cannot judge"** until we have more honest strong players. The download needs its own yes, with its size | both models expect too little of them, and we have only 56 |
+| 2026-12-27 | *(replaced by the line above, same day)* **From 2400 up in blitz the detector says "cannot judge"** until we have more honest strong players. The download needs its own yes, with its size | both models expect too little of them, and we have only 56 |
 | 2026-12-26 | **Maia-3 always runs next to Allie,** on every set, and results are reported for both | a check that a result does not depend on one model; Maia-3 is fast, and was not trained on our honest games of November 2025 |
 | 2026-12-26 | *(Maia-3's part replaced by the line above, same day)* **Allie is the main human model.** Maia-3 for sets too large for Allie, and as a cross-check on the pilot. "Ponder" is dropped | Allie predicts human moves best in all eight groups of fresh Lichess games, but is about 12 times slower ([allie-test.md](allie-test.md)) |
 | 2026-12-26 | The chess pro uses Maia-3; Maia-1 is deleted, its results and scripts stay | predicts better in every rating group, and not limited to 1100-1900 ([chess-pro-test.md](chess-pro-test.md)) |

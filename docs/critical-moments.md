@@ -49,14 +49,52 @@ A part that adds nothing gets weight zero. Parts can also work together (a shift
 1. *Where might he want help?* All three parts can speak here.
 2. *Is this move evidence?* Mostly the first part: finding the one hard move says a lot. After a shift or in a lost position several moves are equally good, so the move itself says little.
 
+## The selective cheater and the contrast (2026-12-27)
+`scripts/analysis/selective_cheater.py`, outputs `data/analysis/selective/`. 28 pilot players, 100 blitz games each; help on 1 to 3 moves per game, positions not yet decided. The detector uses one human model, the cheater picks moments and moves with the other. Readings fixed before each run.
+
+### One move at the right moment is worth three random ones
+Winning chance gained per game, in points (an upper bound: gains in one game can overlap):
+
+| Moves helped per game | Most critical moments | By feel | Random moments |
+|---:|---:|---:|---:|
+| 1 | **+18.8** (17.7 to 19.8) | - | +6.3 (5.6 to 7.0) |
+| 2 | +31.6 | - | +12.2 |
+| 3 | +41.4 | - | **+17.9** (16.1 to 19.8) |
+| 1, careful cheater | +16.7 | +10.1 | +5.6 |
+
+*By feel*: he senses roughly what is critical; moments drawn with a chance proportional to the stakes. *Careful*: helps himself only to moves that a player of his rating finds at least 1 time in 10.
+
+### Do we notice him?
+**The first run was too good again:** nearly 100% everywhere, because that cheater knew the critical moments exactly and always played a good move there, however hard to find. Harder cheaters were added, with their own reading fixed before their run; the claims rest on them. *Real*: the helped move gets the evidence of a real helped ChessFraud move from a similar position.
+
+Last 50 games, compared with other honest players, line at 1%, detector Allie / Maia-3. Players above the line:
+
+| What happens in the 50 games | All moves count the same | Only the 3 most critical per game | Contrast |
+|---|---:|---:|---:|
+| 1 per game, most critical, careful | 21% / 18% | **88% / 57%** | **91% / 56%** |
+| 1 per game, most critical, real | 41% / 45% | **94% / 96%** | **92% / 96%** |
+| 1 per game, by feel, careful | 12% / 6% | 10% / 4% | 14% / 4% |
+| 1 per game, by feel, real | 32% / 31% | 29% / 45% | 22% / 24% |
+| 2 per game, by feel, careful | 43% / 21% | 62% / 39% | 51% / 24% |
+| 2 per game, by feel, real | 82% / 85% | 85% / 91% | 65% / 70% |
+| **No help, 400 points stronger than his account** | **83% / 34%** | 28% / 8% | **10% / 3%** |
+| No help, Maia-3 plays at his own rating (control) | 38% / 1% | 4% / 0% | 2% / 0% |
+
+- **Reading 1, looking only at critical moments is better: not met** for the cheater who goes by feel (1 per game: -2 and -3 points with Allie, ranges include 0). It is far better only against someone who picks the *most* critical moment every time. The better he chooses, the more he gains and the easier he is to see.
+- **Reading 2, the contrast tells a selective cheater from a stronger player: just met with Allie** (51%, range 38 to 65, and 65% noticed; stronger players 10%, range 6 to 14; needed: at least 50% and at most 10%). Both limits lie inside the ranges, and with Maia-3 the careful cheater is missed (24%). Promising, not settled.
+- **Warning about our best score:** counting all moves the same flags most players who are simply 400 points stronger than their account (someone who improved fast, or a strong player on a new account). It says "better than this rating", not "had help". Part of the 83% comes from replacing a person by Maia-3 (control: 38%), so the true number is lower; to be measured with real strong players' games.
+- **Still invisible:** one careful move per game, chosen by feel. 50 games show him about 1 time in 8, for +10 points of winning chance per game.
+- Consequence for the detector: use both, side by side. All moves: is he better than his account? Contrast: better exactly when it counts?
+- Limits: made-up help; ranking the most critical moment needs the whole game, which a real cheater does not have; the opponent's replies do not change; 28 players cannot confirm a 1% line. In real order 2 of the 28 honest players crossed the line of "only critical" when compared with their own past (0.3 expected), so that line may be too low.
+
 ## How far we really are (2026-12-27, after the owner's question)
 **Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
-- **Never tested:** the other two parts (the ground has shifted; choosing how to suffer) and their combination; critical-E against critical-ES; the score inside the detector; a cheater who gets help *only* at critical moments.
+- **Never tested:** the other two parts (the ground has shifted; choosing how to suffer) and their combination; critical-E against critical-ES; the score inside the detector. (The cheater who gets help *only* at critical moments: tested since, section above.)
 - **ChessFraud can say little about real choices:** the volunteers were ordered to cheat in 4 to 8 games and mostly helped themselves heavily.
 
-Proposed next, in this order (waits for the owner):
-1. **The selective cheater.** Honest games, help on only 1, 2 or 3 moves per game, at the most critical moments against random ones. How much winning chance does it buy, and after how many games do we notice?
-2. **The contrast.** Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
+Next, in this order (agreed 2026-12-27):
+1. **The selective cheater: done.** Honest games, help on only 1, 2 or 3 moves per game, at the most critical moments against random ones. How much winning chance does it buy, and after how many games do we notice?
+2. **The contrast: first version done, promising.** Still to do: check it with real strong players' games shown with a rating 400 points lower. Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
 3. **A better definition of critical:** add how hidden the good move is, the shift after a shock, and the clock. Judge each by whether it makes 1 and 2 work better.
 4. **Shock:** confirm the lead that help starts after a big fall, by the rotation rule.
 

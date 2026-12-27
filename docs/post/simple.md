@@ -52,6 +52,8 @@ It learned nothing from cheaters. It only knows what people normally play and wh
 **Why:** a smart cheater would not ask for help on every move, only when it counts.
 **Result:** true, but the effect is small. Help started at 16 of 100 ordinary moments and at 20 of 100 very important ones. We also expected stronger players to choose their moments better. We found no sign of that.
 
+**So what would a cheater gain by choosing well?** We gave honest players pretend help on one move per game. At the most important moment, that one move was worth as much as help on three random moves. The good news: someone who always picks the most important moment is also easy to spot, if we look exactly there. After 50 games we noticed 88 to 94 of 100, against 21 to 41 when every move counts the same. But a careful cheater who only roughly senses the right moment, once per game, still escapes about 9 times in 10.
+
 One hint for later: right after things went badly wrong, help started more than twice as often. We have not confirmed that yet.
 
 ### 5. "Thinking time gives cheaters away"
@@ -85,6 +87,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 
 ## Mistakes that taught us something
 - **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.
+- **A very strong player on a new account can look like a cheater.** Our main score says "better than this rating", not "had help". Comparing important moments with ordinary ones seems to tell the two apart, but we still have to test that with real strong players.
 - **Fake cheaters are too easy to catch.** If the pretend cheater uses the same computer analysis as the detector, one method caught 95 of 100. With a slightly different analysis it caught 25. We fell for a version of this ourselves: our first pretend cheater chose moves no person would think of, and we "caught" 98 of 100. With realistic help it was 29 to 49.
 
 ## What we do not know yet
@@ -94,7 +97,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 - We cannot yet promise a false alarm rate low enough to accuse anyone.
 
 ## What comes next
-1. Look much deeper at critical moments: can we catch someone who gets help only once or twice per game, when it matters most?
+1. Look deeper at critical moments: can we also catch the careful cheater who only roughly senses the right moment?
 2. Test the method on slower games.
 3. Try a cheater who uses a different chess program.
 4. Then, once, open the 17 locked players and see if it all holds.

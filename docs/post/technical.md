@@ -28,6 +28,8 @@ We score each move by the log-likelihood ratio between an assisted player and an
 | H3 | The human models are calibrated for honest players | Allie yes below 2400 (one marginal miss); at 2400+ only after correction; Maia-3 only after correction | find ratio 1.00–1.02; at 2400+ 1.05 raw, 1.01 corrected |
 | H4 | Assistance starts at high-stakes moments | supported, small | +3.7 points per SD |
 | H4b | Stronger players choose more critical moments | no evidence | −0.1 points (−1.6 to +1.4) |
+| H4c | Stakes-weighted evidence beats uniform evidence against selective assistance | only if the cheater hits the top-stakes move; not when he goes by feel | 1 move/game, 50 games: 88–94% vs 21–41%; by feel 10–29% vs 12–32% |
+| H4d | A within-player contrast separates selective cheaters from under-rated strong players | borderline | 51–65% of cheaters, 10% (6–14) of +400 players |
 | H5 | Time use reveals assistance | pattern confirmed, added value not | AUC 0.69 alone |
 | H6 | Assisted players err less than expected at hard moments | supported | loss ratio 0.24 vs 0.95; AUC 0.77 |
 | H7 | Assistance is serially dependent, and modelling order helps | dependence yes, gain from order not shown | +0.8 points AUC (−0.3 to +1.9) |
@@ -132,7 +134,7 @@ As a detector of online assistance the raw score is poor, because position diffi
 - **Scope.** The LLR is validated for blitz below 2400 only.
 
 ## Next
-1. Critical moments in depth: assistance on 1–3 high-stakes moves per game, and the within-player contrast between high- and low-stakes evidence.
+1. The high/low-stakes contrast on real strong players' games with the rating understated by 400. The uniform LLR flags up to 83% of simulated +400 players (38% of it already in a Maia-3 control at the true rating), so on its own it measures under-rating, not assistance ([critical-moments.md](../critical-moments.md)).
 2. Rapid; detection at 2400+.
 3. An lc0-assisted synthetic cheater.
 4. One final evaluation on the 17 locked players, with everything frozen.

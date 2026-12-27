@@ -85,7 +85,7 @@ Bold = 1.00 is outside the range (before rounding). With ten ranges per model, a
 | Maia-3: finds | **1.09** (1.06 to 1.11) | 0.99 (0.97 to 1.01) |
 | Maia-3: loses | **0.81** (0.75 to 0.86) | 0.99 (0.92 to 1.06) |
 
-- **Both models are wrong there as they are, and right with the layer.** By the rule set beforehand, the layer is used from 2400 up. Lifting "cannot judge" waits for the owner ([DECISIONS.md](DECISIONS.md)).
+- **Both models are wrong there as they are, and right with the layer.** By the rule set beforehand, the layer is used from 2400 up. "Cannot judge" is lifted ([DECISIONS.md](DECISIONS.md)).
 - Below 2400 Allie stays as it is: the new layer gains nothing there. Its one miss (1200-1599, losses 1.05) remains.
 - With 30 to 60 seconds left people still find the best move 5 to 6% more often than expected, with either model. The lead from the first test is confirmed on a set that includes the first one; not explained yet.
 - Not tested: the detector itself from 2400 up (ChessFraud has only a few such players), and anything above about 2700.
