@@ -33,7 +33,7 @@ We score each move by the log-likelihood ratio between an assisted player and an
 | H7 | Assistance is serially dependent, and modelling order helps | dependence yes, gain from order not shown | +0.8 points AUC (−0.3 to +1.9) |
 | H8 | Comparing with a player's own past improves detection | no gain over two evenings; harmful for constant cheaters | −16 points recall |
 | H9 | Honest players are stable from month to month | no clear change found | SD +0.010 (−0.010 to +0.017) |
-| H10 | Aggregating games exposes light assistance | not at 10% | 6% recall after 50 games |
+| H10 | Aggregating games exposes light assistance | at 25% yes; at 10% partly | 84–97% after 20 games; 29–49% after 50 |
 | H11 | The Strength Score can be reconstructed | largely | R² 0.74 fitted, 0.73 on other players |
 
 ### H1. Baselines
@@ -102,15 +102,16 @@ An assisted move is followed by another 90% of the time, an unassisted one by an
 ### H8–H10. Across games
 - **Own past** (ChessFraud, blocks of 3 games, 5% FPR): no change when the other games are honest (−1, −4 to +1); recall falls 68% → 52% when all are assisted. More games help far more: 49%, 67% and 79% recall with 1, 3 and 5 games. Rule adopted: the own past may add suspicion, never remove it ([strength-jump.md](../strength-jump.md)).
 - **Stability** (28 trusted players, 100 games each over ten months): between-month SD of credit above expected +0.010 (−0.010 to +0.017), against 0.020 sampling noise for 10 games; negative values mean less variation than chance. A real change nearly as large as the noise is not excluded. A planted SD of 0.030 is recovered as 0.029–0.030.
-- **Change detection** (synthetic assistance from a hidden date, nominal 1% FPR, credit above expected):
+- **Change detection** (assistance inserted from a hidden date, nominal 1% FPR from shuffled histories). Two assistance models: *person* samples near-equal engine moves in proportion to Allie's probabilities; *real* transplants the evidence of actual assisted ChessFraud moves, matched on how findable the first choice was.
 
-| Assisted moves | 10 games | 20 games | 50 games |
-|---:|---:|---:|---:|
-| 50% | 93% | 99% | 100% |
-| 25% | 15% | 54% | 77% |
-| 10% | 2% | 3% | 6% |
+| Assisted moves | Games | Credit above expected (person / real) | LLR Allie, person | LLR Allie, real |
+|---:|---:|---:|---:|---:|
+| 25% | 10 | 25% / 2% | 78% (68–86) | 56% (46–66) |
+| 25% | 20 | 69% / 16% | 97% (96–99) | 84% (78–90) |
+| 10% | 20 | 5% / 0% | 29% (20–38) | 14% (9–21) |
+| 10% | 50 | 10% / 0% | 49% (37–59) | 29% (16–41) |
 
-These are optimistic: the synthetic cheater shares our engine search, and 28 players cannot verify a 1% FPR. Not yet repeated with the LLR of H2 ([between-games-plan.md](../between-games-plan.md)).
+The two realistic models were added after a first run with uniformly sampled near-equal moves gave an implausible 98% at 10%/50 games; 24% of those moves had LLR > 2, against 8% of real assisted moves. 28 players cannot verify a 1% FPR ([between-games-plan.md](../between-games-plan.md)).
 
 ### H11. Chess.com's Strength Score
 S = −65.1 + 179.7 × mean(e^(−loss/4)) from move 9 on, forced moves excluded. Fitted on 74 events from the [2022 report](https://www.chess.com/blog/CHESScom/hans-niemann-report): cross-validated R² 0.74 (0.63–0.81). Frozen, on 154 tournaments of 11 other players (47,358 moves): R² 0.73 (0.54–0.84), typical error 3.5 points; rating alone 0.23, match rate 0.25. Uneven by player (correlation 0.15 to 0.97). Classical games only. Rewarding hard moves adds nothing ([strength-score.md](../strength-score.md)).
@@ -118,7 +119,7 @@ S = −65.1 + 179.7 × mean(e^(−loss/4)) from move 9 on, forced moves excluded
 As a detector of online assistance the raw score is poor, because position difficulty dominates it. Our reconstruction says nothing about whether any player cheated.
 
 ## Methodological findings
-1. **Shared-engine leakage.** With synthetic cheaters at 25% over ten games and 1% FPR, a match-based LLR falls from 95% to 25% recall when the cheater uses a different search than the detector. Results from synthetic cheaters need a mismatched engine.
+1. **Shared-engine leakage.** With synthetic cheaters at 25% over ten games and 1% FPR, a match-based LLR falls from 95% to 25% recall when the cheater uses a different search than the detector. Results from synthetic cheaters need a mismatched engine, and human-plausible move choice (see H10).
 2. **Contaminated null.** Engine-match games and bot accounts in the "honest" sample shifted one player's index from 51.9 to 61.8 (50 = normal) on the 27 events available then.
 3. **Search depth.** Two quick searches (20,000 nodes) of the same 7,931 positions agreed on the best move only 67% of the time.
 
@@ -131,7 +132,7 @@ As a detector of online assistance the raw score is poor, because position diffi
 - **Scope.** The LLR is validated for blitz below 2400 only.
 
 ## Next
-1. LLR aggregated over several games of a player, on the ten-month pilot.
+1. Critical moments in depth: assistance on 1–3 high-stakes moves per game, and the within-player contrast between high- and low-stakes evidence.
 2. Calibration at 2400+ with the enlarged sample; rapid.
 3. An lc0-assisted synthetic cheater.
 4. One final evaluation on the 17 locked players, with everything frozen.

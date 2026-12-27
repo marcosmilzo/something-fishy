@@ -8,7 +8,7 @@ We wanted to see how far you can get with public data and one laptop. This is wh
 
 **The short version**
 - Our best method compares each move with what a real person of that level would play. It works better than the older methods we tested.
-- Someone who gets help on most moves is fairly easy to spot. Someone who gets help on one move in ten is close to invisible, even over 50 games.
+- Someone who gets help on most moves is fairly easy to spot. Someone who gets help on one move in ten still escapes more often than not, even over 50 games.
 - Nothing here is proof against a person. A score can only say: look closer.
 
 ## The basic problem
@@ -69,15 +69,14 @@ So we also followed 28 honest players over ten months. Their play showed no clea
 
 ### 8. "With enough games, even a little help shows"
 **Why:** one game is often too short to say anything.
-**Result:** only partly. We took honest games and secretly added help from a certain date:
+**Result:** partly, and our new method helps a lot. We took honest games and secretly added help from a certain date, copying how real helpers behaved:
 
-| Moves with help | Players noticed after 10 games | After 50 games |
-|---|---:|---:|
-| Half | 93 of 100 | nearly all |
-| One in four | 15 of 100 | 77 of 100 |
-| One in ten | 2 of 100 | 6 of 100 |
+| Moves with help | Games with help | Older-style score notices | **Our method notices** |
+|---|---:|---:|---:|
+| One in four | 20 | 16 to 69 of 100 players | **84 to 97 of 100** |
+| One in ten | 50 | 0 to 10 of 100 | **29 to 49 of 100** |
 
-This used the older-style score. We have not repeated it with our new method yet.
+There are two numbers because we copied the helpers in two ways. So help on one move in four shows after about 20 games. Help on one move in ten still slips through more often than not.
 
 ### 9. "Can we rebuild Chess.com's secret score?"
 **Why:** Chess.com has a "Strength Score" that says how strongly someone played. They published results, but not the formula. In 2022 they released a report about the grandmaster Hans Niemann with many of these scores. We used it to test our formula, not to judge him.
@@ -86,7 +85,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 
 ## Mistakes that taught us something
 - **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.
-- **Fake cheaters are too easy to catch.** If the pretend cheater uses the same computer analysis as the detector, one method caught 95 of 100. With a slightly different analysis it caught 25. Many impressive numbers may have this problem, including some of ours.
+- **Fake cheaters are too easy to catch.** If the pretend cheater uses the same computer analysis as the detector, one method caught 95 of 100. With a slightly different analysis it caught 25. We fell for a version of this ourselves: our first pretend cheater chose moves no person would think of, and we "caught" 98 of 100. With realistic help it was 29 to 49.
 
 ## What we do not know yet
 - Our best result comes from only 30 volunteers, who were *told* to cheat. Real cheaters may behave differently.
@@ -95,7 +94,7 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 - We cannot yet promise a false alarm rate low enough to accuse anyone.
 
 ## What comes next
-1. Test the new method over several games of the same player.
+1. Look much deeper at critical moments: can we catch someone who gets help only once or twice per game, when it matters most?
 2. Find out whether it can be made fair for the strongest players.
 3. Try a cheater who uses a different chess program.
 4. Then, once, open the 17 locked players and see if it all holds.

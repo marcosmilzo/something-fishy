@@ -127,6 +127,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `scripts/download/strong_blitz.py` | One blitz game each of 480 more players from 2400 up (124 MB read, 1.5 MB kept) | `data/raw/strong_blitz/` |
 | Dec 27 | `strong_positions.py` | Their trusted ones as a set for the correction layer (`correction_blitz.py --strong`, `allie_blitz.py --set strong`) | `data/analysis/detectors/strong.parquet` |
 | Dec 27 | `human_evidence_test.py` | Does move evidence with human models beat our other scores? | Yes: `docs/human-evidence.md`; `data/analysis/human_evidence.txt` |
+| Dec 27 | `dated_pilot_evidence.py` | Does move evidence notice hidden help over several games earlier than credit? `--helper person` or `real` for realistic help | Yes: `docs/between-games-plan.md`; `data/analysis/dated_pilot/evidence*.txt` |
+| Dec 27 | `helper_realism.py` | Is our made-up help as easy to see as real help? | No, the first helper was far too easy: `data/analysis/helper_realism.txt` |
 | Dec 26 | `fails_vs_credit.py` | Does "fails enough?" add to our best detector, on the same games? | `docs/detectors-test.md`; `data/analysis/fails_vs_credit.txt` |
 | Dec 26 | `first_pieces.sh` | Runs the three above when their inputs are ready | on screen |
 | Dec 26 | `chessfraud_rotation.py` | Four fixed groups of open players, to find and check patterns in turn | `configs/chessfraud_rotation.json` |

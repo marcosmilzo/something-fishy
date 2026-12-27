@@ -21,6 +21,11 @@ SHARING, MODEL_WRONG, OWN_CHOICE, RATES = (0.5, 2.0, 5.0), 0.01, 0.02, (0.10, 0.
 
 def move_evidence(o: Options, chance: np.ndarray | None = None) -> np.ndarray:
     """One number per position, for the move played. Positive favours help. ``chance``: corrected chances, else the model's own."""
+    return evidence_of_all(o, chance)[o.played]
+
+
+def evidence_of_all(o: Options, chance: np.ndarray | None = None) -> np.ndarray:
+    """The evidence every legal move would give if it were played, in the order of ``o.moves``."""
     chance = o.chance if chance is None else chance
     size, pos = np.diff(np.r_[o.start, len(o.moves)]), o.position
     honest = (1 - MODEL_WRONG) * chance + MODEL_WRONG / size[pos]
@@ -29,7 +34,7 @@ def move_evidence(o: Options, chance: np.ndarray | None = None) -> np.ndarray:
         w = np.exp(-o.cost / s) * (1 - o.outside)
         helped += w / o.add(w)[pos] / len(SHARING)
     helped = (1 - OWN_CHOICE) * helped + OWN_CHOICE * honest
-    return np.log(helped[o.played] / honest[o.played])
+    return np.log(helped / honest)
 
 
 def add_up(evidence: np.ndarray) -> float:

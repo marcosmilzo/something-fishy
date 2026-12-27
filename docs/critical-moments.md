@@ -49,6 +49,17 @@ A part that adds nothing gets weight zero. Parts can also work together (a shift
 1. *Where might he want help?* All three parts can speak here.
 2. *Is this move evidence?* Mostly the first part: finding the one hard move says a lot. After a shift or in a lost position several moves are equally good, so the move itself says little.
 
+## How far we really are (2026-12-27, after the owner's question)
+**Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
+- **Never tested:** the other two parts (the ground has shifted; choosing how to suffer) and their combination; critical-E against critical-ES; the score inside the detector; a cheater who gets help *only* at critical moments.
+- **ChessFraud can say little about real choices:** the volunteers were ordered to cheat in 4 to 8 games and mostly helped themselves heavily.
+
+Proposed next, in this order (waits for the owner):
+1. **The selective cheater.** Honest games, help on only 1, 2 or 3 moves per game, at the most critical moments against random ones. How much winning chance does it buy, and after how many games do we notice?
+2. **The contrast.** Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
+3. **A better definition of critical:** add how hidden the good move is, the shift after a shock, and the clock. Judge each by whether it makes 1 and 2 work better.
+4. **Shock:** confirm the lead that help starts after a big fall, by the rotation rule.
+
 ## Test
 Does help in ChessFraud (open players) start more often where the score is high, beyond what rating, move number and clock already say? Then the same for each part and for the composite. Limits: volunteers who were allowed to cheat, 32 players, blitz.
 

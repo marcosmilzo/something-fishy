@@ -52,6 +52,31 @@ Share of players noticed when 1% of honest players would be flagged (95% range):
 - Only the change against the player's own past is tested. Someone who always cheated is not found this way.
 - Help is spread at random and the rating does not rise with it. Real help comes in runs and at certain moments; the way of helping should come from ChessFraud.
 
+### The same with move evidence from human models (2026-12-27)
+`scripts/analysis/dated_pilot_evidence.py`, outputs `data/analysis/dated_pilot/evidence*.txt`; design agreed and reading fixed before the first run. Same 28 players and games, 1% line from shuffled games. The method: [human-evidence.md](human-evidence.md).
+
+**The first run was too good to be true.** With the made-up helper used so far, light help went from 5% to 98% noticed. Check (`helper_realism.py`): that helper picks at random among near-equal engine moves, also ones no person would think of. 24% of its moves carry strong evidence, against 8% of ChessFraud's real helped moves.
+So the claims rest on two harder helpers, added after that first run, with the same reading:
+- **person:** picks among the near-equal moves as a person would, by Allie's own chances (7% strong, close to real help);
+- **real:** the helped move gets the evidence of a real helped ChessFraud move from a similar position.
+
+Did this player change? Players noticed, 95% range:
+
+| Helped games | Moves helped | Credit above expected, person / real | **Allie, person** | **Allie, real** |
+|---:|---:|---:|---:|---:|
+| 10 | 25% | 25% / 2% | 78% (68-86) | 56% (46-66) |
+| 10 | 50% | 98% / 33% | 100% | 97% (94-99) |
+| **20** | **25%** | 69% / 16% | **97% (96-99)** | **84% (78-90)** |
+| 20 | 10% | 5% / 0% | 29% (20-38) | 14% (9-21) |
+| **50** | **10%** | 10% / 0% | **49% (37-59)** | **29% (16-41)** |
+
+- **Main test passed:** a quarter of the moves over 20 games, +29 points against credit (+17 to +41) with "person", +69 (+56 to +80) with "real".
+- **Hard test:** a tenth of the moves over 50 games is now noticed for 29 to 49% of the players, above the 20% set beforehand. Better, not solved: most still pass, and with "real" the range goes below 20%.
+- Maia-3 corrected gives the same picture.
+- **Second question, "unusual compared with others?"** also finds people who always cheated: a quarter of all moves 100%, a tenth 47 to 74% (100 games). Honest players flagged: Allie 0 of 28, credit 5 of 28, so credit cannot be used that way.
+- Help in runs instead of at random changes little (tested with the first helper only).
+- Limits: "real" leaves decided positions (a third) without help, and its credit values come from a slightly different model, so credit may look too weak there. 28 players cannot confirm a 1% line. The table for credit further up used the easy helper.
+
 ### What this means for step 2
 100 more players would still be too few to check a 1% line (1 false alarm expected). More players with fewer games each serve that better; the proposal is in [DECISIONS.md](DECISIONS.md).
 

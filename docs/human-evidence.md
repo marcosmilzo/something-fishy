@@ -40,8 +40,11 @@ The line flags 1% of 1,279 honest Lichess blitz games, none from ChessFraud. All
 
 By rating it flags 1.5%, 1.9%, 0.3% and 0.5% of honest games (800, 1200, 1600, 2000 and up): a handful of games each, to check with the full honest set.
 
+## Over several games
+On the ten-month pilot, with realistic help: a quarter of the moves over 20 games is noticed for 84 to 97% of the players, a tenth over 50 games for 29 to 49%. Details and the mistake we caught: [between-games-plan.md](between-games-plan.md).
+
 ## Cautions
-- **One game is still not enough for light help:** 9 of 10 lightly helped games pass. Several games together come next.
+- **One game is still not enough for light help:** 9 of 10 lightly helped games pass.
 - ChessFraud's helpers used a Stockfish, and so do we. A cheater with another engine (lc0) will look less suspicious; not tested.
 - The volunteers were told to cheat. The same open players were used for many tests; the 17 locked players decide.
 - The range for light help rests on 39 games.
