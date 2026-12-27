@@ -10,6 +10,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 - **Limits of the page** (proposed 2026-12-26): it calls the pipeline and has no logic of its own; it runs only on this Mac; only the mirror could ever be public.
 - **Test bench without the two sliders?** (the owner's doubt, 2026-12-26, to review with the mock-up on 2026-12-27): "helped moves per game" and "help starts at game" could make the tool depend on parameters. Proposed: the detector never receives them; the bench runs many kinds of help by itself, with the way help is used taken from ChessFraud, and shows what is noticed and what is missed.
 - **Size of the full honest set** (proposed 2026-12-27): 300 players with 100 dated blitz games each instead of 100 players with 200, because checking a 1% false alarm rate needs many players more than many games. About 72 MB to download (estimate from the pilot). First improve the detector on the pilot, then download.
+- **Shown level as a safeguard** (proposed 2026-12-27): it did not meet both goals with both models, so it does not replace the account's rating. Proposed: keep it next to the main score, and never point at a player whose good play a higher honest level explains. Whether this misses too many cheaters is measured before it goes in.
 
 ## Decided
 

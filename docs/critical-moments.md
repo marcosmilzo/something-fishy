@@ -38,7 +38,7 @@ Three kinds of critical moment, each with its own score, combined into one. The 
 |---|---|---|---|
 | **One move decides** | Can he lose a lot by not finding it? | version 1 above | computed |
 | **The ground has shifted** | Did his winning chance just change a lot, either way? | change since his previous turn | tested 2026-12-27: not confirmed, adds nothing to part 1 |
-| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | sample ready (`suffer_sample.py`), engine step waits for Allie |
+| **Choosing how to suffer** | When worse, which move gives a *human* opponent the most ways to go wrong? | human model for the opponent's reply × what each reply costs | sample done (section below), boards with the owner |
 
 Fortresses belong to the third part but come last: engines may call a position lost that cannot be won.
 
@@ -115,6 +115,30 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 - It is still much fairer than counting all moves, which flags about half of the strong accounts. The simulated player had given 83% (Allie) and 34% (Maia-3): one too high, the other too low.
 - **Idea for a remedy, not tested:** do not take the account's rating as given. Ask which honest rating explains his ordinary moves best, then whether his critical moments fit *that* rating.
 - Limits: such an account is an average person and hides that individuals differ; opponents were as strong as the player.
+
+## Judged at the level he shows (2026-12-27): protects strong players, but only Allie still sees enough cheaters
+`shown_level.py`, output `data/analysis/shown_level/allie.txt` and `maia3.txt`; score in `src/fishy/models/shown_level.py`; reading fixed before the runs. Help is only looked for at the 3 most critical moves of a game, and any honest level from the account's rating up to 800 above may explain the moves. 50 games, line at 1%.
+
+| Above the line | Allie | Maia-3 | Needed |
+|---|---:|---:|---|
+| Honest players from 2400 up, shown 400 too low | **1%** (0 to 9) | **6%** (1 to 20) | at most 10%: met |
+| the same, counting all moves / contrast | 42% / 16% | 61% / 14% | |
+| Careful cheater, 2 moves per game, by feel | **59%** (45 to 72) | **25%** (14 to 38) | at least 50%: only Allie |
+| the same, counting all moves / contrast | 41% / 46% | 18% / 20% | |
+| Careful cheater, 1 move per game, by feel | 11% | 1% | |
+
+- **By the rule set beforehand it does not replace the account's rating:** both goals had to be met with both models.
+- With Allie it beats the contrast on both counts, and it beats counting all moves here too. Maia-3 points the same way with less power.
+- It loses something against counting only critical moves at the account's rating (Allie 69%, Maia-3 38%), but that score flags 26% and 42% of the strong players.
+- Players of other ratings shown 400 too low: 0 to 5% flagged. None of the 28 honest pilot players is flagged.
+- Limits: made-up cheaters; accounts of strong players are put together from single games of different people, with opponents as strong as they are; the upper end of the range for Maia-3 (20%) is above the limit.
+- Mended on the way: 2,342 positions a continued run had left out for Maia-3 (`shown_level_fill.py`); in a first reading the cheater used the detector's own model.
+
+## Part 3, choosing how to suffer: sample (2026-12-27)
+`suffer_sample.py`, `suffer_boards.py`, output `data/analysis/suffer/`. 60 positions, 262 options, 32 open players; who had help was not looked at.
+- **Choice** (best practical value minus the average of the options): middle 3.9 points of winning chance, 1 in 10 above 12.2. The trickiest move is not the engine's best in 40% of the positions.
+- **Cost:** 0.88 s per search of 300,000 positions, 0.29 s for 100,000. The small one orders the positions nearly the same (0.87), but single values can move a lot, so the large one is the safer choice. All 3,108 positions need about 13,700 searches.
+- Weak points: Maia-3 does not see the clock; "engine value" is against the best of the likely replies only; an option that costs up to 10 points may still count as tricky, so it can be a gamble.
 
 ## How far we really are (2026-12-27, after the owner's question)
 **Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).

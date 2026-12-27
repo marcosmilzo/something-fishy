@@ -15,7 +15,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 **Playing style: tested twice** ([playing-style.md](playing-style.md)): strong players have a faint style, too faint to recognise a player (3 of 24 masters, 1 of 15 online; 5 needed) or to notice a change. Not in the detector; only a learned model of one player (Maia4All) could change that.
 
-**Running (27 Dec):** `sh scripts/analysis/shown_level_run.sh` (continues where it stopped), then `shown_level.py allie` and `maia3`: judging a player at the level he shows. Reading is in the script header. **Maia-3 is done** (`data/analysis/shown_level/maia3.txt`): strong players from 2400 up flagged 6% (limit 10, met; all moves flagged 61%, contrast 14%); careful cheaters, 2 per game by feel, noticed 25% (needed 50, NOT met; contrast 20%, all moves 18%). So whatever Allie says, it cannot replace the account's rating by the rule set beforehand; Allie decides whether it protects honest strong players with both models.
+**Judged at the level he shows: done** ([critical-moments.md](critical-moments.md)). Honest strong players on a low account are left alone (Allie 1%, Maia-3 6%, limit 10%); careful cheaters noticed 59% with Allie, 25% with Maia-3 (needed 50 with both), so it does not replace the account's rating.
+
+**Next: part 3 of the critical score.** Sample done, boards shown to the owner. After their yes: register the question and reading in [patterns.md](patterns.md), then the full engine run (3,108 positions), then combine with equal weights.
 
 **Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 
@@ -30,7 +32,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 8. Later: a cheater with another engine (lc0).
 9. **The page with four tools** as tabs: decided, mock-up with invented numbers in `docs/mockup/index.html`. Real data only once the pipeline exists; test bench first.
 
-To go through with the owner on 27 Dec: the mock-up with its two sliders, the size of the full honest set. The contrast with real strong players shown 400 points too low: done, 13 to 15% flagged, limit was 10%, so not usable alone. Composite score, part 2 (shift): tested, not confirmed, adds nothing to stakes. Next piece of work: part 3, choosing how to suffer, first a small sample to see what the engine work costs ([critical-moments.md](critical-moments.md)); first, finish judging a player at the level he shows (Allie, above). Players from 2400 up: tested, the corrected models are right there; "cannot judge" is lifted.
+To go through with the owner on 27 Dec: the mock-up with its two sliders, the size of the full honest set. The contrast with real strong players shown 400 points too low: done, 13 to 15% flagged, limit was 10%, so not usable alone. Composite score, part 2 (shift): tested, not confirmed, adds nothing to stakes. Players from 2400 up: tested, the corrected models are right there; "cannot judge" is lifted.
 
 ## Regrouping (2026-12-26): goals
 

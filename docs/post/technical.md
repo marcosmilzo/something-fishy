@@ -134,7 +134,7 @@ As a detector of online assistance the raw score is poor, because position diffi
 - **Scope.** The LLR is validated for blitz below 2400 only.
 
 ## Next
-1. Separating under-rating from assistance. With real players rated 2400+ shown 400 points too low, 50 games, nominal 1% FPR, the uniform LLR flags 41% (Allie) and 59% (Maia-3), the contrast 15% and 13%. Candidate remedy: estimate the rating from low-stakes moves first ([critical-moments.md](../critical-moments.md)).
+1. Separating under-rating from assistance. With real players rated 2400+ shown 400 points too low, 50 games, nominal 1% FPR, the uniform LLR flags 41% (Allie) and 59% (Maia-3), the contrast 15% and 13%. Candidate remedy: estimate the rating from low-stakes moves first ([critical-moments.md](../critical-moments.md)). Tested since: marginalising over an honest level 0–800 points above the account flags 1% (Allie) and 6% (Maia-3) of the 2400+ group, but detects careful two-moves-per-game assistance at 59% and 25%; the pre-set criterion (≥50% with both) is not met.
 2. Rapid; detection at 2400+.
 3. An lc0-assisted synthetic cheater.
 4. One final evaluation on the 17 locked players, with everything frozen.
