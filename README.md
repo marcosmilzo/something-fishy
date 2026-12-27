@@ -1,47 +1,89 @@
 # something-fishy 🐟
 
-*Stockfish, but suspicious.* Research project on chess cheating detection: review existing chess cheating-detection approaches, build a labelled
-dataset from the Lichess open database, and develop a new model or ensemble benchmarked
-against the baselines.
+*Stockfish, but suspicious.* A research project: can you tell from the moves when an online chess player gets help from a computer, **without accusing honest players?**
 
-## Objectives
-1. **A new detection method,** tested against real cheating and compared with existing methods.
-2. **A reconstruction of Chess.com's method** from published facts (smaller part).
+Built with public data and one laptop. State: 27 December 2026. Work in progress; nothing here is proof against a person.
 
-## Deliverables
-1. **Literature review**: `docs/literature/` (one note per source + `review.md` synthesis)
-2. **Labelled dataset pipeline**: `src/fishy/ingest`, `src/fishy/label`, dataset card in `docs/data.md`
-3. **Model + benchmark**: `src/fishy/features`, `src/fishy/models`, `src/fishy/eval`, results in `docs/results.md`
+## The idea
+Good players often play the engine's move simply because they are good, and some moves everybody finds. So we do not ask "was it the best move?" but:
+
+> **How much more likely is this move with help than without?**
+
+- **Human models** ([Allie](docs/allie-test.md), with [Maia-3](docs/correction-layer.md) always next to it) say what a person of that rating would play.
+- **An engine** (Stockfish) says what a helper would play.
+- The answers are added up over the moves of a game, in order, and over the player's games. The result is **one score per player**, never a verdict on one move or one game.
+
+It learns nothing from cheaters: it only knows what people normally play and what the engine recommends. How the pieces fit together: [detector-design.md](docs/detector-design.md).
+
+## Results so far
+Measured here; each link holds the method, the sample and the limits. *Line at 1%*: set so that about 1 in 100 honest players would be above it.
+
+**One game** (ChessFraud: volunteers who really used an engine, 32 open players; [human-evidence.md](docs/human-evidence.md)). AUC: 50% is a coin flip, 100% is perfect.
+
+| Score | Any help | Light help (up to 25% of moves) |
+|---|---:|---:|
+| Credit above expected (best older-style score) | 81% | 58% |
+| **Move evidence with Allie, in order** (30 players below 2400) | **90%** | **73%** |
+
+**Several games of one player** ([player-score.md](docs/player-score.md))
+
+| Test | Result |
+|---|---|
+| Real help, accounts of three helped games | 85% above the 1% line, with Allie |
+| Made-up help on a quarter of the moves, 20 games | noticed for 93% (Allie) and 90% (Maia-3) |
+| Honest players above the 1% line, 28 players with up to 100 games | 0 |
+| Honest players above the 1% line, larger set, below 2400 (206 players, 5 games each) | 3 = 1.5% (0.3 to 4.2) with both models. *Interim* |
+| The same from 2400 up (73 players) | 2 = 2.7% (0.3 to 9.5) with both models. *Interim, not settled* |
+
+**Rebuilding Chess.com's Strength Score** (smaller goal, finished): our formula explains 73% (54 to 84) of the differences between the published scores of 11 top players it was not fitted on ([strength-score.md](docs/strength-score.md)).
+
+### What does not work yet
+- **Careful cheaters who take one or two moves per game** are mostly missed, at every rating.
+- **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
+- **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
+- Tested on blitz; rapid comes next.
+
+Ideas we tested and dropped, with the reason (thinking time, playing style, jumps in strength and more): [detector-design.md](docs/detector-design.md#what-we-tested-and-left-out).
+
+## Status
+- [x] Literature review ([review.md](docs/literature/review.md))
+- [x] Strength Score rebuilt as far as published facts allow
+- [x] Human models tested, with a correction for strong players in blitz ([correction-layer.md](docs/correction-layer.md))
+- [x] Move evidence, and one score per player
+- [ ] Larger honest set from Lichess: 279 trusted players, first round done, more games running
+- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, check of the human models running
+- [ ] A cheater with another engine (lc0); rapid games
+- [ ] Final test, once, on 17 locked ChessFraud players
+- [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
+
+## Our rules
+- A false accusation is the costliest error. We report recall at 1% and 0.1% false alarms.
+- What counts as success is written down before looking at the result.
+- Players, not games, are split into test groups, so nobody is on both sides.
+- An account marked or closed by a site is a noisy label, not proof of cheating.
+- Every number comes from a saved script, listed in [CODE-LOG.md](docs/CODE-LOG.md).
+
+## Where to look
+| | |
+|---|---|
+| [docs/post/simple.md](docs/post/simple.md) | The story in simple words (draft); [technical version](docs/post/technical.md) |
+| [docs/NEXT.md](docs/NEXT.md) | Current state and next steps |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | What was decided, when and why |
+| [docs/detector-design.md](docs/detector-design.md) | The detector, with diagrams |
+| [GLOSSARY.md](GLOSSARY.md) | What our terms mean |
+| [docs/security.md](docs/security.md) | How downloaded code and models are checked before use |
+| `src/fishy/` | The package: `ingest`, `label`, `features`, `baselines`, `models`, `eval` |
+| `scripts/` | `download/` fetches data and models, `analysis/` answers one question per script |
 
 ## Setup (macOS)
 ```bash
 brew install uv stockfish lc0
-uv sync --extra ml          # torch is in the optional "ml" extra
-bash scripts/download/maia3.sh # Maia-3 (92 MB) -> models/maia3/
-./scripts/download_otter.sh # Otter weights (61 MB) -> models/otter/
+uv sync --extra ml                          # with torch
+bash scripts/download/maia3.sh              # Maia-3
+uv run python scripts/download/allie.py     # Allie
 uv run pytest
 ```
+Games, model weights and papers are not in this repository. The scripts in `scripts/download/` fetch them again; each says at its top what it takes, and most say how big it is. Check whatever you download before running it, and run other people's code through `scripts/locked_run.sh`.
 
-## Data
-Nothing in `data/` or `models/` is committed; scripts recreate it.
-```bash
-# stream the first 2000 rated blitz/rapid games with clocks from a monthly dump
-uv run python scripts/sample_lichess.py --month 2024-01 --n 2000
-```
-Dumps are streamed and decompressed on the fly, so only the needed prefix is downloaded.
-
-## Compute notes
-- Stockfish on an M4: node limits beat depth limits; 8 single-threaded engines ≈ 4k games/hour (`docs/literature/fast-tools.md`).
-- Engine plan: Stockfish + lc0 (second engine) + Maia-3 and Otter, cheap pass on all positions and a deep pass on critical ones (`docs/engine-pipeline.md`).
-  Engine analysis is the main cost; it is CPU-bound, so cheap many-core CPU VMs fit it better than GPUs.
-- Lichess's precomputed evals cover openings only (≈99% of plies 1–10, ≈0% after ply 30), so they can't replace Stockfish. See `docs/literature/lichess-data-and-labels.md`.
-
-## Status
-The detector we are building: `docs/detector-design.md`. Next steps and open questions: `docs/NEXT.md`. Vocabulary: `GLOSSARY.md`.
-
-- [x] Phase 0: scaffold, engines, sample ingest, smoke tests
-- [x] Phase 1: literature review (`docs/literature/review.md`)
-- [ ] Phase 2: labels from Lichess account status (`tosViolation`) + dataset card
-- [ ] Phase 3: features & baselines (Stockfish + lc0 + Maia-3 and Otter with our correction layer, two-pass schedule)
-- [ ] Phase 4: sequence model / ensemble
-- [ ] Phase 5: benchmark
+## Thanks to
+[ChessFraud](https://huggingface.co/datasets/artemlepin/chess-fraud), [Allie](https://github.com/y0mingzhang/allie), [Maia](https://github.com/CSSLab/maia3), the [Lichess open database](https://database.lichess.org/), [Stockfish](https://stockfishchess.org/), and Ken Regan, whose papers started much of this field.
