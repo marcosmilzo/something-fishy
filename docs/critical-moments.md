@@ -95,7 +95,7 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 Next, in this order (agreed 2026-12-27):
 1. **The selective cheater: done.** Honest games, help on only 1, 2 or 3 moves per game, at the most critical moments against random ones. How much winning chance does it buy, and after how many games do we notice?
 2. **The contrast: first version done, promising.** Still to do: check it with real strong players' games shown with a rating 400 points lower. Does a player's evidence rise exactly where much is at stake, compared with his ordinary moves? A strong honest player is good everywhere; a selective cheater is good when it counts. The honest pilot players show how large this contrast normally is.
-3. **A better definition of critical:** add how hidden the good move is, the shift after a shock, and the clock. Judge each by whether it makes 1 and 2 work better.
+3. **The composite score** (agreed 2026-12-26, see above; the owner reminded us 2026-12-27). Everything tested so far, the selective cheater included, uses only its first part, *one move decides*. Build the other two, *the ground has shifted* and *choosing how to suffer* (needs extra engine work), and test how hidden the good move is and the clock as further ingredients. Weights from data, parts stay visible. Judge each part by whether it predicts where help starts and whether it makes 1 and 2 work better. Weights learned from ChessFraud describe volunteers, so also test equal weights.
 4. **Shock:** confirm the lead that help starts after a big fall, by the rotation rule.
 
 ## Test
