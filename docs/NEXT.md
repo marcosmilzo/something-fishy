@@ -11,7 +11,7 @@
 
 The 17 locked players confirm it once, with the finished detector. Everything below "Regrouping" is older background.
 
-**Post about the work so far (drafts, 27 Dec):** [simple](post/simple.md) and [technical](post/technical.md). Update both when a headline number changes.
+**Post about the work so far (drafts, 27 Dec):** [simple](post/simple.md) and [technical](post/technical.md). Update both when a headline number changes. Shared only after the final test on the 17 locked players ([DECISIONS.md](DECISIONS.md)).
 
 **Decisions: [DECISIONS.md](DECISIONS.md).** This file holds only the state and the next steps.
 

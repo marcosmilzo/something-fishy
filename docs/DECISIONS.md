@@ -16,6 +16,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **The post about our work is shared only after the final test** on the 17 locked players. Until then [simple](post/simple.md) and [technical](post/technical.md) stay drafts, kept up to date | the main result rests on 30 open players, used for many tests |
 | 2026-12-26 | **One page with four tools as tabs:** test bench (insert help into honest games, see when it is noticed), review desk (type a username, see the player's case, games and moves), group view (many players, with the high scores luck would give), mirror (a player's own critical moments, no suspicion score) | the question is what a person should look at next, and how much we could have noticed. rosen-score.vercel.app is inspiration, not a layout to copy |
 | 2026-12-26 | **The tool should work independently of any one rating system;** a player's development over time matters more than the rating number | comparing players across rating systems is a known difficulty, to be solved and not built in |
 | 2026-12-26 | Research good enough to publish or share, every number checkable | purpose of the project |
