@@ -162,7 +162,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `scripts/download/chesscom_kaggle.py` | The Kaggle set of Chess.com games from 2023 (578 MB) | `data/external/chesscom/kaggle_2023/` (kept as `games.parquet`, 402 MB) |
 | Dec 28 | `chesscom_kaggle_count.py` | How many ordinary players with enough blitz games does it hold? | Plenty from 400 to 1999, few games from 2000 up ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)). `data/analysis/chesscom_ordinary/count.txt` |
 | Dec 28 | `scripts/download/chesscom_ordinary_accounts.py` | Which of these players can be trusted today, and which accounts did Chess.com close? | `data/analysis/chesscom_ordinary/accounts.json` |
-| Dec 28 | `scripts/download/chesscom_newer_games.py` | Newer rated blitz games of trusted players rated 2000 to 2399 | `data/raw/chesscom_ordinary/` |
+| Dec 28 | `scripts/download/chesscom_newer_games.py` | Newer rated blitz games of trusted players: 2000 to 2399, with `--low` 400 to 1999 | `data/raw/chesscom_ordinary/` |
 | Dec 28 | `chesscom_newer_count.py` | Are the newer games sound, and what are the players rated now? | 97 players, 2,254 games, no faults; 85 players still rated 2000 to 2399. `data/analysis/chesscom_ordinary/newer_count.txt` |
 | Dec 28 | `chesscom_ordinary_ready.py` | How many ordinary players are left once a game must be a year after joining? | 31 to 43 per group below 2000, too few: a third of the trusted players appear in the set mostly with games of their first month. `data/analysis/chesscom_ordinary/ready.txt` |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |

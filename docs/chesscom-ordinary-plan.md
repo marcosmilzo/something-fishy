@@ -82,7 +82,7 @@ Then the last trust rule, a game counts only at least a year after joining (`scr
 | 1600-1999 | 89 | **38** | 13 |
 
 - **Why so few:** of the 706 trusted players, 244 played their games of the set mostly in the first month of the account. A new account has no settled rating, so the rule stays.
-- No group reaches the 60 players the plan asks for. **Proposed:** newer rated games of 2026 for the 464 trusted players below 2000, as done for 2000 to 2399. All groups would then hold rated games of the same months.
+- No group reaches the 60 players the plan asks for. **Decided:** newer rated games of 2026 for the 464 trusted players below 2000, as done for 2000 to 2399. All groups would then hold rated games of the same months.
 - 72 accounts closed for fair play have at least 15 games in the set, all rated 400 to 1999. Many of those games may also be from new accounts, which has to be looked at before comparing them with anybody.
 
 ## Limits
