@@ -50,14 +50,30 @@ GROUPS = ((0, 2500, 120, 1, "below 2500"), (2500, 2800, 120, 1, "2500 to 2799"),
           (3200, 9999, 1000, 6, "3200 and up"))  # highest rating from, to, players at most, games each, name
 
 
-def choose() -> None:
-    rng, seen, accounts = random.Random(20261227), {}, json.loads(ACCOUNTS.read_text())
+def events() -> dict[str, list[tuple[dict, int]]]:
+    """{player: his games in the 69 events, with the side he played}"""
+    seen: dict[str, list[tuple[dict, int]]] = {}
     for f in sorted(SRC.glob("*.json.gz")):
         for r in json.loads(gzip.decompress(f.read_bytes()))["rounds"]:
             for g in r.get("games", []):
                 if g.get("rules") == "chess" and g.get("rated") and g["time_control"] == "300" and g.get("pgn"):
                     for side, name in enumerate(("white", "black")):
                         seen.setdefault(g[name]["username"].lower(), []).append((g, side))
+    return seen
+
+
+def row(g: dict, side: int, player: str) -> dict | None:
+    """What the models and the engine need; None if clock times are missing or the game is short."""
+    nodes = list(chess.pgn.read_game(StringIO(g["pgn"])).mainline())
+    clocks = [n.clock() for n in nodes]
+    if len(nodes) < 40 or None in clocks:
+        return None
+    return {"game": g["url"].rsplit("/", 1)[1], "player": player, "date": time.strftime("%Y.%m.%d", time.gmtime(g["end_time"])), "time": "", "tc": "300+0",
+            "elo": [g["white"]["rating"], g["black"]["rating"]], "side": side, "moves": [n.move.uci() for n in nodes], "clocks": clocks}
+
+
+def choose() -> None:
+    rng, seen, accounts = random.Random(20261227), events(), json.loads(ACCOUNTS.read_text())
     names = sorted(n for n in seen if not accounts[n]["status"].startswith(("closed", "not found")))
     print(f"{len(seen)} players in the events, {len(seen) - len(names)} left out because the account is closed or gone today; games per player: median {np.median([len(seen[n]) for n in names]):.0f}")
     out, used, full = [], set(), [0] * len(GROUPS)
@@ -71,14 +87,11 @@ def choose() -> None:
         rng.shuffle(seen[name])
         mine = 0
         for g, side in seen[name][:30]:
-            nodes = list(chess.pgn.read_game(StringIO(g["pgn"])).mainline())
-            clocks = [n.clock() for n in nodes]
-            if g["url"] in used or len(nodes) < 40 or None in clocks:
+            r = row(g, side, name)
+            if g["url"] in used or r is None:
                 continue
             used.add(g["url"])
-            day = time.strftime("%Y.%m.%d", time.gmtime(g["end_time"]))
-            out.append({"game": g["url"].rsplit("/", 1)[1], "player": name, "date": day, "time": "", "tc": "300+0", "elo": [g["white"]["rating"], g["black"]["rating"]],
-                        "side": side, "moves": [n.move.uci() for n in nodes], "clocks": clocks, "part": ("tune", "test")[full[group] % 2], "group": group})
+            out.append(r | {"part": ("tune", "test")[full[group] % 2], "group": group})
             mine += 1
             if mine == GROUPS[group][3]:
                 break
@@ -117,10 +130,10 @@ def human(model: str) -> None:
         print(f"{model}, rating {shift:+d}: {len(d)} rows, {time.time() - start:.0f} s", flush=True)
 
 
-def engine() -> None:
+def engine(chosen: list[dict] | None = None, path: Path = OUT / "engine.parquet") -> None:
     from deep_values_pass import work
 
-    d, start = positions(games()), time.time()
+    d, start = positions(chosen or games()), time.time()
     rows = d.select("fen", "played").rows()
 
     def search(some, nodes, ex):
@@ -131,7 +144,7 @@ def engine() -> None:
         todo = [i for i, r in enumerate(out) if abs(r[3][0]) <= SKIP]
         for i, r in zip(todo, search([rows[i] for i in todo], NODES, ex), strict=True):
             out[i] = r
-    save(d.drop("history").with_columns(moves=pl.Series([r[2] for r in out]), values=pl.Series([r[3] for r in out])), OUT / "engine.parquet")
+    save(d.drop("history").with_columns(moves=pl.Series([r[2] for r in out]), values=pl.Series([r[3] for r in out])), path)
     print(f"{len(d)} positions, {len(todo)} searched deep, {time.time() - start:.0f} s")
 
 

@@ -127,6 +127,26 @@ At the rough 0.1% line: below 2400 0 (Allie) and 1 (Maia-3) of 205, from 2400 up
 - **More games help a lot against the less careful,** as expected (two critical moves per game, below 2400, Allie: 32% to 73%). The careful one-move cheater is still missed.
 - Limits: made-up help; trusted does not mean proven honest, so a player above the line is not necessarily a false alarm; three rounds of the same players, so the group of 74 stays small whatever we compute.
 
+### A 1% line from real honest players (2026-12-28): it holds, and replaces the mixed line
+`scripts/analysis/honest_line.py`, line in `src/fishy/eval/real_line.py`, outputs `data/analysis/honest_set/line_allie.txt` and `line_maia3.txt`. Every honest player counts once, with his own games; the highest 15% of the scores are smoothed; one line for all ratings, and nobody helps to make his own. Tested on 10 games per player that no test had used (279 players, 2,674 games with open positions). Reading fixed before.
+
+| Honest players above the 1% line, main score | Allie, real | Allie, mixed | Maia-3, real | Maia-3, mixed |
+|---|---:|---:|---:|---:|
+| **10 new games,** below 2400 (206) | 2 = 1.0% (0.1 to 3.5) | 2 = 1.0% | 3 = 1.5% (0.3 to 4.2) | 3 = 1.5% |
+| **10 new games,** from 2400 up (73) | 1 = 1.4% (0.0 to 7.4) | 1 = 1.4% | 2 = 2.7% (0.3 to 9.5) | 1 = 1.4% |
+| Side check, all 25 games, below 2400 (205) | 1 = 0.5% (0.0 to 2.7) | **7 = 3.4% (1.4 to 6.9)** | 3 = 1.5% (0.3 to 4.2) | 5 = 2.4% (0.8 to 5.6) |
+| Side check, all 25 games, from 2400 up (74) | 0 = 0.0% (0.0 to 4.9) | 2 = 2.7% (0.3 to 9.4) | 1 = 1.4% (0.0 to 7.3) | **4 = 5.4% (1.5 to 13.3)** |
+
+Bold = clearly above 1%.
+
+- **By the rule the real line holds in both groups with both models and replaces the mixed one.** Below 2400 it is *shown*. From 2400 up it *holds so far*: with 73 players up to 9.5% would still fit.
+- **On the 10 new games alone the mixed line held too,** so that test does not show that the real line is better. The side check does: with more games the mixed line lets too many honest players through, the real one does not. The side check was added after seeing the first result, and 15 of its 25 games had been tested before.
+- **Habits are a likely reason:** a player's score in the 15 old games says a little about his 10 new ones (rank correlation +0.23 Allie, +0.24 Maia-3). Mixed accounts have no habits, and habits add up over games.
+- **The line depends on the number of games:** 0.71 after 10 and 1.58 after 25 with Allie, 1.60 and 2.69 with Maia-3. So it must be made from accounts with as many games as the account being judged.
+- **The price:** with 10 games almost none (-3 to +6 points). With 25 games, for example, a tenth of the moves in runs, less careful, below 2400: 41% instead of 51% (Allie), 26% instead of 37% (Maia-3). Part of what the mixed line noticed was bought with false alarms, so earlier numbers for many games are on the kind side.
+- The second score's line made from real players holds as well: with 25 games 0 (Allie) and 1 (Maia-3) of 74 from 2400 up.
+- Limits: the 0.1% line rests on the smoothed curve alone; an undetected cheater among the trusted players would raise the line; made-up help.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.

@@ -153,6 +153,10 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 27 | `scripts/download/titled_tuesday_closed_details.py` | What does Chess.com's public data say about why and when these accounts were closed? | `data/analysis/titled_tuesday/closed_details.txt` |
 | Dec 27 | `scripts/download/titled_tuesday_closed_pages.py` | Does the public profile page of each closed account say only "closed", or closed for fair play? | `data/analysis/titled_tuesday/closed_pages.txt` |
 | Dec 27 | `scripts/download/titled_tuesday_accounts.py` | Were any of the Titled Tuesday players' accounts closed later, and for fair play? | `data/external/chesscom/titled_tuesday_accounts.json` |
+| Dec 28 | `honest_line.py` | Does a 1% line made from real honest players hold where the mixed one did not? | Yes, with both models; shown below 2400, holds so far above ([player-score.md](player-score.md)). `data/analysis/honest_set/line_*.txt` |
+| Dec 28 | `src/fishy/eval/real_line.py`, `tests/test_real_line.py` | The line for a wanted false alarm rate from real players, with a smoothed end | used by `honest_line.py` |
+| Dec 28 | `chesscom_supply.py` | How many Titled Tuesday players and games are still unused? | Plenty below 3200; from 3200 up no new players, only new games. Printed |
+| Dec 28 | `titled_tuesday_correction.py` | Can a correction of its own make Allie and Maia-3 fit strong titled players in Titled Tuesday? | `data/analysis/titled_tuesday/correction.txt` |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |
 | Dec 27 | `allie_speed.py` | Can Allie read games faster with the same answers? | Yes: on the processor, 0.5 instead of 1.1 s per game, answers within 0.003; two copies at once are slower than one |

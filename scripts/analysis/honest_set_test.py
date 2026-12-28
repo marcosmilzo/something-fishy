@@ -48,9 +48,10 @@ def rounds_complete():
 
 
 def larger_set(players, rounds):
+    """``rounds``: how many from the first on, or which ones."""
     parts = []
     for n in players:
-        for r in range(rounds):
+        for r in range(rounds) if isinstance(rounds, int) else rounds:
             d = pl.read_parquet(IN / "engine" / f"r{r}_{n}.parquet")
             size = len(d)
             for m in ("allie", "maia3"):
@@ -64,22 +65,16 @@ def exact(k, n):
     return (0.0 if k == 0 else beta.ppf(0.025, k, n - k + 1)) * 100, (1.0 if k == n else beta.ppf(0.975, k + 1, n - k)) * 100
 
 
-def main():
-    players, complete = rounds_complete()
-    rounds = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else complete
-    assert 0 < rounds <= complete, f"only {complete} rounds are complete"
+def older_players():
     old = pl.concat([load(part, name) for part in ("fit", "test") for name in ("blitz", "strong")]).rename({"clock_before": "clock"}).with_columns(date=pl.lit(""), time=pl.lit(""))
-    old = Set(old.select(COLUMNS).sort("player", "game", "ply"))
-    new = Set(larger_set(players, rounds))
-    index = [np.flatnonzero(new.who == p) for p in players]
-    rating = np.array([new.elo[i].mean() for i in index])
-    half = rng.permutation(len(players)) % 2
+    return Set(old.select(COLUMNS).sort("player", "game", "ply"))
+
+
+def mixed_lines(old, new, index, rating, half):
+    """{(score, half, from 2400 up): 1% and 0.1% lines} from accounts mixed out of single games of other honest players."""
     elo, side = np.r_[old.elo, new.elo], np.r_[np.full(old.n, 2), np.repeat(half, [len(i) for i in index])]
     old_scores, own = old.scores(old.table[:, 0]), new.scores(new.table[:, 0])
-    last_half = np.concatenate([np.arange(len(i)) >= len(i) // 2 for i in index])
-
-    lines = {}  # (score, half): a line for every player would be noisy; one per half and group
-    top = rating >= 2400
+    lines, top = {}, rating >= 2400  # a line for every player would be noisy; one per half and group
     for s in SCORES:
         pool = np.concatenate([old_scores[s], own[s]], 1)
         for h in (0, 1):
@@ -91,6 +86,22 @@ def main():
                     close = use[np.argsort(np.abs(elo[use][None] - target[:, None]) + rng.random((len(target), len(use))) / 10, 1)[:, :NEAREST]]
                     made.append(account_score(pool[:, close[np.arange(len(target)), rng.integers(0, NEAREST, (MADE_UP, len(target)))]]))
                 lines[s, h, g] = np.quantile(np.concatenate(made), [0.99, 0.999])
+    return lines
+
+
+def main():
+    players, complete = rounds_complete()
+    rounds = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else complete
+    assert 0 < rounds <= complete, f"only {complete} rounds are complete"
+    old = older_players()
+    new = Set(larger_set(players, rounds))
+    index = [np.flatnonzero(new.who == p) for p in players]
+    rating = np.array([new.elo[i].mean() for i in index])
+    half = rng.permutation(len(players)) % 2
+    own = new.scores(new.table[:, 0])
+    last_half = np.concatenate([np.arange(len(i)) >= len(i) // 2 for i in index])
+
+    top, lines = rating >= 2400, mixed_lines(old, new, index, rating, half)
 
     def each(scores, s):
         return np.array([account_score(scores[s][:, None, i])[0] for i in index])
