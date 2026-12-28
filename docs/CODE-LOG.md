@@ -171,7 +171,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `remaining_work_estimate.py` | How long will the Mac need for the remaining steps, going by our own past runs? | Prints only |
 | Dec 28 | `finish_chain.sh` | Runs the remaining steps one after the other, with the ifs between them | One line per step on screen |
 | Dec 28 | `chesscom_ordinary_score.py` | Does our score work on ordinary Chess.com players? Adds a correction only if the check needs one, judges only groups where both models fit | queued; `data/analysis/chesscom_ordinary_score/` |
-| Dec 28 | `chesscom_ordinary_score_dry.py` | Do all its ifs run through? Titled games stand in, digits hidden | Prints only |
+| Dec 28 | `chesscom_ordinary_score_dry.py` | Do all its ifs run through, and does its correction step give the known titled result? Titled games stand in | Yes: all branches run, and the four groups below 3200 pass with both models, as in `titled_tuesday_correction.py`. Not a new result for 3200 and up: players overlap there. Prints only |
 | Dec 28 | `marked_accounts_count.py` | How many players of the marked accounts' file have enough blitz games? | `data/analysis/marked_count.txt` |
 | Dec 28 | `scripts/download/marked_accounts_ask.py` | Which of them are the marked ones, and how old were their accounts? | 3,669 of 3,881 marked, 169 closed. `data/external/lichess/marked_2026-05.parquet` |
 | Dec 28 | `marked_accounts_score.py` | How many marked accounts does our score notice? A noisy label | 200 accounts, 2,000 games chosen; queued; `data/analysis/marked_score/` |

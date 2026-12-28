@@ -1,8 +1,10 @@
 """Do all ifs of chesscom_ordinary_score.py run through? A dry run on Titled Tuesday files before the ordinary ones exist. Its numbers mean nothing.
 
-    uv run python scripts/analysis/chesscom_ordinary_score_dry.py allie FOLDER BRANCH        # or maia3; BRANCH: layer, no_layer, few, none
+    uv run python scripts/analysis/chesscom_ordinary_score_dry.py allie FOLDER BRANCH        # or maia3; BRANCH: layer, no_layer, few, none, known
 
 The finished Titled Tuesday check stands in for the check of ordinary players, the games of its correction for the new games. Digits are printed as #.
+``known`` is a real check: no rating shift and the rating scale of titled_tuesday_correction.py, so the layer should do about as well as that correction did
+(which passed below 3200 for both models). It has half the players to learn from. Only its table of the models is printed, with the numbers, all known games.
 """
 
 import contextlib
@@ -27,7 +29,9 @@ if __name__ == "__main__":  # the helper processes of the fit read this file too
     assert v["layer"]
     passing = re.sub(r"^(- [^:]+): .*", r"\1: both models fit, the full test may include this group", text, flags=re.M)
     assert not run.verdict(passing)["layer"]
-    v["layer"] = branch == "layer"
+    v["layer"] = branch in ("layer", "known")
+    if branch == "known":
+        v["shift"], run.UP = dict.fromkeys(v["shift"], 0), -1200
     gs = json.loads((old / "correction_games.json").read_text())
     side = {p: ("tune", "test")[i % 2] for i, p in enumerate(sorted({g["player"] for g in gs}))}
     (folder / "games.json").write_text(json.dumps([g | {"part": side[g["player"]]} for g in gs]))
@@ -40,6 +44,10 @@ if __name__ == "__main__":  # the helper processes of the fit read this file too
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         run.models()
+    if branch == "known":
+        print(out.getvalue())
+        raise SystemExit
+    with contextlib.redirect_stdout(out):
         (folder / "judged.json").write_text(json.dumps({"none": [], "few": [4]}.get(branch, [0, 1, 3])))
         run.test()
         for gs_, path in run.moved("allie")(folder, "unwritten"):

@@ -14,6 +14,7 @@ The ifs, fixed before the result of the model check and before any of these game
      IF any group fails or is too few to say -> a second layer is fitted for all ordinary players, as for Titled Tuesday (src/fishy/models/correction.py, form and
      pull chosen on left-out players; if none helps, nothing is added). It learns from the games of the check only. Two layers, each from one half of the players
      (TUNE or TEST), each used only for the other half, so nobody is judged with a layer he helped to make.
+     The layer sees the Chess.com rating plus 300 points: it treats everybody below 800 alike and everybody above 2600, and so nearly all of 400 to 2399 fits in.
   2. ``models``: on these new games, every group alone, the pass mark of the check: 1.00 inside both ranges, both within 0.80 to 1.25, at least 15 players.
      IF both models pass -> the group is judged. ELSE it is left out, and our score judges nobody there.
      This is a second look at the same players with other games, so it decides also where the check had passed.
@@ -36,7 +37,7 @@ import titled_tuesday_score as score
 from honest_set_run import KEYS
 
 OUT, CHECK, MODELS = Path("data/analysis/chesscom_ordinary_score"), Path("data/analysis/chesscom_ordinary"), ("allie", "maia3")
-GROUPS, GAMES, FEW_FOR_LINE = [g[4] for g in ordinary.GROUPS[:5]], 10, 80
+GROUPS, GAMES, FEW_FOR_LINE, UP = [g[4] for g in ordinary.GROUPS[:5]], 10, 80, 300
 
 
 def verdict(text: str) -> dict:
@@ -123,6 +124,7 @@ def fit() -> None:
         for model in MODELS:
             o, path = options(d, model), OUT / f"layer_{part}_{model}.json"
             o.chance = blitz_chances(o, model)
+            o.rating = d["elo"].to_numpy() + float(UP)
             tries, none = [(form, pull) for form in FORMS for pull in (1, 10, 100, 1000)], log_loss(o, o.chance).mean()
             with ProcessPoolExecutor(6) as pool:
                 results = dict(zip(tries, pool.map(left_out, [(o, fold, *t) for t in tries]), strict=True))
@@ -143,6 +145,7 @@ def chances_for(d: pl.DataFrame):
         assert (kept[1] == d["elo"].to_numpy()).all()
         o.rating = kept[1] + d[f"shift_{model}"].to_numpy()
         o.chance = out = blitz_chances(o, model)
+        o.rating = kept[1] + float(UP)
         for part, other in (("tune", "test"), ("test", "tune")):
             path = OUT / f"layer_{other}_{model}.json"
             if path.exists():
