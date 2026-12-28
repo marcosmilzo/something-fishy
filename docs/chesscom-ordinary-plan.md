@@ -70,6 +70,21 @@ Computing times come from our last run on this Mac (3.8 s per game for the engin
 - **Rated now** (median of these games): 85 players from 2000 to 2399, 7 from 2400 up, 5 below 2000. Each player is counted where they are rated in the games we use, so the group has **85**, not the 100 planned.
 - These are the players who still play often, not the average player of 2020 to 2023.
 
+## More accounts, and who is left after every rule (2026-12-28)
+819 more accounts were asked (all the set had, up to 500 per group). Together 2,243 accounts: 706 trusted, 104 closed for fair play (5%).
+Then the last trust rule, a game counts only at least a year after joining (`scripts/analysis/chesscom_ordinary_ready.py`, output `data/analysis/chesscom_ordinary/ready.txt`):
+
+| Rating | Trusted accounts | left with 15 games from the set | Closed for fair play, with 15 games |
+|---|---:|---:|---:|
+| 400-799 | 104 | **31** | 18 |
+| 800-1199 | 127 | **32** | 20 |
+| 1200-1599 | 144 | **43** | 21 |
+| 1600-1999 | 89 | **38** | 13 |
+
+- **Why so few:** of the 706 trusted players, 244 played their games of the set mostly in the first month of the account. A new account has no settled rating, so the rule stays.
+- No group reaches the 60 players the plan asks for. **Proposed:** newer rated games of 2026 for the 464 trusted players below 2000, as done for 2000 to 2399. All groups would then hold rated games of the same months.
+- 72 accounts closed for fair play have at least 15 games in the set, all rated 400 to 1999. Many of those games may also be from new accounts, which has to be looked at before comparing them with anybody.
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.
