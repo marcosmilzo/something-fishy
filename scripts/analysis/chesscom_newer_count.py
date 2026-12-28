@@ -1,4 +1,4 @@
-"""Newer games of the ordinary Chess.com players rated 2000 to 2399: are they sound, and what are the players rated now?
+"""Newer games of the trusted ordinary Chess.com players: are they sound, and what are the players rated now?
 
     uv run python scripts/analysis/chesscom_newer_count.py | tee data/analysis/chesscom_ordinary/newer_count.txt
 
@@ -38,7 +38,7 @@ def main() -> None:
     print(f"players {len(ratings)}, games {sum(sizes)}, per player {min(sizes)} to {max(sizes)}; games shared by two of the players: {opponents}")
     print(f"faults: {dict(bad)}\ntime controls: {controls.most_common(6)}")
     print("\n| Rating now | Players |\n|---|---:|")
-    for lo, hi in ((0, 1600), (1600, 2000), (2000, 2400), (2400, 4000)):
+    for lo, hi in ((0, 400), (400, 800), (800, 1200), (1200, 1600), (1600, 2000), (2000, 2400), (2400, 4000)):
         print(f"| {lo}-{hi - 1} | {sum(lo <= r < hi for r in ratings)} |")
     print(f"median {median(ratings):.0f}, lowest {min(ratings):.0f}, highest {max(ratings):.0f}")
 

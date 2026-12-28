@@ -85,6 +85,23 @@ Then the last trust rule, a game counts only at least a year after joining (`scr
 - No group reaches the 60 players the plan asks for. **Decided:** newer rated games of 2026 for the 464 trusted players below 2000, as done for 2000 to 2399. All groups would then hold rated games of the same months.
 - 72 accounts closed for fair play have at least 15 games in the set, all rated 400 to 1999. Many of those games may also be from new accounts, which has to be looked at before comparing them with anybody.
 
+## Players for the model check (2026-12-28)
+All 464 trusted players below 2000 were asked for newer games: 187 have enough. With the 97 from before that makes **284 players and 6,471 rated games of 2026**, none faulty.
+Many have improved since the Kaggle games, so the low groups lost players. They are filled with other trusted players and their settled games from the Kaggle set, decided before any result.
+
+| Rating in the games used | Players | with games of 2026 | from the Kaggle set |
+|---|---:|---:|---:|
+| 400-799 | 38 | 13 | 25 |
+| 800-1199 | 41 | 25 | 16 |
+| 1200-1599 | 73 | 49 | 24 |
+| 1600-1999 | 89 | 69 | 20 |
+| 2000-2399 | 100 | 100 | 0 |
+| 2400 and up | 7 | 7 | 0 |
+
+- 348 players, 3 games each, half to choose the rating shift and half to test (`scripts/analysis/chesscom_ordinary_check.py`, pass mark in its header).
+- Below 1200 the groups are small, so a pass is harder to reach there: "too few to say" is a possible answer. From 2400 up nothing can be said.
+- Three of the six groups are below the 60 players of the stop rule (400-799, 800-1199, 2400 and up). That is not "most groups", so the check goes on.
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.

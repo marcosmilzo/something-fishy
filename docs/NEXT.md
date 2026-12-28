@@ -35,7 +35,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 **To finish (proposed 2026-12-28; the owner wants to wrap up with a Lichess and a Chess.com system):**
 1. Titled Tuesday correction: running.
 2. Full score test on titled players, only in groups that pass.
-3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): download and account check running.
+3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, the model check is queued behind the Titled Tuesday test.
 4. A cheater with another engine (lc0).
 5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters.
 6. Final rules, the owner's decisions: second score, order looked at again, threshold and how much information is shown.
