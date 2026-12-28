@@ -1,6 +1,7 @@
 """Which ordinary players of the Kaggle set can be trusted today, and which accounts did Chess.com close? docs/chesscom-ordinary-plan.md, step 2
 
     caffeinate -i uv run python scripts/download/chesscom_ordinary_accounts.py        # about 1,450 players; run again to continue
+    caffeinate -i uv run python scripts/download/chesscom_ordinary_accounts.py --more # up to 250 further players in each group below 2000 (owner's yes: 2026-12-28)
 
 Candidates, by the median rating of their usable blitz games since 2020 (older ratings are left out, because a rating of 2010 need not mean the same):
 400 to 1999: 250 at random per group of 400 points, with at least 15 such games. 2000 to 2399: everyone with at least 15, then others at random up to 400 in all.
@@ -11,6 +12,7 @@ Trusted: open today, no title (titled players have their own check), joined befo
 """
 
 import json
+import sys
 import time
 from collections import Counter
 from datetime import UTC, datetime
@@ -21,7 +23,8 @@ import polars as pl
 
 SRC, OUT = Path("data/external/chesscom/kaggle_2023/games.parquet"), Path("data/analysis/chesscom_ordinary/accounts.json")
 API, PAUSE, SINCE, ENOUGH = "https://api.chess.com/pub/player/", 0.15, "2020.01.01", 15
-GROUPS = ((400, 800, 250), (800, 1200, 250), (1200, 1600, 250), (1600, 2000, 250), (2000, 2400, 400), (2400, 4000, 1000))
+LOW = 500 if "--more" in sys.argv else 250  # the same random order, so the first 250 stay the same
+GROUPS = ((400, 800, LOW), (800, 1200, LOW), (1200, 1600, LOW), (1600, 2000, LOW), (2000, 2400, 400), (2400, 4000, 1000))
 OLD = datetime(2021, 1, 1, tzinfo=UTC).timestamp()
 
 
