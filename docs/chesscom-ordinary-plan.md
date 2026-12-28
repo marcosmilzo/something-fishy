@@ -1,4 +1,4 @@
-# Plan: ordinary Chess.com players (proposed 2026-12-28, waits for the owner's yes)
+# Plan: ordinary Chess.com players (2026-12-28; the owner said yes to steps 1 and 2)
 
 **Question:** do our models and our score work for normal Chess.com players in blitz, not only for titled players in Titled Tuesday?
 Until this is answered, our score judges none of them ([DECISIONS.md](DECISIONS.md)).
@@ -28,6 +28,24 @@ Extra here: a player of 2023 whose account is still open has gone about three ye
 
 The pass marks go into the scripts before any result: as in the Titled Tuesday check for step 4, as in `honest_line.py` for step 5.
 Computing times come from our last run on this Mac (3.8 s per game for the engine, 0.6 s for Allie, 0.1 s for Maia-3).
+
+## Step 1: result (2026-12-28)
+`scripts/analysis/chesscom_kaggle_count.py`, output `data/analysis/chesscom_ordinary/count.txt`. The download passed the security check: one table, no code. It is kept packed (402 MB).
+
+| Rating (median of his usable games) | Players | with at least 3 usable games | with at least 15 |
+|---|---:|---:|---:|
+| 0-399 | 12,606 | 1,176 | 355 |
+| 400-799 | 28,258 | 2,390 | 772 |
+| 800-1199 | 47,649 | 3,672 | 1,286 |
+| 1200-1599 | 54,699 | 5,366 | 1,560 |
+| 1600-1999 | 23,339 | 2,456 | 581 |
+| 2000-2399 | 1,257 | 96 | **15** |
+| 2400 and up | 30 | 5 | **1** |
+
+- *Usable*: blitz, at least 40 half-moves, all with clock times: 197,851 games. 950,844 of the 981,618 games are different ones.
+- **Enough from 400 to 1999.** From 2000 to 2399 there are names but few games, so newer games must come from Chess.com (step 3). From 2400 up 30 players are too few for a group of 100.
+- **Other than the description suggests:** the games run from 2007 to January 2023. Only games since 2020 are used, because an old rating need not mean the same as a new one.
+- The set does not say whether a game was rated or casual.
 
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
