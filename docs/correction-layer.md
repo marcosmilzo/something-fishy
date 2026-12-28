@@ -110,7 +110,25 @@ Real / expected on the test half. Bold = 1.00 is outside the range as printed.
 - The output marks a range that reaches outside 0.80 to 1.25 with "?" even when it also misses 1.00, so it shows fewer misses than there are. The verdicts are not affected; the table above marks them all.
 - Limits: one or two games per player below 3200, six above; Proctor makes honest play likely, not certain.
 
-**So our score judges nobody on Chess.com yet.** Proposed next: a correction of its own for Chess.com (waiting for the owner, [DECISIONS.md](DECISIONS.md)).
+**So our score judged nobody on Chess.com after this check.** The next section is the correction made because of it.
+
+### Titled Tuesday, with a correction of its own: right in four of five groups (2026-12-28)
+Can a second layer on top of the Lichess correction repair this? Learned on 499 players of the first check, tested on 519 players and 1,458 games used nowhere before; reading fixed before the fit (`titled_tuesday_correction.py`, output `data/analysis/titled_tuesday/correction.txt`). Below 3200 the test players are new; from 3200 up they are the 39 test players of the first check with ten new games each.
+
+Real / expected on the test games. Bold = 1.00 is outside the range.
+
+| Chess.com rating | Players | Allie finds: before | after | Allie loses: before | after | Maia-3 finds: before | after | Maia-3 loses: before | after |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| below 2500 | 120 | **1.02** | 1.00 (0.97 to 1.02) | **0.93** | 1.04 (0.98 to 1.11) | **1.03** | 1.00 (0.97 to 1.02) | 0.95 | 1.04 (0.98 to 1.11) |
+| 2500-2799 | 120 | **1.02** | 1.01 (0.99 to 1.03) | **0.90** | 1.01 (0.95 to 1.07) | 1.02 | 1.01 (0.99 to 1.02) | **0.90** | 1.00 (0.94 to 1.07) |
+| 2800-2999 | 120 | 1.01 | 0.99 (0.97 to 1.01) | **0.87** | 1.00 (0.94 to 1.06) | **1.03** | 1.00 (0.98 to 1.02) | **0.86** | 0.97 (0.90 to 1.04) |
+| 3000-3199 | 120 | **1.05** | 0.99 (0.98 to 1.01) | **0.78** | 0.99 (0.93 to 1.05) | **1.08** | 1.00 (0.99 to 1.02) | **0.73** | 0.99 (0.92 to 1.06) |
+| 3200 and up | 39 | **1.09** | 0.99 (0.98 to 1.00) | **0.74** | **1.06** (1.01 to 1.11) | **1.14** | 1.00 (0.98 to 1.01) | **0.66** | 1.03 (0.95 to 1.11) |
+
+- **Up to 3199 both models pass in every group.** Our score may now be tested there, on titled players in these events.
+- **From 3200 up: not settled.** Maia-3 passes, Allie misses once: players lose slightly more than it now expects. That is the safe direction (they look weaker, not suspicious), but the rule asks for both models, so nobody is judged there. With 20 ranges about one miss is luck; we cannot tell whether this one is.
+- The moves themselves are predicted better in every group but the lowest, where Allie stays the same (log loss 1.0814 before, 1.0816 after).
+- Says nothing about ordinary Chess.com players, other time controls or casual games. Proctor makes honest play likely, not certain; the layer learns whatever these players do.
 
 ### Still missing
 - **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.

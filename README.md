@@ -53,7 +53,7 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Move evidence, and one score per player
 - [x] Larger honest set from Lichess: 279 trusted players, 25 games each
 - [x] A 1% line made from real honest players: holds with both models; from 2400 up more players are needed to be sure
-- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models checked: no rating group passes, they need their own correction there
+- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models corrected for these titled players: right up to 3199, not settled above; ordinary players are being checked
 - [ ] A cheater with another engine (lc0); rapid games
 - [ ] Final test, once, on 17 locked ChessFraud players
 - [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
