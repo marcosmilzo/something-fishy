@@ -63,6 +63,13 @@ Computing times come from our last run on this Mac (3.8 s per game for the engin
 - **72 accounts (5%) are closed for fair play.** 40 of them, rated 400 to 1999, have at least 15 usable games in the set. A noisy label: it does not say which rule was broken, nor in which games or when.
 - 2400 and up: 5 trusted players without a title. That group is left to the titled players.
 
+## Step 3: result for 2000 to 2399 (2026-12-28)
+`scripts/download/chesscom_newer_games.py`, checked with `scripts/analysis/chesscom_newer_count.py` (output `data/analysis/chesscom_ordinary/newer_count.txt`).
+
+- All 237 trusted players were asked; **97 have at least 15 usable rated blitz games** in the five months of 2026: 2,254 games, 15 to 25 each, 1.7 MB. No faulty and no double games.
+- **Rated now** (median of these games): 85 players from 2000 to 2399, 7 from 2400 up, 5 below 2000. Each player is counted where they are rated in the games we use, so the group has **85**, not the 100 planned.
+- These are the players who still play often, not the average player of 2020 to 2023.
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.

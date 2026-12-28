@@ -163,6 +163,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `chesscom_kaggle_count.py` | How many ordinary players with enough blitz games does it hold? | Plenty from 400 to 1999, few games from 2000 up ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)). `data/analysis/chesscom_ordinary/count.txt` |
 | Dec 28 | `scripts/download/chesscom_ordinary_accounts.py` | Which of these players can be trusted today, and which accounts did Chess.com close? | `data/analysis/chesscom_ordinary/accounts.json` |
 | Dec 28 | `scripts/download/chesscom_newer_games.py` | Newer rated blitz games of trusted players rated 2000 to 2399 | `data/raw/chesscom_ordinary/` |
+| Dec 28 | `chesscom_newer_count.py` | Are the newer games sound, and what are the players rated now? | 97 players, 2,254 games, no faults; 85 players still rated 2000 to 2399. `data/analysis/chesscom_ordinary/newer_count.txt` |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |
 | Dec 27 | `allie_speed.py` | Can Allie read games faster with the same answers? | Yes: on the processor, 0.5 instead of 1.1 s per game, answers within 0.003; two copies at once are slower than one |
