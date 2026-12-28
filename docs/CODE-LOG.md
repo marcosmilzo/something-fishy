@@ -177,6 +177,9 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `marked_accounts_score.py` | How many marked accounts does our score notice? A noisy label | 200 accounts, 2,000 games chosen; queued; `data/analysis/marked_score/` |
 | Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | written, waits for the owner's yes to run lc0; `data/analysis/lc0_helper/` |
 | Dec 28 | `marked_lc0_dry.py` | Do these two tests run through before their data are there? | Yes; Stockfish's own moves in lc0's place give a difference of 0. Prints only |
+| Dec 28 | `rapid_look.py` | What do we already have for a check on rapid games? | 1,294 trusted players, engine values and Maia-3 done, only Allie missing. Prints only |
+| Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | running; `data/analysis/rapid/check.txt` |
+| Dec 28 | `rapid_check_dry.py` | Does its report run through? Maia-3 stands in for Allie, digits hidden | Yes. Prints only |
 | Dec 28 | `chesscom_ordinary_replay.py` | Do all chosen games start from the normal position? | One of 1,044 did not and stopped the first run; 4 of 6,471 newer games are such, now left out. Prints only |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |

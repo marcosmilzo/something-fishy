@@ -45,7 +45,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 The order and the ifs between the steps: `scripts/analysis/finish_chain.sh`. If ordinary groups do not fit even with a correction, our score judges nobody there and the write-up says so.
 
-Left out for now: rapid, World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
+Rapid (decided 2026-12-28): the check of the human models is running (`rapid_check.py`, output `data/analysis/rapid/check.txt`). If both fit, the score test needs a download with its own yes.
+
+Left out for now: World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
 
 `allie_many.py` (several games in one reading) was never measured: the first try filled the memory. Not needed now.
 The download hook records files made during a background download, also our own: check, then approve, each in its own command.
