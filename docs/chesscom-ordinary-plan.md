@@ -102,6 +102,23 @@ Many have improved since the Kaggle games, so the low groups lost players. They 
 - Below 1200 the groups are small, so a pass is harder to reach there: "too few to say" is a possible answer. From 2400 up nothing can be said.
 - Three of the six groups are below the 60 players of the stop rule (400-799, 800-1199, 2400 and up). That is not "most groups", so the check goes on.
 
+## Result of the model check: both models fit from 1200 to 2399, not below (2026-12-28)
+`scripts/analysis/chesscom_ordinary_check.py`, output `data/analysis/chesscom_ordinary/check.txt`. Test half, 172 players, real / expected (1.00 = right), with the rating shift chosen on the other half. "Finds" above 1.00 is the dangerous direction: honest players would look suspicious.
+
+| Chess.com rating | Players | Shift, Allie / Maia-3 | Allie finds | Allie loses | Maia-3 finds | Maia-3 loses | Reading |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 400-799 | 19 | -150 / +150 | **1.08** (1.01 to 1.16) | **0.91** (0.83 to 0.99) | 1.04 (0.95 to 1.13) | 0.97 (0.86 to 1.07) | not settled |
+| 800-1199 | 20 | +150 / +150 | 1.06 (0.97 to 1.14) | **0.82** (0.73 to 0.93) | 1.05 (0.96 to 1.13) | **0.85** (0.74 to 0.96) | no model fits |
+| 1200-1599 | 36 | +150 / +150 | 1.03 (0.99 to 1.07) | 0.99 (0.93 to 1.07) | 1.02 (0.98 to 1.06) | 0.98 (0.93 to 1.05) | **both fit** |
+| 1600-1999 | 44 | +150 / +150 | 1.02 (0.98 to 1.05) | 0.94 (0.87 to 1.01) | 1.00 (0.96 to 1.04) | 0.98 (0.90 to 1.07) | **both fit** |
+| 2000-2399 | 50 | 0 / 0 | 1.00 (0.98 to 1.02) | 0.97 (0.92 to 1.02) | 0.99 (0.97 to 1.02) | 1.03 (0.96 to 1.09) | **both fit** |
+| 2400 and up | 3 | -150 / -150 | 1.04 | 1.03 | 1.02 | 1.15 | too few players |
+
+- **Below 2000 ordinary Chess.com players play better than Lichess players with the same number.** From 800 to 1999 both models chose the largest upward shift we allowed (+150), so the true one may be larger.
+- From 2000 to 2399 no shift is needed.
+- The script prints "no model fits" for 2400 and up; with 3 players the fixed rule says "too few players", and that is what counts.
+- **What follows, fixed before the result:** not all five groups pass, so the score test adds a correction for ordinary players, checks the models again on new games, and judges only groups where both then fit (`chesscom_ordinary_score.py`).
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.
