@@ -130,8 +130,25 @@ Real / expected on the test games. Bold = 1.00 is outside the range.
 - The moves themselves are predicted better in every group but the lowest, where Allie stays the same (log loss 1.0814 before, 1.0816 after).
 - Says nothing about ordinary Chess.com players, other time controls or casual games. Proctor makes honest play likely, not certain; the layer learns whatever these players do.
 
-### Still missing
-- **Rapid:** engine and Maia-3 are there for the 1,294 trusted rapid players; Allie has not run on them yet.
+### Rapid on Lichess: both models fit from 800 to 2399, with a correction of their own (2026-12-28)
+`scripts/analysis/rapid_check.py`, output `data/analysis/rapid/check.txt`. 1,273 trusted players with open positions, one game each from November 2025, 25,974 positions. Half to fit, half to test, by player; reading fixed before Allie read these games.
+
+**With the blitz chances** neither model passes everywhere (fitting half). Allie: at 2000-2399 players lose less than expected (0.92, 0.87 to 0.97). Maia-3: below 1600 players find the best move less often than expected (0.91 and 0.95) and lose more. So each got a rapid correction, as the reading asked.
+
+Test half, real / expected (1.00 = right), with the rapid correction:
+
+| Rating | Players | Allie finds | Allie loses | Maia-3 finds | Maia-3 loses |
+|---|---:|---:|---:|---:|---:|
+| 800-1199 | 92 | 1.01 (0.94 to 1.08) | 0.94 (0.86 to 1.02) | 1.01 (0.94 to 1.08) | 0.94 (0.85 to 1.03) |
+| 1200-1599 | 174 | 1.01 (0.97 to 1.04) | 1.01 (0.95 to 1.07) | 1.01 (0.97 to 1.05) | 1.00 (0.94 to 1.06) |
+| 1600-1999 | 212 | 1.00 (0.97 to 1.03) | 1.01 (0.96 to 1.07) | 1.01 (0.98 to 1.04) | 0.99 (0.94 to 1.05) |
+| 2000-2399 | 151 | 1.01 (0.98 to 1.04) | 0.95 (0.88 to 1.03) | 1.01 (0.98 to 1.04) | 0.93 (0.85 to 1.01) |
+
+- **Our score may be tested on rapid in all four groups.** This says that the models fit, not that the score works there: that needs several games per player.
+- **From 2400 up: too few players** (5 in the test half), nothing can be said.
+- The correction is small. For Allie the moves are predicted no better than with the blitz chances (log loss 1.2181 both, on left-out players of the fitting half), for Maia-3 slightly better (1.2838 against 1.2873).
+- At 2000-2399 both still lie a little below 1.00 for "loses", inside the range: a slight real lean cannot be excluded.
+- Limits: Allie was trained on this month; experienced players only; trusted is not proven honest.
 
 ## Limits
 - **Only 28 titled players,** too few for a real comparison with the long-standing ones at the top.

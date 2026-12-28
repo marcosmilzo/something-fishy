@@ -42,7 +42,7 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 - **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
 - **On Chess.com** our score judges nobody yet: from 3000 up the human models clearly expect too little of honest players, and below that the fit is not shown ([correction-layer.md](docs/correction-layer.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
-- Tested on blitz; rapid comes next.
+- The score is tested on blitz only. In rapid the human models fit honest players from 800 to 2399 ([correction-layer.md](docs/correction-layer.md)); the score itself is not tested there yet.
 
 Ideas we tested and dropped, with the reason (thinking time, playing style, jumps in strength and more): [detector-design.md](docs/detector-design.md#what-we-tested-and-left-out).
 

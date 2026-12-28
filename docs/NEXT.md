@@ -45,14 +45,14 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 The order and the ifs between the steps: `scripts/analysis/finish_chain.sh`. If ordinary groups do not fit even with a correction, our score judges nobody there and the write-up says so.
 
-Rapid (decided 2026-12-28): the check of the human models is running (`rapid_check.py`, output `data/analysis/rapid/check.txt`). If both fit, the score test needs a download with its own yes.
+Rapid (decided 2026-12-28): the check is done, **both human models fit from 800 to 2399** with a small correction of their own ([correction-layer.md](correction-layer.md)); from 2400 up too few players. The score test on rapid waits for the owner's yes to a download ([DECISIONS.md](DECISIONS.md)).
 
 Left out for now: World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
 
 `allie_many.py` (several games in one reading) was never measured: the first try filled the memory. Not needed now.
 The download hook records files made during a background download, also our own: check, then approve, each in its own command.
 
-**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the second score and the shown level as a possible safeguard (waiting for the owner); an lc0 cheater; Allie on rapid; World Rapid and Blitz Championships as a last check at the very top (proposed).
+**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the second score and the shown level as a possible safeguard (waiting for the owner); an lc0 cheater; World Rapid and Blitz Championships as a last check at the very top (proposed).
 
 **Idea of the owner, to think through together, not started (2026-12-27): the story of this project as a "documentary",** a narrative of these days made from all our `.md` files. Material: the dated decisions and the ones that were replaced ([DECISIONS.md](DECISIONS.md)), the ideas tested and dropped ([detector-design.md](detector-design.md)), our mistakes and corrections in each results file, the Git history. To settle first: who it is for, its form (text, page or film script), and whether it waits for the final test like the post.
 

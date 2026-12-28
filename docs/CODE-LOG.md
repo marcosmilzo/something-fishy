@@ -179,7 +179,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `lc0_chain.sh` | Runs the lc0 test after all other jobs have ended | Queued |
 | Dec 28 | `marked_lc0_dry.py` | Do these two tests run through before their data are there? | Yes; Stockfish's own moves in lc0's place give a difference of 0. Prints only |
 | Dec 28 | `rapid_look.py` | What do we already have for a check on rapid games? | 1,294 trusted players, engine values and Maia-3 done, only Allie missing. Prints only |
-| Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | running; `data/analysis/rapid/check.txt` |
+| Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | Yes, both in all four groups from 800 to 2399, each with a small rapid correction; from 2400 up too few players ([correction-layer.md](correction-layer.md)). `data/analysis/rapid/check.txt` |
 | Dec 28 | `rapid_check_dry.py` | Does its report run through? Maia-3 stands in for Allie, digits hidden | Yes. Prints only |
 | Dec 28 | `chesscom_ordinary_replay.py` | Do all chosen games start from the normal position? | One of 1,044 did not and stopped the first run; 4 of 6,471 newer games are such, now left out. Prints only |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
