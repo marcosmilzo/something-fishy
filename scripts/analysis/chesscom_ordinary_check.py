@@ -30,6 +30,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 
+import chess
 import polars as pl
 import titled_tuesday_check as check
 
@@ -39,12 +40,25 @@ GROUPS = tuple((lo, hi, MOST, EACH, name) for lo, hi, name in ((400, 800, "400 t
 check.OUT, check.GROUPS = OUT, GROUPS  # the shared code reads its folder and its groups from here
 
 
+def replays(moves: list[str]) -> bool:
+    """False for games begun from another position, which Chess.com also files under normal chess"""
+    board = chess.Board()
+    try:
+        for m in moves:
+            board.push_uci(m)
+    except ValueError:
+        return False
+    return True
+
+
 def players() -> dict[str, list[dict]]:
     """{player: his games as the models need them}"""
     out = {}
     for f in sorted(SRC.glob("*.json.gz")):
         name, mine = f.name.removesuffix(".json.gz"), []
         for g in json.loads(gzip.decompress(f.read_bytes())):
+            if "[FEN" in g["pgn"]:
+                continue
             r = check.row(g, 0 if g["white"]["username"].lower() == name else 1, name)
             if r is not None:
                 tc = g["time_control"]
@@ -101,7 +115,7 @@ def choose() -> None:
         out += [g | {"part": ("tune", "test")[full[group] % 2], "group": group} for g in some]
         full[group] += 1
         source[group][name in old] += 1
-    assert len({g["game"] for g in out}) == len(out)
+    assert len({g["game"] for g in out}) == len(out) and all(replays(g["moves"]) for g in out)
     (OUT / "games.json").write_text(json.dumps(out))
     print(f"{new} players with newer games, {len(old)} others with settled games in the Kaggle set; {below} rated below 400 left out; {sum(full)} players and {len(out)} games chosen")
     print("players per group (newer games + Kaggle set): " + ", ".join(f"{g[4]}: {n} ({a} + {b})" for g, n, (a, b) in zip(GROUPS, full, source, strict=True)))
