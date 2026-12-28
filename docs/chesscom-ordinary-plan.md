@@ -47,6 +47,22 @@ Computing times come from our last run on this Mac (3.8 s per game for the engin
 - **Other than the description suggests:** the games run from 2007 to January 2023. Only games since 2020 are used, because an old rating need not mean the same as a new one.
 - The set does not say whether a game was rated or casual.
 
+## Step 2: result (2026-12-28)
+`scripts/download/chesscom_ordinary_accounts.py`, 1,424 players of the Kaggle set, asked on 28 December 2026.
+
+| Rating then | Asked | Trusted | Closed for fair play | Closed for other or no reason given | Not found | Titled |
+|---|---:|---:|---:|---:|---:|---:|
+| 400-799 | 250 | **49** | 10 | 1 | 13 | 0 |
+| 800-1199 | 250 | 71 | 12 | 2 | 11 | 0 |
+| 1200-1599 | 250 | 75 | 9 | 9 | 15 | 0 |
+| 1600-1999 | 250 | 75 | 9 | 15 | 8 | 0 |
+| 2000-2399 | 400 | 237 | 32 | 33 | 17 | 15 |
+| 2400 and up | 24 | 5 | 0 | 0 | 2 | 15 |
+
+- *Trusted*: open, untitled, joined before 2021, at least 500 blitz games. The lower groups have fewer than the 100 planned; more candidates are there to ask.
+- **72 accounts (5%) are closed for fair play.** 40 of them, rated 400 to 1999, have at least 15 usable games in the set. A noisy label: it does not say which rule was broken, nor in which games or when.
+- 2400 and up: 5 trusted players without a title. That group is left to the titled players.
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.
