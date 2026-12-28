@@ -84,7 +84,7 @@ What we know so far ([critical-moments.md](critical-moments.md)): one careful mo
 - **From 2400 up that second score cannot be trusted yet:** its line should flag 1% of honest accounts but flags 5% (1 to 19) with Allie and 17% (1 to 27) with Maia-3. Its high numbers there are therefore too kind. Reason: about 218 honest games for the line, one per player.
 - Limits: accounts from 2400 up are put together from different people's games, and games come back more than once; half of them median 2464 or lower, so this says little about masters; made-up help.
 
-### The larger honest set, first round (2026-12-27, interim)
+### The larger honest set, first round (2026-12-27, interim, replaced by the next section)
 `scripts/analysis/honest_set_test.py`, outputs `data/analysis/honest_set/test_allie_1.txt` and `test_maia3_1.txt`. 279 trusted Lichess players, 5 blitz games each (1,350 games with open positions); help in the last half of a player's games, so 2 or 3 games. Each game's line comes from other honest players only. Reading fixed before the run, in the script's header; 15 games per player are being computed and the last round counts.
 
 | Honest players above the 1% line, with order | Allie | Maia-3 |
@@ -103,6 +103,29 @@ What we know so far ([critical-moments.md](critical-moments.md)): one careful mo
 - **Order does not lose:** over the four careful cases from 2400 up -1 (-2 to +1) with Allie, 0 with Maia-3; it would take -5.
 - **The second score is not worth proposing yet:** +5 (-1 to +14) points with Allie and 0 (-5 to +5) with Maia-3 for the careful one-move cheater from 2400 up; 20 were asked for. It does see less careful cheaters far better.
 - With so few games the score misses nearly all careful cheaters.
+
+### The larger honest set, 15 games per player (2026-12-28): this one counts
+The same test and the same reading, with three times the games: 279 players, 4,050 games with open positions; help in the last half of a player's games, so 7 or 8. Outputs `data/analysis/honest_set/test_allie_3.txt` and `test_maia3_3.txt`.
+
+| Honest players above the 1% line, with order | Allie | Maia-3 | By the rule |
+|---|---:|---:|---|
+| Below 2400 (205) | 4 = 2.0% (0.5 to 4.9): holds | 7 = **3.4% (1.4 to 6.9): does not hold** | **not settled,** the models disagree |
+| From 2400 up (74) | 1 = 1.4% (0.0 to 7.3) | 2 = 2.7% (0.3 to 9.4) | not settled, too few players |
+
+At the rough 0.1% line: below 2400 0 (Allie) and 1 (Maia-3) of 205, from 2400 up 0 of 74 with both.
+
+| Helped players noticed (%), 1% line: main score / only the 3 most critical moves | Allie, below 2400 | Allie, from 2400 up | Maia-3, below 2400 | Maia-3, from 2400 up |
+|---|---:|---:|---:|---:|
+| Careful, 1 critical move per game | 7 / 19 | 8 / 31 | 6 / 14 | 4 / 11 |
+| Careful, 2 critical moves per game | 18 / 60 | 22 / 68 | 8 / 44 | 5 / 27 |
+| Less careful, 2 critical moves per game | 73 / 99 | 63 / 96 | 62 / 99 | 28 / 93 |
+| Less careful, a tenth of the moves in runs | 38 / 13 | 32 / 13 | 30 / 12 | 14 / 5 |
+
+- **The interim "the 1% line holds below 2400" is withdrawn.** With Maia-3 more honest players are above it than there should be. By the rule its line must then be made from real players instead of accounts mixed from many people's games. The numbers for noticed help with Maia-3 below 2400 are therefore on the kind side.
+- **Order does not lose** by the rule: over the four careful cases from 2400 up -1 (-4 to +4) with Allie, +1 (0 to +3) with Maia-3. Side result: below 2400 it costs 6 to 11 points against a less careful cheater with one or two critical moves per game, and gains 11 to 12 when help comes in runs.
+- **The second score improves with more games, but is not settled.** For the careful one-move cheater from 2400 up it notices +22 (+14 to +32) points more with Allie, above the 20 asked for, but only +7 (-1 to +15) with Maia-3, and both must agree. Its line there: Allie 3 of 74 = 4.1% (0.8 to 11.4), Maia-3 0 of 74.
+- **More games help a lot against the less careful,** as expected (two critical moves per game, below 2400, Allie: 32% to 73%). The careful one-move cheater is still missed.
+- Limits: made-up help; trusted does not mean proven honest, so a player above the line is not necessarily a false alarm; three rounds of the same players, so the group of 74 stays small whatever we compute.
 
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.

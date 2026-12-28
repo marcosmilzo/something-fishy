@@ -32,13 +32,14 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 | Real help, accounts of three helped games | 85% above the 1% line, with Allie |
 | Made-up help on a quarter of the moves, 20 games | noticed for 93% (Allie) and 90% (Maia-3) |
 | Honest players above the 1% line, 28 players with up to 100 games | 0 |
-| Honest players above the 1% line, larger set, below 2400 (206 players, 5 games each) | 3 = 1.5% (0.3 to 4.2) with both models. *Interim* |
-| The same from 2400 up (73 players) | 2 = 2.7% (0.3 to 9.5) with both models. *Interim, not settled* |
+| Honest players above the 1% line, larger set, below 2400 (205 players, 15 games each) | Allie 4 = 2.0% (0.5 to 4.9); Maia-3 7 = 3.4% (1.4 to 6.9), too many. *Not settled* |
+| The same from 2400 up (74 players) | Allie 1 = 1.4% (0.0 to 7.3); Maia-3 2 = 2.7% (0.3 to 9.4). *Not settled* |
 
 **Rebuilding Chess.com's Strength Score** (smaller goal, finished): our formula explains 73% (54 to 84) of the differences between the published scores of 11 top players it was not fitted on ([strength-score.md](docs/strength-score.md)).
 
 ### What does not work yet
 - **Careful cheaters who take one or two moves per game** are mostly missed, at every rating.
+- **The 1% line** flags too many honest players with Maia-3 below 2400; it has to be made from real players instead of mixed accounts.
 - **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
 - **On Chess.com** our score judges nobody yet: from 3000 up the human models clearly expect too little of honest players, and below that the fit is not shown ([correction-layer.md](docs/correction-layer.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
@@ -51,7 +52,8 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Strength Score rebuilt as far as published facts allow
 - [x] Human models tested, with a correction for strong players in blitz ([correction-layer.md](docs/correction-layer.md))
 - [x] Move evidence, and one score per player
-- [ ] Larger honest set from Lichess: 279 trusted players, first round done, more games running
+- [x] Larger honest set from Lichess: 279 trusted players, 15 games each
+- [ ] A 1% line that holds with both models, at every rating
 - [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models checked: no rating group passes, they need their own correction there
 - [ ] A cheater with another engine (lc0); rapid games
 - [ ] Final test, once, on 17 locked ChessFraud players
