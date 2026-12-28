@@ -5,7 +5,7 @@
     caffeinate -i nice -n 5 uv run python scripts/analysis/rapid_score.py engine
     uv run python scripts/analysis/rapid_score.py allie test | tee data/analysis/rapid_score/test_allie.txt                  # and maia3
 
-Players: 200 trusted Lichess players from the TEST half of rapid_check.py, 50 per rating group from 800 to 2399 (scripts/download/rapid_honest.py), 10 rapid games
+Players: trusted Lichess players from the TEST half of rapid_check.py, 50 wanted per rating group from 800 to 2399 (scripts/download/rapid_honest.py), 10 rapid games
 each from September to November 2026, after Allie's last training month. Groups by the average rating in these games; whoever is outside 800 to 2399 by now is left out.
 Chances: each model with its rapid correction, as rapid_check.py chose it. Nothing is fitted here.
 Computing in 12 parts, each written whole or not at all: after a stop, start the same command again. Computing and test are those of titled_tuesday_score.py.
@@ -18,7 +18,8 @@ Reading, fixed before any of these games was computed (2026-12-28), as for title
   3. HELP NOTICED: average of the ten cases, against the Lichess blitz result below 2400. WORKS AS IN BLITZ if it is not more than 10 points lower.
   4. Do the models fit on these new games too? Shown for every group, it decides nothing: they passed on these players before, with other games. If "find" lies wholly
      above 1.00 somewhere (the dangerous direction), the write-up says so next to the false alarms.
-Limits: trusted is not proven honest; made-up help from our own engine; active players; 50 per group; nothing is said from 2400 up.
+Players found, before any computing: 169, by group 15, 44, 68, 42. Few trusted players below 1200 still play rapid, so a pass there says little.
+Limits: trusted is not proven honest; made-up help from our own engine; active players; small groups; nothing is said from 2400 up.
 """
 
 import json

@@ -181,7 +181,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `rapid_look.py` | What do we already have for a check on rapid games? | 1,294 trusted players, engine values and Maia-3 done, only Allie missing. Prints only |
 | Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | Yes, both in all four groups from 800 to 2399, each with a small rapid correction; from 2400 up too few players ([correction-layer.md](correction-layer.md)). `data/analysis/rapid/check.txt` |
 | Dec 28 | `rapid_check_dry.py` | Does its report run through? Maia-3 stands in for Allie, digits hidden | Yes. Prints only |
-| Dec 28 | `scripts/download/rapid_honest.py` | Rapid games of September to November 2026 from 200 honest players the rapid correction did not learn from | `data/raw/rapid_honest/` |
+| Dec 28 | `scripts/download/rapid_honest.py` | Rapid games of September to November 2026 from honest players the rapid correction did not learn from | 171 players, 4.8 MB; from 800 to 1199 only 21 of 50 found. `data/raw/rapid_honest/` |
 | Dec 28 | `rapid_score.py` | Does our score work in rapid: false alarms on honest players, made-up help noticed? Reading fixed before computing | queued; `data/analysis/rapid_score/` |
 | Dec 28 | `rapid_score_dry.py` | Does its test run through? Old rapid games as invented accounts, digits hidden | Yes, with both models. Prints only |
 | Dec 28 | `rapid_chain.sh` | Runs the rapid score test after the lc0 test | Queued |
