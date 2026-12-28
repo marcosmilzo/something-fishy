@@ -1,4 +1,4 @@
-# Plan: ordinary Chess.com players (2026-12-28; the owner said yes to steps 1 and 2)
+# Plan: ordinary Chess.com players (2026-12-28; the owner said yes to steps 1 and 2, and to step 3 for 2000 to 2399)
 
 **Question:** do our models and our score work for normal Chess.com players in blitz, not only for titled players in Titled Tuesday?
 Until this is answered, our score judges none of them ([DECISIONS.md](DECISIONS.md)).
