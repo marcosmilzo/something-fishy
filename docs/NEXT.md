@@ -36,7 +36,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 1. Titled Tuesday correction: done, up to 3199.
 2. Full score test on titled players rated up to 3199: 240 players, 10 unused games each, reading fixed (`titled_tuesday_score.py`); computing, queued after the check in item 3.
 3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, the model check is running (`chesscom_ordinary_check.py`); the score test follows by itself, with its ifs in the header (`chesscom_ordinary_score.py`).
-4. A cheater with another engine: written (`lc0_helper.py`); the installed lc0 is a compiled program, so running it waits for the owner's yes.
+4. A cheater with another engine: `lc0_helper.py`, queued last (`lc0_chain.sh`). The installed lc0 is a compiled program that could not be read, so it runs only locked in ([security](security.md)).
 5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters. 200 accounts, their last 10 blitz games of May 2026, chosen (`marked_accounts_score.py`).
 6. Final rules, the owner's decisions: second score, order looked at again, threshold and how much information is shown.
 7. Freeze everything into one command.

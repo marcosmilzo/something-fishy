@@ -175,7 +175,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `marked_accounts_count.py` | How many players of the marked accounts' file have enough blitz games? | `data/analysis/marked_count.txt` |
 | Dec 28 | `scripts/download/marked_accounts_ask.py` | Which of them are the marked ones, and how old were their accounts? | 3,669 of 3,881 marked, 169 closed. `data/external/lichess/marked_2026-05.parquet` |
 | Dec 28 | `marked_accounts_score.py` | How many marked accounts does our score notice? A noisy label | 200 accounts, 2,000 games chosen; queued; `data/analysis/marked_score/` |
-| Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | written, waits for the owner's yes to run lc0; `data/analysis/lc0_helper/` |
+| Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | Speed trial done: about 10 s per position as installed, about 1.5 s with small batches (60 positions, other jobs running); the test is queued. `data/analysis/lc0_helper/` |
+| Dec 28 | `lc0_chain.sh` | Runs the lc0 test after all other jobs have ended | Queued |
 | Dec 28 | `marked_lc0_dry.py` | Do these two tests run through before their data are there? | Yes; Stockfish's own moves in lc0's place give a difference of 0. Prints only |
 | Dec 28 | `rapid_look.py` | What do we already have for a check on rapid games? | 1,294 trusted players, engine values and Maia-3 done, only Allie missing. Prints only |
 | Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | running; `data/analysis/rapid/check.txt` |
