@@ -32,9 +32,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 1. **1% line from real honest players: done, it replaces the mixed line** ([player-score.md](player-score.md)). Shown below 2400, holds so far from 2400 up (73 players). It must be made for the number of games of the account judged.
 2. **Correction for strong titled players in Titled Tuesday: done, right up to 3199** (`titled_tuesday_correction.py`, [correction-layer.md](correction-layer.md)). On 1,458 unused games both models pass in all four groups below 3200. From 3200 up not settled: Maia-3 passes, Allie misses once, in the safe direction. Still to test there: the score itself.
 
-**To finish (proposed 2026-12-28; the owner wants to wrap up with a Lichess and a Chess.com system):**
+**To finish (the owner said yes on 2026-12-28 to items 2 to 5, one after the other; item 6 is theirs):**
 1. Titled Tuesday correction: done, up to 3199.
-2. Full score test on titled players rated up to 3199 (needs no download; waits for the owner's yes).
+2. Full score test on titled players rated up to 3199: 240 players, 10 unused games each, reading fixed (`titled_tuesday_score.py`); computing, queued after the check in item 3.
 3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, the model check is running (`chesscom_ordinary_check.py`).
 4. A cheater with another engine (lc0).
 5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters.
