@@ -8,6 +8,8 @@
 3. The code that would run is read, then approved with a summary. Serious findings need the owner's yes. A changed file counts as unchecked again.
 4. Other people's code runs through `scripts/locked_run.sh`: no internet, no personal files, writing only into one folder.
 
+**Our own scripts are not downloads.** Until 2026-12-28 the hook could record them by mistake while another project was downloading. The owner applied a small fix that day (new files that Git sees in a project no longer count, unless the download command names them; files that Git ignores still do), and the hook's existing tests all pass; this mix-up itself has no test yet. If it still happens: `download_guard.py own PATH`, which always asks the owner.
+
 **What counts:** only what comes in from outside. Scripts written here are not checked, also when they download something; what they bring in is (owner, 2026-12-26). `own` takes a file of ours off the list if it got there by mistake, and always asks the owner.
 
 **Limits:** it recognises the usual ways to download and run, only inside Claude's commands. What the owner downloads in a browser is not noticed by itself: `add` or `check` it. A clean check lowers the risk, it does not prove safety. Packages already installed in `.venv` before this date were not checked; `uv.lock` fixes their versions and checksums.
