@@ -169,6 +169,14 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `titled_tuesday_score.py` | Does our player score work on titled Chess.com players up to 3199? False alarms, and made-up help noticed; also with the Lichess line unchanged | 240 players, 2,400 games chosen; computing; `data/analysis/titled_tuesday_score/` |
 | Dec 28 | `titled_tuesday_score_dry.py` | Does that script run through from files to report? Dry run on old games, digits hidden | Yes, both models. Prints only |
 | Dec 28 | `remaining_work_estimate.py` | How long will the Mac need for the remaining steps, going by our own past runs? | Prints only |
+| Dec 28 | `finish_chain.sh` | Runs the remaining steps one after the other, with the ifs between them | One line per step on screen |
+| Dec 28 | `chesscom_ordinary_score.py` | Does our score work on ordinary Chess.com players? Adds a correction only if the check needs one, judges only groups where both models fit | queued; `data/analysis/chesscom_ordinary_score/` |
+| Dec 28 | `chesscom_ordinary_score_dry.py` | Do all its ifs run through? Titled games stand in, digits hidden | Prints only |
+| Dec 28 | `marked_accounts_count.py` | How many players of the marked accounts' file have enough blitz games? | `data/analysis/marked_count.txt` |
+| Dec 28 | `scripts/download/marked_accounts_ask.py` | Which of them are the marked ones, and how old were their accounts? | 3,669 of 3,881 marked, 169 closed. `data/external/lichess/marked_2026-05.parquet` |
+| Dec 28 | `marked_accounts_score.py` | How many marked accounts does our score notice? A noisy label | 200 accounts, 2,000 games chosen; queued; `data/analysis/marked_score/` |
+| Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | written, waits for the owner's yes to run lc0; `data/analysis/lc0_helper/` |
+| Dec 28 | `marked_lc0_dry.py` | Do these two tests run through before their data are there? | Yes; Stockfish's own moves in lc0's place give a difference of 0. Prints only |
 | Dec 28 | `chesscom_ordinary_replay.py` | Do all chosen games start from the normal position? | One of 1,044 did not and stopped the first run; 4 of 6,471 newer games are such, now left out. Prints only |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |

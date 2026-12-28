@@ -127,8 +127,9 @@ def load_all(folder: Path) -> pl.DataFrame:
     return d.filter(pl.col("values").list.first().abs() <= 600).sort("player", "date", "time", "game", "ply")
 
 
-def test(folder: Path, groups: list[str], chances, title: str, reference: bool) -> None:
-    """``reference``: which Lichess players the noticed help is compared with: from 2400 up (True) or below."""
+def test(folder: Path, groups: list[str], chances, title: str, reference: bool, d: pl.DataFrame | None = None, own_line: bool = True) -> None:
+    """``reference``: which Lichess players the noticed help is compared with: from 2400 up (True) or below. ``d``: the positions, if not all of the folder.
+    ``own_line`` False: too few players for a line of their own, only the Lichess one is used."""
     import player_score_few_moves as few
     from honest_line import IN
     from honest_set_test import CASES, MODEL, SCORES, exact
@@ -138,7 +139,7 @@ def test(folder: Path, groups: list[str], chances, title: str, reference: bool) 
 
     rng, few.blitz_chances = np.random.default_rng(1), chances
     level = {g["player"]: g["group"] for g in json.loads((folder / "games.json").read_text())}
-    new = few.Set(load_all(folder))
+    new = few.Set(load_all(folder) if d is None else d)
     players = list(dict.fromkeys(new.who))
     index = [np.flatnonzero(new.who == p) for p in players]
     group, size = np.array([level[p] for p in players]), np.array([len(i) for i in index])
@@ -149,9 +150,13 @@ def test(folder: Path, groups: list[str], chances, title: str, reference: bool) 
         return np.array([account_score(scores[:, None, i])[0] for i in index])
 
     honest, fold, main = {s: each(own[s]) for s in SCORES}, rng.permutation(len(players)) % FOLDS, SCORES[0]
-    lines = {s: lines_for_others(honest[s], fold) for s in SCORES}
     lichess = pl.read_parquet(IN / f"line_players_{MODEL}.parquet")
     theirs = tail_line(lichess[main].to_numpy(), 0.01)
+    if own_line:
+        lines = {s: lines_for_others(honest[s], fold) for s in SCORES}
+    else:
+        print("Too few players for a line of their own: every line below is the Lichess one")
+        lines = {s: np.tile([tail_line(lichess[s].to_numpy(), r) for r in (0.01, 0.001)], (len(players), 1)) for s in SCORES}
     pl.DataFrame({"player": players, "group": group} | honest).write_parquet(folder / f"players_{MODEL}.parquet")
     print(f"\n1% line of the main score: own {lines[main][:, 0].mean():.2f}, Lichess {theirs:.2f}. Median score: here {np.median(honest[main]):.2f}, Lichess {lichess[main].median():.2f}")
     print("\n## Honest players above the 1% line\n| Rating | Players | main, own line | main, Lichess line | without order, own | only critical moves, own | main, own 0.1% line |\n|---|---:|---:|---:|---:|---:|---:|")
