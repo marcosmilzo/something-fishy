@@ -32,6 +32,19 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 1. **1% line from real honest players: done, it replaces the mixed line** ([player-score.md](player-score.md)). Shown below 2400, holds so far from 2400 up (73 players). It must be made for the number of games of the account judged.
 2. **Correction for strong titled players in Titled Tuesday: running** (`titled_tuesday_correction.py`, reading fixed in its header). Fitted on the players of the first check, tested on 1,458 unused games. Output `data/analysis/titled_tuesday/correction.txt`. Ordinary Chess.com players: a later step with its own download.
 
+**To finish (proposed 2026-12-28; the owner wants to wrap up with a Lichess and a Chess.com system):**
+1. Titled Tuesday correction: running.
+2. Full score test on titled players, only in groups that pass.
+3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): waits for a yes to the download.
+4. A cheater with another engine (lc0).
+5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters.
+6. Final rules, the owner's decisions: second score, order looked at again, threshold and how much information is shown.
+7. Freeze everything into one command.
+8. Final test, once, on the 17 locked players.
+9. Post, then the documentary.
+
+Left out for now: rapid, World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
+
 `allie_many.py` (several games in one reading) was never measured: the first try filled the memory. Not needed now.
 The download hook records files made during a background download, also our own: check, then approve, each in its own command.
 
