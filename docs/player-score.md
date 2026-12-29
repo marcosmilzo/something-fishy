@@ -212,6 +212,22 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 - **The average hides the larger losses.** The ten cases include several where almost nothing is noticed with either engine. Where we notice most, the loss is 13 points (Allie, 53 to 40) and 10 (Maia-3, 31 to 21): a quarter to a third of the detections. The write-up says so.
 - Limits: made-up help, one other engine, at a small search (400 nodes).
 
+### What if both models had to agree? (2026-12-29): about half the detections are lost
+`both_models_cost.py`, output `data/analysis/honest_set/both_models.txt`. The 279 honest Lichess players, made-up help in the last 5 of 10 games, each model's own 1% line. Both models judge the same helped games; the helper chooses once with Allie and once with Maia-3, averaged. No pass mark: it informs the owner.
+
+| Noticed at the 1% line (%) | Allie alone | Maia-3 alone | Both | At least one |
+|---|---:|---:|---:|---:|
+| person's way, 2 per game, critical moments | 56 | 37 | 35 | 58 |
+| person's way, 2 per game, by feel | 35 | 21 | 19 | 37 |
+| person's way, a tenth of the moves, in runs | 25 | 18 | 16 | 27 |
+| careful, 2 per game, critical moments | 12 | 7 | 5 | 14 |
+| **Average of all ten cases** | **18.2** | **11.2** | **9.7** | **19.7** |
+| Honest players above the line, of 279 | 3 | 5 | 2 | 6 |
+
+- **"Both" keeps 53% (48% to 58%) of what Allie alone notices.** Careful help is hit hardest.
+- **The gain in false alarms is small on Lichess** (2 against 3) and larger over all honest groups (4 of 856 against 14, see above).
+- Limits: made-up help from our own engine; very few honest alarms.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
