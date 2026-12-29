@@ -193,7 +193,7 @@ Bold = clearly above 1%.
 - **This is not a detection rate.** A mark can have other reasons than engine help, and a cheater need not cheat in these ten games. No account is called a cheater.
 - **Not independent either:** Lichess marks partly from accuracy, and the file holds only games that were analysed there, often because they looked suspicious. So the share is likely on the high side.
 - Older accounts are above the line half as often. Shown, not explained. The check with many quick losses says nothing: only one such account came in.
-- **Both models at once** (`line_overlap.py`, looked at after the result): 81 of 200 marked accounts are above the line with both, against 85 and 93 alone. Honest players above the line with both: 1 of 240 titled, 0 of 78 ordinary Chess.com, 2 of 279 on Lichess, together 3 of 597 = 0.5%, against 7 (Allie) and 11 (Maia-3) alone.
+- **Both models at once** (`line_overlap.py`, looked at after the result): 81 of 200 marked accounts are above the line with both, against 85 and 93 alone. Honest players above the line with both: 1 of 240 titled, 0 of 78 ordinary Chess.com, 2 of 279 on Lichess, together 3 of 597 = 0.5%, against 7 (Allie) and 11 (Maia-3) alone. With the 259 ordinary Chess.com players from 1200 to 2399 added later: 4 of 856 = 0.5%, against 14 = 1.6% and 12 = 1.4%.
 
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.

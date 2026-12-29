@@ -3,7 +3,7 @@
     uv run python scripts/analysis/line_overlap.py | tee data/analysis/titled_tuesday_score/overlap.txt
 
 Main score, 10 games per player: 240 titled players (titled_tuesday_score.py) and 279 Lichess players (honest_line.py). Reads saved scores only, prints no names.
-Also, with the unchanged Lichess line: 78 ordinary Chess.com players (chesscom_ordinary_score.py) and the 200 accounts marked by Lichess (marked_accounts_score.py), where places are left out.
+Also, with the unchanged Lichess line: 78 and 259 ordinary Chess.com players (chesscom_ordinary_score.py, chesscom_middle_alarms.py) and the 200 accounts marked by Lichess (marked_accounts_score.py), where places are left out.
 The titled players' own line is made again with the same random split; the counts must be the known 3 (Allie) and 4 (Maia-3).
 """
 
@@ -41,7 +41,7 @@ for line in ("own", "lichess"):
 j = h[0].join(h[1], on="player", suffix="_m", validate="1:1")
 line = f"real line, {main}"
 show("Lichess players, line from real players", j[main].to_numpy(), j[f"{main}_m"].to_numpy(), (j[main] > j[line]).to_numpy(), (j[f"{main}_m"] > j[f"{line}_m"]).to_numpy())
-for name, folder in (("Ordinary Chess.com players, Lichess line", "chesscom_ordinary_score"), ("Accounts marked by Lichess, Lichess line", "marked_score")):
+for name, folder in (("Ordinary Chess.com players, Lichess line", "chesscom_ordinary_score"), ("Ordinary Chess.com players 1200 to 2399, Lichess line", "chesscom_ordinary_middle"), ("Accounts marked by Lichess, Lichess line", "marked_score")):
     x, y = (pl.read_parquet(Path("data/analysis") / folder / f"players_{m}.parquet") for m in MODELS)
     j = x.join(y, on="player", suffix="_m", validate="1:1")
     a, b = j[main].to_numpy(), j[f"{main}_m"].to_numpy()

@@ -144,8 +144,25 @@ Bold = misses the pass mark.
 - **The Lichess line holds so far, not shown:** 78 players cannot say more. Help is noticed about as on Lichess.
 - **The three groups left out miss by little:** 1 to 2% on finding good moves, up to 6% on losing. They have the most positions, so their ranges are the narrowest, and the pass mark ("1.00 inside the range") gets stricter with more data. The two small groups pass partly because their ranges are wide.
 - The misses are nearly all in the dangerous direction: honest players do slightly better than expected and would look slightly more suspicious.
-- **By the rule nobody from 1200 to 2399 is judged.** The rule is not changed after the result. Whether to test the false alarms there directly is the owner's decision ([DECISIONS.md](DECISIONS.md)); no score was computed for these groups.
+- **By the rule nobody from 1200 to 2399 is judged.** The rule is not changed after the result. The false alarms there were then measured directly, see the next section.
 - A few games in the raw files cannot be replayed; they were left out before choosing.
+
+## False alarms from 1200 to 2399, measured directly (2026-12-29, added afterwards)
+Added after the models had missed their pass mark there, with the owner's yes; the reading was written down and committed before any score of these 259 players was computed. `scripts/analysis/chesscom_middle_alarms.py`, outputs `data/analysis/chesscom_ordinary_middle/`.
+
+| Honest players above the Lichess 1% line | Allie | Maia-3 | Both | By the rule |
+|---|---:|---:|---:|---|
+| 1200-1599 (72) | 3 = 4.2% (0.9 to 11.7) | 0 = 0.0% (0.0 to 5.0) | | holds so far |
+| 1600-1999 (87) | 1 = 1.1% (0.0 to 6.2) | 0 = 0.0% (0.0 to 4.2) | | holds so far |
+| 2000-2399 (100) | 3 = 3.0% (0.6 to 8.5) | 1 = 1.0% (0.0 to 5.4) | | holds so far |
+| **all (259)**, shown, not deciding | **7 = 2.7% (1.1 to 5.5)** | 1 = 0.4% (0.0 to 2.1) | 1 = 0.4% | |
+
+- **By the rule every group holds so far with both models,** so the score may be used there, with this history told.
+- **But Allie gives too many false alarms over all three groups together:** the lower end, 1.1%, is just above 1%. This was fixed as "shown, not deciding"; it is a warning all the same, and it fits the models' miss: honest players look slightly too good.
+- Maia-3 stays well below the line. With both models asked for, 1 of 259 is left.
+- With a line made from these players themselves Allie holds: 6 = 2.3% (0.9 to 5.0). Side result.
+- **Help is noticed less than on Lichess below 2400,** but within the 10 points allowed: 13% against 21% (Allie), 9% against 12% (Maia-3), average of ten cases with 10 games.
+- Side result: the score on the 3 most critical moves has a line of its own that fails here with Maia-3, 7 of 259 = 2.7% (1.1 to 5.5).
 
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
