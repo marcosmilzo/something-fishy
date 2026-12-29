@@ -40,9 +40,10 @@ About 20 minutes. Voice over moving pictures, no face. Lines in quotes are sampl
 
 ### The finale: replay, our call, reveal
 The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
-1. **Replay.** The player's games run on the board. Before each move, two arrows: what the computer would play, what a person would most likely play. When the move played is the computer's and hardly any person's, the sign **"Suspicious?"** comes up. Slow at first, then faster and faster, until the games fly by.
-2. **Our call.** All games of that player side by side, truth still hidden. We click the ones we think had help.
-3. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
+1. **Replay.** The player's games run on the board. Before each move, two arrows: what the computer would play, what a person would most likely play. When the move played is the computer's and hardly any person's, the sign **"Suspicious?"** comes up. Slow at first, then faster and faster, until the games fly by. Before the one or two strangest moves of a game the film brakes, shows them slowly, and speeds up again.
+2. **Our guess.** All games of that player side by side. We click the ones we think had help, before seeing what the program says.
+3. **What the program saw.** Under each game: how many of the 279 honest players look more suspicious.
+4. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
 
 - **The reveal is per game, not per player.** Nearly all volunteers have both honest and helped games, so "cheater or not" would be the wrong question.
 - **The sign can be wrong, and that is good drama.** On the open players it comes up in 44% of the helped games and in 7% of the honest ones (204 and 312 games, `documentary_replay.py`). It is for the picture only: the engine's first choice, which at most 5% of people would play. It never enters the score.
@@ -75,7 +76,7 @@ What counts as success was fixed before opening: the program must tell helped fr
 4. **Two are better than one opinion.** Different makers, different designs, different training. Our score is the average of both, so one model's odd idea counts only half.
 5. **They were wrong about the strongest.** From a rating of 2400 up, honest players found the best move more often than either model expected: 5% (Allie) and 9% (Maia-3) more. Uncorrected, honest masters would have looked suspicious. We measured the gap and corrected it ([correction-layer.md](../correction-layer.md)).
 
-**On screen:** a board, five bars growing as the model "thinks"; then turn the rating dial from beginner to master and watch the bars move. (The dial still has to be drawn.)
+**On screen:** [documentary_papers.html](documentary_papers.html), four scenes: the two papers rise out of the water; Allie reads a game like a sentence and guesses the next move; Maia-3 looks at the squares, then a dial turns from beginner to master and the bars move (in the example the best move goes from 21% to 88%); why we needed both. The answers are the models' own, the dial position is picked because it is clear.
 
 **A surprise worth telling:** the better guesser was not the better detective. Allie foresees people more accurately, yet alone it did not catch help any better than Maia-3. How we *used* the guess mattered more.
 
@@ -127,6 +128,8 @@ Counted by [documentary_compute.py](../../scripts/analysis/documentary_compute.p
 - Don't use logos of Lichess or Chess.com, or clips and music of others, without checking the rights.
 
 ## The look
+*The owner does not like the first fish. Six other styles to choose from: [documentary_fish.html](documentary_fish.html).*
+
 Everything happens under water. **Pale green = people, coral = an engine's help, amber = the one thing to look at.** Same colours as [our drawing of the score](../how-the-score-works.svg). The water gets darker as the film goes on, and the locked doors are the darkest place. Sound: low water, one soft knock for every move in the heartbeat scene, silence before the last key press.
 
 | Scene | Real data in it |
@@ -148,6 +151,6 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 
 ## Still to make
 - The two endings, after the result.
-- The rating dial (chapter 2) and the wind-up toy among the fish (chapter 4).
+- The new fish in all scenes, once chosen, and the wind-up toy among them (chapter 4).
 - The full narration, in the owner's own words.
 - Saving the scenes as video files: record the screen, or a small program for it.

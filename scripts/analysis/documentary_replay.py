@@ -1,12 +1,13 @@
 """The documentary's finale, as a sample: one player at a time, every game replayed, our call, then the reveal game by game. docs/post/documentary.md
 
-    uv run python scripts/analysis/documentary_replay.py     # writes docs/post/documentary_replay.html, prints how often the sign comes up
+    uv run python scripts/analysis/documentary_replay.py            # writes docs/post/documentary_replay.html, prints how often the sign comes up
+    uv run python scripts/analysis/documentary_replay.py --page     # only the page again, from data/analysis/documentary_replay.json
 
 OPEN players only; there is no way to ask for the locked ones here. Three players are drawn at random (fixed seed) among those with 8 to 15 games, at least 3 with help and
 3 without, so nothing is picked for looking good. No names or game numbers go into the page.
 
 The sign "Suspicious?" is for the picture only and never enters a score: the move played is the engine's first choice AND the human models (average of the two) give it
-at most 5%. Honest games get it too, and the script prints how often. Under each game: how many of the 279 honest players scored higher over about as many moves
+at most 5%. Near the one or two strangest such moves of a game the film slows down. Honest games get it too, and the script prints how often. Under each game: how many of the 279 honest players scored higher over about as many moves
 (models/verdict.py). There is no line: the viewer makes the call.
 """
 
@@ -27,7 +28,7 @@ from judge_player import judge
 
 from fishy.models import verdict as v
 
-OPEN, OUT, ODD = Path("data/analysis/final_test/open"), Path("docs/post/documentary_replay.html"), 0.05
+OPEN, OUT, KEPT, ODD = Path("data/analysis/final_test/open"), Path("docs/post/documentary_replay.html"), Path("data/analysis/documentary_replay.json"), 0.05
 
 
 def favourite(row: dict) -> str:
@@ -71,13 +72,18 @@ def main():
         rng.shuffle(gs)
         print("drawn:", len(gs), "games;", ", ".join(f"{g['higher']}{' HELPED' if g['helped'] else ''}" for g in sorted(gs, key=lambda g: g["higher"])), "(honest players higher, of 279)")
     print(f"drawn among {len(fit)} open players")
+    KEPT.write_text(json.dumps(chosen, separators=(",", ":")))
+    page()
+
+
+def page():
     pieces = {p: base64.b64encode(re.sub(r"<svg ", '<svg width="180" height="180" ', re.sub(r' width="45"| height="45"', "", chess.svg.piece(chess.Piece.from_symbol(p))), count=1).encode()).decode()
               for p in "KQRBNPkqrbnp"}
-    page = (HERE / "documentary_replay.template.html").read_text()
-    assert page.count("/*DATA*/null") == 1
-    OUT.write_text(page.replace("/*DATA*/null", json.dumps({"players": chosen, "pieces": pieces}, separators=(",", ":"))))
+    html = (HERE / "documentary_replay.template.html").read_text()
+    assert html.count("/*DATA*/null") == 1
+    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"players": json.loads(KEPT.read_text()), "pieces": pieces}, separators=(",", ":"))))
     print(OUT, len(OUT.read_text()) // 1000, "kB")
 
 
 if __name__ == "__main__":
-    main()
+    page() if "--page" in sys.argv else main()

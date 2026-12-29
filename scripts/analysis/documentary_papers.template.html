@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Fishy: two machines that learned to be human (draft)</title>
+<!-- Made by scripts/analysis/documentary_papers.py. Edit the template there, not this file. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #04161c; color: #cfe6e1; font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  canvas { max-width: 100%; max-height: 100%; display: block; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 14px; justify-content: center; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid #2c5660; border-radius: 4px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  button[aria-current="true"] { background: #a9d8cf; border-color: #a9d8cf; color: #08222b; }
+  button:focus-visible { outline: 2px solid #f3c677; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main><canvas id="c" width="1920" height="1080" role="img" aria-label="Moving visual"></canvas></main>
+<nav id="nav" aria-label="Scenes"></nav>
+<script>
+const DATA = /*DATA*/null;
+const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d");
+const INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", PAPER = "#f1efe4";
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, at = (t, s, d = 1) => ease((t - s) / d), mix = (a, b, k) => a + (b - a) * k;
+const SANS = '"Avenir Next", Avenir, "Segoe UI", sans-serif', SERIF = 'Charter, Georgia, serif';
+function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1, face = SANS } = {}) { if (alpha <= 0) return 0; X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.font = `${weight} ${size}px ${face}`; X.fillText(s, x, y); X.globalAlpha = 1; return X.measureText(s).width; }
+function box(x, y, w, h, color, alpha = 1) { X.globalAlpha = alpha; X.fillStyle = color; X.fillRect(x, y, w, h); X.globalAlpha = 1; }
+function water() { const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, "#04161c"); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+const PIECES = {};
+for (const [k, b] of Object.entries(DATA.pieces)) { const im = new Image(); im.src = "data:image/svg+xml;base64," + b; PIECES[k] = im; }
+const spot = (q, black) => { const c = q.charCodeAt(0) - 97, r = 8 - +q[1]; return black ? [7 - c, 7 - r] : [c, r]; };
+function board(fen, x, y, size, alpha = 1, lift = null) {
+  const s = size / 8, [rows, turn] = fen.split(" "), black = turn === "b"; X.globalAlpha = alpha;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const d = lift ? lift(c, r) : [0, 0]; X.fillStyle = (r + c) % 2 ? "#3f7480" : "#c4ded8"; X.fillRect(x + c * s + d[0], y + r * s + d[1], s, s); }
+  rows.split("/").forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; } const a = black ? 7 - c : c, b = black ? 7 - r : r, d = lift ? lift(a, b) : [0, 0]; X.drawImage(PIECES[ch], x + a * s + d[0], y + b * s + d[1], s, s); c++; } });
+  X.globalAlpha = 1;
+}
+function arrow(move, black, x, y, size, color, alpha, wide = 1) {
+  if (alpha <= 0.02) return; const s = size / 8, mid = q => { const [c, r] = spot(q, black); return [x + (c + 0.5) * s, y + (r + 0.5) * s]; }, a = mid(move), b = mid(move.slice(2)), len = Math.hypot(b[0] - a[0], b[1] - a[1]), e = 0.10 * s * wide, f = 0.27 * s * wide, g = 0.42 * s * Math.min(1, wide + 0.3);
+  X.save(); X.globalAlpha = alpha; X.translate(...a); X.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); X.fillStyle = color; X.strokeStyle = INK; X.lineWidth = 3; X.beginPath(); X.moveTo(0.15 * s, -e); X.lineTo(len - g, -e); X.lineTo(len - g, -f); X.lineTo(len, 0); X.lineTo(len - g, f); X.lineTo(len - g, e); X.lineTo(0.15 * s, e); X.closePath(); X.stroke(); X.fill(); X.restore();
+}
+function bar(name, p, x, y, w, color, alpha, k = 1) { text(name, x, y, 34, { alpha, color: color === CORAL ? CORAL : WHITE }); box(x, y + 18, w, 24, "#17424f", alpha); box(x, y + 18, Math.max(3, w * p / 100 * k), 24, color, alpha); text(p < 1 ? "under 1%" : `${Math.round(p)}%`, x + w, y, 34, { align: "right", weight: 600, color, alpha }); }
+const NAMES = { N: "Knight", B: "Bishop", R: "Rook", Q: "Queen", K: "King" };
+const words = san => { if (san.startsWith("O-O-O")) return "Castles long"; if (san.startsWith("O-O")) return "Castles"; const m = san.replace(/[+#]/g, ""); return `${NAMES[m[0]] || "Pawn"} ${m.includes("x") ? "takes on" : "to"} ${m.match(/[a-h][1-8]/g).pop()}`; };
+
+// ---- 1. the two papers surface
+function paper(x, y, tilt, alpha, t, start, p) {
+  if (alpha <= 0) return; X.save(); X.translate(x, y); X.rotate(tilt); X.globalAlpha = alpha;
+  X.fillStyle = "rgba(2,14,18,.45)"; X.fillRect(-318, -372, 660, 770); X.fillStyle = PAPER; X.fillRect(-330, -385, 660, 770);
+  p.title.forEach((s, i) => text(s, 0, -290 + i * 46, 38, { color: "#16272c", weight: 700, align: "center", face: SERIF, alpha }));
+  p.who.forEach((s, i) => text(s, 0, -178 + i * 30, 21, { color: "#4b5b5e", align: "center", face: SERIF, alpha }));
+  for (let c = 0; c < 2; c++) for (let i = 0; i < 15; i++) box(-280 + c * 290, -92 + i * 27, i % 7 === 6 ? 160 : 270, 7, "#cfccbd", alpha);       // the text itself is only hinted at
+  const k = at(t, start, 1); box(-330, 48, 660 * k, 176, p.color, alpha * 0.96);
+  p.idea.forEach((s, i) => text(s, 0, 112 + i * 50, 36, { color: INK, weight: 700, align: "center", alpha: alpha * at(t, start + 0.6, 0.6) }));
+  text(p.where, 0, 345, 23, { color: "#4b5b5e", align: "center", face: SERIF, alpha }); X.restore(); X.globalAlpha = 1;
+}
+function papers(t) {
+  water(); text("Two machines that learned to be human", W / 2, 116, 56, { align: "center", weight: 700, alpha: at(t, 0.1) });
+  const a = at(t, 0.6, 1.6), b = at(t, 1.8, 1.6);
+  paper(530, mix(1500, 600, a) + 7 * Math.sin(t * 0.9), -0.035 + 0.006 * Math.sin(t * 0.7), a, t, 4, { title: ["Human-Aligned Chess", "With a Bit of Search"], who: ["Zhang, Jacob, Lai, Fried, Ippolito"], idea: ["Allie reads a game", "the way we read a sentence"], where: "ICLR 2025", color: FISH });
+  paper(1390, mix(1500, 600, b) + 7 * Math.sin(t * 0.8 + 2), 0.03 + 0.006 * Math.sin(t * 0.6 + 1), b, t, 6, { title: ["Chessformer: A Unified", "Architecture for Chess Modeling"], who: ["Monroe, Eilender, Chalmers, Tang, Anderson"], idea: ["Maia-3 looks at 64 squares", "and at how good you are"], where: "ICLR 2026", color: SAND });
+}
+
+// ---- 2. Allie: guess the next word
+function allie(t) {
+  water(); const s = DATA.sentence, x = 130;
+  text("Allie", x, 128, 72, { weight: 700, alpha: at(t, 0.1) }); text("A chatbot guesses the next word. Allie guesses the next move.", x + 210, 124, 36, { color: SOFT, alpha: at(t, 0.5) });
+  const said = ["The", "cat", "sat", "on", "the"]; let q = x; X.font = `500 46px ${SERIF}`;
+  said.forEach((w, i) => { q += text(w, q, 236, 46, { face: SERIF, color: PAPER, alpha: at(t, 1.2 + i * 0.25, 0.3) || 0.001 }) + 18; });
+  const mat = at(t, 3, 0.6); text("mat?", q, 236, 46, { face: SERIF, color: SAND, weight: 700, alpha: mat }); box(q, 250, 100, 4, SAND, at(t, 2.6, 0.3));
+  // the game as a sentence
+  const start = 4.4, each = 0.3; let cx = x, cy = 340;
+  s.words.forEach((w, i) => { const a = at(t, start + i * each, 0.3), wide = 26 + w.length * 21; if (cx + wide > 1000) { cx = x; cy += 78; } box(cx, cy, wide, 60, i % 2 ? "#17424f" : "#c4ded8", a); text(w, cx + wide / 2, cy + 42, 32, { align: "center", weight: 600, color: i % 2 ? WHITE : INK, alpha: a }); cx += wide + 10; });
+  const end = start + s.words.length * each, a = at(t, end + 0.2, 0.4); if (cx + 90 > 1000) { cx = x; cy += 78; }
+  X.globalAlpha = a; X.strokeStyle = SAND; X.lineWidth = 5; X.strokeRect(cx + 3, cy + 3, 84, 54); X.globalAlpha = 1; text("?", cx + 45, cy + 43, 36, { align: "center", weight: 700, color: SAND, alpha: a });
+  s.next.forEach(([san, , p], i) => bar(words(san), p, x, 640 + i * 88, 870, FISH, at(t, end + 0.9 + i * 0.35, 0.5), at(t, end + 1.1 + i * 0.35, 1)));
+  board(s.fen, 1110, 210, 680, at(t, end - 0.6)); s.next.forEach(([, m, p], i) => arrow(m, s.fen.split(" ")[1] === "b", 1110, 210, 680, FISH, at(t, end + 1.1 + i * 0.35) * 0.92, 0.35 + p / 45));
+  text("The first Allie learned from 91 million games between people. It also sees the clock.", x, 1030, 30, { color: SAND, alpha: at(t, end + 3.4) });
+}
+
+// ---- 3. Maia-3: the squares and the level
+function maia(t) {
+  water(); const d = DATA.dial, x = 130, y = 210, z = 760, s = z / 8, black = d.fen.split(" ")[1] === "b", look = at(t, 2, 1) * (1 - at(t, 8, 1));
+  text("Maia-3", x, 128, 72, { weight: 700, alpha: at(t, 0.1) }); text("The same board, seen by a beginner or by a master.", x + 290, 124, 36, { color: SOFT, alpha: at(t, 0.5) });
+  board(d.fen, x, y, z, at(t, 0.6), (c, r) => [0, -10 * look * Math.sin(t * 2.2 - (c + r) * 0.55)]);
+  if (look > 0) {                                                                  // every square looks at every other
+    const step = Math.floor(t / 0.8), mid = n => [x + (n % 8 + 0.5) * s, y + (Math.floor(n / 8) + 0.5) * s], from = mid((step * 29 + 11) % 64);
+    for (let n = 0; n < 64; n++) { const p = mid(n); X.globalAlpha = look * 0.55 * Math.sin(Math.PI * (t / 0.8 % 1)); X.strokeStyle = SAND; X.lineWidth = 2; X.beginPath(); X.moveTo(...from); X.lineTo(...p); X.stroke(); }
+    X.globalAlpha = look; X.fillStyle = SAND; X.beginPath(); X.arc(...from, 13, 0, 7); X.fill(); X.globalAlpha = 1;
+  }
+  text("Every square is a word,", 1000, 330, 46, { weight: 600, alpha: look }); text("and every word looks at all the others.", 1000, 388, 46, { weight: 600, alpha: look });
+  const on = at(t, 9), n = d.ratings.length - 1, turn = t < 10.5 ? 0 : clamp((t - 10.5) / 8), pos = n * ease(turn), i = Math.min(n - 1, Math.floor(pos)), f = pos - i;
+  if (on <= 0) return;
+  const cx = 1390, cy = 430, rad = 170, ang = k => Math.PI * (1 + k);
+  X.globalAlpha = on; X.lineWidth = 20; X.lineCap = "round"; X.strokeStyle = "#17424f"; X.beginPath(); X.arc(cx, cy, rad, Math.PI, 2 * Math.PI); X.stroke(); X.strokeStyle = SAND; X.beginPath(); X.arc(cx, cy, rad, Math.PI, ang(pos / n + 0.001)); X.stroke();
+  X.lineWidth = 9; X.strokeStyle = WHITE; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + 130 * Math.cos(ang(pos / n)), cy + 130 * Math.sin(ang(pos / n))); X.stroke(); X.globalAlpha = 1;
+  text("beginner", cx - rad - 32, cy + 8, 28, { align: "right", color: SOFT, alpha: on }); text("master", cx + rad + 32, cy + 8, 28, { align: "left", color: SOFT, alpha: on }); text(`rating ${Math.round(mix(d.ratings[i], d.ratings[i + 1], f) / 50) * 50}`, cx, cy + 62, 40, { align: "center", weight: 700, alpha: on });
+  d.moves.forEach((m, k) => { const p = mix(m.p[i], m.p[i + 1], f), best = k === 0; bar(words(m.san), p, 1000, 590 + k * 92, 780, best ? CORAL : FISH, on); arrow(m.uci, black, x, y, z, best ? CORAL : FISH, on * 0.92 * clamp(p / 8 - 0.12), 0.35 + Math.min(p, 45) / 60); });
+  text("coral: the computer’s move", 1000, 975, 28, { color: CORAL, alpha: on }); text("Learned from Lichess blitz games of all levels, in equal shares.", x, 1030, 30, { color: SAND, alpha: at(t, 11) });
+}
+
+// ---- 4. why we needed them
+function why(t) {
+  water(); const r = DATA.rare, x = 130; text("They were built to play like us.", x, 128, 60, { weight: 700, alpha: at(t, 0.1) }); text("We use them backwards.", x, 200, 60, { weight: 700, color: SAND, alpha: at(t, 1.6) });
+  board(r.fen, x, 270, 700, at(t, 0.6)); arrow(r.played, false, x, 270, 700, CORAL, at(t, 2.6), 1);
+  const card = (y, who, says, color, s) => { const a = at(t, s, 0.6); box(950, y, 840, 150, "#123b47", a); box(950, y, 10, 150, color, a); text(who, 990, y + 58, 32, { color: SOFT, alpha: a }); text(says, 990, y + 112, 44, { weight: 700, color, alpha: a }); };
+  card(270, "The engine", "“The best move on the board.”", CORAL, 3.2); card(440, "Allie", "“Under 1% of players find it.”", FISH, 4.8); card(610, "Maia-3", "“Under 1%. I agree.”", FISH, 6.2);
+  text("A good move is not evidence.", 950, 870, 46, { weight: 600, alpha: at(t, 8) }); text("A good move that hardly anyone finds is a clue.", 950, 932, 46, { weight: 700, color: SAND, alpha: at(t, 9.4) });
+}
+
+const SCENES = [["The two papers", papers, 10], ["Allie", allie, 15], ["Maia-3", maia, 20], ["Why we needed them", why, 12]];
+let scene = clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, 3), start = performance.now(), hold = null;
+const nav = document.getElementById("nav"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function go(i) { scene = (i + 4) % 4; start = performance.now(); history.replaceState(null, "", "#" + (scene + 1)); [...nav.children].forEach((b, j) => b.setAttribute("aria-current", j === scene)); }
+SCENES.forEach(([name], i) => { const b = document.createElement("button"); b.textContent = `${i + 1}. ${name}`; b.onclick = () => go(i); nav.append(b); });
+addEventListener("keydown", e => { if (e.key === "ArrowRight") go(scene + 1); if (e.key === "ArrowLeft") go(scene - 1); });
+window.show = (i, t) => { go(i); hold = t; };                                       // for checking one moment
+Promise.all(Object.values(PIECES).map(p => p.decode().catch(() => {}))).then(() => { go(scene); (function loop(now) { SCENES[scene][1](hold ?? (still ? SCENES[scene][2] - 0.5 : ((now - start) / 1000) % (SCENES[scene][2] + 3))); requestAnimationFrame(loop); })(performance.now()); });
+</script>
+</body>
+</html>
