@@ -3,6 +3,8 @@
 
 **In one sentence:** one person, one laptop and an AI assistant try to find out whether you can tell, from the moves alone, that a chess player had help, and then bet everything on 17 players nobody has looked at.
 
+**The script to read, part by part (first draft):** [documentary_script.md](documentary_script.md).
+
 **Moving visuals (draft):** open [documentary_frames.html](documentary_frames.html) in a browser, arrow keys change the scene. Stills are in [documentary_stills/](documentary_stills/).
 
 ## Four ways to tell it
@@ -188,5 +190,5 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 - The wind-up toy among the fish (chapter 4).
 - The review chapter, after the result, and the cards of the bonus track.
 - The replay page for the locked players: the sample reads open players only.
-- The full narration, in the owner's own words.
+- The script's gaps: the owner's own reasons and feelings now, chapter 10 and one ending after the result.
 - Saving the scenes as video files: record the screen, or a small program for it.
