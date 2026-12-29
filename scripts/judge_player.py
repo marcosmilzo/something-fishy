@@ -39,16 +39,28 @@ def read_games(pgn: str, name: str, site: str) -> list[dict]:
         h, nodes = g.headers, list(g.mainline())
         sides = [h.get(c, "").lower() for c in ("White", "Black")]
         clocks = [n.clock() for n in nodes]
+        ratings = [h.get("WhiteElo", ""), h.get("BlackElo", "")]
         if name.lower() not in sides or h.get("Variant", "Standard") not in ("Standard", "From Position") or "FEN" in h or "Casual" in h.get("Event", ""):
             continue
-        if len(nodes) < 40 or None in clocks or g.errors or not v.is_blitz(h.get("TimeControl", ""), site):
+        if len(nodes) < 40 or None in clocks or g.errors or not all(x.isdigit() for x in ratings) or not v.is_blitz(h.get("TimeControl", ""), site):
             continue
         side, moves = sides.index(name.lower()), [n.move.uci() for n in nodes]
         link = h.get("Link", h.get("Site", "")).rstrip("/").rsplit("/", 1)[-1]
         key = link if link.isalnum() and len(link) >= 8 else hashlib.sha1((h.get("UTCDate", "") + h.get("UTCTime", "") + " ".join(moves)).encode()).hexdigest()[:12]
         out[key] = {"game": key, "player": name.lower(), "date": h.get("UTCDate", h.get("Date", "")), "time": h.get("UTCTime", ""), "tc": h["TimeControl"],
-                    "elo": [int(h["WhiteElo"]), int(h["BlackElo"])], "side": side, "moves": moves, "clocks": clocks}
+                    "elo": [int(x) for x in ratings], "side": side, "moves": moves, "clocks": clocks}
     return sorted(out.values(), key=lambda g: (g["date"], g["time"], g["game"]))
+
+
+def in_file(pgn: str, name: str) -> tuple[int, bool]:
+    """(games of this name in the file, usable or not; whether the file marks them as a computer account)."""
+    found, bot, stream = 0, False, StringIO(pgn)
+    while (h := chess.pgn.read_headers(stream)) is not None:
+        for colour in ("White", "Black"):
+            if h.get(colour, "").lower() == name.lower():
+                found += 1
+                bot = bot or h.get(f"{colour}Title", "").upper() == "BOT"
+    return found, bot
 
 
 def newest(games: list[dict], site: str, title: str) -> tuple[list[dict], str, str, str]:
@@ -85,11 +97,15 @@ def step(what: str, folder: Path) -> None:
     d.write_parquet(path)
 
 
-def judge(d: pl.DataFrame, path: str) -> dict:
-    """``d``: the open positions of one player, sorted by date and ply, with engine values and both models' chances."""
+def judge(d: pl.DataFrame, path: str, rating: float | None = None) -> dict:
+    """``d``: the open positions of one player, sorted by date and ply, with engine values and both models' chances.
+
+    ``rating``: the one the human models were asked with (the slow steps use it too); the mean over ``d`` if not given.
+    """
     game = d.select(pl.struct("player", "game").rle_id()).to_series().to_numpy()
-    games, rating = int(game[-1]) + 1, float(d["elo"].mean())
-    out = {"games": games, "models": {}}
+    games = int(game[-1]) + 1
+    rating = float(d["elo"].mean()) if rating is None else rating
+    out = {"games": games, "moves": len(d), "models": {}}
     for model in v.MODELS:
         o = Options.read(d[model].to_list(), d["moves"].to_list(), d["values"].to_list(), d["elo"].to_numpy(), d["clock"].to_numpy(), d["played"].to_list())
         chance = v.chances(o, model, path, v.shift(model, path, rating))
@@ -97,15 +113,18 @@ def judge(d: pl.DataFrame, path: str) -> dict:
         out["models"][model] = {"main": v.total(main_), "second": v.total(second), "story": explain(main_), "per game": main_, "evidence": evidence, "chance": chance[o.played]}
     for s in ("main", "second"):
         out[s] = float(np.mean([x[s] for x in out["models"].values()]))
-        out[f"{s} higher"], out["honest"] = v.scored_higher(out[s], s, games)
+        out[f"{s} higher"], out["honest"] = v.scored_higher(out[s], s, len(d))
     return out
 
 
-def report(d: pl.DataFrame, r: dict, group: str, path: str) -> str:
-    text = [f"# Score {r['main']:+.2f}: {r['main higher']} of {r['honest']} honest players scored higher", "",
-            f"Games judged: {r['games']}. Rating group: {group}. The higher the score, the more the moves look like engine help. Never proof that anyone cheated."]
-    if path == "ordinary" and d["elo"].mean() >= 1200:
+def report(d: pl.DataFrame, r: dict, group: str, path: str, rating: float) -> str:
+    text = [f"# Score {r['main']:+.2f}: {r['main higher']} of {r['honest']} honest players scored higher over about as many moves", "",
+            f"Games judged: {r['games']}, moves judged: {r['moves']}. Rating group: {group}. The higher the score, the more the moves look like engine help. Never proof that anyone cheated."]
+    text.append("Compared with long-standing, very active Lichess accounts: a new or fast-improving player can score high without cheating.")
+    if path == "ordinary" and rating >= 1200:
         text.append("**Warning:** for ordinary Chess.com players from 1200 up, the human models missed their pass mark by little.")
+    elif path == "ordinary" and rating >= 800:
+        text.append("**Warning:** honest ordinary Chess.com players rated 800 to 1199 look unusual more often than they should.")
     text += ["", "| | Score | Honest players who scored higher | Allie | Maia-3 |", "|---|---:|---:|---:|---:|"]
     for s, name in (("main", "All moves"), ("second", "3 most critical moves of each game")):
         each = " | ".join(f"{r['models'][m][s]:+.2f}" for m in v.MODELS)
@@ -139,7 +158,14 @@ def main() -> None:
         ap.error("GAMES.pgn, --player and --site are needed")
     if not a.player.replace("-", "").replace("_", "").isalnum():
         ap.error("a player's name has only letters, digits, - and _")
-    games, path, group, reason = newest(read_games(a.pgn.read_text(), a.player, a.site), a.site, a.title)
+    pgn = a.pgn.read_text()
+    found, bot = in_file(pgn, a.player)
+    if not found:
+        print(f"CANNOT JUDGE: no game of {a.player} in this file (is the name spelled as in the file?)")
+        return
+    if bot:
+        a.title = "BOT"
+    games, path, group, reason = newest(read_games(pgn, a.player, a.site), a.site, a.title)
     if not path:
         print(f"CANNOT JUDGE: {reason}")
         return
@@ -170,7 +196,7 @@ def main() -> None:
     if left < v.FEWEST:
         print(f"CANNOT JUDGE: only {left} games had open positions, {v.FEWEST} needed")
         return
-    result = report(d, judge(d, path), group, path)
+    result = report(d, judge(d, path, about["rating"]), group, path, about["rating"])
     (folder / "report.md").write_text(result)
     print(result)
 

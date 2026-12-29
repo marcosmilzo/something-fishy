@@ -106,12 +106,20 @@ def total(scores: np.ndarray) -> float:
     return float(account_score(scores[:, None, :])[0])
 
 
-def honest(score: str, games: int) -> np.ndarray:
-    """The honest players' scores (mean of the two models) for an account judged on this many games. ``score``: main or second."""
-    return np.array(json.loads((FROZEN / "honest.json").read_text())[score][str(min(max(games, FEWEST), MOST))])
+def _honest() -> list[dict]:
+    """One entry per honest player: for his newest 1, 2, ... games, the number of judged moves and both scores."""
+    return json.loads((FROZEN / "honest.json").read_text())
 
 
-def scored_higher(value: float, score: str, games: int) -> tuple[int, int]:
+def honest(score: str, moves: int) -> np.ndarray:
+    """Each honest player's score (mean of the two models) over about ``moves`` judged moves, in the players' order. ``score``: main or second.
+
+    For each player: as many of his newest games as come closest to that number of moves; all of them if he has fewer.
+    """
+    return np.array([p[score][int(np.argmin(np.abs(np.array(p["moves"]) - moves)))] for p in _honest()])
+
+
+def scored_higher(value: float, score: str, moves: int) -> tuple[int, int]:
     """(honest players who scored higher, honest players). No line and no curve: only counting (owner, 2026-12-29)."""
-    others = honest(score, games)
+    others = honest(score, moves)
     return int((others > value).sum()), len(others)

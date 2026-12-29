@@ -1,9 +1,9 @@
 # Detecting engine assistance with human move models: technical summary
 
-*Draft, 27 December 2026. Simple version: [simple.md](simple.md). Every number links to a note that names the script and sample behind it.*
+*Draft, updated 29 December 2026, before the final test. Simple version: [simple.md](simple.md). Every number links to a note that names the script and sample behind it.*
 
 ## Abstract
-We score each move by the log-likelihood ratio between an assisted player and an honest player of the same rating, taking the honest side from a pretrained human move model. On ChessFraud (KDD 2026; hint-level ground truth, 5+0 blitz) this reaches a per-game AUC of **0.90** (95% CI 0.85–0.94) on 364 player-games of 30 open players rated below 2400, against 0.81 for the best score without a human model, and **0.73** (0.67–0.81) against 0.58 when at most 25% of moves were assisted. No parameter was fitted to assisted games. At a threshold set for 1% FPR on 1,279 honest Lichess blitz games, recall is 49% (38–61) and 0 of 200 honest ChessFraud games are flagged. A held-out set of 17 players is still unopened. Separately, a three-constant formula reproduces 73–74% of the variance in Chess.com's published Strength Scores.
+We score each move by the log-likelihood ratio between an assisted player and an honest player of the same rating, taking the honest side from a pretrained human move model. On ChessFraud (KDD 2026; hint-level ground truth, 5+0 blitz) this reaches a per-game AUC of **0.90** (95% CI 0.85–0.94) on 364 player-games of 30 open players rated below 2400, against 0.81 for the best score without a human model, and **0.73** (0.67–0.81) against 0.58 when at most 25% of moves were assisted. No parameter was fitted to assisted games. At a threshold set for 1% FPR on 1,279 honest Lichess blitz games, recall is 49% (38–61) and 0 of 200 honest ChessFraud games are flagged. The finished detector returns one score per player and its rank among 279 honest players, with no threshold; synthetic assistance on two critical moves per game over half of 25 games puts 75% of accounts in the top 1%, careful assistance on one move per game 4%. A held-out set of 17 players is still unopened. Separately, a three-constant formula reproduces 73–74% of the variance in Chess.com's published Strength Scores.
 
 ## Setup
 
@@ -37,6 +37,8 @@ We score each move by the log-likelihood ratio between an assisted player and an
 | H9 | Honest players are stable from month to month | no clear change found | SD +0.010 (−0.010 to +0.017) |
 | H10 | Aggregating games exposes light assistance | at 25% yes; at 10% partly | 84–97% after 20 games; 29–49% after 50 |
 | H11 | The Strength Score can be reconstructed | largely | R² 0.74 fitted, 0.73 on other players |
+| H12 | Detection survives a different assisting engine | yes, reduced | lc0: −4 points (Allie), −3 (Maia-3) on average; −13 and −10 where detection is highest |
+| H13 | The score transfers to Chess.com and to rapid | partly | see *The finished detector* |
 
 ### H1. Baselines
 395 player-games with enough moves for all detectors (223 honest, 172 assisted); null models fitted on Lichess rapid only ([detectors-test.md](../detectors-test.md)).
@@ -120,6 +122,26 @@ S = −65.1 + 179.7 × mean(e^(−loss/4)) from move 9 on, forced moves excluded
 
 As a detector of online assistance the raw score is poor, because position difficulty dominates it. Our reconstruction says nothing about whether any player cheated.
 
+## The finished detector
+Per player: move LLRs with Allie and Maia-3, each game through the HMM of H2, games combined by a mixture over every possible first assisted game (assistance then lasts to the newest), mean of the two models. Newest 10 to 25 rated blitz games. **No threshold:** the output is how many of 279 trusted Lichess players score higher over about the same number of judged moves. An earlier 1% line was dropped as a parametric choice ([player-score.md](../player-score.md), [peer-review.md](../peer-review.md)).
+
+Synthetic assistance in half of the games, share of accounts with at most 3 of 278 other honest players higher (chance: 1.4%):
+
+| Assistance | 10 games | 25 games |
+|---|---:|---:|
+| 2 critical moves per game, any near-equal move | 37% | 75% |
+| 1 critical move per game, any near-equal move | 11% | 23% |
+| 2 critical moves per game, only moves with human probability ≥ 10% | 6% | 9% |
+| 1 critical move per game, only moves with human probability ≥ 10% | 3% | 4% |
+| Mean of ten scenarios | 11% | 21% |
+| Mean, assistance in the older half instead | 7% | 9% |
+
+- **Chess.com:** 240 titled players (2400–3199, 5+0) with a correction fitted on other players: 0.4% in the top 1%, 12% in the top 10%. 78 ordinary players rated 400–1199: 1.3% and 18%; the excess is at 800–1199 (22%). No ground truth for assistance there.
+- **Rapid** (Lichess 800–2399, 169 players, still with the 1% line): 2 honest players above it with each model; synthetic assistance noticed 14% (Allie) and 8% (Maia-3), against 21% and 12% in blitz.
+- **Marked accounts:** 44% of 200 in the top 1%. Not a recall: marks are noisy and partly based on accuracy.
+- **Robustness:** AUC of marked against honest accounts stays within 76.8–79.0% over eight alternative settings and four simpler versions (ours 78.1%).
+- **Residual bias:** accounts with few judged moves still rank slightly higher (rank correlation 0.15 at 10 games, 0.24 at 25).
+
 ## Methodological findings
 1. **Shared-engine leakage.** With synthetic cheaters at 25% over ten games and 1% FPR, a match-based LLR falls from 95% to 25% recall when the cheater uses a different search than the detector. Results from synthetic cheaters need a mismatched engine, and human-plausible move choice (see H10).
 2. **Contaminated null.** Engine-match games and bot accounts in the "honest" sample shifted one player's index from 51.9 to 61.8 (50 = normal) on the 27 events available then.
@@ -128,16 +150,17 @@ As a detector of online assistance the raw score is poor, because position diffi
 ## Limitations
 - **Few players.** The headline AUC rests on 30 volunteers who were instructed to cheat, the ≤25% result on 39 games.
 - **Reused open set.** Many scores were tried on the same open players, so optimism from selection is possible. The 17 locked players are the only clean confirmation.
-- **Same engine family.** ChessFraud's plugin showed Stockfish 15 lines; we use Stockfish too. Assistance from lc0 or a language model is untested.
-- **FPR.** 1% rests on about 13 honest games, and by rating varies between 0.3% and 1.9%. 0.1% cannot be measured yet.
+- **Same engine family.** ChessFraud's plugin showed Stockfish 15 lines; we use Stockfish too. lc0 was tested with synthetic assistance only (H12); a language model is untested.
+- **FPR.** The per-game 1% rests on about 13 honest games, and by rating varies between 0.3% and 1.9%. The rank of a player cannot resolve below 1 in 279.
+- **Comparison group.** Long-standing, active accounts only; new or fast-improving players can rank high without assistance.
+- **Inflated ratings.** Synthetic assistance leaves the rating unchanged. A long-term cheater's rating has risen, which should lower the evidence. Not measured.
 - **Null purity.** "Trusted" players may include undetected cheaters.
-- **Scope.** The LLR is validated for blitz below 2400 only.
+- **Scope.** H1–H10 cover blitz below 2400 only; the finished detector's scope is given in its section.
 
 ## Next
-1. Separating under-rating from assistance. With real players rated 2400+ shown 400 points too low, 50 games, nominal 1% FPR, the uniform LLR flags 41% (Allie) and 59% (Maia-3), the contrast 15% and 13%. Candidate remedy: estimate the rating from low-stakes moves first ([critical-moments.md](../critical-moments.md)). Tested since: marginalising over an honest level 0–800 points above the account flags 1% (Allie) and 6% (Maia-3) of the 2400+ group, but detects careful two-moves-per-game assistance at 59% and 25%; the pre-set criterion (≥50% with both) is not met.
-2. Rapid; detection at 2400+.
-3. An lc0-assisted synthetic cheater.
-4. One final evaluation on the 17 locked players, with everything frozen.
+One final evaluation on the 17 locked players, with everything frozen. Its reading is fixed in `scripts/analysis/final_test.py`: single-game AUC at most 10 points below the open players' (0.88 with the finished score, both models, all ratings), and at most one honest set of 10 to 25 games with 3 or fewer of 279 honest players above it. The result goes here whatever it is.
+
+A remedy for under-rated strong players was tested and left out: marginalising over an honest level 0–800 points above the account flags 1% (Allie) and 6% (Maia-3) of the 2400+ group, but detects careful two-moves-per-game assistance at only 59% and 25%; the pre-set criterion (≥50% with both) is not met ([critical-moments.md](../critical-moments.md)).
 
 ## Main sources
 - Linich et al., *ChessFraud*, KDD 2026, [doi:10.1145/3770855.3817587](https://doi.org/10.1145/3770855.3817587) (data CC BY 4.0)

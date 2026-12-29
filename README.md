@@ -2,7 +2,7 @@
 
 *Stockfish, but suspicious.* A research project: can you tell from the moves when an online chess player gets help from a computer, **without accusing honest players?**
 
-Built with public data and one laptop. State: 28 December 2026. Work in progress; nothing here is proof against a person.
+Built with public data and one laptop. State: 29 December 2026. Work in progress; nothing here is proof against a person.
 
 ## The idea
 Good players often play the engine's move simply because they are good, and some moves everybody finds. So we do not ask "was it the best move?" but:
@@ -11,12 +11,12 @@ Good players often play the engine's move simply because they are good, and some
 
 - **Human models** ([Allie](docs/allie-test.md), with [Maia-3](docs/correction-layer.md) always next to it) say what a person of that rating would play.
 - **An engine** (Stockfish) says what a helper would play.
-- The answers are added up over the moves of a game, in order, and over the player's games. The result is **one score per player**, never a verdict on one move or one game.
+- The answers are added up over the moves of a game, in order, and over the player's games. The result is **one score per player and a count: how many of 279 honest players scored higher**. Never a verdict.
 
 It learns nothing from cheaters: it only knows what people normally play and what the engine recommends. How the pieces fit together: [detector-design.md](docs/detector-design.md).
 
 ## Results so far
-Measured here; each link holds the method, the sample and the limits. *Line at 1%*: set so that about 1 in 100 honest players would be above it.
+Measured here; each link holds the method, the sample and the limits. The one clean confirmation, on 17 players nobody has looked at, is still to come.
 
 **One game** (ChessFraud: volunteers who really used an engine, 32 open players; [human-evidence.md](docs/human-evidence.md)). AUC: 50% is a coin flip, 100% is perfect.
 
@@ -25,22 +25,32 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 | Credit above expected (best older-style score) | 81% | 58% |
 | **Move evidence with Allie, in order** (30 players below 2400) | **90%** | **73%** |
 
-**Several games of one player** ([player-score.md](docs/player-score.md))
+**One player, the finished score** ([peer-review.md](docs/peer-review.md)). Share of players in the top 1%: at most 3 of the 279 honest players score higher.
 
-| Test | Result |
-|---|---|
-| Real help, accounts of three helped games | 85% above the 1% line, with Allie |
-| Made-up help on a quarter of the moves, 20 games | noticed for 93% (Allie) and 90% (Maia-3) |
-| Honest players above the 1% line, 28 players with up to 100 games | 0 |
-| Honest players above the 1% line, larger set, below 2400 (206 players, 10 unused games each, line from real players) | Allie 2 = 1.0% (0.1 to 3.5); Maia-3 3 = 1.5% (0.3 to 4.2) |
-| The same from 2400 up (73 players) | Allie 1 = 1.4% (0.0 to 7.4); Maia-3 2 = 2.7% (0.3 to 9.5). *Too few players to be sure* |
+| Made-up help in half of a player's games | 10 games | 25 games |
+|---|---:|---:|
+| Two moves per game at critical moments, no care | 37% | 75% |
+| One move per game at critical moments, no care | 11% | 23% |
+| Two moves per game at critical moments, careful | 6% | 9% |
+| One move per game at critical moments, careful | 3% | 4% |
+| **Average of ten kinds of help** | **11%** | **21%** |
+| The same, if the help stopped halfway | 7% | 9% |
+
+Real help is easier, because the volunteers used much more of it (about 23 moves per helped game): all 11 sets of 10 or more helped games from the open players land in the top 1%, and 0 of 17 honest sets.
+
+| Honest players on another site, 10 games each | In the top 1% | In the top 10% (10% is right) |
+|---|---:|---:|
+| Chess.com, titled, 2400 to 3199 (240) | 0.4% | 12% |
+| Chess.com, ordinary, 400 to 1199 (78) | 1.3% | 18% |
 
 **Rebuilding Chess.com's Strength Score** (smaller goal, finished): our formula explains 73% (54 to 84) of the differences between the published scores of 11 top players it was not fitted on ([strength-score.md](docs/strength-score.md)).
 
 ### What does not work yet
-- **Careful cheaters who take one or two moves per game** are mostly missed, at every rating.
-- **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
-- **On Chess.com** the answer is limited: players rated 400 to 2399 (with a warning from 1200 up), and titled players from 2400 to 3199 in 5-minute games only ([player-score.md](docs/player-score.md)).
+- **Careful cheaters who take one or two moves per game** are mostly missed, at every rating. So is help that stopped a while ago.
+- **New or fast-improving players** can score high without cheating: the honest players we compare with all have long-standing accounts.
+- **Long-time cheaters** whose rating has already risen are probably harder to see than our tests say. Not measured.
+- **From 2400 up** the human models need a correction, and we have fewer honest players to check it with.
+- **On Chess.com** the answer is limited: players rated 400 to 2399 (with a warning from 800 up), and titled players from 2400 to 3199 in 5-minute games only ([player-score.md](docs/player-score.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
 - **In rapid** the score works too for honest and made-up cheating players rated 800 to 2399, but catches less than in blitz (14% and 8% of made-up help, against 21% and 12%). The command does not take rapid games yet ([player-score.md](docs/player-score.md)).
 
@@ -53,14 +63,15 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Move evidence, and one score per player
 - [x] Larger honest set from Lichess: 279 trusted players, 25 games each
 - [x] One score per player and a count of the honest players who scored higher, in one command (it replaced a 1% line)
-- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models corrected for these titled players: right up to 3199, not settled above, and the player score works there (false alarms near 1%, help noticed as rarely as on Lichess); for ordinary players the false alarms hold so far from 400 to 2399, with a warning from 1200 up: the models miss our pass mark there by little, and Allie flags somewhat too many honest players
+- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models corrected for these titled players: right up to 3199, not settled above, and the player score works there (false alarms near 1%, help noticed as rarely as on Lichess); for ordinary players the false alarms hold so far from 400 to 2399, with a warning from 800 up: honest players from 800 to 1199 look unusual about twice as often as they should, and from 1200 up the models miss our pass mark by little
 - [x] A cheater with another engine (lc0): noticed on average 3 to 4 points less than one using our own engine, up to 13 less where we notice most
 - [x] Rapid games tested, 800 to 2399
+- [x] Peer review of the whole method, and its fixes ([peer-review.md](docs/peer-review.md))
 - [ ] Final test, once, on 17 locked ChessFraud players
 - [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
 
 ## Our rules
-- A false accusation is the costliest error. We report recall at 1% and 0.1% false alarms.
+- A false accusation is the costliest error. We always say how honest players do on the same measure.
 - What counts as success is written down before looking at the result.
 - Players, not games, are split into test groups, so nobody is on both sides.
 - An account marked or closed by a site is a noisy label, not proof of cheating.
@@ -70,7 +81,7 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 ```
 uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess
 ```
-One score and how many honest players scored higher ([how the score works](docs/how-the-score-works.svg)). Never proof that anyone cheated.
+One score and how many of 279 honest Lichess players scored higher over about as many moves ([how the score works](docs/how-the-score-works.svg)). At least 10 blitz games are needed; where it cannot judge, it says so. Never proof that anyone cheated.
 
 ## Where to look
 | | |
@@ -79,6 +90,7 @@ One score and how many honest players scored higher ([how the score works](docs/
 | [docs/NEXT.md](docs/NEXT.md) | Current state and next steps |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | What was decided, when and why |
 | [docs/detector-design.md](docs/detector-design.md) | The detector, with diagrams |
+| [docs/peer-review.md](docs/peer-review.md) | What holds, what does not, what the final test can show |
 | [GLOSSARY.md](GLOSSARY.md) | What our terms mean |
 | [docs/security.md](docs/security.md) | How downloaded code and models are checked before use |
 | `src/fishy/` | The package: `ingest`, `label`, `features`, `baselines`, `models`, `eval` |

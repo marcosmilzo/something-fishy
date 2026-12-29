@@ -30,7 +30,7 @@ Outside reviews they cite: a Harvard statistician (2016) and US Chess (2020), on
 A new kind of help, chat assistants that watch the screen (the Lacy case, Dec 2026): [llm-assistance.md](llm-assistance.md).
 Our criticisms and a reconstruction of the Strength Score: [chesscom-critique.md](../chesscom-critique.md).
 
-## Implications for us *(decided 2026-12-25, see `docs/NEXT.md`)*
+## Implications for us *(decided 2026-12-25, see `docs/DECISIONS.md`)*
 - New accounts are a large share of cheaters: use account age to decide whom to check first, never as evidence, and do not take honest players only from old accounts.
 - No fixed number of games; "not enough information" is a valid answer.
 - Compare a player with **their own past** and with others at their rating.

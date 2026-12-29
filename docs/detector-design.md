@@ -1,5 +1,7 @@
 # The detector: how the pieces fit together (agreed 2026-12-26)
 
+**State 2026-12-29: built and frozen** as one command ([player-score.md](player-score.md)); reviewed in [peer-review.md](peer-review.md); only the final test is left. What follows is the plan it was built from.
+
 The main plan for objective 1. It says what each tool is for, what is missing and in which order we build it. Terms: `GLOSSARY.md`.
 
 **Main question, for every move: how much more likely is this move with help than without?**
@@ -120,10 +122,12 @@ flowchart LR
 | **The ground has shifted** (composite, part 2) | help starts right after a shock | not confirmed, adds nothing to stakes | weight zero ([critical-moments.md](critical-moments.md)) |
 | **Choosing how to suffer** (composite, part 3) | when worse, help starts where the choice matters most | not confirmed: +0.3 points (Allie), +1.1 (Maia-3), both ranges include zero | weight zero ([critical-moments.md](critical-moments.md)) |
 | **Contrast alone** | a selective cheater is better only when it counts, a strong player everywhere | flags 13 to 15% of strong honest players on a low account, limit 10% | not usable alone ([critical-moments.md](critical-moments.md)) |
-| **Shown level instead of the account's rating** | protects strong players and still sees cheaters | protects them (1% and 6%), but notices only 25% of careful cheaters with Maia-3, 50% needed | does not replace the rating; waiting as a safeguard ([critical-moments.md](critical-moments.md)) |
+| **Shown level instead of the account's rating** | protects strong players and still sees cheaters | protects them (1% and 6%), but notices only 25% of careful cheaters with Maia-3, 50% needed | left out, also as a safeguard (owner, 2026-12-29; [critical-moments.md](critical-moments.md)) |
 | **Credit above expected as main score** | counts near-equal moves fairly | AUC 81% per game against 90% for move evidence | replaced ([human-evidence.md](human-evidence.md)) |
 | **Jump in playing strength** | the level jumps when help starts | it does for all 14 players, but luck alone makes jumps almost as large | not used ([strength-jump.md](strength-jump.md)) |
 | **Strong players cheat at more critical moments** | they sense where it counts | no sign in ChessFraud, whose volunteers say little about masters | open, not built in ([critical-moments.md](critical-moments.md)) |
+| **A 1% line** | a fixed limit says who is unusual | worked, but the limit is a chosen rate and its end an assumed curve | replaced by a count of honest players who scored higher (owner, 2026-12-29) |
+| **Both models must agree** | fewer false alarms | keeps only about half of what Allie alone notices | replaced by the mean of the two |
 | **Does the plan continue?** | the level drops after one deep, borrowed move | not tested: only 53 usable cases | parked, not dropped ([DECISIONS.md](DECISIONS.md)) |
 
 ## What we save
@@ -138,16 +142,16 @@ One row per move, one per game, one per player. Each row names the engine, model
 ## Missing pieces, in order of work
 | # | Piece | State | Done when |
 |---|---|---|---|
-| 1 | Table of moves, games and players | **built** (`build_tables.py`) for ChessFraud's open players and the honest Lichess players; move evidence and Otter still to add | one command fills it for ChessFraud's open players |
+| 1 | Table of moves, games and players | **built** (`build_tables.py`) for ChessFraud's open players and the honest Lichess players; the finished command saves its own steps per player | one command fills it for ChessFraud's open players |
 | 2 | Starting line: engine agreement, Regan, move evidence, credit above expected on ChessFraud | **done** (`detectors_real.py`): credit above expected is the score to beat, AUC 81% per game, 49% caught at 5% false positives ([detectors-test.md](detectors-test.md)) | recall at 1% false positives on the open players |
-| 3 | Correction layer for the human models | **blitz built and tested** ([correction-layer.md](correction-layer.md)): Allie needs none up to 2399, Maia-3's works with one miss; from 2400 up both need it and are then right; missing: rapid | expected and real find rates agree in every rating band |
+| 3 | Correction layer for the human models | **blitz built and tested** ([correction-layer.md](correction-layer.md)): Allie needs none up to 2399, Maia-3's works with one miss; from 2400 up both need it and are then right; rapid: both fit from 800 to 2399, the command takes it after the final test | expected and real find rates agree in every rating band |
 | 4 | Move evidence with human models and several good engine moves | **built, our best score** ([human-evidence.md](human-evidence.md)): AUC 90% per game, 73% with light help, nothing learned from cheaters | better than line 2, or dropped: **better** |
 | 5 | Critical score: shift, then tricks for a human opponent | version 1 built; **help starts more often where it is high**, small effect ([critical-moments.md](critical-moments.md)) | help starts more often where it is high, on unseen players |
 | 6 | Clock and think time | **tested per game** ([thinking-time.md](thinking-time.md)): two confirmed patterns, no gain over line 2; tested again over several games in the player score: **no gain, out** ([player-score.md](player-score.md)) | adds recall beyond line 4 |
-| 7 | Help on or off, as a series | **first version is our best score** ([help-on-off.md](help-on-off.md)): AUC 86% per game, 66% with light help; the order alone adds little in one game; over many games it helps when help comes in runs and costs a little when it does not. Kept, **critical decision that may change** ([player-score.md](player-score.md)) | adds recall beyond a plain sum |
+| 7 | Help on or off, as a series | **first version is our best score** ([help-on-off.md](help-on-off.md)): AUC 86% per game, 66% with light help; the order alone adds little in one game; over many games it helps when help comes in runs and costs a little when it does not. Kept, confirmed 2026-12-29 ([player-score.md](player-score.md)) | adds recall beyond a plain sum |
 | 8 | Check: fails enough? | **first version works** (`fails_enough.py`): AUC 77% alone; its gain on top of credit above expected is not certain yet | honest players pass at the expected rate |
 | 9 | Check: does the plan continue? | **parked** (owner, 2026-12-26): ChessFraud has 53 usable cases, enough only for very large effects (`plan_continues_cases.py`) | same |
-| 10 | Between games: own past, periods, patterns ([between-games-plan.md](between-games-plan.md)) | games can be added up; own past tested on ChessFraud: no gain inside two evenings ([strength-jump.md](strength-jump.md)); the rest is missing | honest pilot done: no clear monthly change, light help stays invisible; full set waits for the owner |
+| 10 | Between games: own past, periods, patterns ([between-games-plan.md](between-games-plan.md)) | games can be added up; own past tested on ChessFraud: no gain inside two evenings ([strength-jump.md](strength-jump.md)); the score itself looks for a game from which help goes on | honest pilot done: no clear monthly change, light help stays invisible; larger honest set done, 279 players |
 | 11 | Second engine (lc0) | **tested** as the helper's engine ([player-score.md](player-score.md)): robust by the fixed reading; the detector itself stays on Stockfish | detection holds when the cheater uses another engine |
 
 Final test: once, on ChessFraud's 17 locked players. With so few honest player-games a 1% false positive rate is only a rough number there, so false positives are measured on Lichess players.

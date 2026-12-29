@@ -9,7 +9,8 @@ ChessFraud: 5-minute games without increment, judged as Lichess games. A game is
 
 A. ONE GAME AT A TIME: every game with 10 open positions or more gets the score; AUC of helped against honest games. 95% range: players drawn again 2,000 times.
 B. THE TOOL AS IT IS: for each player his helped games together, and apart from them his honest games together (at most 25 of each, drawn with a fixed seed,
-   10 needed), judged like one account: score, and how many of the 279 honest players scored higher.
+   10 needed), judged like one account: score, and how many of the 279 honest players scored higher over about as many judged moves. (Until the peer review of
+2026-12-29 the honest players were taken over the same number of games; changed before any locked game was computed.)
 
 Reading, fixed before any locked game was computed (2026-12-29):
 1. DETECTION is confirmed if the AUC of A on the locked players is at most 10 points below the AUC on the open players.

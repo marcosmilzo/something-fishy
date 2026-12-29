@@ -3,8 +3,9 @@
     uv run python scripts/analysis/freeze_detector.py
 
 1. Copies of the correction layers (models/correction/, data/analysis/chesscom_ordinary_score/layer_*.json) and the Chess.com rating shifts.
-2. For every number of games N from 10 to 25, both scores: the score of each of the 279 honest Lichess players on his newest N games (all he has, if fewer),
-   the mean of the two models. The command counts how many of them scored higher than the account judged. No line, no curve (owner, 2026-12-29).
+2. For each of the 279 honest Lichess players and his newest 1, 2, ... 25 games: the number of judged moves and both scores (mean of the two models). The command
+   takes, for every honest player, the games that come closest to the judged account's number of moves and counts who scored higher. No line, no curve
+   (owner, 2026-12-29; by moves and not by games since the peer review of the same day).
 """
 
 import json
@@ -37,15 +38,14 @@ def main():
         o = Options.read(d[model].to_list(), d["moves"].to_list(), d["values"].to_list(), d["elo"].to_numpy(), d["clock"].to_numpy(), d["played"].to_list())
         main_, second, _ = v.per_game(o, v.chances(o, model, "lichess"), game)
         per[model] = {"main": main_, "second": second}
-    out = {}
-    for name in ("main", "second"):
-        out[name] = {}
-        for n in range(v.FEWEST, v.MOST + 1):
-            scores = [np.mean([v.total(per[m][name][:, i[-n:]]) for m in v.MODELS]) for i in mine]
-            out[name][str(n)] = sorted(round(float(x), 4) for x in scores)
-        for n in (v.FEWEST, v.MOST):
-            x = np.array(out[name][str(n)])
-            print(f"{name} score, {n} games: median {np.median(x):+.2f}, highest {x.max():+.2f}")
+    size, out = np.bincount(game), []
+    for i in mine:
+        row = {"moves": [], "main": [], "second": []}
+        for n in range(1, min(len(i), v.MOST) + 1):
+            row["moves"].append(int(size[i[-n:]].sum()))
+            for name in ("main", "second"):
+                row[name].append(round(float(np.mean([v.total(per[m][name][:, i[-n:]]) for m in v.MODELS])), 4))
+        out.append(row)
     (v.FROZEN / "honest.json").write_text(json.dumps(out))
     print(f"{len(players)} players, {len(who)} games")
 

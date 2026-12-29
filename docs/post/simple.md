@@ -1,6 +1,6 @@
 # Can you tell when a chess player gets help from a computer?
 
-*Draft, 27 December 2026. The version with methods and full numbers is [technical.md](technical.md).*
+*Draft, updated 29 December 2026, before the final test. The version with methods and full numbers is [technical.md](technical.md).*
 
 A free chess program on a phone plays better than the world champion. So online, anyone can cheat: look at the phone, play its move. Sites close many accounts for this, but they publish little about how they decide, or how often they are wrong.
 
@@ -9,6 +9,7 @@ We wanted to see how far you can get with public data and one laptop. This is wh
 **The short version**
 - Our best method compares each move with what a real person of that level would play. It works better than the older methods we tested.
 - Someone who gets help on most moves is fairly easy to spot. Someone who gets help on one move in ten still escapes more often than not, even over 50 games.
+- The finished tool gives a score and says how many of 279 honest players scored higher. It draws no line and calls nobody a cheater.
 - Nothing here is proof against a person. A score can only say: look closer.
 
 ## The basic problem
@@ -85,6 +86,23 @@ There are two numbers because we copied the helpers in two ways. So help on one 
 **Result:** a simple formula gets close. Each move earns points, and nearly-best moves earn nearly full points. It explains about 74% of the differences between Niemann's tournaments. Without changing anything, it explains 73% for 11 other top players. So the score can largely be rebuilt. We cannot know whether it is their exact formula.
 On its own, such a score is a poor cheating detector: easy positions give everyone a high score.
 
+## The finished tool
+You give it a player's games. It scores every move, reads each game in order, adds up the games, and gives one number. Then it simply counts: how many of 279 honest players scored higher over about as many moves?
+
+We first used a fixed alarm line, set to go off for 1 honest player in 100. We dropped it: any such line is a choice, and it turns a number into an accusation.
+
+**What it notices.** We added pretend help to honest players' games. This is how many then rank among the top 1 in 100:
+
+| Pretend help, 25 games, half of them with help | Noticed |
+|---|---:|
+| Two moves per game at the key moments, without care | 75% |
+| One move per game at the key moments, without care | 23% |
+| One move per game at the key moments, only moves a person could find | 4% |
+
+So heavy help stands out, and a careful cheater with one move per game stays invisible.
+
+**It also works elsewhere, within limits.** Help from a different chess program is noticed nearly as well. On Chess.com it holds for titled players and, with a warning, for most others. In slower (rapid) games it works too, but notices less.
+
 ## Mistakes that taught us something
 - **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.
 - **A very strong player on a new account can look like a cheater.** Our main score says "better than this rating", not "had help". Comparing important moments with ordinary ones helps, but not enough: with real strong players shown 400 points too low, our main score flagged about half of the accounts, the comparison 13 to 15 of 100. That is still too many. We have since tried judging each player at the level they actually show: then only 1 to 6 in 100 such strong players are flagged. One of our two models still notices more than half of the careful cheaters that way, the other only a quarter, so it is not good enough yet.
@@ -92,15 +110,13 @@ On its own, such a score is a poor cheating detector: easy positions give everyo
 
 ## What we do not know yet
 - Our best result comes from only 30 volunteers, who were *told* to cheat. Real cheaters may behave differently.
-- They used the same family of chess program as our detector. Someone with another program may be harder to catch.
+- They used the same family of chess program as our detector. We tried one other program: a little harder to notice, not much.
+- Someone who has cheated for a long time already has a higher rating, so good moves surprise us less. We have not measured how much that hides.
 - We tested mostly fast games of 3 to 5 minutes per player.
-- We cannot yet promise a false alarm rate low enough to accuse anyone.
+- New players and fast improvers can score high without cheating. No score from this tool is enough to accuse anyone.
 
 ## What comes next
-1. Look deeper at critical moments: can we also catch the careful cheater who only roughly senses the right moment?
-2. Test the method on slower games.
-3. Try a cheater who uses a different chess program.
-4. Then, once, open the 17 locked players and see if it all holds.
+Once, and only once, we open the 17 locked players and see if it all holds. Whatever comes out goes into this post.
 
 ## Thanks to
 The authors of [ChessFraud](https://huggingface.co/datasets/artemlepin/chess-fraud), [Allie](https://github.com/y0mingzhang/allie) and [Maia](https://github.com/CSSLab/maia3), the [Lichess open database](https://database.lichess.org/), the makers of Stockfish, and Ken Regan, whose papers started much of this field.

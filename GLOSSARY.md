@@ -130,6 +130,26 @@ _Avoid_: disabled account
 **Label noise**:
 The mismatch between our labels and the truth: a **marked account** did not cheat in every game, and some **assisted players** are never marked.
 
+## The answer about a player
+
+**Score**:
+One number per player: how much likelier all their judged moves are with help than without, averaged over the two **human models**. Higher means more like engine help. It is not a probability.
+_Avoid_: verdict, chance of cheating
+
+**Judged move**:
+A **scoreable position** from half-move 17 on whose result was still open (within 600 **centipawns**). Only these enter the **score**.
+
+**Comparison group**:
+The 279 **honest players** on Lichess whose **scores** we compare with. All have long-standing, active accounts.
+_Avoid_: normal players
+
+**Count**:
+How many players of the **comparison group** have a higher **score** over about as many **judged moves**. "3 of 279" is what we report instead of a limit or a label.
+_Avoid_: flagged, line, percentile
+
+**Top 1%, top 10%**:
+Short for a **count** of at most 3, or at most 28, of 279. Used to report tests, never as a label for a person.
+
 ## Judging a detector
 
 **False positive**:

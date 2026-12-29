@@ -1,7 +1,7 @@
 # One score per player (started 2026-12-27)
 
 **Question:** how much likelier are all of this player's games with help than without?
-One continuous number per player, in units of evidence. The threshold is chosen only afterwards ([DECISIONS.md](DECISIONS.md)).
+One continuous number per player, in units of evidence. **There is no threshold any more:** the finished detector counts honest players who scored higher ([section](#the-frozen-detector-one-command-2026-12-29)). Sections that speak of a 1% line are the tests on the way there.
 Code: `src/fishy/models/player_score.py`, test: `scripts/analysis/player_score_test.py`.
 
 ## How the pieces fit together
@@ -14,7 +14,7 @@ Code: `src/fishy/models/player_score.py`, test: `scripts/analysis/player_score_t
 
 Averaging over what we do not know (since when, how often, how long) is the price for looking everywhere: no extra false alarms from picking the best period.
 Thinking time gets a limit: honest players differ from each other for good, so more games never make it count without end.
-Left out: critical moments (stakes beat counting all moves only against a cheater who hits the very top moments), shift, choosing how to suffer, playing style, credit above expected (the same engine clue again, rule 5). The shown level waits for the owner.
+Left out: critical moments (stakes beat counting all moves only against a cheater who hits the very top moments), shift, choosing how to suffer, playing style, credit above expected (the same engine clue again, rule 5). The shown level is left out too (owner, 2026-12-29).
 
 ## What it must achieve (fixed 2026-12-27, before any result)
 1. **It works as a player score:** of the 28 honest pilot players at most 1 is above the 1% line with all 100 games, and help on a quarter of the moves over 20 games is noticed for at least 80%, with Allie and with Maia-3.
@@ -232,14 +232,27 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 `uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess|chesscom [--title GM]` applies the owner's final rules ([DECISIONS.md](DECISIONS.md)). Rules in `src/fishy/models/verdict.py`, numbers in `configs/frozen/` (`freeze_detector.py`).
 
 - **Same scores as the tests** (`frozen_detector_check.py`): equal for 200 marked Lichess accounts and 240 honest titled players; ordinary Chess.com players differ by 0.02 (median, at most 0.32), because the command averages both correction layers.
-- **One score and a count** (owner, 2026-12-29; [drawing](how-the-score-works.svg)): the score is the mean of the two models' scores; the command says how many of the 279 honest Lichess players scored higher on the same number of games (their newest ones). No line, no curve. At most the newest 25 games are used.
+- **One score and a count** (owner, 2026-12-29; [drawing](how-the-score-works.svg)): the score is the mean of the two models' scores; the command says how many of the 279 honest Lichess players scored higher over about the same number of judged moves (their newest games; until the evening of 29 December: the same number of games). No line, no curve. At most the newest 25 games are used.
 - **Limits:** help is assumed to start at some game and go on to the latest one, so help in only some middle games is harder to see; light help needs more than 25 games; the count cannot say more than "none of 279".
 
 | Ten games each: share with ... honest players scoring higher | none | at most 3 | at most 28 |
 |---|---:|---:|---:|
-| Marked Lichess accounts (200) | 42.5% | 43.0% | 56.0% |
-| Honest titled, Chess.com (240) | 0.0% | 0.4% | 8.3% |
+| Marked Lichess accounts (200) | 42.5% | 44.0% | 56.0% |
+| Honest titled, Chess.com (240) | 0.0% | 0.4% | 12.1% |
 | Honest ordinary Chess.com, 400 to 1199 (78) | 1.3% | 1.3% | 17.9% |
+
+**What the finished score notices** (`review_detection.py`, output `data/analysis/review/detection.txt`; share in the top 1%, at most 3 honest players higher):
+
+| Made-up help in half of a player's games | 10 games | 25 games |
+|---|---:|---:|
+| Two moves per game at critical moments, no care | 37% | 75% |
+| One move per game at critical moments, no care | 11% | 23% |
+| Two moves per game at critical moments, careful | 6% | 9% |
+| One move per game at critical moments, careful | 3% | 4% |
+| **Average of ten kinds of help** | **11%** | **21%** |
+| The same, if the help stopped halfway | 7% | 9% |
+
+The tables above this section use the replaced 1% line, model by model; this one is the finished score. More: [peer-review.md](peer-review.md).
 
 ### Rapid (2026-12-29): it works, and catches less than in blitz
 `rapid_score.py`, outputs `data/analysis/rapid_score/test_allie.txt` and `test_maia3.txt`. 169 honest Lichess players, 10 games each, rapid correction; reading fixed before. Run when the 1% line was still in use.
@@ -251,7 +264,7 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 | Made-up help noticed, average of ten cases (blitz) | 14% (21%) | 8% (12%) |
 
 - **By the fixed reading it works** with both models: false alarms hold in every rating group, and help is noticed less than 10 points below blitz. The models fit on these games in all four groups.
-- **With the count** (`rapid_count.py`, added afterwards): 1 of 169 honest rapid players (0.6%) scores above all 279 honest blitz players, 24 (14%) have at most 28 above them.
+- **With the count** (`rapid_count.py`, added afterwards, honest players over the same number of games): 1 of 169 honest rapid players (0.6%) scores above all 279 honest blitz players, 24 (14%) have at most 28 above them.
 - Limits: nothing from 2400 up; only 15 players below 1200; made-up help.
 
 ### Cautions

@@ -1,7 +1,13 @@
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from fishy.models import verdict as v
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+from judge_player import in_file, read_games  # noqa: E402
 
 FIVE = ["300"] * 12
 
@@ -38,11 +44,27 @@ def test_blitz_by_site():
 
 def test_count_of_honest_players():
     for score in ("main", "second"):
-        for games in (10, 25, 40):
-            others = v.honest(score, games)
-            assert v.scored_higher(others.max(), score, games) == (0, len(others))
-            assert v.scored_higher(others.min() - 1, score, games) == (len(others), len(others))
+        for moves in (50, 200, 5000):
+            others = v.honest(score, moves)
+            assert len(others) == 279
+            assert v.scored_higher(others.max(), score, moves) == (0, len(others))
+            assert v.scored_higher(others.min() - 1, score, moves) == (len(others), len(others))
 
 
 def test_rank_in_game():
     assert v.rank_in_game(np.array([1.0, 3.0, 2.0, 5.0, 4.0]), np.array([0, 0, 0, 1, 1])).tolist() == [2, 0, 1, 0, 1]
+
+
+def game(rating: str = "1500", title: str = "") -> str:
+    moves = " ".join(f"{i}. Nf3 {{[%clk 0:04:00]}} Nf6 {{[%clk 0:04:00]}} {i}... Ng1 {{[%clk 0:04:00]}} Ng8 {{[%clk 0:04:00]}}" for i in range(1, 22, 2))
+    tags = {"Event": "Rated blitz game", "Site": "https://lichess.org/abcd1234", "White": "someone", "Black": "other", "WhiteElo": rating, "BlackElo": "1500", "TimeControl": "300+0"}
+    if title:
+        tags["WhiteTitle"] = title
+    return "".join(f'[{k} "{x}"]\n' for k, x in tags.items()) + f"\n{moves} *\n\n"
+
+
+def test_bad_input_does_not_crash():
+    assert len(read_games(game(), "someone", "lichess")) == 1
+    assert read_games(game(rating="?"), "someone", "lichess") == []
+    assert in_file(game(), "nobody") == (0, False)
+    assert in_file(game(title="BOT"), "Someone") == (1, True)

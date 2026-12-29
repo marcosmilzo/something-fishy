@@ -156,7 +156,7 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 - Changed against the sample before the run: the move he played is no longer added to the options (it would have raised the score exactly where nobody helped).
 
 ## How far we really are (2026-12-27, after the owner's question)
-**Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
+*(As of 26 December; everything on this list has been tested since, see the sections above.)* **Not far.** Of what we planned, we tested one part (stakes) with one question (does help start there?).
 - **Never tested:** the other two parts (the ground has shifted; choosing how to suffer) and their combination; critical-E against critical-ES; the score inside the detector. (The cheater who gets help *only* at critical moments: tested since, section above.)
 - **ChessFraud can say little about real choices:** the volunteers were ordered to cheat in 4 to 8 games and mostly helped themselves heavily.
 
