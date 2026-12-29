@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Fishy: moving visuals (draft)</title>
+<!-- Made by scripts/analysis/documentary_frames.py. Edit the template there, not this file. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #04161c; color: #cfe6e1; font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  canvas { max-width: 100%; max-height: 100%; display: block; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 14px; justify-content: center; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid #2c5660; border-radius: 4px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+  button[aria-current="true"] { background: #a9d8cf; border-color: #a9d8cf; color: #08222b; }
+  button:focus-visible { outline: 2px solid #f3c677; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main><canvas id="c" width="1920" height="1080" role="img" aria-label="Moving visual"></canvas></main>
+<nav id="nav" aria-label="Scenes"></nav>
+<script>
+const DATA = {"rare": {"fen": "2kr2nr/ppp4p/2qb1p2/3pp3/P2P2b1/2P2NB1/1P3PPP/RN1Q1RK1 w - - 0 13", "played": "f3e5", "san": "Nxe5", "human": 0.4, "allie": 0.5, "maia3": 0.3, "rating": 2006, "best": 209, "second": 69, "evidence": 5.47, "helped": true, "people": [["dxe5", 74.6], ["h3", 12.6], ["Qb3", 4.6], ["Nbd2", 2.6], ["b4", 1.6]]}, "obvious": {"fen": "2r1r2k/pb4bp/1p3pn1/8/2BN4/1P4q1/PBP3PP/1K1R3R w - - 0 22", "played": "h2g3", "san": "hxg3", "human": 99.9, "allie": 99.9, "maia3": 99.9, "rating": 1851, "best": 254, "second": -663, "evidence": 0.01, "helped": false, "people": [["hxg3", 99.9], ["h3", 0.1], ["Ne6", 0.0], ["Nc6", 0.0], ["Nf5", 0.0]]}, "pulse": {"evidence": [-0.24, -1.12, -0.62, 0.48, -0.61, -3.91, -3.91, -0.71, -3.91, 0.64, -0.04, 1.34, 1.03, 6.26, -0.03, -0.06, 1.29, 0.96, 1.91, 0.2, 0.59, 0.01, 0.39, 0.47, 0.03, 0.6, -1.65, -3.91, -3.91, -3.89, -2.42, -3.91, -0.58, -1.96, -1.89], "helped": [false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false], "score": 8.46}, "crowd": [-3.75, -3.69, -3.66, -3.61, -3.6, -3.59, -3.58, -3.55, -3.55, -3.54, -3.54, -3.53, -3.53, -3.51, -3.51, -3.5, -3.47, -3.46, -3.46, -3.45, -3.44, -3.43, -3.43, -3.4, -3.39, -3.38, -3.37, -3.36, -3.35, -3.35, -3.34, -3.34, -3.33, -3.3, -3.3, -3.3, -3.29, -3.29, -3.29, -3.28, -3.28, -3.26, -3.26, -3.26, -3.25, -3.24, -3.23, -3.21, -3.21, -3.21, -3.21, -3.2, -3.2, -3.18, -3.18, -3.17, -3.16, -3.16, -3.16, -3.15, -3.15, -3.15, -3.14, -3.14, -3.14, -3.14, -3.13, -3.12, -3.12, -3.12, -3.11, -3.1, -3.1, -3.1, -3.09, -3.09, -3.09, -3.08, -3.08, -3.07, -3.07, -3.06, -3.05, -3.05, -3.05, -3.04, -3.03, -3.03, -3.02, -3.02, -3.02, -3.01, -3.01, -3.0, -2.99, -2.99, -2.99, -2.99, -2.98, -2.97, -2.97, -2.96, -2.96, -2.95, -2.95, -2.95, -2.95, -2.94, -2.94, -2.93, -2.93, -2.91, -2.91, -2.91, -2.91, -2.9, -2.9, -2.89, -2.89, -2.89, -2.88, -2.87, -2.87, -2.86, -2.86, -2.86, -2.85, -2.85, -2.85, -2.84, -2.82, -2.81, -2.81, -2.8, -2.79, -2.79, -2.78, -2.78, -2.78, -2.78, -2.77, -2.77, -2.76, -2.76, -2.75, -2.75, -2.75, -2.74, -2.74, -2.73, -2.71, -2.7, -2.69, -2.68, -2.68, -2.67, -2.67, -2.67, -2.67, -2.66, -2.66, -2.65, -2.64, -2.63, -2.61, -2.6, -2.59, -2.59, -2.58, -2.57, -2.56, -2.56, -2.52, -2.52, -2.49, -2.48, -2.48, -2.46, -2.46, -2.46, -2.44, -2.42, -2.42, -2.4, -2.4, -2.4, -2.39, -2.39, -2.38, -2.36, -2.35, -2.35, -2.35, -2.35, -2.35, -2.33, -2.32, -2.31, -2.3, -2.3, -2.3, -2.27, -2.27, -2.25, -2.24, -2.24, -2.22, -2.21, -2.19, -2.17, -2.12, -2.12, -2.11, -2.1, -2.1, -2.08, -2.07, -2.07, -2.05, -2.04, -2.03, -2.03, -2.02, -2.01, -2.0, -1.99, -1.99, -1.98, -1.95, -1.94, -1.94, -1.94, -1.78, -1.78, -1.68, -1.65, -1.65, -1.65, -1.64, -1.63, -1.62, -1.61, -1.58, -1.58, -1.55, -1.51, -1.51, -1.49, -1.49, -1.48, -1.46, -1.44, -1.37, -1.29, -1.27, -1.25, -1.23, -0.95, -0.9, -0.75, -0.63, -0.54, -0.51, -0.43, -0.38, -0.1, -0.06, 0.03, 0.17, 0.77, 0.78, 0.81, 1.18, 1.42, 1.56, 1.7, 1.93, 1.95, 2.48], "helped_sets": [5.65, 71.23, 71.85, 12.77, 9.75, 8.0, 195.08, 61.42, 24.44, 12.34, 5.25], "nets": [[75, "Two helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]], "sunk": [["Thinking time", "True, but adds nothing new"], ["Playing style", "Too faint to recognise anyone"], ["A sudden jump in strength", "Luck jumps almost as high"], ["Cheating after a shock", "Could not be confirmed"], ["Both models must agree", "Loses half of the catches"], ["An alarm line at 1%", "Turns a number into a verdict"]], "depth": [["One move", "played in a few seconds, somewhere online"], ["300,000 positions", "looked at by the engine, to judge that one move"], ["800,000 searches", "like that one"], ["240 billion positions", "in total, at the very least"], ["One laptop.", "On a desk. With the lid open."]], "words": {"dxe5": "Pawn takes on e5", "h3": "Pawn to h3", "Qb3": "Queen to b3", "Nbd2": "Knight to d2", "Nxe5": "Knight takes on e5"}, "pieces": {"K": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-king\" class=\"white king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#fff\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#fff\" /><path d=\"M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" /></g></svg>", "Q": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-queen\" class=\"white queen\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z\" /><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0\" fill=\"none\" /></g></svg>", "R": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-rook\" class=\"white rook\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5\" stroke-linecap=\"butt\" /><path d=\"M34 14l-3 3H14l-3-3\" /><path d=\"M31 17v12.5H14V17\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M31 29.5l1.5 2.5h-20l1.5-2.5\" /><path d=\"M11 14h23\" fill=\"none\" stroke-linejoin=\"miter\" /></g></svg>", "B": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-bishop\" class=\"white bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#fff\" stroke-linecap=\"butt\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" /></g><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke-linejoin=\"miter\" /></g></svg>", "N": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-knight\" class=\"white knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#000000; stroke:#000000;\" /></g></svg>", "P": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-pawn\" class=\"white pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>", "k": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-king\" class=\"black king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#000\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#000\" /><path d=\"M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" stroke=\"#fff\" /></g></svg>", "q": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-queen\" class=\"black queen\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#000\" stroke=\"none\"><circle cx=\"6\" cy=\"12\" r=\"2.75\" /><circle cx=\"14\" cy=\"9\" r=\"2.75\" /><circle cx=\"22.5\" cy=\"8\" r=\"2.75\" /><circle cx=\"31\" cy=\"9\" r=\"2.75\" /><circle cx=\"39\" cy=\"12\" r=\"2.75\" /></g><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11 38.5a35 35 1 0 0 23 0\" fill=\"none\" stroke-linecap=\"butt\" /><path d=\"M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0\" fill=\"none\" stroke=\"#fff\" /></g></svg>", "r": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-rook\" class=\"black rook\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z\" stroke-linecap=\"butt\" /><path d=\"M14 29.5v-13h17v13H14z\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z\" stroke-linecap=\"butt\" /><path d=\"M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\" stroke-linejoin=\"miter\" /></g></svg>", "b": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-bishop\" class=\"black bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" fill=\"#000\" stroke-linecap=\"butt\" /><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke=\"#fff\" stroke-linejoin=\"miter\" /></g></svg>", "n": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-knight\" class=\"black knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z \" style=\"fill:#ececec; stroke:none;\" /></g></svg>", "p": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-pawn\" class=\"black pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#000\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>"}};
+const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d");
+const INK = "#08222b", DEEP = "#04161c", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf";
+const FONT = '"Avenir Next", Avenir, "Segoe UI", sans-serif';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const at = (t, start, length = 1) => ease((t - start) / length);          // 0 before start, 1 after start + length
+const mix = (a, b, k) => a + (b - a) * k;
+const noise = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1 } = {}) {
+  if (alpha <= 0) return;
+  X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.textBaseline = "alphabetic";
+  X.font = `${weight} ${size}px ${FONT}`; X.fillText(s, x, y); X.globalAlpha = 1;
+}
+function water(t, depth = 0) {
+  const g = X.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, depth ? "#0a2c36" : "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, DEEP);
+  X.globalAlpha = 1; X.fillStyle = g; X.fillRect(0, 0, W, H);
+  if (depth) return;
+  for (let i = 0; i < 6; i++) {                                              // light from above
+    const x = 150 + i * 330 + 40 * Math.sin(t * 0.25 + i * 1.7), w = 70 + 50 * noise(i);
+    const l = X.createLinearGradient(0, 0, 0, 760);
+    l.addColorStop(0, "rgba(190,235,228,0.10)"); l.addColorStop(1, "rgba(190,235,228,0)");
+    X.fillStyle = l; X.beginPath(); X.moveTo(x, 0); X.lineTo(x + w, 0); X.lineTo(x + w - 190, 760); X.lineTo(x - 330, 760); X.fill();
+  }
+}
+function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, left = false } = {}) {
+  if (alpha <= 0) return;
+  X.save(); X.translate(x, y); X.rotate(turn); if (left) X.scale(-1, 1); X.scale(size, size);
+  X.globalAlpha = alpha; X.fillStyle = color;
+  const wag = 0.16 * Math.sin(t * 7 + id * 2.3);
+  X.beginPath(); X.moveTo(0.5, 0); X.quadraticCurveTo(0.12, -0.30, -0.34, -0.04); X.lineTo(-0.62, -0.22 + wag);
+  X.lineTo(-0.54, wag); X.lineTo(-0.62, 0.22 + wag); X.lineTo(-0.34, 0.04); X.quadraticCurveTo(0.12, 0.30, 0.5, 0); X.fill();
+  X.fillStyle = INK; X.beginPath(); X.arc(0.28, -0.05, 0.035, 0, 7); X.fill();
+  X.restore(); X.globalAlpha = 1;
+}
+
+// ---- chess board
+const PIECES = {};
+for (const [k, svg] of Object.entries(DATA.pieces)) { const im = new Image(); im.src = "data:image/svg+xml;base64," + btoa(svg); PIECES[k] = im; }
+function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) {
+  const s = size / 8, rows = fen.split(" ")[0].split("/"), sq = n => [n.charCodeAt(0) - 97, 8 - +n[1]];
+  const black = fen.split(" ")[1] === "b", flip = ([c, r]) => black ? [7 - c, 7 - r] : [c, r];
+  X.globalAlpha = alpha;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3f7480" : "#c4ded8"; X.fillRect(x + c * s, y + r * s, s + 0.5, s + 0.5); }
+  const from = move && sq(move.slice(0, 2)), to = move && sq(move.slice(2, 4));
+  if (move) for (const p of [from, to]) { const [c, r] = flip(p); X.globalAlpha = alpha * (p === from ? 0.55 : 0.55 + 0.35 * k); X.fillStyle = color; X.fillRect(x + c * s, y + r * s, s, s); }
+  let moving = null;
+  rows.forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; }
+    if (from && c === from[0] && r === from[1]) moving = ch;
+    else if (!(to && k > 0.92 && c === to[0] && r === to[1])) { const [cc, rr] = flip([c, r]); X.globalAlpha = alpha; X.drawImage(PIECES[ch], x + cc * s, y + rr * s, s, s); }
+    c++; } });
+  if (moving) { const a = flip(from), b = flip(to); X.globalAlpha = alpha; X.drawImage(PIECES[moving], x + mix(a[0], b[0], k) * s, y + mix(a[1], b[1], k) * s, s, s); }
+  X.globalAlpha = 1;
+}
+
+// ---- 1. two moves
+function twoMoves(t) {
+  water(t);
+  const rare = DATA.rare, easy = DATA.obvious, k = at(t, 1.2, 1.1), n = at(t, 3.6, 2.2);
+  text("Two moves. The engine likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) });
+  board(easy.fen, 210, 190, 600, { move: easy.played, k, color: FISH, alpha: at(t, 0.3) });
+  board(rare.fen, 1110, 190, 600, { move: rare.played, k, color: CORAL, alpha: at(t, 0.3) });
+  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 925, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3.4) });
+  text(n < 0.05 ? "" : "under 1%", 1410, 925, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 5) });
+  text("of players at this level would play it", 510, 985, 32, { align: "center", color: SOFT, alpha: at(t, 4) });
+  text("of players at this level would play it", 1410, 985, 32, { align: "center", color: SOFT, alpha: at(t, 5.4) });
+}
+
+// ---- 2. what a human model sees
+function humanModel(t) {
+  water(t);
+  const m = DATA.rare, words = DATA.words;
+  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) });
+  text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
+  text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
+  const list = m.people.slice(0, 4);
+  list.forEach(([san, p], i) => {
+    const y = 330 + i * 116, a = at(t, 2 + i * 0.7), full = 800;
+    text(words[san], 950, y, 34, { alpha: a });
+    X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, full, 26);
+    X.fillStyle = FISH; X.fillRect(950, y + 18, full * p / 100 * at(t, 2.2 + i * 0.7, 1.2), 26); X.globalAlpha = 1;
+    text(`${Math.round(p)}%`, 950 + full, y, 34, { align: "right", weight: 600, color: FISH, alpha: a });
+  });
+  const y = 330 + 4 * 116 + 26, a = at(t, 6.6);
+  text(words[m.san], 950, y, 34, { color: CORAL, weight: 600, alpha: a });
+  X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, 800, 26); X.fillStyle = CORAL; X.fillRect(950, y + 18, 4, 26); X.globalAlpha = 1;
+  text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: a });
+  text("The engine’s choice. And the move that was played, with help.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
+}
+
+// ---- 3. one real game as a pulse
+function pulse(t) {
+  water(t, 1);
+  const e = DATA.pulse.evidence, h = DATA.pulse.helped, n = e.length, x0 = 150, step = (W - 300) / n, mid = 600, unit = 52;
+  const shown = clamp((t - 1) / 7) * n, truth = at(t, 9.6, 1.6);
+  text(truth > 0.02 ? "What we could not see" : "One real game, move by move", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text(truth > 0.02 ? "In the shaded stretch the player really had an engine’s help." : "Up: more like an engine’s help. Down: more like a person.", 150, 184, 32, { color: truth > 0.02 ? SAND : SOFT, alpha: at(t, 0.4) });
+  const first = h.indexOf(true), last = h.lastIndexOf(true);
+  X.globalAlpha = 0.22 * truth; X.fillStyle = SAND; X.fillRect(x0 + first * step - 4, 250, (last - first + 1) * step * truth, 660); X.globalAlpha = 1;
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, mid); X.lineTo(W - 150, mid); X.stroke();
+  let sum = 0;
+  e.forEach((v, i) => {
+    const k = ease(shown - i); if (k <= 0) return;
+    const hgt = Math.abs(v) * unit * k;
+    X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x0 + i * step + 5, v > 0 ? mid - hgt : mid, step - 10, Math.max(hgt, 3));
+    sum = i;
+  });
+  if (shown > 0 && shown < n) fish(x0 + shown * step, mid, 74, WHITE, { t, id: 1 });
+  text("start of the judged part", x0, 975, 26, { color: SOFT, alpha: at(t, 1) });
+  text("end of the game", W - 150, 975, 26, { color: SOFT, align: "right", alpha: at(t, 1) });
+}
+
+// ---- 4. the shoal: the real scores
+const UNIT = 84, zero = 560, place = s => zero + s * UNIT;
+const shoal = (() => {
+  const bins = {}, out = [];
+  DATA.crowd.forEach((s, i) => { const b = Math.round(place(s) / 17); (bins[b] ||= []).push([s, i]); });
+  for (const [b, list] of Object.entries(bins)) list.forEach(([s, i], j) => out.push({ x: b * 17, y: 580 + (j - (list.length - 1) / 2) * 15.5 + 5 * (noise(i) - 0.5), i }));
+  return out;
+})();
+function shoalScene(t) {
+  water(t);
+  text("Every fish is a player", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("279 honest ones. The further right, the more their moves look like an engine’s help.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
+  for (const f of shoal) {
+    const k = at(t, 0.4 + 1.8 * noise(f.i), 1.8);
+    fish(mix(-120, f.x, k) + 5 * Math.sin(t * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(t * 1.1 + f.i * 1.3), 25, FISH, { t, id: f.i, alpha: 0.92 });
+  }
+  const sets = DATA.helped_sets.slice().sort((a, b) => a - b), right = W - 170;
+  const far = sets.filter(s => place(s) > right).length;
+  let e = 0;
+  sets.forEach((s, i) => {
+    const k = at(t, 5 + i * 0.28, 1.5), out = place(s) > right, x = out ? right : place(s), y = out ? 380 + 72 * e++ : 560 + 70 * Math.sin(i * 2.1);
+    fish(mix(zero, x, k) + 5 * Math.sin(t + i), mix(560, y, k) + 5 * Math.sin(t * 1.2 + i), 60, CORAL, { t: t * 1.3, id: i, alpha: k });
+  });
+  text("Volunteers, playing with real help", 1190, 790, 32, { color: CORAL, weight: 600, alpha: at(t, 8) });
+  text(`All leave the shoal. ${["None", "One", "Two", "Three", "Four", "Five", "Six"][far] || far} are far off this screen.`, 1190, 836, 28, { color: SOFT, alpha: at(t, 8.6) });
+  text("like a person", 150, 1000, 28, { color: FISH, alpha: at(t, 2) });
+  text("like an engine’s help", W - 150, 1000, 28, { color: CORAL, align: "right", alpha: at(t, 2) });
+  X.globalAlpha = at(t, 2); X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(350, 991); X.lineTo(W - 450, 991); X.lineTo(W - 466, 983); X.moveTo(W - 450, 991); X.lineTo(W - 466, 999); X.stroke(); X.globalAlpha = 1;
+}
+
+// ---- 5. three nets
+function nets(t) {
+  water(t);
+  text("The ones that get away", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("100 pretend cheaters in each group. How many does the net lift out?", 150, 184, 32, { color: SOFT, alpha: at(t, 0.5) });
+  DATA.nets.forEach(([share, a, b], g) => {
+    const x0 = 150 + g * 570, k = at(t, 2.4 + g * 1.9, 1.7), order = [...Array(100).keys()].sort((p, q) => noise(p + 100 * g) - noise(q + 100 * g)), caught = new Set(order.slice(0, share));
+    let up = 0;
+    for (let i = 0; i < 100; i++) {
+      const c = i % 10, r = Math.floor(i / 10), x = x0 + 28 + c * 45, y = 560 + r * 29 + 4 * Math.sin(t * 1.2 + i);
+      if (caught.has(i)) { const u = up++, tx = x0 + 28 + (u % 13) * 34, ty = 440 - Math.floor(u / 13) * 25; fish(mix(x, tx, k), mix(y, ty, k), mix(36, 31, k), k > 0.02 ? CORAL : FISH, { t, id: i }); }
+      else fish(x, y, 36, FISH, { t, id: i, alpha: mix(0.95, 0.55, k) });
+    }
+    X.globalAlpha = 0.8 * k; X.strokeStyle = SAND; X.lineWidth = 3; X.beginPath(); X.moveTo(x0, 480); X.quadraticCurveTo(x0 + 235, 512, x0 + 470, 480); X.stroke(); X.globalAlpha = 1;
+    text(`${Math.round(share * k)}%`, x0 + 470, 272, 76, { align: "right", weight: 700, color: CORAL, alpha: at(t, 2.4 + g * 1.9) });
+    text(a, x0, 925, 32, { weight: 600, alpha: at(t, 1 + g * 0.3) });
+    text(b, x0, 968, 28, { color: SOFT, alpha: at(t, 1 + g * 0.3) });
+  });
+}
+
+// ---- 6. ideas that sank
+function sunk(t) {
+  water(t, 1);
+  text("Ideas that sank", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("Each one sounded good. Each one was tested. None of them is in the tool.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.5) });
+  X.fillStyle = "#0b2b34"; X.beginPath(); X.moveTo(0, H); X.lineTo(0, 960);
+  for (let x = 0; x <= W; x += 40) X.lineTo(x, 955 + 14 * Math.sin(x * 0.006) + 6 * Math.sin(x * 0.021)); X.lineTo(W, H); X.fill();
+  DATA.sunk.forEach(([name, why], i) => {
+    const c = i % 3, row = Math.floor(i / 3), k = clamp((t - 0.9 - i * 1.15) / 2.6), y = mix(-190, row ? 740 : 470, 1 - (1 - k) ** 2);
+    const sway = (1 - k) * 60 * Math.sin(t * 1.8 + i), tilt = (noise(i + 3) - 0.5) * 0.11 + (1 - k) * 0.12 * Math.sin(t * 1.6 + i);
+    if (k <= 0) return;
+    X.save(); X.translate(390 + c * 570 + sway, y); X.rotate(tilt); X.fillStyle = "#123b47"; X.fillRect(-240, -85, 480, 170); X.fillStyle = DIM; X.fillRect(-240, -85, 480, 4);
+    text(name, -212, -18, 36, { weight: 600 }); text(why, -212, 34, 27, { color: SOFT }); X.restore();
+    for (let b = 0; b < 5; b++) { const q = ((t * 0.35 + b / 5 + noise(i)) % 1); X.globalAlpha = 0.35 * (1 - q) * (k < 1 ? 1 : 0.35); X.strokeStyle = FISH; X.lineWidth = 2; X.beginPath(); X.arc(390 + c * 570 + sway + 60 * (noise(b + i * 7) - 0.5) + 170, y - 95 - q * 190, 4 + 5 * noise(b), 0, 7); X.stroke(); }
+    X.globalAlpha = 1;
+  });
+}
+
+// ---- 7. one laptop: how deep
+function depth(t) {
+  const k = ease((t - 1) / 11), g = X.createLinearGradient(0, 0, 0, H);
+  const shade = (a, b) => { const p = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), u = p(a), w = p(b); return `rgb(${u.map((v, i) => Math.round(mix(v, w[i], k)))})`; };
+  g.addColorStop(0, shade("#1a6074", "#04161c")); g.addColorStop(1, shade("#08222b", "#020a0d")); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  const line = 330, marks = DATA.depth, gap = 520, y0 = 420 - k * gap * (marks.length - 1);
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(line, Math.max(0, y0)); X.lineTo(line, H); X.stroke();
+  for (let i = -4; i < 60; i++) { const y = y0 + i * 52; if (y > 0 && y < H && i >= 0) { X.beginPath(); X.moveTo(line, y); X.lineTo(line + (i % 10 ? 16 : 34), y); X.stroke(); } }
+  marks.forEach(([big, small], i) => {
+    const y = y0 + i * gap, a = clamp(1 - Math.abs(y - 470) / 480) ** 0.6 || 0;
+    text(big, 440, y + 30, 104, { weight: 700, alpha: a, color: i === marks.length - 1 ? SAND : WHITE }); text(small, 444, y + 88, 34, { color: SOFT, alpha: a });
+  });
+  fish(line, 450, 90, CORAL, { t, id: 1, turn: Math.PI / 2 * (1 - at(t, 11.5)) });
+  for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - k * 1500 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
+}
+
+// ---- 8. the seventeen
+function seventeen(t) {
+  water(t, 1);
+  const dark = at(t, 4.2, 2.2);
+  text(dark < 0.5 ? "49 volunteers. We looked at 32." : "17 we never opened.", W / 2, 130, 56, { align: "center", weight: 600, alpha: at(t, 0.1) * Math.max(0.05, Math.abs(1 - 2 * dark)) });
+  text("One attempt. Nobody knows what is in there. Not even us.", W / 2, 1000, 36, { align: "center", color: SAND, alpha: at(t, 8.2, 1.4) });
+  for (let i = 0; i < 49; i++) {
+    const c = i % 10, r = Math.floor(i / 10), closed = i >= 32, j = i - 32;
+    const ax = 285 + c * 150, ay = 270 + r * 150, bx = closed ? 390 + (j % 6) * 228 + (j >= 12 ? 114 : 0) : ax, by = closed ? 350 + Math.floor(j / 6) * 205 : ay;
+    const x = mix(ax, bx, dark), y = mix(ay, by, dark), rad = closed ? mix(56, 80, dark) : 56, a = at(t, 0.3 + i * 0.03, 0.6) * (closed ? 1 : 1 - dark);
+    if (a <= 0.01) continue;
+    X.globalAlpha = a; X.fillStyle = closed ? "#020a0d" : "#17586a"; X.beginPath(); X.arc(x, y, rad, 0, 7); X.fill();
+    X.strokeStyle = closed ? SAND : DIM; X.lineWidth = closed ? 5 : 4; X.stroke(); X.globalAlpha = 1;
+    if (!closed) fish(x, y, 62, FISH, { t, id: i, alpha: a });
+    else {
+      const glint = 0.5 + 0.5 * Math.sin(t * 1.4 + j * 0.9), s = rad / 80;
+      X.globalAlpha = a * mix(0.75, 1, glint); X.fillStyle = SAND; X.fillRect(x - 17 * s, y - 5 * s, 34 * s, 27 * s); X.strokeStyle = SAND; X.lineWidth = 5 * s; X.beginPath(); X.arc(x, y - 6 * s, 11 * s, Math.PI, 0); X.stroke(); X.globalAlpha = 1;
+    }
+  }
+}
+
+const SCENES = [["Two moves", twoMoves, 9], ["What a person would play", humanModel, 13], ["One game", pulse, 15], ["The shoal", shoalScene, 13], ["The ones that get away", nets, 11], ["Ideas that sank", sunk, 12], ["One laptop", depth, 15], ["The seventeen", seventeen, 13]];
+let scene = clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, SCENES.length - 1), start = performance.now();
+const nav = document.getElementById("nav"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(i, t) { X.setTransform(1, 0, 0, 1, 0, 0); SCENES[i][1](t); }
+function go(i) {
+  scene = (i + SCENES.length) % SCENES.length; start = performance.now(); history.replaceState(null, "", "#" + (scene + 1));
+  C.setAttribute("aria-label", SCENES[scene][0]); [...nav.children].forEach((b, j) => b.setAttribute("aria-current", j === scene));
+}
+SCENES.forEach(([name], i) => { const b = document.createElement("button"); b.textContent = `${i + 1}. ${name}`; b.onclick = () => go(i); nav.append(b); });
+addEventListener("keydown", e => { if (e.key === "ArrowRight") go(scene + 1); if (e.key === "ArrowLeft") go(scene - 1); });
+window.frame = draw; window.scenes = SCENES; window.hold = false;                     // for saving stills
+Promise.all(Object.values(PIECES).map(p => p.decode().catch(() => {}))).then(() => {
+  go(scene);
+  (function loop(now) { if (!window.hold) draw(scene, still ? SCENES[scene][2] - 0.5 : ((now - start) / 1000) % (SCENES[scene][2] + 3)); requestAnimationFrame(loop); })(performance.now());
+});
+</script>
+</body>
+</html>

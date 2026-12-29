@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Fishy: moving visuals (draft)</title>
+<!-- Made by scripts/analysis/documentary_frames.py. Edit the template there, not this file. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #04161c; color: #cfe6e1; font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  canvas { max-width: 100%; max-height: 100%; display: block; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 14px; justify-content: center; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid #2c5660; border-radius: 4px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+  button[aria-current="true"] { background: #a9d8cf; border-color: #a9d8cf; color: #08222b; }
+  button:focus-visible { outline: 2px solid #f3c677; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main><canvas id="c" width="1920" height="1080" role="img" aria-label="Moving visual"></canvas></main>
+<nav id="nav" aria-label="Scenes"></nav>
+<script>
+const DATA = /*DATA*/null;
+const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d");
+const INK = "#08222b", DEEP = "#04161c", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf";
+const FONT = '"Avenir Next", Avenir, "Segoe UI", sans-serif';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const at = (t, start, length = 1) => ease((t - start) / length);          // 0 before start, 1 after start + length
+const mix = (a, b, k) => a + (b - a) * k;
+const noise = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1 } = {}) {
+  if (alpha <= 0) return;
+  X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.textBaseline = "alphabetic";
+  X.font = `${weight} ${size}px ${FONT}`; X.fillText(s, x, y); X.globalAlpha = 1;
+}
+function water(t, depth = 0) {
+  const g = X.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, depth ? "#0a2c36" : "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, DEEP);
+  X.globalAlpha = 1; X.fillStyle = g; X.fillRect(0, 0, W, H);
+  if (depth) return;
+  for (let i = 0; i < 6; i++) {                                              // light from above
+    const x = 150 + i * 330 + 40 * Math.sin(t * 0.25 + i * 1.7), w = 70 + 50 * noise(i);
+    const l = X.createLinearGradient(0, 0, 0, 760);
+    l.addColorStop(0, "rgba(190,235,228,0.10)"); l.addColorStop(1, "rgba(190,235,228,0)");
+    X.fillStyle = l; X.beginPath(); X.moveTo(x, 0); X.lineTo(x + w, 0); X.lineTo(x + w - 190, 760); X.lineTo(x - 330, 760); X.fill();
+  }
+}
+function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, left = false } = {}) {
+  if (alpha <= 0) return;
+  X.save(); X.translate(x, y); X.rotate(turn); if (left) X.scale(-1, 1); X.scale(size, size);
+  X.globalAlpha = alpha; X.fillStyle = color;
+  const wag = 0.16 * Math.sin(t * 7 + id * 2.3);
+  X.beginPath(); X.moveTo(0.5, 0); X.quadraticCurveTo(0.12, -0.30, -0.34, -0.04); X.lineTo(-0.62, -0.22 + wag);
+  X.lineTo(-0.54, wag); X.lineTo(-0.62, 0.22 + wag); X.lineTo(-0.34, 0.04); X.quadraticCurveTo(0.12, 0.30, 0.5, 0); X.fill();
+  X.fillStyle = INK; X.beginPath(); X.arc(0.28, -0.05, 0.035, 0, 7); X.fill();
+  X.restore(); X.globalAlpha = 1;
+}
+
+// ---- chess board
+const PIECES = {};
+for (const [k, svg] of Object.entries(DATA.pieces)) { const im = new Image(); im.src = "data:image/svg+xml;base64," + btoa(svg); PIECES[k] = im; }
+function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) {
+  const s = size / 8, rows = fen.split(" ")[0].split("/"), sq = n => [n.charCodeAt(0) - 97, 8 - +n[1]];
+  const black = fen.split(" ")[1] === "b", flip = ([c, r]) => black ? [7 - c, 7 - r] : [c, r];
+  X.globalAlpha = alpha;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3f7480" : "#c4ded8"; X.fillRect(x + c * s, y + r * s, s + 0.5, s + 0.5); }
+  const from = move && sq(move.slice(0, 2)), to = move && sq(move.slice(2, 4));
+  if (move) for (const p of [from, to]) { const [c, r] = flip(p); X.globalAlpha = alpha * (p === from ? 0.55 : 0.55 + 0.35 * k); X.fillStyle = color; X.fillRect(x + c * s, y + r * s, s, s); }
+  let moving = null;
+  rows.forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; }
+    if (from && c === from[0] && r === from[1]) moving = ch;
+    else if (!(to && k > 0.92 && c === to[0] && r === to[1])) { const [cc, rr] = flip([c, r]); X.globalAlpha = alpha; X.drawImage(PIECES[ch], x + cc * s, y + rr * s, s, s); }
+    c++; } });
+  if (moving) { const a = flip(from), b = flip(to); X.globalAlpha = alpha; X.drawImage(PIECES[moving], x + mix(a[0], b[0], k) * s, y + mix(a[1], b[1], k) * s, s, s); }
+  X.globalAlpha = 1;
+}
+
+// ---- 1. two moves
+function twoMoves(t) {
+  water(t);
+  const rare = DATA.rare, easy = DATA.obvious, k = at(t, 1.2, 1.1), n = at(t, 3.6, 2.2);
+  text("Two moves. The engine likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) });
+  board(easy.fen, 210, 190, 600, { move: easy.played, k, color: FISH, alpha: at(t, 0.3) });
+  board(rare.fen, 1110, 190, 600, { move: rare.played, k, color: CORAL, alpha: at(t, 0.3) });
+  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 925, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3.4) });
+  text(n < 0.05 ? "" : "under 1%", 1410, 925, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 5) });
+  text("of players at this level would play it", 510, 985, 32, { align: "center", color: SOFT, alpha: at(t, 4) });
+  text("of players at this level would play it", 1410, 985, 32, { align: "center", color: SOFT, alpha: at(t, 5.4) });
+}
+
+// ---- 2. what a human model sees
+function humanModel(t) {
+  water(t);
+  const m = DATA.rare, words = DATA.words;
+  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) });
+  text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
+  text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
+  const list = m.people.slice(0, 4);
+  list.forEach(([san, p], i) => {
+    const y = 330 + i * 116, a = at(t, 2 + i * 0.7), full = 800;
+    text(words[san], 950, y, 34, { alpha: a });
+    X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, full, 26);
+    X.fillStyle = FISH; X.fillRect(950, y + 18, full * p / 100 * at(t, 2.2 + i * 0.7, 1.2), 26); X.globalAlpha = 1;
+    text(`${Math.round(p)}%`, 950 + full, y, 34, { align: "right", weight: 600, color: FISH, alpha: a });
+  });
+  const y = 330 + 4 * 116 + 26, a = at(t, 6.6);
+  text(words[m.san], 950, y, 34, { color: CORAL, weight: 600, alpha: a });
+  X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, 800, 26); X.fillStyle = CORAL; X.fillRect(950, y + 18, 4, 26); X.globalAlpha = 1;
+  text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: a });
+  text("The engine’s choice. And the move that was played, with help.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
+}
+
+// ---- 3. one real game as a pulse
+function pulse(t) {
+  water(t, 1);
+  const e = DATA.pulse.evidence, h = DATA.pulse.helped, n = e.length, x0 = 150, step = (W - 300) / n, mid = 600, unit = 52;
+  const shown = clamp((t - 1) / 7) * n, truth = at(t, 9.6, 1.6);
+  text(truth > 0.02 ? "What we could not see" : "One real game, move by move", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text(truth > 0.02 ? "In the shaded stretch the player really had an engine’s help." : "Up: more like an engine’s help. Down: more like a person.", 150, 184, 32, { color: truth > 0.02 ? SAND : SOFT, alpha: at(t, 0.4) });
+  const first = h.indexOf(true), last = h.lastIndexOf(true);
+  X.globalAlpha = 0.22 * truth; X.fillStyle = SAND; X.fillRect(x0 + first * step - 4, 250, (last - first + 1) * step * truth, 660); X.globalAlpha = 1;
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, mid); X.lineTo(W - 150, mid); X.stroke();
+  let sum = 0;
+  e.forEach((v, i) => {
+    const k = ease(shown - i); if (k <= 0) return;
+    const hgt = Math.abs(v) * unit * k;
+    X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x0 + i * step + 5, v > 0 ? mid - hgt : mid, step - 10, Math.max(hgt, 3));
+    sum = i;
+  });
+  if (shown > 0 && shown < n) fish(x0 + shown * step, mid, 74, WHITE, { t, id: 1 });
+  text("start of the judged part", x0, 975, 26, { color: SOFT, alpha: at(t, 1) });
+  text("end of the game", W - 150, 975, 26, { color: SOFT, align: "right", alpha: at(t, 1) });
+}
+
+// ---- 4. the shoal: the real scores
+const UNIT = 84, zero = 560, place = s => zero + s * UNIT;
+const shoal = (() => {
+  const bins = {}, out = [];
+  DATA.crowd.forEach((s, i) => { const b = Math.round(place(s) / 17); (bins[b] ||= []).push([s, i]); });
+  for (const [b, list] of Object.entries(bins)) list.forEach(([s, i], j) => out.push({ x: b * 17, y: 580 + (j - (list.length - 1) / 2) * 15.5 + 5 * (noise(i) - 0.5), i }));
+  return out;
+})();
+function shoalScene(t) {
+  water(t);
+  text("Every fish is a player", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("279 honest ones. The further right, the more their moves look like an engine’s help.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
+  for (const f of shoal) {
+    const k = at(t, 0.4 + 1.8 * noise(f.i), 1.8);
+    fish(mix(-120, f.x, k) + 5 * Math.sin(t * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(t * 1.1 + f.i * 1.3), 25, FISH, { t, id: f.i, alpha: 0.92 });
+  }
+  const sets = DATA.helped_sets.slice().sort((a, b) => a - b), right = W - 170;
+  const far = sets.filter(s => place(s) > right).length;
+  let e = 0;
+  sets.forEach((s, i) => {
+    const k = at(t, 5 + i * 0.28, 1.5), out = place(s) > right, x = out ? right : place(s), y = out ? 380 + 72 * e++ : 560 + 70 * Math.sin(i * 2.1);
+    fish(mix(zero, x, k) + 5 * Math.sin(t + i), mix(560, y, k) + 5 * Math.sin(t * 1.2 + i), 60, CORAL, { t: t * 1.3, id: i, alpha: k });
+  });
+  text("Volunteers, playing with real help", 1190, 790, 32, { color: CORAL, weight: 600, alpha: at(t, 8) });
+  text(`All leave the shoal. ${["None", "One", "Two", "Three", "Four", "Five", "Six"][far] || far} are far off this screen.`, 1190, 836, 28, { color: SOFT, alpha: at(t, 8.6) });
+  text("like a person", 150, 1000, 28, { color: FISH, alpha: at(t, 2) });
+  text("like an engine’s help", W - 150, 1000, 28, { color: CORAL, align: "right", alpha: at(t, 2) });
+  X.globalAlpha = at(t, 2); X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(350, 991); X.lineTo(W - 450, 991); X.lineTo(W - 466, 983); X.moveTo(W - 450, 991); X.lineTo(W - 466, 999); X.stroke(); X.globalAlpha = 1;
+}
+
+// ---- 5. three nets
+function nets(t) {
+  water(t);
+  text("The ones that get away", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("100 pretend cheaters in each group. How many does the net lift out?", 150, 184, 32, { color: SOFT, alpha: at(t, 0.5) });
+  DATA.nets.forEach(([share, a, b], g) => {
+    const x0 = 150 + g * 570, k = at(t, 2.4 + g * 1.9, 1.7), order = [...Array(100).keys()].sort((p, q) => noise(p + 100 * g) - noise(q + 100 * g)), caught = new Set(order.slice(0, share));
+    let up = 0;
+    for (let i = 0; i < 100; i++) {
+      const c = i % 10, r = Math.floor(i / 10), x = x0 + 28 + c * 45, y = 560 + r * 29 + 4 * Math.sin(t * 1.2 + i);
+      if (caught.has(i)) { const u = up++, tx = x0 + 28 + (u % 13) * 34, ty = 440 - Math.floor(u / 13) * 25; fish(mix(x, tx, k), mix(y, ty, k), mix(36, 31, k), k > 0.02 ? CORAL : FISH, { t, id: i }); }
+      else fish(x, y, 36, FISH, { t, id: i, alpha: mix(0.95, 0.55, k) });
+    }
+    X.globalAlpha = 0.8 * k; X.strokeStyle = SAND; X.lineWidth = 3; X.beginPath(); X.moveTo(x0, 480); X.quadraticCurveTo(x0 + 235, 512, x0 + 470, 480); X.stroke(); X.globalAlpha = 1;
+    text(`${Math.round(share * k)}%`, x0 + 470, 272, 76, { align: "right", weight: 700, color: CORAL, alpha: at(t, 2.4 + g * 1.9) });
+    text(a, x0, 925, 32, { weight: 600, alpha: at(t, 1 + g * 0.3) });
+    text(b, x0, 968, 28, { color: SOFT, alpha: at(t, 1 + g * 0.3) });
+  });
+}
+
+// ---- 6. ideas that sank
+function sunk(t) {
+  water(t, 1);
+  text("Ideas that sank", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("Each one sounded good. Each one was tested. None of them is in the tool.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.5) });
+  X.fillStyle = "#0b2b34"; X.beginPath(); X.moveTo(0, H); X.lineTo(0, 960);
+  for (let x = 0; x <= W; x += 40) X.lineTo(x, 955 + 14 * Math.sin(x * 0.006) + 6 * Math.sin(x * 0.021)); X.lineTo(W, H); X.fill();
+  DATA.sunk.forEach(([name, why], i) => {
+    const c = i % 3, row = Math.floor(i / 3), k = clamp((t - 0.9 - i * 1.15) / 2.6), y = mix(-190, row ? 740 : 470, 1 - (1 - k) ** 2);
+    const sway = (1 - k) * 60 * Math.sin(t * 1.8 + i), tilt = (noise(i + 3) - 0.5) * 0.11 + (1 - k) * 0.12 * Math.sin(t * 1.6 + i);
+    if (k <= 0) return;
+    X.save(); X.translate(390 + c * 570 + sway, y); X.rotate(tilt); X.fillStyle = "#123b47"; X.fillRect(-240, -85, 480, 170); X.fillStyle = DIM; X.fillRect(-240, -85, 480, 4);
+    text(name, -212, -18, 36, { weight: 600 }); text(why, -212, 34, 27, { color: SOFT }); X.restore();
+    for (let b = 0; b < 5; b++) { const q = ((t * 0.35 + b / 5 + noise(i)) % 1); X.globalAlpha = 0.35 * (1 - q) * (k < 1 ? 1 : 0.35); X.strokeStyle = FISH; X.lineWidth = 2; X.beginPath(); X.arc(390 + c * 570 + sway + 60 * (noise(b + i * 7) - 0.5) + 170, y - 95 - q * 190, 4 + 5 * noise(b), 0, 7); X.stroke(); }
+    X.globalAlpha = 1;
+  });
+}
+
+// ---- 7. one laptop: how deep
+function depth(t) {
+  const k = ease((t - 1) / 11), g = X.createLinearGradient(0, 0, 0, H);
+  const shade = (a, b) => { const p = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), u = p(a), w = p(b); return `rgb(${u.map((v, i) => Math.round(mix(v, w[i], k)))})`; };
+  g.addColorStop(0, shade("#1a6074", "#04161c")); g.addColorStop(1, shade("#08222b", "#020a0d")); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  const line = 330, marks = DATA.depth, gap = 520, y0 = 420 - k * gap * (marks.length - 1);
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(line, Math.max(0, y0)); X.lineTo(line, H); X.stroke();
+  for (let i = -4; i < 60; i++) { const y = y0 + i * 52; if (y > 0 && y < H && i >= 0) { X.beginPath(); X.moveTo(line, y); X.lineTo(line + (i % 10 ? 16 : 34), y); X.stroke(); } }
+  marks.forEach(([big, small], i) => {
+    const y = y0 + i * gap, a = clamp(1 - Math.abs(y - 470) / 480) ** 0.6 || 0;
+    text(big, 440, y + 30, 104, { weight: 700, alpha: a, color: i === marks.length - 1 ? SAND : WHITE }); text(small, 444, y + 88, 34, { color: SOFT, alpha: a });
+  });
+  fish(line, 450, 90, CORAL, { t, id: 1, turn: Math.PI / 2 * (1 - at(t, 11.5)) });
+  for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - k * 1500 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
+}
+
+// ---- 8. the seventeen
+function seventeen(t) {
+  water(t, 1);
+  const dark = at(t, 4.2, 2.2);
+  text(dark < 0.5 ? "49 volunteers. We looked at 32." : "17 we never opened.", W / 2, 130, 56, { align: "center", weight: 600, alpha: at(t, 0.1) * Math.max(0.05, Math.abs(1 - 2 * dark)) });
+  text("One attempt. Nobody knows what is in there. Not even us.", W / 2, 1000, 36, { align: "center", color: SAND, alpha: at(t, 8.2, 1.4) });
+  for (let i = 0; i < 49; i++) {
+    const c = i % 10, r = Math.floor(i / 10), closed = i >= 32, j = i - 32;
+    const ax = 285 + c * 150, ay = 270 + r * 150, bx = closed ? 390 + (j % 6) * 228 + (j >= 12 ? 114 : 0) : ax, by = closed ? 350 + Math.floor(j / 6) * 205 : ay;
+    const x = mix(ax, bx, dark), y = mix(ay, by, dark), rad = closed ? mix(56, 80, dark) : 56, a = at(t, 0.3 + i * 0.03, 0.6) * (closed ? 1 : 1 - dark);
+    if (a <= 0.01) continue;
+    X.globalAlpha = a; X.fillStyle = closed ? "#020a0d" : "#17586a"; X.beginPath(); X.arc(x, y, rad, 0, 7); X.fill();
+    X.strokeStyle = closed ? SAND : DIM; X.lineWidth = closed ? 5 : 4; X.stroke(); X.globalAlpha = 1;
+    if (!closed) fish(x, y, 62, FISH, { t, id: i, alpha: a });
+    else {
+      const glint = 0.5 + 0.5 * Math.sin(t * 1.4 + j * 0.9), s = rad / 80;
+      X.globalAlpha = a * mix(0.75, 1, glint); X.fillStyle = SAND; X.fillRect(x - 17 * s, y - 5 * s, 34 * s, 27 * s); X.strokeStyle = SAND; X.lineWidth = 5 * s; X.beginPath(); X.arc(x, y - 6 * s, 11 * s, Math.PI, 0); X.stroke(); X.globalAlpha = 1;
+    }
+  }
+}
+
+const SCENES = [["Two moves", twoMoves, 9], ["What a person would play", humanModel, 13], ["One game", pulse, 15], ["The shoal", shoalScene, 13], ["The ones that get away", nets, 11], ["Ideas that sank", sunk, 12], ["One laptop", depth, 15], ["The seventeen", seventeen, 13]];
+let scene = clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, SCENES.length - 1), start = performance.now();
+const nav = document.getElementById("nav"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(i, t) { X.setTransform(1, 0, 0, 1, 0, 0); SCENES[i][1](t); }
+function go(i) {
+  scene = (i + SCENES.length) % SCENES.length; start = performance.now(); history.replaceState(null, "", "#" + (scene + 1));
+  C.setAttribute("aria-label", SCENES[scene][0]); [...nav.children].forEach((b, j) => b.setAttribute("aria-current", j === scene));
+}
+SCENES.forEach(([name], i) => { const b = document.createElement("button"); b.textContent = `${i + 1}. ${name}`; b.onclick = () => go(i); nav.append(b); });
+addEventListener("keydown", e => { if (e.key === "ArrowRight") go(scene + 1); if (e.key === "ArrowLeft") go(scene - 1); });
+window.frame = draw; window.scenes = SCENES; window.hold = false;                     // for saving stills
+Promise.all(Object.values(PIECES).map(p => p.decode().catch(() => {}))).then(() => {
+  go(scene);
+  (function loop(now) { if (!window.hold) draw(scene, still ? SCENES[scene][2] - 0.5 : ((now - start) / 1000) % (SCENES[scene][2] + 3)); requestAnimationFrame(loop); })(performance.now());
+});
+</script>
+</body>
+</html>
