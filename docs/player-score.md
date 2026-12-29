@@ -232,15 +232,14 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 `uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess|chesscom [--title GM]` applies the owner's final rules ([DECISIONS.md](DECISIONS.md)). Rules in `src/fishy/models/verdict.py`, numbers in `configs/frozen/` (`freeze_detector.py`).
 
 - **Same scores as the tests** (`frozen_detector_check.py`): equal for 200 marked Lichess accounts and 240 honest titled players; ordinary Chess.com players differ by 0.02 (median, at most 0.32), because the command averages both correction layers.
-- **Answers with the frozen lines, 10 games each:**
+- **One score and a count** (owner, 2026-12-29; [drawing](how-the-score-works.svg)): the score is the mean of the two models' scores; the command says how many of the 279 honest Lichess players scored higher on the same number of games (their newest ones). No line, no curve. At most the newest 25 games are used.
+- **Limits:** help is assumed to start at some game and go on to the latest one, so help in only some middle games is harder to see; light help needs more than 25 games; the count cannot say more than "none of 279".
 
-| Players | Flagged | Worth a look | Not flagged |
+| Ten games each: share with ... honest players scoring higher | none | at most 3 | at most 28 |
 |---|---:|---:|---:|
-| Marked Lichess accounts (200) | 40.0% | 8.0% | 52.0% |
-| Honest titled, Chess.com (240) | 0.4% | 1.7% | 97.9% |
-| Honest ordinary Chess.com, 400 to 1199 (78) | 0.0% | 3.8% | 96.2% |
-
-- **Choices made while building, for the owner to confirm:** at most the newest 25 games are used (lines were made up to 25); the line for each number of games is the average of 20 draws from all 25 games of the 279 honest players. At 10 games it is 1.03 for Allie against 0.72 in the tests (fewer alarms, fewer detections) and 1.66 against 1.63 for Maia-3. The second score's lines agree.
+| Marked Lichess accounts (200) | 42.5% | 43.0% | 56.0% |
+| Honest titled, Chess.com (240) | 0.0% | 0.4% | 8.3% |
+| Honest ordinary Chess.com, 400 to 1199 (78) | 1.3% | 1.3% | 17.9% |
 
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.

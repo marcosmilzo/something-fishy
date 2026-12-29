@@ -1,4 +1,4 @@
-"""One player's games in, one answer out: flagged, worth a look, not flagged, or cannot judge. The owner's final rules (docs/DECISIONS.md).
+"""One player's games in, one answer out: a score and how many honest players scored higher, or cannot judge. The owner's final rules (docs/DECISIONS.md).
 
     caffeinate -i nice -n 5 uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess        # or --site chesscom [--title GM]
 
@@ -94,21 +94,25 @@ def judge(d: pl.DataFrame, path: str) -> dict:
         o = Options.read(d[model].to_list(), d["moves"].to_list(), d["values"].to_list(), d["elo"].to_numpy(), d["clock"].to_numpy(), d["played"].to_list())
         chance = v.chances(o, model, path, v.shift(model, path, rating))
         main_, second, evidence = v.per_game(o, chance, game)
-        out["models"][model] = {"main": v.total(main_), "second": v.total(second), "main line": v.line(model, "main", games), "second line": v.line(model, "second", games),
-                                "story": explain(main_), "per game": main_, "evidence": evidence, "chance": chance[o.played]}
-    out["verdict"] = v.verdict({m: x["main"] > x["main line"]["1%"] for m, x in out["models"].items()})
+        out["models"][model] = {"main": v.total(main_), "second": v.total(second), "story": explain(main_), "per game": main_, "evidence": evidence, "chance": chance[o.played]}
+    for s in ("main", "second"):
+        out[s] = float(np.mean([x[s] for x in out["models"].values()]))
+        out[f"{s} higher"], out["honest"] = v.scored_higher(out[s], s, games)
     return out
 
 
 def report(d: pl.DataFrame, r: dict, group: str, path: str) -> str:
-    text = [f"# {r['verdict'].upper()}", "", f"Games judged: {r['games']}. Rating group: {group}. A sign to look closer, never proof that anyone cheated."]
+    text = [f"# Score {r['main']:+.2f}: {r['main higher']} of {r['honest']} honest players scored higher", "",
+            f"Games judged: {r['games']}. Rating group: {group}. The higher the score, the more the moves look like engine help. Never proof that anyone cheated."]
     if path == "ordinary" and d["elo"].mean() >= 1200:
-        text.append("**Warning:** for ordinary Chess.com players from 1200 up, the models missed their pass mark by little. False alarms held by group, not over all.")
-    text += ["", "| Model | Score | 1% line | Rough 0.1% line | Second score (3 most critical moves) | its 1% line | Likely share of helped moves, if help |", "|---|---:|---:|---:|---:|---:|---:|"]
-    for m, x in r["models"].items():
-        above = " **above**" if x["main"] > x["main line"]["1%"] else ""
-        text.append(f"| {m} | {x['main']:.2f}{above} | {x['main line']['1%']:.2f} | {x['main line']['0.1%']:.2f} | {x['second']:.2f} | {x['second line']['1%']:.2f} | {100 * x['story']['share']:.0f}% |")
-    text += ["", "The second score is shown only: it never changes the answer.", "", f"## The {SHOWN_MOVES} moves that count most", "",
+        text.append("**Warning:** for ordinary Chess.com players from 1200 up, the human models missed their pass mark by little.")
+    text += ["", "| | Score | Honest players who scored higher | Allie | Maia-3 |", "|---|---:|---:|---:|---:|"]
+    for s, name in (("main", "All moves"), ("second", "3 most critical moves of each game")):
+        each = " | ".join(f"{r['models'][m][s]:+.2f}" for m in v.MODELS)
+        text.append(f"| {name} | {r[s]:+.2f} | {r[s + ' higher']} of {r['honest']} | {each} |")
+    shares = ", ".join(f"{m} {100 * x['story']['share']:.0f}%" for m, x in r["models"].items())
+    text += ["", f"If there was help, the likely share of helped moves: {shares}.", "",
+             "## The {SHOWN_MOVES} moves that count most", "",
              "| Game | Date | Move | Played | Chance an honest player plays it: Allie | Maia-3 | Evidence (both, averaged) |", "|---|---|---:|---|---:|---:|---:|"]
     a, b = r["models"]["allie"], r["models"]["maia3"]
     both = (a["evidence"] + b["evidence"]) / 2

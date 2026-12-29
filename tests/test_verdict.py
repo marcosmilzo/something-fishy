@@ -36,18 +36,12 @@ def test_blitz_by_site():
     assert not v.is_blitz("60", "lichess") and not v.is_blitz("600", "chesscom") and not v.is_blitz("1/86400", "chesscom")
 
 
-def test_verdict_levels():
-    assert v.verdict({"allie": True, "maia3": True}) == "flagged"
-    assert v.verdict({"allie": False, "maia3": True}) == "worth a look"
-    assert v.verdict({"allie": False, "maia3": False}) == "not flagged"
-
-
-def test_frozen_lines():
-    for model in v.MODELS:
-        for score in ("main", "second"):
-            for games in (10, 25, 40):
-                x = v.line(model, score, games)
-                assert 0 < x["1%"] < x["0.1%"]
+def test_count_of_honest_players():
+    for score in ("main", "second"):
+        for games in (10, 25, 40):
+            others = v.honest(score, games)
+            assert v.scored_higher(others.max(), score, games) == (0, len(others))
+            assert v.scored_higher(others.min() - 1, score, games) == (len(others), len(others))
 
 
 def test_rank_in_game():

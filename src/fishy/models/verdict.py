@@ -1,4 +1,4 @@
-"""The owner's final rules (docs/DECISIONS.md, 2026-12-29): who can be judged, the chances used on each site, the two scores and the verdict.
+"""The owner's final rules (docs/DECISIONS.md, 2026-12-29): who can be judged, the chances used on each site, the two scores and the count of honest players.
 
 The frozen numbers are in configs/frozen/ (made by scripts/analysis/freeze_detector.py). Nothing here is fitted.
 """
@@ -106,11 +106,12 @@ def total(scores: np.ndarray) -> float:
     return float(account_score(scores[:, None, :])[0])
 
 
-def line(model: str, score: str, games: int) -> dict[str, float]:
-    """{"1%": line, "0.1%": rough line} for an account judged on this many games. ``score``: main or second."""
-    return json.loads((FROZEN / "lines.json").read_text())[model][score][str(min(max(games, FEWEST), MOST))]
+def honest(score: str, games: int) -> np.ndarray:
+    """The honest players' scores (mean of the two models) for an account judged on this many games. ``score``: main or second."""
+    return np.array(json.loads((FROZEN / "honest.json").read_text())[score][str(min(max(games, FEWEST), MOST))])
 
 
-def verdict(above: dict[str, bool]) -> str:
-    """``above``: per model, is the main score above its 1% line?"""
-    return ("not flagged", "worth a look", "flagged")[sum(above[m] for m in MODELS)]
+def scored_higher(value: float, score: str, games: int) -> tuple[int, int]:
+    """(honest players who scored higher, honest players). No line and no curve: only counting (owner, 2026-12-29)."""
+    others = honest(score, games)
+    return int((others > value).sum()), len(others)

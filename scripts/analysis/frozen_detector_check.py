@@ -1,10 +1,10 @@
-"""Does the one command give the same scores as the earlier tests, and how many does it flag with the frozen rules? No new computing.
+"""Does the one command give the same scores as the earlier tests, and how many honest players score higher than these? No new computing.
 
     uv run python scripts/analysis/frozen_detector_check.py | tee data/analysis/judge/check.txt
 
 Runs judge() of scripts/judge_player.py on the saved positions of three earlier tests (10 games per player) and compares each player's score with the saved one.
 Lichess and titled Chess.com scores should be equal. Ordinary Chess.com players differ a little by design: the tests used the correction layer of the other
-half of the players, the command averages both layers. Then: how many are flagged / worth a look, with the frozen lines.
+half of the players, the command averages both layers. Then: how many players no honest player, at most 3 (about 1%) or at most 28 (10%) scored higher than.
 """
 
 import json
@@ -32,11 +32,12 @@ for title, folder, path, groups in SETS:
     answers, gap, players = [], {"allie": [], "maia3": []}, d["player"].unique(maintain_order=True).to_list()
     for p in players:
         r = judge(d.filter(pl.col("player") == p), path)
-        answers.append(r["verdict"])
+        answers.append(r["main higher"])
         for m in gap:
             row = saved[m].filter(pl.col("player") == p)
             if len(row):
                 gap[m].append(abs(r["models"][m]["main"] - row["with order"][0]))
     n = len(players)
     print(f"{title}: {n} players. Largest / median difference from the saved score: " + "; ".join(f"{m} {max(x):.3f} / {np.median(x):.3f} ({len(x)} compared)" for m, x in gap.items() if x))
-    print("  " + ", ".join(f"{a}: {answers.count(a)} = {100 * answers.count(a) / n:.1f}%" for a in ("flagged", "worth a look", "not flagged")))
+    a = np.array(answers)
+    print("  honest players higher: " + ", ".join(f"{name}: {(a <= k).sum()} = {100 * (a <= k).mean():.1f}%" for name, k in (("none", 0), ("at most 3", 3), ("at most 28", 28))))

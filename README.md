@@ -66,6 +66,12 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - An account marked or closed by a site is a noisy label, not proof of cheating.
 - Every number comes from a saved script, listed in [CODE-LOG.md](docs/CODE-LOG.md).
 
+## Judge a player
+```
+uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess
+```
+One score and how many honest players scored higher ([how the score works](docs/how-the-score-works.svg)). Never proof that anyone cheated.
+
 ## Where to look
 | | |
 |---|---|

@@ -237,7 +237,7 @@ Every script and module we wrote, what question it answers, and where its result
 
 | Date | Script | Question | Result |
 |---|---|---|---|
-| Dec 29 | `models/verdict.py`, `judge_player.py`, `tests/test_verdict.py`, `freeze_detector.py` | The finished detector: one command from a player's games to flagged, worth a look, not flagged or cannot judge | `scripts/judge_player.py`; frozen numbers in `configs/frozen/`; [player-score.md](player-score.md) |
+| Dec 29 | `models/verdict.py`, `judge_player.py`, `tests/test_verdict.py`, `freeze_detector.py` | The finished detector: one command from a player's games to one score and the number of honest players who scored higher, or cannot judge | `scripts/judge_player.py`; frozen numbers in `configs/frozen/`; [player-score.md](player-score.md) |
 | Dec 29 | `frozen_detector_check.py` | Does the command give the same scores as the earlier tests? | Lichess and titled scores equal (200 and 240 players); ordinary players differ by 0.02 (median). `data/analysis/judge/check.txt` |
 | Dec 29 | `judge_trial.sh` | Does the command run from a PGN file to an answer? | waits for the rapid test |
 | Dec 29 | `chessfraud_games_per_player.py` | Can the 10-game rule be met in the final test? | 28 of 32 open players have 10 games or more (fewest 4, median 18). Locked players not read |

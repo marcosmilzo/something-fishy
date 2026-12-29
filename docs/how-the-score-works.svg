@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="800" viewBox="0 0 680 800">
+<title>From one move to one score per person (invented example numbers)</title>
+<style>text{font-family:-apple-system,Helvetica,Arial,sans-serif;fill:#222}.t{font-size:14px}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600}
+.box{fill:#f6f5f2;stroke:#ccc}.gray{fill:#e6e6e6;stroke:#888}.teal{fill:#9fe1cb;stroke:#0f6e56}.coral{fill:#f5c4b3;stroke:#993c1d}.amber{fill:#fac775;stroke:#854f0b}
+.arr{stroke:#666;stroke-width:1.5;fill:none}.leader{stroke:#888;stroke-dasharray:4 4;fill:none}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#666" stroke-width="1.5"/></marker></defs>
+<rect width="680" height="800" fill="#fff"/>
+<text class="th" x="40" y="30">1. Each move</text>
+<text class="ts" x="330" y="30" text-anchor="middle">Honest player</text>
+<text class="ts" x="450" y="30" text-anchor="middle">Engine user</text>
+<text class="ts" x="575" y="30" text-anchor="middle">Value of the move</text>
+<rect class="box" x="40" y="42" width="600" height="34" rx="4"/>
+<text class="t" x="52" y="64">Strong move, rarely found</text>
+<text class="t" x="330" y="64" text-anchor="middle">8%</text>
+<text class="t" x="450" y="64" text-anchor="middle">60%</text>
+<rect class="coral" x="525" y="47" width="100" height="24" rx="4"/>
+<text class="th" x="575" y="64" text-anchor="middle">+2.0</text>
+<rect class="box" x="40" y="82" width="600" height="34" rx="4"/>
+<text class="t" x="52" y="104">Obvious good move</text>
+<text class="t" x="330" y="104" text-anchor="middle">70%</text>
+<text class="t" x="450" y="104" text-anchor="middle">75%</text>
+<rect class="gray" x="525" y="87" width="100" height="24" rx="4"/>
+<text class="th" x="575" y="104" text-anchor="middle">+0.1</text>
+<rect class="box" x="40" y="122" width="600" height="34" rx="4"/>
+<text class="t" x="52" y="144">Human mistake</text>
+<text class="t" x="330" y="144" text-anchor="middle">15%</text>
+<text class="t" x="450" y="144" text-anchor="middle">0.3%</text>
+<rect class="teal" x="525" y="127" width="100" height="24" rx="4"/>
+<text class="th" x="575" y="144" text-anchor="middle">−3.9</text>
+<line class="arr" x1="340" y1="164" x2="340" y2="186" marker-end="url(#a)"/>
+<text class="th" x="40" y="208">2. One game: moves read in order</text>
+<line class="leader" x1="40" y1="264" x2="470" y2="264"/>
+<rect class="teal" x="50" y="264" width="16" height="30" rx="4"/>
+<rect class="teal" x="100" y="264" width="16" height="12" rx="4"/>
+<rect class="teal" x="150" y="264" width="16" height="42" rx="4"/>
+<rect class="teal" x="350" y="264" width="16" height="22" rx="4"/>
+<rect class="teal" x="450" y="264" width="16" height="34" rx="4"/>
+<rect class="coral" x="75" y="256" width="16" height="8" rx="4"/>
+<rect class="coral" x="125" y="250" width="16" height="14" rx="4"/>
+<rect class="coral" x="200" y="232" width="16" height="32" rx="4"/>
+<rect class="coral" x="225" y="228" width="16" height="36" rx="4"/>
+<rect class="coral" x="250" y="236" width="16" height="28" rx="4"/>
+<rect class="coral" x="275" y="230" width="16" height="34" rx="4"/>
+<rect class="coral" x="400" y="246" width="16" height="18" rx="4"/>
+<rect class="leader" x="192" y="220" width="107" height="50"/>
+<text class="ts" x="245" y="326" text-anchor="middle">A run of suspicious moves counts extra</text>
+<rect class="gray" x="490" y="236" width="150" height="56" rx="4"/>
+<text class="th" x="565" y="259" text-anchor="middle">Game value</text>
+<text class="ts" x="565" y="278" text-anchor="middle">+1.3</text>
+<line class="arr" x1="340" y1="338" x2="340" y2="360" marker-end="url(#a)"/>
+<text class="th" x="40" y="382">3. One person: games in date order</text>
+<line class="leader" x1="40" y1="438" x2="470" y2="438"/>
+<rect class="teal" x="50" y="438" width="26" height="14" rx="4"/>
+<rect class="teal" x="92" y="438" width="26" height="24" rx="4"/>
+<rect class="teal" x="134" y="438" width="26" height="8" rx="4"/>
+<rect class="teal" x="176" y="438" width="26" height="18" rx="4"/>
+<rect class="coral" x="218" y="424" width="26" height="14" rx="4"/>
+<rect class="coral" x="260" y="410" width="26" height="28" rx="4"/>
+<rect class="coral" x="302" y="416" width="26" height="22" rx="4"/>
+<rect class="coral" x="344" y="404" width="26" height="34" rx="4"/>
+<rect class="coral" x="386" y="414" width="26" height="24" rx="4"/>
+<rect class="coral" x="428" y="408" width="26" height="30" rx="4"/>
+<path class="leader" d="M218 470V478H454V470"/>
+<text class="ts" x="336" y="496" text-anchor="middle">“Did help start here and go on?”</text>
+<text class="ts" x="336" y="514" text-anchor="middle">Every possible starting game is tried</text>
+<rect class="gray" x="490" y="410" width="150" height="56" rx="4"/>
+<text class="th" x="565" y="433" text-anchor="middle">Person value</text>
+<text class="ts" x="565" y="452" text-anchor="middle">one per model</text>
+<line class="arr" x1="340" y1="526" x2="340" y2="548" marker-end="url(#a)"/>
+<text class="th" x="40" y="570">4. Final score and count</text>
+<rect class="gray" x="40" y="584" width="130" height="36" rx="4"/>
+<text class="t" x="105" y="607" text-anchor="middle">Allie: 2.6</text>
+<rect class="gray" x="40" y="628" width="130" height="36" rx="4"/>
+<text class="t" x="105" y="651" text-anchor="middle">Maia-3: 2.2</text>
+<line class="arr" x1="172" y1="602" x2="238" y2="618" marker-end="url(#a)"/>
+<line class="arr" x1="172" y1="646" x2="238" y2="630" marker-end="url(#a)"/>
+<rect class="amber" x="244" y="596" width="150" height="56" rx="4"/>
+<text class="th" x="319" y="618" text-anchor="middle">Score: 2.4</text>
+<text class="ts" x="319" y="638" text-anchor="middle">average of the two</text>
+<line class="arr" x1="396" y1="624" x2="438" y2="624" marker-end="url(#a)"/>
+<rect class="amber" x="444" y="596" width="196" height="56" rx="4"/>
+<text class="th" x="542" y="618" text-anchor="middle">3 of 279</text>
+<text class="ts" x="542" y="638" text-anchor="middle">honest players scored higher</text>
+<line class="leader" x1="40" y1="716" x2="640" y2="716"/>
+<circle class="gray" cx="70" cy="716" r="5"/>
+<circle class="gray" cx="96" cy="716" r="5"/>
+<circle class="gray" cx="112" cy="706" r="5"/>
+<circle class="gray" cx="124" cy="716" r="5"/>
+<circle class="gray" cx="142" cy="706" r="5"/>
+<circle class="gray" cx="154" cy="716" r="5"/>
+<circle class="gray" cx="166" cy="696" r="5"/>
+<circle class="gray" cx="174" cy="716" r="5"/>
+<circle class="gray" cx="182" cy="706" r="5"/>
+<circle class="gray" cx="198" cy="716" r="5"/>
+<circle class="gray" cx="210" cy="706" r="5"/>
+<circle class="gray" cx="226" cy="716" r="5"/>
+<circle class="gray" cx="250" cy="716" r="5"/>
+<circle class="gray" cx="286" cy="716" r="5"/>
+<circle class="gray" cx="340" cy="716" r="5"/>
+<circle class="gray" cx="520" cy="716" r="5"/>
+<circle class="gray" cx="556" cy="716" r="5"/>
+<circle class="gray" cx="610" cy="716" r="5"/>
+<circle class="amber" cx="470" cy="716" r="9"/>
+<text class="ts" x="160" y="746" text-anchor="middle">most honest players</text>
+<text class="ts" x="470" y="746" text-anchor="middle">this person</text>
+<text class="ts" x="590" y="746" text-anchor="middle">3 higher</text>
+<text class="ts" x="340" y="780" text-anchor="middle">Higher score = moves look more like engine help. Example numbers are invented.</text>
+</svg>
