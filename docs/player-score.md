@@ -147,6 +147,32 @@ Bold = clearly above 1%.
 - The second score's line made from real players holds as well: with 25 games 0 (Allie) and 1 (Maia-3) of 74 from 2400 up.
 - Limits: the 0.1% line rests on the smoothed curve alone; an undetected cheater among the trusted players would raise the line; made-up help.
 
+### Titled Chess.com players in Titled Tuesday (2026-12-29): the score works there up to 3199
+`scripts/analysis/titled_tuesday_score.py`, outputs `data/analysis/titled_tuesday_score/test_allie.txt` and `test_maia3.txt`. 240 players, 60 in each of four rating groups, 10 games each that no correction was fitted on. Reading fixed before.
+
+| Honest players above the 1% line, main score | Allie, own line | Allie, Lichess line | Maia-3, own line | Maia-3, Lichess line |
+|---|---:|---:|---:|---:|
+| below 2500 (60) | 1 | 1 | 1 | 1 |
+| 2500 to 2799 (60) | 1 | 0 | 0 | 0 |
+| 2800 to 2999 (60) | 1 | 0 | 2 | 2 |
+| 3000 to 3199 (60) | 0 | 0 | 1 | 2 |
+| **all (240)** | 3 = 1.2% (0.3 to 3.6) | 1 = 0.4% (0.0 to 2.3) | 4 = 1.7% (0.5 to 4.2) | 5 = 2.1% (0.7 to 4.8) |
+
+| Helped players noticed (%), own 1% line: main score / only the 3 most critical moves | Allie | Maia-3 |
+|---|---:|---:|
+| Careful, 1 critical move per game | 5 / 12 | 3 / 8 |
+| Careful, 2 critical moves per game | 11 / 40 | 5 / 17 |
+| Less careful, 1 critical move per game | 13 / 36 | 7 / 19 |
+| Less careful, 2 critical moves per game | 33 / 82 | 19 / 68 |
+| Less careful, a tenth of the moves in runs | 25 / 8 | 12 / 5 |
+| Average of all ten cases, main score (Lichess from 2400 up, 10 games) | 12 (15) | 6 (9) |
+
+- **By the rule both lines are *shown* for all together, and no group fails, with both models.** So the Lichess line can be used unchanged for these players; whether there is one line for both sites is the owner's decision.
+- **Each group alone is weak evidence:** with 60 players, 2 above the line still allow up to 11.5%.
+- **Help is noticed about as often as on Lichess, which is rarely:** 12% and 6% on average with 10 games. A player below the line is therefore not shown to be honest.
+- Side results, not deciding: the score on the 3 most critical moves again sees far more help on critical moves and less help in runs. Its own line lets 2 (Allie) and 3 (Maia-3) of 240 through, but the 3 are all at 3000 to 3199, and that group fails there (5.0%, 1.0 to 13.9). Without order, Allie fails at 2800 to 2999 (also 3 of 60).
+- Limits: only strong titled players in these 5-minute events; Proctor makes honest play likely, not certain, and an undetected cheater would raise the own line; made-up help, noticed among the last 5 of 10 games.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
