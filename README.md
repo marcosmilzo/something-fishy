@@ -40,7 +40,7 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 ### What does not work yet
 - **Careful cheaters who take one or two moves per game** are mostly missed, at every rating.
 - **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
-- **On Chess.com** our score judges nobody yet: from 3000 up the human models clearly expect too little of honest players, and below that the fit is not shown ([correction-layer.md](docs/correction-layer.md)).
+- **On Chess.com** the answer is limited: players rated 400 to 2399 (with a warning from 1200 up), and titled players from 2400 to 3199 in 5-minute games only ([player-score.md](docs/player-score.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
 - **In rapid** the score works too for honest and made-up cheating players rated 800 to 2399, but catches less than in blitz (14% and 8% of made-up help, against 21% and 12%). The command does not take rapid games yet ([player-score.md](docs/player-score.md)).
 
