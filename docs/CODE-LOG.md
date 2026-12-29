@@ -185,7 +185,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | Yes, both in all four groups from 800 to 2399, each with a small rapid correction; from 2400 up too few players ([correction-layer.md](correction-layer.md)). `data/analysis/rapid/check.txt` |
 | Dec 28 | `rapid_check_dry.py` | Does its report run through? Maia-3 stands in for Allie, digits hidden | Yes. Prints only |
 | Dec 28 | `scripts/download/rapid_honest.py` | Rapid games of September to November 2026 from honest players the rapid correction did not learn from | 171 players, 4.8 MB; from 800 to 1199 only 21 of 50 found. `data/raw/rapid_honest/` |
-| Dec 28 | `rapid_score.py` | Does our score work in rapid: false alarms on honest players, made-up help noticed? Reading fixed before computing | queued; `data/analysis/rapid_score/` |
+| Dec 28 | `rapid_score.py` | Does our score work in rapid: false alarms on honest players, made-up help noticed? Reading fixed before computing | Yes by the fixed reading: false alarms hold, help noticed less than in blitz. [player-score.md](player-score.md), `data/analysis/rapid_score/` |
 | Dec 28 | `rapid_score_dry.py` | Does its test run through? Old rapid games as invented accounts, digits hidden | Yes, with both models. Prints only |
 | Dec 28 | `rapid_chain.sh` | Runs the rapid score test after the lc0 test | Running |
 | Dec 28 | `chesscom_ordinary_replay.py` | Do all chosen games start from the normal position? | One of 1,044 did not and stopped the first run; 4 of 6,471 newer games are such, now left out. Prints only |
@@ -241,6 +241,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 29 | `frozen_detector_check.py` | Does the command give the same scores as the earlier tests? | Lichess and titled scores equal (200 and 240 players); ordinary players differ by 0.02 (median). `data/analysis/judge/check.txt` |
 | Dec 29 | `judge_trial.sh` | Does the command run from a PGN file to an answer? | waits for the rapid test |
 | Dec 29 | `chessfraud_games_per_player.py` | Can the 10-game rule be met in the final test? | 28 of 32 open players have 10 games or more (fewest 4, median 18). Locked players not read |
+| Dec 29 | `rapid_count.py` | Where do honest rapid players fall in the count against honest blitz players? | 1 of 169 above all 279; 14% have at most 28 above them. `data/analysis/rapid_score/count.txt` |
 
 ## Page (`docs/mockup/`)
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).

@@ -45,7 +45,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 The order and the ifs between the steps: `scripts/analysis/finish_chain.sh`. If ordinary groups do not fit even with a correction, our score judges nobody there and the write-up says so.
 
-Rapid (decided 2026-12-28): the check is done, **both human models fit from 800 to 2399** with a small correction of their own ([correction-layer.md](correction-layer.md)); from 2400 up too few players. The score test on rapid (`rapid_score.py`, owner's yes on 2026-12-28) runs since 2026-12-29 (`rapid_chain.sh`): 169 players, 1,690 games, only 15 players below 1200; its reading is in its header.
+Rapid (decided 2026-12-28): the check is done, **both human models fit from 800 to 2399** with a small correction of their own ([correction-layer.md](correction-layer.md)); from 2400 up too few players. **Score test on rapid: done, it works** ([player-score.md](player-score.md)). Whether the command takes rapid games waits for the owner ([DECISIONS.md](DECISIONS.md)).
 
 Left out for now: World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
 

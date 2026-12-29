@@ -42,7 +42,7 @@ Measured here; each link holds the method, the sample and the limits. *Line at 1
 - **From 2400 up** the false alarm rate is not known well enough; the human models need a correction there.
 - **On Chess.com** our score judges nobody yet: from 3000 up the human models clearly expect too little of honest players, and below that the fit is not shown ([correction-layer.md](docs/correction-layer.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
-- The score is tested on blitz only. In rapid the human models fit honest players from 800 to 2399 ([correction-layer.md](docs/correction-layer.md)); the score itself is not tested there yet.
+- **In rapid** the score works too for honest and made-up cheating players rated 800 to 2399, but catches less than in blitz (14% and 8% of made-up help, against 21% and 12%). The command does not take rapid games yet ([player-score.md](docs/player-score.md)).
 
 Ideas we tested and dropped, with the reason (thinking time, playing style, jumps in strength and more): [detector-design.md](docs/detector-design.md#what-we-tested-and-left-out).
 
@@ -52,10 +52,10 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Human models tested, with a correction for strong players in blitz ([correction-layer.md](docs/correction-layer.md))
 - [x] Move evidence, and one score per player
 - [x] Larger honest set from Lichess: 279 trusted players, 25 games each
-- [x] A 1% line made from real honest players: holds with both models; from 2400 up more players are needed to be sure
+- [x] One score per player and a count of the honest players who scored higher, in one command (it replaced a 1% line)
 - [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models corrected for these titled players: right up to 3199, not settled above, and the player score works there (false alarms near 1%, help noticed as rarely as on Lichess); for ordinary players the false alarms hold so far from 400 to 2399, with a warning from 1200 up: the models miss our pass mark there by little, and Allie flags somewhat too many honest players
 - [x] A cheater with another engine (lc0): noticed on average 3 to 4 points less than one using our own engine, up to 13 less where we notice most
-- [ ] Rapid games
+- [x] Rapid games tested, 800 to 2399
 - [ ] Final test, once, on 17 locked ChessFraud players
 - [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
 

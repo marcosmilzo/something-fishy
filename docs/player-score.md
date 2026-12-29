@@ -241,6 +241,19 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 | Honest titled, Chess.com (240) | 0.0% | 0.4% | 8.3% |
 | Honest ordinary Chess.com, 400 to 1199 (78) | 1.3% | 1.3% | 17.9% |
 
+### Rapid (2026-12-29): it works, and catches less than in blitz
+`rapid_score.py`, outputs `data/analysis/rapid_score/test_allie.txt` and `test_maia3.txt`. 169 honest Lichess players, 10 games each, rapid correction; reading fixed before. Run when the 1% line was still in use.
+
+| | Allie | Maia-3 |
+|---|---:|---:|
+| Honest above the own 1% line | 2 of 169 | 2 of 169 |
+| Honest above the blitz line | 2 of 169 | 4 of 169 |
+| Made-up help noticed, average of ten cases (blitz) | 14% (21%) | 8% (12%) |
+
+- **By the fixed reading it works** with both models: false alarms hold in every rating group, and help is noticed less than 10 points below blitz. The models fit on these games in all four groups.
+- **With the count** (`rapid_count.py`, added afterwards): 1 of 169 honest rapid players (0.6%) scores above all 279 honest blitz players, 24 (14%) have at most 28 above them.
+- Limits: nothing from 2400 up; only 15 players below 1200; made-up help.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
