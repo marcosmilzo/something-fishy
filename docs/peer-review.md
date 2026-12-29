@@ -69,6 +69,18 @@ One human model does as well as two (AUC 77.6 and 78.1); averaging games does as
 - ChessFraud's volunteers **had to cheat** and were told to hide it; the helper was an engine of the same family as ours. Ratings are mostly their Lichess ratings (4 of 49 converted from Chess.com by adding 300).
 - A pass means **"it did not fall apart on people it never saw"**, not "it is proven". The reading stays as fixed.
 
+## Rehearsal on the 32 open players (run 2026-12-29)
+`scripts/analysis/final_test.py open`, output `data/analysis/final_test/open.txt`. These players were used in many earlier tests, so this is the kind end.
+
+| | Result |
+|---|---:|
+| One game at a time: AUC (204 helped, 312 honest games) | 88% (83 to 92), so the locked players need 78% |
+| Honest sets with at most 3 of 279 higher | 0 of 17 |
+| Honest sets with at most 28 higher | 2 of 17 |
+| Helped sets with at most 3 higher | 11 of 11 |
+
+The volunteers used far more help (about 23 assisted moves per assisted game, [chessfraud.md](literature/chessfraud.md)) than the careful cheater of problem 3 (one or two), which is why both results can be true.
+
 ## Not checked
 - Whether real cheaters behave like the made-up help or the volunteers.
 - Problem 4, the rating of long-time cheaters.
