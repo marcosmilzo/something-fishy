@@ -110,7 +110,7 @@ def page():
               for p in "KQRBNPkqrbnp"}
     html = (HERE / "documentary_papers.template.html").read_text()
     assert html.count("/*DATA*/null") == 1
-    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces})))
+    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "score": json.loads(Path("data/analysis/documentary_score.json").read_text()), "critical": json.loads(Path("data/analysis/documentary_critical.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces})))
     print(OUT, len(OUT.read_text()) // 1000, "kB")
 
 

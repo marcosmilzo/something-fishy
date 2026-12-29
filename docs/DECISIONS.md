@@ -5,6 +5,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 
 ## Waiting for the owner (proposed, not decided)
 *Looked through on 2026-12-29: overtaken proposals are marked.*
+- **Ask Chess.com before publishing anything built on its games or on the Strength Score,** or leave both out (proposed 2026-12-29, after the [audit](audit-before-publishing.md)). Until then: no more automated collecting there.
+- **Delete the local files with user names and account status** once the project is finished (proposed 2026-12-29, same audit).
 - *(overtaken: the command exists since 2026-12-29; only the page is open)* **When to build the pipeline** (proposed 2026-12-26): not the finished product yet. After the correction layer, a thin version for research: one command that takes one player's games and gives the saved tables and a continuous score, with the pieces we have. Each new piece is then added there and tested. An app or website for others would be a separate decision, after the final test on the locked players. Why: the correction layer and the labels can still change what goes in, but a common path keeps the pieces comparable.
 - *(built this way, 2026-12-29)* **How to be independent of the rating system** (proposed 2026-12-26): the score is in units of evidence (how much more likely with help than without), never in rating points. A site's rating is only a first guess of the player's level, translated to one common scale by a small part per site. Honest games from each site check that the score means the same there. Lichess is only the first site tested.
 - **Limits of the page** (proposed 2026-12-26): it calls the pipeline and has no logic of its own; it runs only on this Mac; only the mirror could ever be public.
@@ -137,6 +139,9 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### How we work
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-29 | **Chapter 1 opens with the owner's reason:** "I had an interview with a chess site. I got curious. It got out of hand." | the owner's yes |
+| 2026-12-29 | **Three longer stories in the film's bonus track:** the Strength Score, starting from the report, why and when it came out; Ken Regan's method with formulas and paper; the critical moment, which positions are critical and why one move is enough for a strong player | the owner likes the idea of rebuilding a score, and sees critical moments as a way to improve the model |
+| 2026-12-29 | **Critical moments are where work on the model would continue.** The detector stays closed for the final test | judged on the 3 most critical moves of each game, careful help is noticed far more often, but from 2400 up 3 of 74 honest players are flagged too ([player-score.md](player-score.md)) |
 | 2026-12-26 | Decisions are kept in this file, apart from the notes | they are too important to get lost |
 | 2026-12-26 | Whatever comes in from outside is checked for what it does before use, in all projects; scripts we write are not downloads ([security.md](security.md)) | |
 | 2026-12-26 | Maia-3, Maia-2 and Allie run locked in, without internet or personal files | |

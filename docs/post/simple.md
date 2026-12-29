@@ -55,11 +55,11 @@ It learned nothing from cheaters. It only knows what people normally play and wh
 
 **So what would a cheater gain by choosing well?** We gave honest players pretend help on one move per game. At the most important moment, that one move was worth as much as help on three random moves. The good news: someone who always picks the most important moment is also easy to spot, if we look exactly there. After 50 games we noticed 88 to 94 of 100, against 21 to 41 when every move counts the same. But a careful cheater who only roughly senses the right moment, once per game, still escapes about 9 times in 10.
 
-One hint for later: right after things went badly wrong, help started more than twice as often. We have not confirmed that yet.
+At first it looked as if help started more than twice as often right after things went badly wrong. When we tested it properly, little was left. Not confirmed.
 
 ### 5. "Thinking time gives cheaters away"
 **Why:** people think longer when a move is hard. Someone who waits for a computer may not.
-**Result:** the pattern is real. Helped players slow down less when a move is hard. But the clock alone gives only 69 out of 100, and it is not yet proven that it adds something to the other clues.
+**Result:** the pattern is real. Helped players slow down less when a move is hard. But the clock alone gives only 69 out of 100, and it added nothing to our best method. So it is not part of the tool.
 
 ### 6. "Helped players make fewer mistakes than they should"
 **Why:** everyone goes wrong in difficult positions. Someone who never does is unusual.

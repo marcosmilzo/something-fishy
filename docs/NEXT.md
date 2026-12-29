@@ -12,11 +12,15 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
    ```bash
    mkdir -p data/analysis/final_test && caffeinate -i nice -n 5 uv run python scripts/analysis/final_test.py locked --owner-said-yes > data/analysis/final_test/locked.txt
    ```
-   Then make the replay page for the locked players (`documentary_replay.py` reads only open players so far; it must print nothing about the truth), record replay and guesses, and only then open `locked.txt`.
+   Then make the replay page for the locked players. It prints nothing about the truth and was rehearsed on the open players:
+   ```bash
+   uv run python scripts/analysis/documentary_replay.py locked --owner-said-yes
+   ```
+   Open `data/analysis/final_test/locked/replay.html` in the browser, record replay and guesses, and only then open `locked.txt`.
    Passed if single games reach an AUC at most 10 points below the open players' 88%, and at most 1 honest set has 3 or fewer honest players above it.
 2. **Write the result down,** whatever it is: [player-score.md](player-score.md), the README and both post drafts. Nothing in the detector changes because of it.
 3. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
-4. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Shared only after the final test, and with the owner's yes.
+4. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Shared only after the final test, with the owner's yes, and after the open questions of the [audit](audit-before-publishing.md).
 5. **The documentary:** ideas in [post/documentary.md](post/documentary.md).
 
 **Left out for now:** World Rapid and Blitz Championships, one player's personal style, the page with four tools ([mock-up](mockup/index.html), invented numbers).

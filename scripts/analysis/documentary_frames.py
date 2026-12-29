@@ -21,6 +21,8 @@ HERE, OUT, STILLS = Path(__file__).parent, Path("docs/post/documentary_frames.ht
 NETS = [[75, "Two helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]]
 SUNK = [["Thinking time", "True, but adds nothing new"], ["Playing style", "Too faint to recognise anyone"], ["A sudden jump in strength", "Luck jumps almost as high"],
         ["Cheating after a shock", "Could not be confirmed"], ["Both models must agree", "Loses half of the catches"], ["An alarm line at 1%", "Turns a number into a verdict"]]
+TRIED = [["Thinking time", "true, but adds nothing new"], ["Playing style", "3 of 24 masters recognised"], ["Help after a shock", "not confirmed"], ["Better only when it counts", "points at honest players"], ["Judge by the level shown", "sees 25% of the careful ones"], ["A sudden jump in strength", "luck jumps almost as high"], ["Points for good moves", "81%, surprise gets 90%"],
+         ["An alarm line at 1%", "a number is not a verdict"], ["Both models must agree", "loses half of the catches"], ["Only the critical moves", "still open: see the next scene"], ["Does the plan continue?", "still open: only 53 cases"], ["Slower games", "still open"]]
 DEPTH = [["One move", "played in a few seconds, somewhere online"], ["300,000 positions", "looked at by the engine, to judge that one move"], ["800,000 searches", "like that one"],
          ["240 billion positions", "in total, at the very least"], ["One laptop.", "On a desk. With the lid open."]]
 WORDS = {"dxe5": "Pawn takes on e5", "h3": "Pawn to h3", "Qb3": "Queen to b3", "Nbd2": "Knight to d2", "Nxe5": "Knight takes on e5"}
@@ -33,7 +35,7 @@ def build() -> str:
         assert re.search(rf"\| {label} \| {share} \|", check), label  # the page may not drift from the result
     pieces = {p: re.sub(r"<svg ", '<svg width="180" height="180" ', chess.svg.piece(chess.Piece.from_symbol(p)), count=1) for p in "KQRBNPkqrbnp"}
     pieces = {k: re.sub(r'(<svg [^>]*?) width="45" height="45"', r"\1", x) for k, x in pieces.items()}
-    data = {"rare": d["rare"][0], "obvious": d["obvious"][0], "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "sunk": SUNK, "depth": DEPTH,
+    data = {"rare": d["rare"][0], "obvious": d["obvious"][0], "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "sunk": SUNK, "tried": TRIED, "depth": DEPTH,
             "words": WORDS, "pieces": pieces}
     page = (HERE / "documentary_frames.template.html").read_text()
     assert page.count("/*DATA*/null") == 1

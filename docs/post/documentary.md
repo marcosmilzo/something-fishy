@@ -40,7 +40,7 @@ About 20 minutes. Voice over moving pictures, no face. Lines in quotes are sampl
 | 8 | **The night before** (1 min) | We check our own work from scratch, as if somebody else had made it. Seven problems. We fix what we can and write down the rest. | screen recording, the review document |
 | 9 | **Seventeen doors** (5 min) | One attempt. What counts as success was written down before. Then one player at a time: replay, our call, reveal ([below](#the-finale-replay-our-call-reveal)). | scene 9, then the replay and the real recording |
 | 10 | **Where we were wrong** (3 min) | A proper review, two or three stops ([below](#the-review-after-the-finale)). | the replay again, at the moves that fooled us |
-| 11 | **Bonus track: everything we tried** (3 min, after the credits) | Every idea, fast, and what could still be done ([below](#bonus-track)). | scene 7, longer; one card per idea |
+| 11 | **Bonus track: everything we tried** (3 min, after the credits) | Every idea, fast, and what could still be done ([below](#bonus-track)). | scene 10; then the Strength Score, Ken Regan and the critical moments |
 
 ### The finale: replay, our call, reveal
 The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
@@ -69,7 +69,8 @@ Every idea with what we hoped and what came out. Source: the table in [detector-
 | Thinking time | true, helped moves come more evenly, but it adds nothing to the moves themselves |
 | Playing style, as a fingerprint | too faint: 3 of 24 masters recognised, 5 needed |
 | Help starts right after a shock | not confirmed |
-| Help starts where the choice matters most | too small to tell from luck |
+| When worse, help starts where the choice matters most | too small to tell from luck |
+| Only the 3 most critical moves of each game | **still open, the best next step:** notices careful helpers far better, misses help in a long row of moves |
 | Better only when it counts | flags 13 to 15% of strong honest players |
 | Judge by the level shown, not by the rating | protects strong players, but sees only 25% of careful cheaters |
 | A sudden jump in strength | luck alone makes jumps almost as large |
@@ -78,6 +79,10 @@ Every idea with what we hoped and what came out. Source: the table in [detector-
 | Both models must agree | loses about half of what one alone notices |
 
 **Still open, for whoever wants to go on:** does the plan continue after a borrowed move (only 53 usable cases so far)? Do strong players cheat at more critical moments? The world championships as very strong honest players, rapid games in the command, one player's personal style, and a page with the four tools.
+
+**Added on 29 December, after reading all notes again for work the film did not mention:** the strongest players were better than our models thought (trap four), the test with a different engine, why a tiny error is huge (29 million players is an example; the size comes from [chesscom-critique.md](../chesscom-critique.md)), the safety rule, and help from a chatbot as an open question. Left out on purpose: our own numbers on Niemann's games, because the film judges nobody; the check on titled Chess.com players, until the [audit](../audit-before-publishing.md) question is settled.
+
+**Three longer stories at the end of the bonus track** (the owner's wish, 29 December), scenes 5 to 10 in [documentary_papers.html](documentary_papers.html): the Strength Score, starting from the report of October 2022; Ken Regan's method with its formulas and paper; the critical moment, with three real boards. The first one waits for the [audit](../audit-before-publishing.md).
 
 ### Two endings
 What counts as success was fixed before opening: the program must tell helped from honest games at most 10 points worse than on the players we knew, and at most one honest player may stand out ([final_test.py](../../scripts/analysis/final_test.py)).
@@ -105,7 +110,7 @@ What counts as success was fixed before opening: the program must tell helped fr
 4. **Two are better than one opinion.** Different makers, different designs, different training. Our score is the average of both, so one model's odd idea counts only half.
 5. **They were wrong about the strongest.** From a rating of 2400 up, honest players found the best move more often than either model expected: 5% (Allie) and 9% (Maia-3) more. Uncorrected, honest masters would have looked suspicious. We measured the gap and corrected it ([correction-layer.md](../correction-layer.md)).
 
-**On screen:** [documentary_papers.html](documentary_papers.html), four scenes with the full references at the foot. The two papers rise out of the water. Allie reads a game like a sentence, with the formula it learns from. Maia-3 lights up the squares that matter to a piece (its own attention at rating 1600, averaged over all layers and heads), then a dial turns from beginner to master (in the example the best move goes from 21% to 88%). Last, why we needed both, with our own formula. Black terminals show short pieces of their real code, with the source. The formulas for learning and for the rating are the papers' own; the attention formula follows the Maia-3 paper's description and its code. The example positions are picked because they are clear.
+**On screen:** [documentary_papers.html](documentary_papers.html), scenes 1 to 4, with the full references at the foot. The two papers rise out of the water. Allie reads a game like a sentence, with the formula it learns from. Maia-3 lights up the squares that matter to a piece (its own attention at rating 1600, averaged over all layers and heads), then a dial turns from beginner to master (in the example the best move goes from 21% to 88%). Last, why we needed both, with our own formula. Black terminals show short pieces of their real code, with the source. The formulas for learning and for the rating are the papers' own; the attention formula follows the Maia-3 paper's description and its code. The example positions are picked because they are clear.
 
 **A surprise worth telling:** the better guesser was not the better detective. Allie foresees people more accurately, yet alone it did not catch help any better than Maia-3. How we *used* the guess mattered more.
 
@@ -171,6 +176,9 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 | 7 Ideas that sank | [detector-design.md](../detector-design.md) |
 | 8 One laptop | `documentary_compute.py` |
 | 9 The seventeen | 32 open, 17 locked |
+| 10 Everything we tried | [detector-design.md](../detector-design.md) |
+| 11 We fool ourselves | the results behind the table of mistakes above; the fish are drawings |
+| 12 A tiny error | arithmetic: 29 million × 1 in 10,000 |
 
 ## To record on 30 December, because it happens once
 **Part 1, a minute or two**
@@ -187,8 +195,7 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 
 ## Still to make
 - The two endings, after the result.
-- The wind-up toy among the fish (chapter 4).
-- The review chapter, after the result, and the cards of the bonus track.
-- The replay page for the locked players: the sample reads open players only.
+- The review chapter, after the result.
+- The replay page for the locked players: ready and rehearsed on 28 open players, made on the day with one command ([NEXT.md](../NEXT.md)).
 - The script's gaps: the owner's own reasons and feelings now, chapter 10 and one ending after the result.
 - Saving the scenes as video files: record the screen, or a small program for it.

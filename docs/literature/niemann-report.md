@@ -45,7 +45,7 @@ The dots can be read to about 0.01 points (`strength_score_dots.py`, checked on 
 1. **No false positive rate.** Table 2 lists only people who confessed. It says nothing about honest players with the same scores.
 2. **Confessions were encouraged.** In Exhibit C, the player is refused the details without "at least some admission", and offered a new account in return.
 3. **Two experts, different counts.** 100+ against 32–55, though on different sets of games. How many games were cheated in is uncertain even with a confession.
-4. **Inconsistent dates.** The letter (Exhibit B) and Table 1 disagree on several matches, e.g. Naroditsky on July 28 against April 11, Paravyan on July 25 against June 19.
+4. **Inconsistent dates.** The letter (Exhibit B) and Table 1 disagree on the dates of several matches (July 28 against April 11, July 25 against June 19).
 5. **Small samples over-read.** Table 5 compares 3 rounds with 6; the report itself says to draw no conclusion.
 
 ## What we take from it

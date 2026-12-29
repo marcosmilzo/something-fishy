@@ -1,5 +1,5 @@
 # The script to read
-*First draft, 29 December 2026, before the final test. The plan and all sources: [documentary.md](documentary.md). Nothing is published without the owner's yes.*
+*Draft, 29 December 2026, before the final test. The plan and all sources: [documentary.md](documentary.md). Nothing is published without the owner's yes.*
 
 **How to use it**
 - Read aloud only the lines with a bar on the left. Everything else is a note.
@@ -44,7 +44,9 @@
 >
 > Chess sites close many accounts for this. But they say little about how they decide, or how often they are wrong.
 >
-> I wanted to know how far you can get with public games and one laptop. **[Your reason, in one or two sentences: why did you start this?]**
+> I had an interview with a chess site. I got curious. It got out of hand.
+>
+> I wanted to know how far you can get with public games and one laptop.
 >
 > The first idea is obvious. Compare every move with the computer's move. If they match, that's suspicious.
 >
@@ -140,11 +142,11 @@
 ---
 
 ## 4. We fool ourselves
-*Picture: the honest shoal, one fish turns out to be a wind-up toy (still to make). For trap two and three: scene 6 or simple text.*
+*Picture: scene 11, five short parts, one for each trap and one for the honest player at the end.*
 
 > At this point I thought it was working. **[Your words: how did that feel?]**
 >
-> It was not working. We were fooling ourselves. Three times.
+> It was not working. We were fooling ourselves. Four times.
 
 **Trap one: robots**
 > To know what is strange, you need to know what is normal. So we collected honest players.
@@ -168,6 +170,17 @@
 > The third one is sneaky. The cheater and the detector were using the same computer analysis.
 >
 > That is like writing the exam and then grading yourself. One method caught 95 percent. We changed the analysis just a little, and it caught 25.
+>
+> So for the finished program, we also let the cheater use a completely different engine. On average, it noticed only 3 to 4 points less. That one I believe.
+
+**Trap four: the best players**
+> The fourth one would have hurt real people. Our two human models had a blind spot: the strongest players.
+>
+> From a rating of 2400, honest players found the best move more often than the models expected. 5 percent more, 9 percent more. It sounds small.
+>
+> But for our program, that looks exactly like help. It would have pointed at honest masters, for being good.
+>
+> So we measured the gap on hundreds of strong players, corrected it, and checked it on others.
 
 **And the one that worries me most**
 > And then there is the strong player who opens a new account. Honest, just much better than the number next to the name.
@@ -202,6 +215,8 @@
 
 > By the way, all of this ran here. One laptop.
 >
+> And with one rule: whatever we download gets checked before it runs. The programs of other people run in a locked room, without internet.
+>
 > It looked at 240 billion chess positions. That is about 44 hours of thinking, spread over a few days and nights.
 >
 > And I did not write the code by hand. I worked with an AI, Claude. It wrote the programs. I asked the questions, made the decisions, and stopped it when it went the wrong way.
@@ -215,7 +230,7 @@
 ---
 
 ## 6. The shoal
-*Picture: scene 4, the pawn, then scene 5.*
+*Picture: scene 4, the pawn, then scene 5. For the alarm line: scene 12.*
 
 **The pawn**
 > This is a pawn.
@@ -238,6 +253,10 @@
 > I took it out.
 >
 > Because a line turns a number into an accusation. And someone has to choose where the line goes.
+>
+> *(scene 12)* Imagine a site with 29 million players. And a program that is almost perfect: it is wrong about one honest player in 10,000.
+>
+> That is 2,900 honest people, called cheaters.
 >
 > So now the program answers just one question. Out of all these honest players, how many look stranger than you?
 >
@@ -420,7 +439,7 @@
 ---
 
 ## 11. Bonus track: everything we tried
-*After the credits. Fast, one card per idea. Picture: scene 7, longer version (still to make).*
+*After the credits. Fast, one card per idea. Picture: scene 10 in [documentary_frames.html](documentary_frames.html).*
 
 > Still here? Good. This is everything we tried, and what came out.
 >
@@ -429,8 +448,6 @@
 > Playing style as a fingerprint. We needed to recognize 5 masters out of 24. We recognized 3.
 >
 > Help right after a shock. Not confirmed.
->
-> Help exactly where the choice matters most. Too small to tell from luck.
 >
 > Players who are better only when it counts. It pointed at more than one in ten strong, honest players. Out.
 >
@@ -444,12 +461,90 @@
 >
 > And both models must agree. That lost about half of what one of them saw alone.
 
-**What could still be done**
+### The Strength Score: rebuilding a secret recipe
+*Pictures: scenes 5, 6 and 7 in [documentary_papers.html](documentary_papers.html). Show the name Chess.com as plain text, never the logo. **Not to publish before the questions in the [audit](../audit-before-publishing.md) are settled.***
+
+**Scene 5, the report**
+> One side road deserves its own story. It starts with a report.
+>
+> September 4, 2022. Hans Niemann beats Magnus Carlsen, the world champion. The next day, Carlsen leaves the tournament. And Chess.com closes Niemann's account.
+>
+> Everybody asks why. So on October 4, Chess.com publishes 72 pages, to explain its decision.
+>
+> The report says he likely cheated in more than 100 online games. He had admitted some cheating, when he was younger, but not that much. For games over the board, it found no concrete statistical evidence.
+>
+> That argument is not my topic. I was looking at something else in there: a number.
+
+**Scene 6, a secret recipe**
+> They call it the Strength Score. Zero to 150. The report shows it for many tournaments, but it doesn't say how to calculate it.
+>
+> But the games are public. So I had the questions and the answers. Only the recipe was missing.
+>
+> We tried about twenty. This one stayed. The best move earns everything. A move that is almost as good earns 78 percent. A small mistake, 29. Then take the average.
+
+**Scene 7, does it hold?**
+> We built it on Niemann's tournaments. There it explains 74 percent of the ups and downs. That's easy to say about something you built yourself.
+>
+> So we froze it, and tried eleven other young top players from the same report. Firouzja, Gukesh, Praggnanandhaa, Keymer and more. 73 percent.
+>
+> Is it their exact recipe? I don't know. Probably not in every detail.
+>
+> And it says nothing about whether anyone cheated. Not Niemann, not the others. An easy position gives everybody a high score. That's why it isn't in our detector.
+
+### The professor: Ken Regan
+*Picture: scene 8 in [documentary_papers.html](documentary_papers.html), with the formulas and the paper.*
+
+> There is one more name in this story. Ken Regan, a professor in Buffalo. When the world chess federation, FIDE, looks into a case like this, it relies on Regan's analysis.
+>
+> The idea is beautiful. Take the engine's value for every move. From that, and from your rating, calculate how often you should find the best move. Then count how often you really did.
+>
+> In the Niemann case, Regan checked some of the online games. The result: cheating in 32 to 55 of them. Over the board, no statistical evidence.
+>
+> And Regan says openly what the method can't do. One helped move per game? It won't see it. It needs about three, over a whole tournament.
+>
+> We rebuilt it from the paper. Our version, not the original program. On our volunteers it gets 79 percent. Our own detector, on nearly the same games, 90.
+>
+> Why the difference? Regan's formula knows how good a move is. It doesn't know how human it is. That's what Allie and Maia are for.
+>
+> To be fair: it was made for long games over the board. We tested it on fast ones.
+
+### The critical moment
+*Pictures: scenes 9 and 10 in [documentary_papers.html](documentary_papers.html). Real positions, three boards.*
+
+**Scene 9, which positions are critical?**
+> One idea is not finished. I think it's the best one we have left.
+>
+> Look at the first board. You can take the queen. Everybody finds this. The move matters, but nobody needs help here.
+>
+> The second one. You are in trouble, and only one move holds. Most people play the other one, and the game is gone.
+>
+> *(pause, let people look)*
+>
+> The third. There is a move here that turns the game around. Under 1 percent of players find it.
+>
+> That is a critical moment: a position where a typical player of your level loses a lot.
+
+**Scene 10, one move can be enough**
+> Now think about a very strong player. That player doesn't need a computer for forty moves. Only for one.
+>
+> We measured it with pretend help. One move at the most critical moment is worth as much as three at random moments.
+>
+> So where should a detector look? We tried it: ignore everything, and judge only the three most critical moves of each game.
+>
+> With two careful moves per game, we noticed 18 percent before. And now, 60. For players above 2400 it goes from 22 to 68.
+>
+> So why isn't that the detector? Because it goes blind for the other kind, help in a long row of moves. Because among the strong players it also pointed at three honest ones out of 74, and that is too many. And because a cheater who picks the moment by feel, not perfectly, hides again.
+>
+> The program shows it next to the main score. It never decides anything. But if I continue, this is where I start.
+
+**What else could still be done**
 > And there is a lot left, if you want to continue.
 >
 > What happens after a borrowed move? You get one brilliant idea, and then you have to play on alone. We had only 53 cases. Not enough.
 >
-> Do strong players cheat at smarter moments? We saw no sign of it. But our volunteers can't really tell us about masters.
+> Do strong players really cheat at smarter moments? We saw no sign of it. But our volunteers can't tell us much about masters.
+>
+> Help from a chatbot. It may play more like a decent person than like an engine. We never tested if we would notice.
 >
 > Slower games. The world championships, as a test with the strongest honest players there are. And a page where you can try all of this yourself.
 >
@@ -458,6 +553,6 @@
 ---
 
 ## Credits, to show or to read
-> The games with help come from ChessFraud, and from volunteers who agreed to take part. The human models are Allie and Maia-3. The engine is Stockfish. The honest games come from Lichess. The chess pieces were drawn by Colin Burnett. Thank you.
+> The games with help come from ChessFraud, and from volunteers who agreed to take part. The human models are Allie and Maia-3. The code was written with an AI, Claude. The engine is Stockfish. The honest games come from Lichess. The chess pieces were drawn by Colin Burnett. Thank you.
 
-*On screen: the two full paper references with DOI, as in [documentary_papers.html](documentary_papers.html), and the ChessFraud licence, CC BY 4.0.*
+*On screen: the exact credit lines from the [audit](../audit-before-publishing.md#credits-to-put-on-screen-and-in-the-description), and the two full paper references as in [documentary_papers.html](documentary_papers.html).*
