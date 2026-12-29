@@ -36,7 +36,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 1. Titled Tuesday correction: done, up to 3199.
 2. Full score test on titled players rated up to 3199: 240 players, 10 unused games each (`titled_tuesday_score.py`): **done, it works there by the fixed reading, with both models** ([player-score.md](player-score.md)). The Lichess line holds unchanged; help is noticed about as rarely as on Lichess.
 3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, **score test done** (`chesscom_ordinary_score.py`): on new games, with the correction, both models pass only from 400 to 1199, and there the Lichess line holds so far (78 players). From 1200 to 2399 they miss the pass mark by little, so the false alarms were measured there directly (`chesscom_middle_alarms.py`, added afterwards): every group holds so far, 7 (Allie) and 1 (Maia-3) of 259 above the line, but all together Allie is above 1%.
-4. A cheater with another engine: `lc0_helper.py`, running since 2026-12-29 (`lc0_chain.sh`). The installed lc0 is a compiled program that could not be read, so it runs only locked in ([security](security.md)).
+4. A cheater with another engine (`lc0_helper.py`): **done, robust by the fixed reading**: help from lc0 is noticed on average 4 (Allie) and 3 (Maia-3) points less than help from Stockfish; where we notice most, 13 and 10 points less ([player-score.md](player-score.md)). The installed lc0 runs only locked in ([security](security.md)).
 5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters. **done** (`marked_accounts_score.py`): of 200 accounts 42% (Allie) and 46% (Maia-3) are above the 1% line, honest players about 1%. Not a detection rate ([player-score.md](player-score.md)).
 6. Final rules, the owner's decisions: second score, order looked at again, threshold and how much information is shown.
 7. Freeze everything into one command.
@@ -45,14 +45,14 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 
 The order and the ifs between the steps: `scripts/analysis/finish_chain.sh`. If ordinary groups do not fit even with a correction, our score judges nobody there and the write-up says so.
 
-Rapid (decided 2026-12-28): the check is done, **both human models fit from 800 to 2399** with a small correction of their own ([correction-layer.md](correction-layer.md)); from 2400 up too few players. The score test on rapid (`rapid_score.py`, owner's yes on 2026-12-28) is queued after the lc0 test (`rapid_chain.sh`): 169 players, 1,690 games, only 15 players below 1200; its reading is in its header.
+Rapid (decided 2026-12-28): the check is done, **both human models fit from 800 to 2399** with a small correction of their own ([correction-layer.md](correction-layer.md)); from 2400 up too few players. The score test on rapid (`rapid_score.py`, owner's yes on 2026-12-28) runs since 2026-12-29 (`rapid_chain.sh`): 169 players, 1,690 games, only 15 players below 1200; its reading is in its header.
 
 Left out for now: World Championships, one player's personal style, the page with four tools. There are no known cheating games from Chess.com, so detection there rests on made-up help.
 
 `allie_many.py` (several games in one reading) was never measured: the first try filled the memory. Not needed now.
 The download hook records files made during a background download, also our own: check, then approve, each in its own command.
 
-**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the second score and the shown level as a possible safeguard (waiting for the owner); an lc0 cheater; World Rapid and Blitz Championships as a last check at the very top (proposed).
+**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the second score and the shown level as a possible safeguard (waiting for the owner); World Rapid and Blitz Championships as a last check at the very top (proposed).
 
 **Idea of the owner, to think through together, not started (2026-12-27): the story of this project as a "documentary",** a narrative of these days made from all our `.md` files. Material: the dated decisions and the ones that were replaced ([DECISIONS.md](DECISIONS.md)), the ideas tested and dropped ([detector-design.md](detector-design.md)), our mistakes and corrections in each results file, the Git history. To settle first: who it is for, its form (text, page or film script), and whether it waits for the final test like the post.
 
@@ -66,7 +66,7 @@ The download hook records files made during a background download, also our own:
 5. **Pilot: done** ([between-games-plan.md](between-games-plan.md)). Honest players show no clear change from month to month. Help on half of the moves is seen after about 10 games, on a quarter after about 20 to 30, on a tenth not even after 50. Optimistic: the made-up cheater uses our own engine search.
 6. **Move evidence with human models: done, our best score** ([human-evidence.md](human-evidence.md)). Over several games: **done**, a quarter of the moves is seen within 20 games, a tenth for a third to half of the players after 50 ([between-games-plan.md](between-games-plan.md)). Critical moments in depth ([critical-moments.md](critical-moments.md)): selective cheater and contrast **done**; contrast checked with real strong players: not enough alone; composite score **done** (stakes alone). Then **combine** it with time (help on or off), "fails enough?" and several games into one answer per player.
 7. **Marked accounts:** label decided (open question 1); first find out which sorting facts are available.
-8. Later: a cheater with another engine (lc0).
+8. A cheater with another engine (lc0): **done** ([player-score.md](player-score.md)).
 9. **The page with four tools** as tabs: decided, mock-up with invented numbers in `docs/mockup/index.html`. Real data only once the pipeline exists; test bench first.
 
 To go through with the owner on 27 Dec: the mock-up with its two sliders, the size of the full honest set. The contrast with real strong players shown 400 points too low: done, 13 to 15% flagged, limit was 10%, so not usable alone. Composite score, part 2 (shift): tested, not confirmed, adds nothing to stakes. Players from 2400 up: tested, the corrected models are right there; "cannot judge" is lifted.

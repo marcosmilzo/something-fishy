@@ -195,6 +195,23 @@ Bold = clearly above 1%.
 - Older accounts are above the line half as often. Shown, not explained. The check with many quick losses says nothing: only one such account came in.
 - **Both models at once** (`line_overlap.py`, looked at after the result): 81 of 200 marked accounts are above the line with both, against 85 and 93 alone. Honest players above the line with both: 1 of 240 titled, 0 of 78 ordinary Chess.com, 2 of 279 on Lichess, together 3 of 597 = 0.5%, against 7 (Allie) and 11 (Maia-3) alone. With the 259 ordinary Chess.com players from 1200 to 2399 added later: 4 of 856 = 0.5%, against 14 = 1.6% and 12 = 1.4%.
 
+### A cheater with another engine (2026-12-29): help from lc0 is noticed nearly as well
+`lc0_helper.py`, outputs `data/analysis/lc0_helper/test_allie.txt` and `test_maia3.txt`. 120 honest Lichess players, 10 games each, made-up help in the last 5: once from Stockfish (which our detector also uses), once from lc0, on the same games and moments. Reading fixed before.
+
+lc0's first choice is Stockfish's first in 67% of 12,469 positions.
+
+| Helped players noticed, 1% line (%) | Allie: Stockfish | Allie: lc0 | Maia-3: Stockfish | Maia-3: lc0 |
+|---|---:|---:|---:|---:|
+| person's way, 2 per game, critical moments | 53 | 40 | 31 | 21 |
+| person's way, 2 per game, by feel | 34 | 26 | 20 | 13 |
+| person's way, 1 per game, critical moments | 24 | 20 | 10 | 8 |
+| person's way, a tenth of the moves, in runs | 27 | 21 | 18 | 12 |
+| careful, 2 per game, critical moments | 15 | 10 | 6 | 4 |
+
+- **Robust by the rule, with both models:** over all ten cases lc0's help is noticed 4 points less with Allie (2 to 6) and 3 less with Maia-3 (1 to 4). The limit was 10.
+- **The average hides the larger losses.** The ten cases include several where almost nothing is noticed with either engine. Where we notice most, the loss is 13 points (Allie, 53 to 40) and 10 (Maia-3, 31 to 21): a quarter to a third of the detections. The write-up says so.
+- Limits: made-up help, one other engine, at a small search (400 nodes).
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.

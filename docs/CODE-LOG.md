@@ -177,8 +177,8 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `marked_accounts_count.py` | How many players of the marked accounts' file have enough blitz games? | `data/analysis/marked_count.txt` |
 | Dec 28 | `scripts/download/marked_accounts_ask.py` | Which of them are the marked ones, and how old were their accounts? | 3,669 of 3,881 marked, 169 closed. `data/external/lichess/marked_2026-05.parquet` |
 | Dec 28 | `marked_accounts_score.py` | How many marked accounts does our score notice? A noisy label | 42% (Allie) and 46% (Maia-3) of 200 above the 1% line: seen as a group; not a detection rate. [player-score.md](player-score.md), `data/analysis/marked_score/` |
-| Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | Speed trial done: about 10 s per position as installed, about 1.5 s with small batches (60 positions, other jobs running); the test is queued. `data/analysis/lc0_helper/` |
-| Dec 28 | `lc0_chain.sh` | Runs the lc0 test after all other jobs have ended | Queued |
+| Dec 28 | `lc0_helper.py` | Is help from another kind of engine noticed as well as help from Stockfish? | Yes by the fixed reading: on average 4 (Allie) and 3 (Maia-3) points less, up to 13 less (120 players). `docs/player-score.md`, `data/analysis/lc0_helper/` |
+| Dec 28 | `lc0_chain.sh` | Runs the lc0 test after all other jobs have ended | Done |
 | Dec 28 | `marked_lc0_dry.py` | Do these two tests run through before their data are there? | Yes; Stockfish's own moves in lc0's place give a difference of 0. Prints only |
 | Dec 28 | `rapid_look.py` | What do we already have for a check on rapid games? | 1,294 trusted players, engine values and Maia-3 done, only Allie missing. Prints only |
 | Dec 28 | `rapid_check.py` | Do Allie and Maia-3 fit honest players in rapid? Uses the blitz chances if they fit, else a rapid correction | Yes, both in all four groups from 800 to 2399, each with a small rapid correction; from 2400 up too few players ([correction-layer.md](correction-layer.md)). `data/analysis/rapid/check.txt` |
@@ -186,7 +186,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 28 | `scripts/download/rapid_honest.py` | Rapid games of September to November 2026 from honest players the rapid correction did not learn from | 171 players, 4.8 MB; from 800 to 1199 only 21 of 50 found. `data/raw/rapid_honest/` |
 | Dec 28 | `rapid_score.py` | Does our score work in rapid: false alarms on honest players, made-up help noticed? Reading fixed before computing | queued; `data/analysis/rapid_score/` |
 | Dec 28 | `rapid_score_dry.py` | Does its test run through? Old rapid games as invented accounts, digits hidden | Yes, with both models. Prints only |
-| Dec 28 | `rapid_chain.sh` | Runs the rapid score test after the lc0 test | Queued |
+| Dec 28 | `rapid_chain.sh` | Runs the rapid score test after the lc0 test | Running |
 | Dec 28 | `chesscom_ordinary_replay.py` | Do all chosen games start from the normal position? | One of 1,044 did not and stopped the first run; 4 of 6,471 newer games are such, now left out. Prints only |
 | Dec 27 | `shown_level_fill.py` | Which positions did the continued runs leave out? Reads them | One set, Maia-3 understated +400: 2,342 positions, filled |
 | Dec 27 | `models/shown_level.py`, `tests/test_shown_level.py`, `shown_level.py` | Judged at the level he shows, not at his account's rating: are strong honest players left alone and selective cheaters still noticed? | `docs/critical-moments.md`; `data/analysis/shown_level/` |
