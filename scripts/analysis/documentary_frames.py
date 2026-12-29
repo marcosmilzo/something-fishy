@@ -1,4 +1,4 @@
-"""Builds the documentary's moving visuals: one page, eight scenes, real data. docs/post/documentary.md
+"""Builds the documentary's moving visuals: one page, nine scenes, real data. docs/post/documentary.md
 
     uv run python scripts/analysis/documentary_data.py            # first: picks the real moments
     uv run python scripts/analysis/documentary_frames.py          # writes docs/post/documentary_frames.html (opens without internet)

@@ -27,28 +27,55 @@ About 20 minutes. Voice over moving pictures, no face. Lines in quotes are sampl
 
 | | Chapter | What happens | Picture |
 |---|---|---|---|
-| 0 | **Two moves** (1 min) | Two boards. The engine loves both moves. Over 99% of players would play one, under 1% the other. "One of these was whispered by a machine. Which one?" Then the locked doors, for three seconds. "We'll come back to those." | scene 1, a flash of scene 8 |
+| 0 | **Two moves** (1 min) | Two boards. The engine loves both moves. Over 99% of players would play one, under 1% the other. "One of these was whispered by a machine. Which one?" Then the locked doors, for three seconds. "We'll come back to those." | scene 1, a flash of scene 9 |
 | 1 | **The obvious idea fails** (2 min) | "Just compare with the engine." But when a queen is hanging, everyone plays the engine's move. A good move proves nothing. A *surprising* good move might. | scene 1 again |
 | 2 | **Two machines that learned to be human** (3 min) | We need to know what a person would play. Meet Allie and Maia-3 ([below](#the-two-human-models)). | scene 2 |
 | 3 | **The heartbeat** (2 min) | Every move pushes a line up or down. One real game: flat, flat, then it jumps. Then we light up the truth: in exactly that stretch the volunteer had help. | scene 3 |
 | 4 | **We fool ourselves** (3 min) | Three traps, told as failures ([below](#our-mistakes-are-the-turning-points)). | new scene: honest shoal, one fish turns out to be a wind-up toy |
-| 5 | **Ideas that sank** (2 min) | Thinking time, playing style, sudden jumps, cheating after a shock. Each sounded clever. | scene 6 |
-| 6 | **The shoal** (2 min) | No alarm line, no verdict. Only: how many honest players look stranger than you? | scene 4 |
-| 7 | **The ones that get away** (2 min) | 75%, 23%, 4%. "A careful cheater swims straight through our net. You should know that before you trust it." | scene 5 |
+| 5 | **Ideas that sank** (2 min) | Thinking time, playing style, sudden jumps, cheating after a shock. Each sounded clever. | scene 7 |
+| 6 | **The shoal** (2 min) | First a pawn tips over and swims: every fish is a player. A computer whispers a move, and it gets fishy. Then: No alarm line, no verdict. Only: how many honest players look stranger than you? | scenes 4 and 5 |
+| 7 | **The ones that get away** (2 min) | 75%, 23%, 4%. "A careful cheater swims straight through our net. You should know that before you trust it." | scene 6 |
 | 8 | **The night before** (1 min) | We check our own work from scratch, as if somebody else had made it. Seven problems. We fix what we can and write down the rest. | screen recording, the review document |
-| 9 | **Seventeen doors** (5 min) | One attempt. What counts as success was written down before. Then one player at a time: replay, our call, reveal ([below](#the-finale-replay-our-call-reveal)). | scene 8, then the replay and the real recording |
+| 9 | **Seventeen doors** (5 min) | One attempt. What counts as success was written down before. Then one player at a time: replay, our call, reveal ([below](#the-finale-replay-our-call-reveal)). | scene 9, then the replay and the real recording |
+| 10 | **Where we were wrong** (3 min) | A proper review, two or three stops ([below](#the-review-after-the-finale)). | the replay again, at the moves that fooled us |
+| 11 | **Bonus track: everything we tried** (3 min, after the credits) | Every idea, fast, and what could still be done ([below](#bonus-track)). | scene 7, longer; one card per idea |
 
 ### The finale: replay, our call, reveal
 The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
-1. **Replay.** The player's games run on the board. Before each move, two arrows: what the computer would play, what a person would most likely play. When the move played is the computer's and hardly any person's, the sign **"Suspicious?"** comes up. Slow at first, then faster and faster, until the games fly by. Before the one or two strangest moves of a game the film brakes, shows them slowly, and speeds up again.
+1. **Replay.** The player's games run on the board, next to a row of bars: up is like a computer, down is like a person. The first two moves of the first player are slow and explain it: two arrows (what the computer would play, what a person would most likely play), then the bar. After that the games fly by. **Twice per player** the film brakes, at the two strangest of the engine's moves in all his games, with the share of players who would play them.
 2. **Our guess.** All games of that player side by side. We click the ones we think had help, before seeing what the program says.
 3. **What the program saw.** Under each game: how many of the 279 honest players look more suspicious.
 4. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
 
 - **The reveal is per game, not per player.** Nearly all volunteers have both honest and helped games, so "cheater or not" would be the wrong question.
-- **The sign can be wrong, and that is good drama.** On the open players it comes up in 44% of the helped games and in 7% of the honest ones (204 and 312 games, `documentary_replay.py`). It is for the picture only: the engine's first choice, which at most 5% of people would play. It never enters the score.
+- **The braking gives nothing away.** It happens for every player, honest games included, and players and games are drawn at random without looking at the truth. It never enters the score.
 - **The call is ours, for the film.** Whether the final test is passed is decided only by the reading fixed before.
 - Seventeen players in full would be too long: two or three at length, the rest in fast forward.
+
+### The review after the finale
+Filled in after the reveal; it explains and changes nothing, because the detector is closed.
+- **Which games to stop at:** the helped game that looked most honest, the honest game that looked most helped, and a game where our guess and the program disagreed. Chosen by these rules, not by taste.
+- **What to ask at each:** which moves fooled us? Was the help rare, or on moves a person finds anyway? Did an honest player know the opening or simply have a very good day? Did we fall for the same thing as the program?
+- **Who was better,** we or the program, as a percentage of games, and what we saw that it did not.
+- Two or three games explain a mistake; they do not prove a pattern. Say so.
+
+### Bonus track
+Every idea with what we hoped and what came out. Source: the table in [detector-design.md](../detector-design.md).
+
+| Idea | What came out |
+|---|---|
+| Thinking time | true, helped moves come more evenly, but it adds nothing to the moves themselves |
+| Playing style, as a fingerprint | too faint: 3 of 24 masters recognised, 5 needed |
+| Help starts right after a shock | not confirmed |
+| Help starts where the choice matters most | too small to tell from luck |
+| Better only when it counts | flags 13 to 15% of strong honest players |
+| Judge by the level shown, not by the rating | protects strong players, but sees only 25% of careful cheaters |
+| A sudden jump in strength | luck alone makes jumps almost as large |
+| Points above expected, as the main score | good (81%), but the move evidence is better (90%) |
+| A fixed 1% line | replaced by simply counting honest players |
+| Both models must agree | loses about half of what one alone notices |
+
+**Still open, for whoever wants to go on:** does the plan continue after a borrowed move (only 53 usable cases so far)? Do strong players cheat at more critical moments? The world championships as very strong honest players, rapid games in the command, one player's personal style, and a page with the four tools.
 
 ### Two endings
 What counts as success was fixed before opening: the program must tell helped from honest games at most 10 points worse than on the players we knew, and at most one honest player may stand out ([final_test.py](../../scripts/analysis/final_test.py)).
@@ -76,7 +103,7 @@ What counts as success was fixed before opening: the program must tell helped fr
 4. **Two are better than one opinion.** Different makers, different designs, different training. Our score is the average of both, so one model's odd idea counts only half.
 5. **They were wrong about the strongest.** From a rating of 2400 up, honest players found the best move more often than either model expected: 5% (Allie) and 9% (Maia-3) more. Uncorrected, honest masters would have looked suspicious. We measured the gap and corrected it ([correction-layer.md](../correction-layer.md)).
 
-**On screen:** [documentary_papers.html](documentary_papers.html), four scenes: the two papers rise out of the water; Allie reads a game like a sentence and guesses the next move; Maia-3 looks at the squares, then a dial turns from beginner to master and the bars move (in the example the best move goes from 21% to 88%); why we needed both. The answers are the models' own, the dial position is picked because it is clear.
+**On screen:** [documentary_papers.html](documentary_papers.html), four scenes with the full references at the foot. The two papers rise out of the water. Allie reads a game like a sentence, with the formula it learns from. Maia-3 lights up the squares that matter to a piece (its own attention at rating 1600, averaged over all layers and heads), then a dial turns from beginner to master (in the example the best move goes from 21% to 88%). Last, why we needed both, with our own formula. Black terminals show short pieces of their real code, with the source. The formulas for learning and for the rating are the papers' own; the attention formula follows the Maia-3 paper's description and its code. The example positions are picked because they are clear.
 
 **A surprise worth telling:** the better guesser was not the better detective. Allie foresees people more accurately, yet alone it did not catch help any better than Maia-3. How we *used* the guess mattered more.
 
@@ -128,7 +155,7 @@ Counted by [documentary_compute.py](../../scripts/analysis/documentary_compute.p
 - Don't use logos of Lichess or Chess.com, or clips and music of others, without checking the rights.
 
 ## The look
-*The owner does not like the first fish. Six other styles to choose from: [documentary_fish.html](documentary_fish.html).*
+**The fish is a pawn lying down:** its foot is the tail. With a computer's help it turns red and grows fins. The other styles we tried: [documentary_fish.html](documentary_fish.html).
 
 Everything happens under water. **Pale green = people, coral = an engine's help, amber = the one thing to look at.** Same colours as [our drawing of the score](../how-the-score-works.svg). The water gets darker as the film goes on, and the locked doors are the darkest place. Sound: low water, one soft knock for every move in the heartbeat scene, silence before the last key press.
 
@@ -136,21 +163,30 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 |---|---|
 | 1 Two moves, 2 What a person would play | real positions and estimates; in both the coral move was really helped |
 | 3 One game | one real helped game, 35 moves, 14 helped ones in a row |
-| 4 The shoal | real scores of 279 honest players and 11 helped sets of the open volunteers; five are drawn at the edge because they lie far outside |
-| 5 The ones that get away | results of `review_detection.py` |
-| 6 Ideas that sank | [detector-design.md](../detector-design.md) |
-| 7 One laptop | `documentary_compute.py` |
-| 8 The seventeen | 32 open, 17 locked |
+| 4 Pawn to fish | none, it explains the picture |
+| 5 The shoal | real scores of 279 honest players and 11 helped sets of the open volunteers; five are drawn at the edge because they lie far outside |
+| 6 The ones that get away | results of `review_detection.py` |
+| 7 Ideas that sank | [detector-design.md](../detector-design.md) |
+| 8 One laptop | `documentary_compute.py` |
+| 9 The seventeen | 32 open, 17 locked |
 
 ## To record on 30 December, because it happens once
-1. Start the **screen recording before anything else** (Shift-Command-5, whole screen, microphone on).
-2. Say aloud what you expect, as a percentage, before the key is pressed.
-3. Film the hands on the keyboard and the laptop with the phone: no face needed.
-4. Let the recording run until the result is on screen, first reaction included.
-5. Afterwards, one minute of voice: what did it feel like?
+**Part 1, a minute or two**
+1. Start the **screen recording before anything else** (Shift-Command-5, whole screen, microphone on), and film the hands on the keyboard with the phone: no face needed.
+2. Say aloud what you expect, as a percentage. Then start the test. Stop recording.
+
+**In between, about an hour, no camera:** everything is computed and written to a file that nobody opens. Then the replay page of the locked players is made, without printing anything about the truth.
+
+**Part 2, the finale**
+1. Recording on. The film jumps ahead to here ("fast forward").
+2. Player by player: replay, our guess, what the program saw, reveal.
+3. Then the overall result: open the file. First reaction included.
+4. One minute of voice: what did it feel like?
 
 ## Still to make
 - The two endings, after the result.
-- The new fish in all scenes, once chosen, and the wind-up toy among them (chapter 4).
+- The wind-up toy among the fish (chapter 4).
+- The review chapter, after the result, and the cards of the bonus track.
+- The replay page for the locked players: the sample reads open players only.
 - The full narration, in the owner's own words.
 - Saving the scenes as video files: record the screen, or a small program for it.

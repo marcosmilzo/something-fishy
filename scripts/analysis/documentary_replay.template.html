@@ -25,7 +25,7 @@
 <script>
 const DATA = /*DATA*/null;
 const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d");
-const INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", CARD = "#123b47";
+const PALE = "#e0fff6", INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", CARD = "#123b47";
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, mix = (a, b, k) => a + (b - a) * k;
 function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1 } = {}) {
   X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.font = `${weight} ${size}px "Avenir Next", Avenir, "Segoe UI", sans-serif`; X.fillText(s, x, y); X.globalAlpha = 1;
@@ -37,7 +37,7 @@ for (const [k, b] of Object.entries(DATA.pieces)) { const im = new Image(); im.s
 const BX = 110, BY = 170, S = 100;
 const spot = (q, black) => { const c = q.charCodeAt(0) - 97, r = 8 - +q[1]; return black ? [7 - c, 7 - r] : [c, r]; };
 function board(fen, black, move, k) {
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3f7480" : "#c4ded8"; X.fillRect(BX + c * S, BY + r * S, S, S); }
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3a6672" : "#7fa3a3"; X.fillRect(BX + c * S, BY + r * S, S, S); }
   const from = move && spot(move, black), to = move && spot(move.slice(2), black); let moving = null;
   fen.split("/").forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; }
     const x = black ? 7 - c : c, y = black ? 7 - r : r; c++;
@@ -48,8 +48,8 @@ function arrow(move, black, color, alpha, off = 0) {
   if (alpha <= 0) return;
   const mid = q => { const [c, r] = spot(q, black); return [BX + (c + 0.5) * S, BY + (r + 0.5) * S]; }, a = mid(move), b = mid(move.slice(2));
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
-  X.save(); X.globalAlpha = alpha * 0.92; X.translate(a[0] - uy * off, a[1] + ux * off); X.rotate(Math.atan2(uy, ux)); X.fillStyle = color; X.strokeStyle = INK; X.lineWidth = 3;
-  X.beginPath(); X.moveTo(16, -9); X.lineTo(len - 40, -9); X.lineTo(len - 40, -27); X.lineTo(len - 2, 0); X.lineTo(len - 40, 27); X.lineTo(len - 40, 9); X.lineTo(16, 9); X.closePath(); X.stroke(); X.fill(); X.restore();
+  X.save(); X.globalAlpha = alpha; X.translate(a[0] - uy * off, a[1] + ux * off); X.rotate(Math.atan2(uy, ux)); X.fillStyle = color === FISH ? PALE : color;
+  X.beginPath(); X.moveTo(20, -3.5); X.lineTo(len - 26, -3.5); X.lineTo(len - 30, -14); X.lineTo(len, 0); X.lineTo(len - 30, 14); X.lineTo(len - 26, 3.5); X.lineTo(20, 3.5); X.arc(20, 0, 3.5, Math.PI / 2, Math.PI * 1.5); X.fill(); X.restore();
 }
 function bars(g, upto, x, y, w, h, gap) {                                       // the heartbeat of one game
   const list = Object.values(g.judged), n = list.length, step = w / n, unit = h / 8;
@@ -57,48 +57,41 @@ function bars(g, upto, x, y, w, h, gap) {                                       
   list.forEach(([, , , e], i) => { if (i >= upto) return; const v = clamp(e, -4, 5) * unit; X.fillStyle = e > 0 ? CORAL : FISH; X.fillRect(x + i * step + gap / 2, e > 0 ? y - v : y, Math.max(1.5, step - gap), Math.max(2, Math.abs(v))); });
 }
 
-// ---- timeline: slow at first, then faster and faster
+// ---- timeline: two slow moves to explain it (first player only), then fast; twice per player it brakes at the strangest moves of all the games
 let who = 0, steps = [], total = 0;
 function plan(p) {
-  steps = []; total = 1.2; let pace = p === 0 ? 3.4 : 1.6;
-  DATA.players[p].forEach((g, gi) => {
-    // the two most suspicious moves of a game with signs: the film brakes before them and speeds up again after
-    const stops = Object.entries(g.judged).filter(([, j]) => j[4]).sort((a, b) => b[1][3] - a[1][3]).slice(0, 2).map(([q]) => +q);
-    let done = 0;
+  const games = DATA.players[p], stops = games.flatMap((g, gi) => Object.entries(g.judged).filter(([q, j]) => j[0] === g.moves[q]).map(([q, j]) => ({ gi, ply: +q, e: j[3] }))).sort((a, b) => b.e - a.e).slice(0, 2);
+  let seen = p ? 99 : 0, pace = 0.22; steps = []; total = 0.8;
+  games.forEach((g, gi) => {
+    let done = 0; const here = stops.filter(s => s.gi === gi).map(s => s.ply);
     g.moves.forEach((m, ply) => {
-      const j = g.judged[ply], brake = Math.max(0, ...stops.map(q => q === ply ? 3 : ply < q && q - ply <= 6 ? 0.55 * (1 - (q - ply) / 7) : ply > q && ply - q <= 3 ? 0.25 : 0));
-      const d = Math.max(j ? pace : Math.min(0.16, pace / 5), brake);
-      if (j) { pace = Math.max(0.055, pace * 0.92); done++; }
-      steps.push({ gi, ply, j, d, start: total, done }); total += d;
+      const j = g.judged[ply], near = Math.max(0, ...here.map(q => ply < q && q - ply <= 6 ? 0.4 * (1 - (q - ply) / 7) : 0));
+      let d = j ? pace : 0.02; if (j) { done++; if (seen++ < 2) d = 2.8; else pace = Math.max(0.055, pace * 0.95); }
+      d = Math.max(d, near, here.includes(ply) ? 3.4 : 0); steps.push({ gi, ply, j, d, start: total, done }); total += d;
     });
-    total += Math.min(1, pace * 3);
+    total += 0.15;
   });
 }
-const signs = (g, upto = 1e9) => Object.values(g.judged).slice(0, upto).filter(j => j[4]).length;
 
 function playing(t) {
   water();
   const games = DATA.players[who]; let i = steps.findIndex(s => s.start + s.d > t); if (i < 0) i = steps.length - 1;
-  const s = steps[i], g = games[s.gi], k = clamp((t - s.start) / s.d), move = g.moves[s.ply], slow = s.d > 0.45;
+  const s = steps[i], g = games[s.gi], k = clamp((t - s.start) / s.d), move = g.moves[s.ply], slow = s.j && s.d > 2;
   text(`Player ${who + 1}`, BX, 118, 60, { weight: 700 });
   text(`game ${s.gi + 1} of ${games.length}`, BX + 800, 118, 34, { color: SOFT, align: "right" });
-  const go = s.j && slow ? ease((k - 0.55) / 0.2) : ease(k);
-  board(g.boards[s.ply], g.black, move, go);
-  if (s.j && s.d > 0.16) {
-    const a = ease(k / 0.12) * (1 - ease((k - 0.9) / 0.1)), same = s.j[0] === s.j[1];
+  board(g.boards[s.ply], g.black, move, slow ? ease((k - 0.5) / 0.18) : ease(k));
+  if (slow) {
+    const a = ease(k / 0.12) * (1 - ease((k - 0.92) / 0.08)), same = s.j[0] === s.j[1];
     arrow(s.j[0], g.black, CORAL, a, same ? -11 : 0); arrow(s.j[1], g.black, FISH, a * ease((k - 0.14) / 0.12), same ? 11 : 0);
   }
-  const x = 1010, odd = s.j && s.j[4];
-  X.fillStyle = CORAL; X.fillRect(x, 186, 44, 14); text("what the computer would play", x + 62, 204, 32);
-  X.fillStyle = FISH; X.fillRect(x, 236, 44, 14); text("what a person would most likely play", x + 62, 254, 32);
-  if (slow && s.j && k > 0.6) {
-    const c = s.j[2], share = c < 1 ? "under 1%" : c > 99 ? "over 99%" : `${Math.round(c)}%`;
-    text(`${share} of players would play this`, x, 338, 38, { weight: 600, color: odd ? CORAL : WHITE, alpha: ease((k - 0.6) / 0.1) });
-    if (odd) { const p = ease((k - 0.68) / 0.12); X.save(); X.translate(1270, 98); X.rotate(-0.04); X.scale(mix(1.25, 1, p), mix(1.25, 1, p)); X.globalAlpha = p; X.fillStyle = CORAL; X.fillRect(-250, -58, 500, 116); X.restore();
-      X.save(); X.translate(1270, 98); X.rotate(-0.04); text("Suspicious?", 0, 24, 72, { weight: 700, align: "center", color: INK, alpha: p }); X.restore(); }
-  } else if (!slow) text(`${signs(g, s.done)} odd ${signs(g, s.done) === 1 ? "move" : "moves"} so far`, x, 338, 38, { weight: 600, color: signs(g, s.done) ? CORAL : SOFT });
-  bars(g, s.done - (s.j && k < 0.75 ? 1 : 0), x, 470, 800, 180, 5);
-  wall(games, s.gi, x, 610, 800, 5, 110, 14);
+  const x = 1010, base = 510, h = 200, step = 800 / Object.keys(g.judged).length;
+  X.fillStyle = CORAL; X.fillRect(x, 96, 44, 14); text("what the computer would play", x + 62, 114, 32);
+  X.fillStyle = PALE; X.fillRect(x, 146, 44, 14); text("what a person would most likely play", x + 62, 164, 32);
+  if (slow && k > 0.6) { const c = s.j[2], share = c < 1 ? "Under 1%" : c > 99 ? "Over 99%" : `${Math.round(c)}%`; text(`${share} of players would play this move.`, x, 270, 40, { weight: 600, alpha: ease((k - 0.6) / 0.08) }); }
+  text("\u2191 plays like a computer", x, 366, 27, { color: CORAL, weight: 600 }); text("\u2193 plays like a person", x, 636, 27, { color: FISH, weight: 600 });
+  bars(g, s.done - (s.j && k < 0.68 ? 1 : 0), x, base, 800, h, 5);
+  if (slow && k > 0.68) { const e = clamp(s.j[3], -4, 5) * h / 8, top = e > 0 ? base - e : base; X.strokeStyle = SAND; X.lineWidth = 5; X.globalAlpha = ease((k - 0.68) / 0.06); X.strokeRect(x + (s.done - 1) * step - 3, top - 7, step + 6, Math.max(6, Math.abs(e)) + 14); X.globalAlpha = 1; }
+  wall(games, s.gi, x, 670, 800, 5, 100, 13);
 }
 function wall(games, upto, x, y, w, cols, h, gap) {
   const cw = (w - gap * (cols - 1)) / cols;
@@ -106,19 +99,20 @@ function wall(games, upto, x, y, w, cols, h, gap) {
 }
 
 // ---- our call and the reveal
-let calls = new Set(), revealAt = 0, order = [];
+let calls = new Set(), revealAt = 0, added = false, tally = [0, 0];
 const cell = (i, n) => { const cols = 5, cw = 328, rows = Math.ceil(n / cols), h = rows > 2 ? 232 : 290; return [110 + (i % cols) * (cw + 15), 216 + Math.floor(i / cols) * (h + 16), cw, h]; };
 function deciding(now) {
   water(); const games = DATA.players[who], n = games.length, t = revealAt ? (now - revealAt) / 1000 : 0, open = i => ease((t - 0.8 - i * 0.7) / 0.35), finished = revealAt && t > 1.4 + n * 0.7, tool = mode !== "call";
   const title = { call: `Player ${who + 1}: which games had help?`, tool: "What the program saw", reveal: "The truth" }[mode];
   text(title, 110, 112, 60, { weight: 700 });
-  if (!finished) text({ call: "Our guess first. Click the games where you think a computer helped.", tool: "Out of 279 honest players, how many look more suspicious than this game? The fewer, the stranger.", reveal: "What the volunteer really did, game by game." }[mode], 110, 166, 32, { color: SOFT });
-  else { const right = games.filter((g, i) => calls.has(i) === g.helped).length; text(`Our guess was right for ${Math.round(100 * right / n)}% of the games.`, 110, 166, 32, { color: SAND, weight: 600 }); }
+  if (!finished) text({ call: "Up is like a computer, down is like a person. Click the games you think had help.", tool: "Out of 279 honest players, how many look more suspicious than this game? The fewer, the stranger.", reveal: "What the volunteer really did, game by game." }[mode], 110, 166, 32, { color: SOFT });
+  else { const right = games.filter((g, i) => calls.has(i) === g.helped).length; if (!added) { added = true; tally[0] += right; tally[1] += n; }
+    text(`Our guess was right for ${Math.round(100 * right / n)}% of the games.${who ? ` All players so far: ${Math.round(100 * tally[0] / tally[1])}%.` : ""}`, 110, 166, 32, { color: SAND, weight: 600 }); }
   games.forEach((g, i) => {
-    const [x, y, w, h] = cell(i, n), o = revealAt ? open(i) : 0, c = g.helped ? CORAL : FISH, m = signs(g);
+    const [x, y, w, h] = cell(i, n), o = revealAt ? open(i) : 0, c = g.helped ? CORAL : FISH;
     X.fillStyle = CARD; X.fillRect(x, y, w, h); X.globalAlpha = 0.30 * o; X.fillStyle = c; X.fillRect(x, y, w, h); X.globalAlpha = 1;
     bars(g, 1e9, x + 16, y + h * 0.40, w - 32, h * 0.50, 2);
-    if (o > 0) text(g.helped ? "HAD HELP" : "HONEST", x + 16, y + h - 46, 28, { weight: 700, color: c, alpha: o }); else text(`${m} odd ${m === 1 ? "move" : "moves"}`, x + 16, y + h - (tool ? 46 : 20), 26, { color: m ? CORAL : SOFT });
+    if (o > 0) text(g.helped ? "HAD HELP" : "HONEST", x + 16, y + h - 46, 28, { weight: 700, color: c, alpha: o });
     if (tool) text(`program: ${g.higher} of 279`, x + 16, y + h - 16, 24, { color: WHITE });
     if (calls.has(i)) { X.strokeStyle = SAND; X.lineWidth = 7; X.strokeRect(x, y, w, h); text("our guess: help", x + w - 14, y + 30, 22, { color: SAND, align: "right", weight: 600 }); }
   });
@@ -127,7 +121,7 @@ function deciding(now) {
 let mode = "play", clock = 0, last = performance.now(), paused = false;
 const $ = id => document.getElementById(id);
 function buttons() { $("pause").hidden = $("skip").hidden = mode !== "play"; $("tool").hidden = mode !== "call"; $("reveal").hidden = mode !== "tool"; $("next").hidden = mode !== "reveal" || who + 1 >= DATA.players.length; $("pause").textContent = paused ? "Play" : "Pause"; }
-function load(p) { who = p; plan(p); clock = 0; paused = false; mode = "play"; calls = new Set(); revealAt = 0; buttons(); }
+function load(p) { who = p; plan(p); clock = 0; paused = false; mode = "play"; calls = new Set(); revealAt = 0; added = false; if (!p) tally = [0, 0]; buttons(); }
 function call() { mode = "call"; buttons(); }
 $("pause").onclick = () => { paused = !paused; buttons(); }; $("skip").onclick = call; $("again").onclick = () => load(0); $("next").onclick = () => load(who + 1);
 $("tool").onclick = () => { mode = "tool"; buttons(); };

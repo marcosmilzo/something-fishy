@@ -48,14 +48,24 @@ function water(t, depth = 0) {
     X.fillStyle = l; X.beginPath(); X.moveTo(x, 0); X.lineTo(x + w, 0); X.lineTo(x + w - 190, 760); X.lineTo(x - 330, 760); X.fill();
   }
 }
-function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, left = false } = {}) {
+const blend = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
+// A player: a chess pawn lying down, its foot is the tail. About 1 long, head to the right; turn = -PI / 2 stands it up.
+// swim, eye: 0 on the board, 1 in the water. hot: with a computer's help it turns red and grows fins, it gets fishy.
+function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, swim = 1, eye = 1, hot = color === CORAL ? 1 : 0 } = {}) {
   if (alpha <= 0) return;
-  X.save(); X.translate(x, y); X.rotate(turn); if (left) X.scale(-1, 1); X.scale(size, size);
-  X.globalAlpha = alpha; X.fillStyle = color;
-  const wag = 0.16 * Math.sin(t * 7 + id * 2.3);
-  X.beginPath(); X.moveTo(0.5, 0); X.quadraticCurveTo(0.12, -0.30, -0.34, -0.04); X.lineTo(-0.62, -0.22 + wag);
-  X.lineTo(-0.54, wag); X.lineTo(-0.62, 0.22 + wag); X.lineTo(-0.34, 0.04); X.quadraticCurveTo(0.12, 0.30, 0.5, 0); X.fill();
-  X.fillStyle = INK; X.beginPath(); X.arc(0.28, -0.05, 0.035, 0, 7); X.fill();
+  const w = swim * Math.sin(t * 7 + id * 2.3), c = hot > 0 && hot < 1 ? blend(color, CORAL, hot) : hot ? CORAL : color;
+  X.save(); X.translate(x, y); X.rotate(turn); X.scale(size, size); X.globalAlpha = alpha;
+  if (hot > 0) {
+    X.fillStyle = "#c9502f";
+    X.beginPath(); X.moveTo(0.13, -0.08); X.quadraticCurveTo(0.02, -0.08 - 0.26 * hot, -0.20, -0.10 - 0.20 * hot); X.quadraticCurveTo(-0.13, -0.12, -0.17, -0.08); X.fill();
+    X.beginPath(); X.moveTo(0.09, 0.08); X.quadraticCurveTo(0.02, 0.08 + 0.17 * hot, -0.13, 0.10 + 0.16 * hot); X.quadraticCurveTo(-0.07, 0.12, -0.08, 0.08); X.fill();
+  }
+  X.fillStyle = c;
+  X.beginPath(); X.arc(0.34, 0, 0.165, 0, 7); X.fill();
+  X.beginPath(); X.ellipse(0.17, 0, 0.045, 0.17, 0, 0, 7); X.fill();
+  X.beginPath(); X.moveTo(0.17, -0.10); X.quadraticCurveTo(-0.12, -0.07, -0.36, -0.20 + w * 0.05); X.lineTo(-0.36, 0.20 + w * 0.05); X.quadraticCurveTo(-0.12, 0.07, 0.17, 0.10); X.fill();
+  X.beginPath(); X.moveTo(-0.37, -0.24 + w * 0.07); X.quadraticCurveTo(-0.44, w * 0.07, -0.37, 0.24 + w * 0.07); X.lineTo(-0.47, 0.27 + w * 0.09); X.quadraticCurveTo(-0.54, w * 0.09, -0.47, -0.27 + w * 0.09); X.fill();
+  if (eye > 0) { X.fillStyle = INK; X.beginPath(); X.ellipse(0.40, -0.045, 0.028, 0.028 * eye * (1 - 0.5 * hot), -0.35 * hot, 0, 7); X.fill(); }
   X.restore(); X.globalAlpha = 1;
 }
 
@@ -66,7 +76,7 @@ function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) 
   const s = size / 8, rows = fen.split(" ")[0].split("/"), sq = n => [n.charCodeAt(0) - 97, 8 - +n[1]];
   const black = fen.split(" ")[1] === "b", flip = ([c, r]) => black ? [7 - c, 7 - r] : [c, r];
   X.globalAlpha = alpha;
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3f7480" : "#c4ded8"; X.fillRect(x + c * s, y + r * s, s + 0.5, s + 0.5); }
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3a6672" : "#7fa3a3"; X.fillRect(x + c * s, y + r * s, s + 0.5, s + 0.5); }
   const from = move && sq(move.slice(0, 2)), to = move && sq(move.slice(2, 4));
   if (move) for (const p of [from, to]) { const [c, r] = flip(p); X.globalAlpha = alpha * (p === from ? 0.55 : 0.55 + 0.35 * k); X.fillStyle = color; X.fillRect(x + c * s, y + r * s, s, s); }
   let moving = null;
@@ -135,7 +145,29 @@ function pulse(t) {
   text("end of the game", W - 150, 975, 26, { color: SOFT, align: "right", alpha: at(t, 1) });
 }
 
-// ---- 4. the shoal: the real scores
+// ---- 4. a pawn becomes a fish, and gets fishy
+function pawn(t) {
+  water(t);
+  const zoom = at(t, 1.6, 1.8), s = mix(105, 330, zoom), cx = 960, cy = mix(760, 600, zoom), sink = at(t, 4.5, 1.5), tip = at(t, 4.6, 1.3), hot = at(t, 14.2, 1.1);
+  board("rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w", cx - 4.5 * s, cy - 6.5 * s + sink * 260, 8 * s, { alpha: at(t, 0.1) * (1 - sink) });
+  const drawn = at(t, 3.6, 0.7);                                             // the board's own pawn fades into ours
+  if (drawn < 1) { X.globalAlpha = at(t, 0.1) * (1 - drawn); X.drawImage(PIECES.P, cx - s / 2, cy - s / 2, s, s); X.globalAlpha = 1; }
+  for (let i = 0; i < 64; i++) {                                                // the others follow, and stay clear of the middle
+    const k = (t - 7.4 - 1.8 * noise(i)) / 3.6; if (k <= 0) continue;
+    const a = noise(i + 40) * 6.283, q = 0.62 + 0.38 * noise(i + 11);
+    fish(mix(-120, 960 + 780 * q * Math.cos(a), 1 - (1 - clamp(k)) ** 2) + 6 * Math.sin(t * 0.7 + i), 610 + 350 * q * Math.sin(a) + 8 * Math.sin(t + i), 50, FISH, { t, id: i, alpha: mix(0.9, 0.5, hot) });
+  }
+  const grow = mix(s * 0.67, 300, at(t, 7, 1.5)), y = mix(cy + 0.02 * s, 620, at(t, 7, 1.5)) + 12 * Math.sin(t * 1.5) * at(t, 6, 1), shake = 10 * Math.sin(t * 38) * hot * (1 - at(t, 15.3, 0.5));
+  if (sink < 1) fish(cx, y, grow * 1.09, "#04161c", { alpha: drawn * (1 - sink), turn: -Math.PI / 2 * (1 - tip), swim: 0, eye: 0 });   // a dark edge while it is on the light square
+  fish(cx + shake, y, grow, FISH, { t, alpha: drawn, turn: -Math.PI / 2 * (1 - tip), swim: at(t, 6, 0.8), eye: at(t, 5.9, 0.4), hot });
+  const w = at(t, 12.6, 0.5) * (1 - at(t, 16, 0.6));                            // the whisper
+  if (w > 0) { X.globalAlpha = w; X.fillStyle = CORAL; X.fillRect(1130, 330, 420, 104); X.beginPath(); X.moveTo(1150, 434); X.lineTo(1106, 500); X.lineTo(1210, 434); X.fill(); X.globalAlpha = 1; text("psst… knight to e5", 1340, 396, 40, { align: "center", weight: 700, color: INK, alpha: w }); }
+  if (t < 6.5) { X.globalAlpha = 0.86 * at(t, 0.3, 0.4) * (1 - sink); X.fillStyle = "#04161c"; X.fillRect(0, 50, W, 116); X.globalAlpha = 1; }
+  const say = (line, from, to) => text(line, W / 2, 130, 60, { align: "center", weight: 700, alpha: at(t, from, 0.4) * (1 - at(t, to, 0.3)) });
+  say("This is a pawn.", 0.5, 4.2); say("Tip it over.", 4.5, 6.3); say("Now it swims. Every fish is a player.", 6.6, 11.8); say("But when a computer whispers the move…", 12.2, 14); say("…it gets fishy.", 14.4, 99);
+}
+
+// ---- 5. the shoal: the real scores
 const UNIT = 84, zero = 560, place = s => zero + s * UNIT;
 const shoal = (() => {
   const bins = {}, out = [];
@@ -149,7 +181,7 @@ function shoalScene(t) {
   text("279 honest ones. The further right, the more their moves look like an engine’s help.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
   for (const f of shoal) {
     const k = at(t, 0.4 + 1.8 * noise(f.i), 1.8);
-    fish(mix(-120, f.x, k) + 5 * Math.sin(t * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(t * 1.1 + f.i * 1.3), 25, FISH, { t, id: f.i, alpha: 0.92 });
+    fish(mix(-120, f.x, k) + 5 * Math.sin(t * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(t * 1.1 + f.i * 1.3), 27, FISH, { t, id: f.i, alpha: 0.92 });
   }
   const sets = DATA.helped_sets.slice().sort((a, b) => a - b), right = W - 170;
   const far = sets.filter(s => place(s) > right).length;
@@ -165,7 +197,7 @@ function shoalScene(t) {
   X.globalAlpha = at(t, 2); X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(350, 991); X.lineTo(W - 450, 991); X.lineTo(W - 466, 983); X.moveTo(W - 450, 991); X.lineTo(W - 466, 999); X.stroke(); X.globalAlpha = 1;
 }
 
-// ---- 5. three nets
+// ---- 6. three nets
 function nets(t) {
   water(t);
   text("The ones that get away", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
@@ -185,7 +217,7 @@ function nets(t) {
   });
 }
 
-// ---- 6. ideas that sank
+// ---- 7. ideas that sank
 function sunk(t) {
   water(t, 1);
   text("Ideas that sank", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
@@ -203,7 +235,7 @@ function sunk(t) {
   });
 }
 
-// ---- 7. one laptop: how deep
+// ---- 8. one laptop: how deep
 function depth(t) {
   const k = ease((t - 1) / 11), g = X.createLinearGradient(0, 0, 0, H);
   const shade = (a, b) => { const p = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), u = p(a), w = p(b); return `rgb(${u.map((v, i) => Math.round(mix(v, w[i], k)))})`; };
@@ -219,7 +251,7 @@ function depth(t) {
   for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - k * 1500 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
 }
 
-// ---- 8. the seventeen
+// ---- 9. the seventeen
 function seventeen(t) {
   water(t, 1);
   const dark = at(t, 4.2, 2.2);
@@ -240,7 +272,7 @@ function seventeen(t) {
   }
 }
 
-const SCENES = [["Two moves", twoMoves, 9], ["What a person would play", humanModel, 13], ["One game", pulse, 15], ["The shoal", shoalScene, 13], ["The ones that get away", nets, 11], ["Ideas that sank", sunk, 12], ["One laptop", depth, 15], ["The seventeen", seventeen, 13]];
+const SCENES = [["Two moves", twoMoves, 9], ["What a person would play", humanModel, 13], ["One game", pulse, 15], ["Pawn to fish", pawn, 18], ["The shoal", shoalScene, 13], ["The ones that get away", nets, 11], ["Ideas that sank", sunk, 12], ["One laptop", depth, 15], ["The seventeen", seventeen, 13]];
 let scene = clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, SCENES.length - 1), start = performance.now();
 const nav = document.getElementById("nav"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function draw(i, t) { X.setTransform(1, 0, 0, 1, 0, 0); SCENES[i][1](t); }

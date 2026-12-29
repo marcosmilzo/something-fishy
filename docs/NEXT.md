@@ -8,10 +8,11 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 - **The final test is rehearsed** on the 32 open ChessFraud players. The 17 locked players have not been opened.
 
 ## Next steps, in order
-1. **Final test, together with the owner, on 30 December.** Mac plugged in, lid open. **Record the screen (and voice, if wanted) from the start to the result:** it is the finale of the documentary and happens once. The reading is fixed in the header of `final_test.py`; it runs once.
+1. **Final test, together with the owner, on 30 December,** in two parts ([how to record it](post/documentary.md#to-record-on-30-december-because-it-happens-once)). Mac plugged in, lid open. Film the start; it computes for about an hour and writes the result to a file **that nobody opens yet**. The reading is fixed in the header of `final_test.py`; it runs once.
    ```bash
-   mkdir -p data/analysis/final_test && caffeinate -i nice -n 5 uv run python scripts/analysis/final_test.py locked --owner-said-yes | tee data/analysis/final_test/locked.txt
+   mkdir -p data/analysis/final_test && caffeinate -i nice -n 5 uv run python scripts/analysis/final_test.py locked --owner-said-yes > data/analysis/final_test/locked.txt
    ```
+   Then make the replay page for the locked players (`documentary_replay.py` reads only open players so far; it must print nothing about the truth), record replay and guesses, and only then open `locked.txt`.
    Passed if single games reach an AUC at most 10 points below the open players' 88%, and at most 1 honest set has 3 or fewer honest players above it.
 2. **Write the result down,** whatever it is: [player-score.md](player-score.md), the README and both post drafts. Nothing in the detector changes because of it.
 3. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).

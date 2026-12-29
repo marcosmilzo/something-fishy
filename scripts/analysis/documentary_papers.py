@@ -49,7 +49,48 @@ def ask():
 
     rows = json.loads((D / "ask.json").read_text())["rows"]
     answers = predict([r | {"elo": e, "opp_elo": e} for r in rows for e in RATINGS], "mps")
-    (D / "answers.json").write_text(json.dumps([answers[i * len(RATINGS) : (i + 1) * len(RATINGS)] for i in range(len(rows))]))
+    (D / "look.json").write_text(json.dumps(look(rows[dial(rows, answers := [answers[i * len(RATINGS) : (i + 1) * len(RATINGS)] for i in range(len(rows))])])))
+    (D / "answers.json").write_text(json.dumps(answers))
+
+
+def dial(rows, answers) -> int:
+    """The position where the chance of the best move rises most from the lowest to the highest rating, without falling on the way."""
+
+    def clear(i):
+        q = [a[rows[i]["best"]] for a in answers[i]]
+        return (q[-1] - q[0]) * all(b >= a - 0.01 for a, b in zip(q, q[1:], strict=False)) if rows[i]["gap"] >= 60 else 0
+
+    return max(range(len(answers)), key=clear)
+
+
+def look(row: dict) -> dict:
+    """Maia-3's attention in this position at rating 1600: for three squares, how much weight each of the 64 squares gets, averaged over all layers and heads."""
+    import chess
+    import torch
+    from maia3_predict import config, encode, uci
+
+    cfg = config("cpu")
+    model, kept = uci.load_model(cfg), []
+    for layer in model.modules():
+        if isinstance(layer, torch.nn.MultiheadAttention):
+            plain = layer.forward
+
+            def forward(*a, plain=plain, **k):
+                out, w = plain(*a, **(k | {"need_weights": True, "average_attn_weights": True}))
+                kept.append(w[0])
+                return out, w
+
+            layer.forward = forward
+    board, tokens, _ = encode(row, cfg, True)
+    with torch.no_grad():
+        model(tokens[None], torch.tensor([1600]), torch.tensor([1600]))
+    w = torch.stack(kept).mean(0)
+    assert w.shape == (64, 64) and torch.allclose(w.sum(-1), torch.ones(64), atol=1e-3)
+    see = (lambda q: q) if board.turn else chess.square_mirror  # the model always sees the board from the side to move
+    name = {chess.QUEEN: "queen", chess.KING: "king", chess.BISHOP: "bishop"}
+    out = [{"piece": name[k], "square": chess.square_name(q), "weights": {chess.square_name(t): round(100 * float(w[see(q), see(t)]), 2) for t in chess.SQUARES}}
+           for k in name for q in list(board.pieces(k, board.turn))[:1]]
+    return {"layers": len(kept), "from": out}
 
 
 def page():
@@ -58,22 +99,18 @@ def page():
 
     kept, answers = json.loads((D / "ask.json").read_text()), json.loads((D / "answers.json").read_text())
 
-    def clear(i):
-        q = [a[kept["rows"][i]["best"]] for a in answers[i]]
-        return (q[-1] - q[0]) * all(b >= a - 0.01 for a, b in zip(q, q[1:], strict=False)) if kept["rows"][i]["gap"] >= 60 else 0
-
-    i = max(range(len(answers)), key=clear)
+    i = dial(kept["rows"], answers)
     r, a = kept["rows"][i], answers[i]
     board = chess.Board(r["fen"])
     top = [r["best"], *sorted((m for m in a[0] if m != r["best"]), key=lambda m: -max(x[m] for x in a))[:3]]
-    dial = {"fen": r["fen"], "ratings": RATINGS, "moves": [{"uci": m, "san": board.san(chess.Move.from_uci(m)), "p": [round(100 * x[m], 1) for x in a]} for m in top]}
-    print("dial:", dial)
+    turn = {"fen": r["fen"], "ratings": RATINGS, "moves": [{"uci": m, "san": board.san(chess.Move.from_uci(m)), "p": [round(100 * x[m], 1) for x in a]} for m in top]}
+    print("dial:", turn)
     rare = json.loads(Path("data/analysis/documentary_data.json").read_text())["rare"][0]
     pieces = {p: base64.b64encode(re.sub(r"<svg ", '<svg width="180" height="180" ', re.sub(r' width="45"| height="45"', "", chess.svg.piece(chess.Piece.from_symbol(p))), count=1).encode()).decode()
               for p in "KQRBNPkqrbnp"}
     html = (HERE / "documentary_papers.template.html").read_text()
     assert html.count("/*DATA*/null") == 1
-    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": dial, "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces})))
+    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces})))
     print(OUT, len(OUT.read_text()) // 1000, "kB")
 
 
