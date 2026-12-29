@@ -112,7 +112,7 @@ def report(d: pl.DataFrame, r: dict, group: str, path: str) -> str:
         text.append(f"| {name} | {r[s]:+.2f} | {r[s + ' higher']} of {r['honest']} | {each} |")
     shares = ", ".join(f"{m} {100 * x['story']['share']:.0f}%" for m, x in r["models"].items())
     text += ["", f"If there was help, the likely share of helped moves: {shares}.", "",
-             "## The {SHOWN_MOVES} moves that count most", "",
+             f"## The {SHOWN_MOVES} moves that count most", "",
              "| Game | Date | Move | Played | Chance an honest player plays it: Allie | Maia-3 | Evidence (both, averaged) |", "|---|---|---:|---|---:|---:|---:|"]
     a, b = r["models"]["allie"], r["models"]["maia3"]
     both = (a["evidence"] + b["evidence"]) / 2
