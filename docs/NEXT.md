@@ -1,4 +1,4 @@
-# Where we left off (2026-12-28) and what to do next
+# Where we left off (2026-12-29) and what to do next
 
 ## Start here
 
@@ -38,7 +38,7 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, **score test done** (`chesscom_ordinary_score.py`): on new games, with the correction, both models pass only from 400 to 1199, and there the Lichess line holds so far (78 players). From 1200 to 2399 they miss the pass mark by little, so the false alarms were measured there directly (`chesscom_middle_alarms.py`, added afterwards): every group holds so far, 7 (Allie) and 1 (Maia-3) of 259 above the line, but all together Allie is above 1%.
 4. A cheater with another engine (`lc0_helper.py`): **done, robust by the fixed reading**: help from lc0 is noticed on average 4 (Allie) and 3 (Maia-3) points less than help from Stockfish; where we notice most, 13 and 10 points less ([player-score.md](player-score.md)). The installed lc0 runs only locked in ([security](security.md)).
 5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters. **done** (`marked_accounts_score.py`): of 200 accounts 42% (Allie) and 46% (Maia-3) are above the 1% line, honest players about 1%. Not a detection rate ([player-score.md](player-score.md)).
-6. Final rules, the owner's decisions: how the two models are combined, second score, order looked at again, threshold and how much information is shown.
+6. Final rules, the owner's decisions. **Decided 2026-12-29** ([DECISIONS.md](DECISIONS.md)): two levels (flagged if both models are above the line, worth a look if one), one 1% line from honest Lichess players, second score shown but never flags, move order stays. **Still open:** minimum number of games, when the tool says it cannot judge, what is shown next to the score, the shown level as a safeguard, rapid (after its test).
 7. Freeze everything into one command.
 8. Final test, once, on the 17 locked players.
 9. Post, then the documentary.
@@ -52,7 +52,7 @@ Left out for now: World Championships, one player's personal style, the page wit
 `allie_many.py` (several games in one reading) was never measured: the first try filled the memory. Not needed now.
 The download hook records files made during a background download, also our own: check, then approve, each in its own command.
 
-**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the second score and the shown level as a possible safeguard (waiting for the owner); World Rapid and Blitz Championships as a last check at the very top (proposed).
+**After that:** a correction for Chess.com, then the full test of the player score there, only for groups that pass; the shown level as a possible safeguard (waiting for the owner); World Rapid and Blitz Championships as a last check at the very top (proposed).
 
 **Idea of the owner, to think through together, not started (2026-12-27): the story of this project as a "documentary",** a narrative of these days made from all our `.md` files. Material: the dated decisions and the ones that were replaced ([DECISIONS.md](DECISIONS.md)), the ideas tested and dropped ([detector-design.md](detector-design.md)), our mistakes and corrections in each results file, the Git history. To settle first: who it is for, its form (text, page or film script), and whether it waits for the final test like the post.
 
