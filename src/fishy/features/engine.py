@@ -29,7 +29,7 @@ def open_stockfish(path: str | None = None, threads: int = 1, hash_mb: int = 128
     exe = path or shutil.which("stockfish")
     if exe is None:
         raise FileNotFoundError("stockfish not on PATH (brew install stockfish)")
-    eng = chess.engine.SimpleEngine.popen_uci(exe)
+    eng = chess.engine.SimpleEngine.popen_uci(exe, timeout=60)  # 10 s, the default, was once too short on a busy Mac and stopped a long run
     eng.configure({"Threads": threads, "Hash": hash_mb})
     return eng
 
