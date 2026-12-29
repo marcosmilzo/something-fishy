@@ -119,6 +119,34 @@ Many have improved since the Kaggle games, so the low groups lost players. They 
 - The script prints "no model fits" for 2400 and up; with 3 players the fixed rule says "too few players", and that is what counts.
 - **What follows, fixed before the result:** not all five groups pass, so the score test adds a correction for ordinary players, checks the models again on new games, and judges only groups where both then fit (`chesscom_ordinary_score.py`).
 
+## Result of the score test: judged only from 400 to 1199 (2026-12-29)
+`scripts/analysis/chesscom_ordinary_score.py`, outputs `data/analysis/chesscom_ordinary_score/models.txt`, `test_allie.txt`, `test_maia3.txt`. 337 players, 10 new games each, with the second correction layer. All ifs and readings fixed before.
+
+**1. Do the models fit on the new games?** Real / expected; a group is judged only if 1.00 is inside every range with both models.
+
+| Chess.com rating | Players | Allie finds | Allie loses | Maia-3 finds | Maia-3 loses | By the rule |
+|---|---:|---:|---:|---:|---:|---|
+| 400-799 | 38 | 0.98 (0.95 to 1.02) | 1.03 (0.97 to 1.08) | 0.99 (0.95 to 1.03) | 1.01 (0.95 to 1.07) | **judged** |
+| 800-1199 | 40 | 1.02 (1.00 to 1.05) | 0.99 (0.94 to 1.03) | 1.02 (0.99 to 1.05) | 0.99 (0.94 to 1.04) | **judged** |
+| 1200-1599 | 72 | **1.02** (1.00 to 1.04) | **0.97** (0.94 to 1.00) | 1.01 (1.00 to 1.03) | 0.99 (0.96 to 1.03) | not judged |
+| 1600-1999 | 87 | **1.01** (1.00 to 1.02) | 1.02 (0.99 to 1.04) | 1.01 (1.00 to 1.02) | 1.01 (0.98 to 1.04) | not judged |
+| 2000-2399 | 100 | **1.02** (1.01 to 1.03) | **0.96** (0.94 to 0.99) | 1.01 (0.99 to 1.02) | **0.94** (0.92 to 0.97) | not judged |
+
+Bold = misses the pass mark.
+
+**2. The score in the two groups that are left** (78 players, too few for a line of their own, so only the Lichess line):
+
+| | Allie | Maia-3 |
+|---|---:|---:|
+| Honest players above the 1% line | 3 = 3.8% (0.8 to 10.8) | 1 = 1.3% (0.0 to 6.9) |
+| Made-up help noticed, average of ten cases (Lichess below 2400) | 21% (21%) | 15% (12%) |
+
+- **The Lichess line holds so far, not shown:** 78 players cannot say more. Help is noticed about as on Lichess.
+- **The three groups left out miss by little:** 1 to 2% on finding good moves, up to 6% on losing. They have the most positions, so their ranges are the narrowest, and the pass mark ("1.00 inside the range") gets stricter with more data. The two small groups pass partly because their ranges are wide.
+- The misses are nearly all in the dangerous direction: honest players do slightly better than expected and would look slightly more suspicious.
+- **By the rule nobody from 1200 to 2399 is judged.** The rule is not changed after the result. Whether to test the false alarms there directly is the owner's decision ([DECISIONS.md](DECISIONS.md)); no score was computed for these groups.
+- A few games in the raw files cannot be replayed; they were left out before choosing.
+
 ## Limits
 - No known cheating games from Chess.com: help can only be made up there, so false alarms are measured on real players and detection is not.
 - Titled players are left out here; they have their own check.

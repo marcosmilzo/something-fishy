@@ -35,9 +35,9 @@ The 17 locked players confirm it once, with the finished detector. Everything be
 **To finish (the owner said yes on 2026-12-28 to items 2 to 5, one after the other; item 6 is theirs):**
 1. Titled Tuesday correction: done, up to 3199.
 2. Full score test on titled players rated up to 3199: 240 players, 10 unused games each (`titled_tuesday_score.py`): **done, it works there by the fixed reading, with both models** ([player-score.md](player-score.md)). The Lichess line holds unchanged; help is noticed about as rarely as on Lichess.
-3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, the model check is done: both models fit from 1200 to 2399, not below; the score test follows by itself with a correction added, its ifs in the header (`chesscom_ordinary_score.py`).
-4. A cheater with another engine: `lc0_helper.py`, queued last (`lc0_chain.sh`). The installed lc0 is a compiled program that could not be read, so it runs only locked in ([security](security.md)).
-5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters. 200 accounts, their last 10 blitz games of May 2026, chosen (`marked_accounts_score.py`).
+3. Ordinary Chess.com players ([chesscom-ordinary-plan.md](chesscom-ordinary-plan.md)): players and games are here, **score test done** (`chesscom_ordinary_score.py`): on new games, with the correction, both models pass only from 400 to 1199, and there the Lichess line holds so far (78 players). From 1200 to 2399 they miss the pass mark by little, so by the rule nobody is judged there; what to do about it waits for the owner ([DECISIONS.md](DECISIONS.md)).
+4. A cheater with another engine: `lc0_helper.py`, running since 2026-12-29 (`lc0_chain.sh`). The installed lc0 is a compiled program that could not be read, so it runs only locked in ([security](security.md)).
+5. Lichess accounts marked by the site: a noisy label, but the only look at likely real cheaters. **done** (`marked_accounts_score.py`): of 200 accounts 42% (Allie) and 46% (Maia-3) are above the 1% line, honest players about 1%. Not a detection rate ([player-score.md](player-score.md)).
 6. Final rules, the owner's decisions: second score, order looked at again, threshold and how much information is shown.
 7. Freeze everything into one command.
 8. Final test, once, on the 17 locked players.

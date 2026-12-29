@@ -174,6 +174,27 @@ Bold = clearly above 1%.
 - Side results, not deciding: the score on the 3 most critical moves again sees far more help on critical moves and less help in runs. Its own line lets 2 (Allie) and 3 (Maia-3) of 240 through, but the 3 are all at 3000 to 3199, and that group fails there (5.0%, 1.0 to 13.9). Without order, Allie fails at 2800 to 2999 (also 3 of 60).
 - Limits: only strong titled players in these 5-minute events; Proctor makes honest play likely, not certain, and an undetected cheater would raise the own line; made-up help, noticed among the last 5 of 10 games.
 
+### Accounts marked by Lichess (2026-12-29): the score sees them as a group
+`scripts/analysis/marked_accounts_score.py`, outputs `data/analysis/marked_score/test_allie.txt` and `test_maia3.txt`. 200 marked accounts at random, their last 10 blitz games of May 2026, the Lichess 1% line unchanged. Reading fixed before.
+
+| Above the 1% line | Accounts | Allie | Maia-3 |
+|---|---:|---:|---:|
+| **All marked accounts** | 200 | 85 = 42% (36 to 50) | 93 = 46% (39 to 54) |
+| younger than 30 days | 43 | 56% | 60% |
+| 30 days to 1 year | 57 | 60% | 61% |
+| older than 1 year | 100 | 27% | 32% |
+| below 1600 | 87 | 40% | 49% |
+| 1600 to 1999 | 71 | 31% | 30% |
+| 2000 to 2399 | 31 | 61% | 65% |
+| 2400 and up | 11 | 82% (48 to 98) | 82% (48 to 98) |
+
+- **By the rule the score sees them as a group with both models:** the lower ends, 36% and 39%, are far above the 5% asked for. Honest Lichess players give about 1%. The median score is -0.46 (Allie) and +0.01 (Maia-3), against -2.38 and -2.31.
+- **Most of them are above the 0.1% line too:** 77 and 83 of 200.
+- **This is not a detection rate.** A mark can have other reasons than engine help, and a cheater need not cheat in these ten games. No account is called a cheater.
+- **Not independent either:** Lichess marks partly from accuracy, and the file holds only games that were analysed there, often because they looked suspicious. So the share is likely on the high side.
+- Older accounts are above the line half as often. Shown, not explained. The check with many quick losses says nothing: only one such account came in.
+- **Both models at once** (`line_overlap.py`, looked at after the result): 81 of 200 marked accounts are above the line with both, against 85 and 93 alone. Honest players above the line with both: 1 of 240 titled, 0 of 78 ordinary Chess.com, 2 of 279 on Lichess, together 3 of 597 = 0.5%, against 7 (Allie) and 11 (Maia-3) alone.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
