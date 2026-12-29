@@ -228,6 +228,20 @@ lc0's first choice is Stockfish's first in 67% of 12,469 positions.
 - **The gain in false alarms is small on Lichess** (2 against 3) and larger over all honest groups (4 of 856 against 14, see above).
 - Limits: made-up help from our own engine; very few honest alarms.
 
+### The frozen detector: one command (2026-12-29)
+`uv run python scripts/judge_player.py GAMES.pgn --player NAME --site lichess|chesscom [--title GM]` applies the owner's final rules ([DECISIONS.md](DECISIONS.md)). Rules in `src/fishy/models/verdict.py`, numbers in `configs/frozen/` (`freeze_detector.py`).
+
+- **Same scores as the tests** (`frozen_detector_check.py`): equal for 200 marked Lichess accounts and 240 honest titled players; ordinary Chess.com players differ by 0.02 (median, at most 0.32), because the command averages both correction layers.
+- **Answers with the frozen lines, 10 games each:**
+
+| Players | Flagged | Worth a look | Not flagged |
+|---|---:|---:|---:|
+| Marked Lichess accounts (200) | 40.0% | 8.0% | 52.0% |
+| Honest titled, Chess.com (240) | 0.4% | 1.7% | 97.9% |
+| Honest ordinary Chess.com, 400 to 1199 (78) | 0.0% | 3.8% | 96.2% |
+
+- **Choices made while building, for the owner to confirm:** at most the newest 25 games are used (lines were made up to 25); the line for each number of games is the average of 20 draws from all 25 games of the 279 honest players. At 10 games it is 1.03 for Allie against 0.72 in the tests (fewer alarms, fewer detections) and 1.66 against 1.63 for Maia-3. The second score's lines agree.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.

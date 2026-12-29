@@ -1,0 +1,12 @@
+{
+ "model": "allie",
+ "fitted_on": "blitz.parquet, part fit",
+ "positions": 16820,
+ "players": 811,
+ "form": "strength",
+ "pull": 100,
+ "weights": [
+  1.000695076727335,
+  -0.010721722895067402
+ ]
+}

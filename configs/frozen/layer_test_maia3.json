@@ -1,0 +1,13 @@
+{
+ "model": "maia3",
+ "fitted_on": "ordinary Chess.com players, test",
+ "on_top_of": "blitz_chances",
+ "positions": 10677,
+ "players": 169,
+ "form": "strength",
+ "pull": 1000,
+ "weights": [
+  1.0231080865236768,
+  -0.001935857247251429
+ ]
+}

@@ -235,8 +235,15 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 26 | `chessfraud_repo.py` | What do the ChessFraud authors publish next to the data? | `data/analysis/pages/chessfraud-repo.txt` |
 | Dec 25 | `deep_values_size.py` | How many positions and hours would a deep search of each set take? | on screen: online 69,766, about 4 hours |
 
+| Date | Script | Question | Result |
+|---|---|---|---|
+| Dec 29 | `models/verdict.py`, `judge_player.py`, `tests/test_verdict.py`, `freeze_detector.py` | The finished detector: one command from a player's games to flagged, worth a look, not flagged or cannot judge | `scripts/judge_player.py`; frozen numbers in `configs/frozen/`; [player-score.md](player-score.md) |
+| Dec 29 | `frozen_detector_check.py` | Does the command give the same scores as the earlier tests? | Lichess and titled scores equal (200 and 240 players); ordinary players differ by 0.02 (median). `data/analysis/judge/check.txt` |
+| Dec 29 | `judge_trial.sh` | Does the command run from a PGN file to an answer? | waits for the rapid test |
+| Dec 29 | `chessfraud_games_per_player.py` | Can the 10-game rule be met in the final test? | 28 of 32 open players have 10 games or more (fewest 4, median 18). Locked players not read |
+
 ## Page (`docs/mockup/`)
 `index.html`: is this the right shape for the page with the four tools? Mock-up, every number invented (2026-12-26).
 
 ## Tests (`tests/`)
-`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`, `test_player_score.py`, `test_style.py`. Run with `uv run pytest`.
+`test_ingest.py`, `test_engines.py`, `test_otter.py`, `test_lichess_rules.py`, `test_detectors.py`, `test_code_log.py`, `test_wait_until_idle.py`, `test_patterns.py`, `test_tables.py`, `test_help_series.py`, `test_correction.py`, `test_human_evidence.py`, `test_player_score.py`, `test_style.py`, `test_verdict.py`. Run with `uv run pytest`.
