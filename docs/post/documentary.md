@@ -36,12 +36,23 @@ About 20 minutes. Voice over moving pictures, no face. Lines in quotes are sampl
 | 6 | **The shoal** (2 min) | No alarm line, no verdict. Only: how many honest players look stranger than you? | scene 4 |
 | 7 | **The ones that get away** (2 min) | 75%, 23%, 4%. "A careful cheater swims straight through our net. You should know that before you trust it." | scene 5 |
 | 8 | **The night before** (1 min) | We check our own work from scratch, as if somebody else had made it. Seven problems. We fix what we can and write down the rest. | screen recording, the review document |
-| 9 | **Seventeen doors** (3 min) | One attempt. What counts as success was written down before. Press the key. Wait. | scene 8, then the real recording |
+| 9 | **Seventeen doors** (5 min) | One attempt. What counts as success was written down before. Then one player at a time: replay, our call, reveal ([below](#the-finale-replay-our-call-reveal)). | scene 8, then the replay and the real recording |
+
+### The finale: replay, our call, reveal
+The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
+1. **Replay.** The player's games run on the board. Before each move, two arrows: what the computer would play, what a person would most likely play. When the move played is the computer's and hardly any person's, the sign **"Suspicious?"** comes up. Slow at first, then faster and faster, until the games fly by.
+2. **Our call.** All games of that player side by side, truth still hidden. We click the ones we think had help.
+3. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
+
+- **The reveal is per game, not per player.** Nearly all volunteers have both honest and helped games, so "cheater or not" would be the wrong question.
+- **The sign can be wrong, and that is good drama.** On the open players it comes up in 44% of the helped games and in 7% of the honest ones (204 and 312 games, `documentary_replay.py`). It is for the picture only: the engine's first choice, which at most 5% of people would play. It never enters the score.
+- **The call is ours, for the film.** Whether the final test is passed is decided only by the reading fixed before.
+- Seventeen players in full would be too long: two or three at length, the rest in fast forward.
 
 ### Two endings
 What counts as success was fixed before opening: the program must tell helped from honest games at most 10 points worse than on the players we knew, and at most one honest player may stand out ([final_test.py](../../scripts/analysis/final_test.py)).
-- **If it holds:** the doors open one by one and the fish swim to their side. "It works on people it has never met. That is not the same as proof against anyone." Close on chapter 7's empty net.
-- **If it fails:** the doors open and the colours are mixed. "This is what the locked doors were for. Without them, I would be telling you it works." Then what we learned.
+- **If it holds:** the games light up as we called them, player after player. "It works on people it has never met. That is not the same as proof against anyone." Close on chapter 7's empty net.
+- **If it fails:** the games light up and the colours are mixed. "This is what the locked doors were for. Without them, I would be telling you it works." Then what we learned.
 - **Last line for both:** "It can tell you where to look. It cannot tell you who cheated."
 
 ## The two human models

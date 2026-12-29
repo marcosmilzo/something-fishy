@@ -4,8 +4,27 @@
     {
       "name": "documentary-visuals",
       "runtimeExecutable": "uv",
-      "runtimeArgs": ["run", "python", "scripts/analysis/documentary_frames.py", "--serve"],
+      "runtimeArgs": [
+        "run",
+        "python",
+        "scripts/analysis/documentary_frames.py",
+        "--serve"
+      ],
       "port": 8017
+    },
+    {
+      "name": "documentary-replay",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8018",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/post"
+      ],
+      "port": 8018
     }
   ]
 }
