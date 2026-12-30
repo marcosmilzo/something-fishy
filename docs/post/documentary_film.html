@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Fishy: the film's pictures (draft)</title>
+<!-- Made by scripts/analysis/documentary_film.py. Edit the template and the two .scenes.js files there, not this file. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04161c; color: #cfe6e1; font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  main { height: 100%; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 100%; display: block; }
+  #bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 24px); padding: 8px; background: #08222b; border: 1px solid #2c5660; border-radius: 6px; transition: opacity 0.2s; }
+  body.clean { cursor: none; } body.clean #bar:not(:focus-within) { opacity: 0; pointer-events: none; }
+  button, select { font: inherit; color: inherit; background: #0f3440; border: 1px solid #2c5660; border-radius: 4px; padding: 8px 12px; min-height: 44px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #a9d8cf; color: #08222b; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #f3c677; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
+</style>
+</head>
+<body>
+<main><canvas id="c" width="1920" height="1080" role="img" aria-label="Moving visual"></canvas></main>
+<div id="bar" role="toolbar" aria-label="Film controls">
+  <button id="back" title="Left arrow">Back</button><button id="play" title="Space">Pause</button><button id="next" title="Right arrow">Next step</button>
+  <select id="pick" aria-label="Go to a picture"></select>
+  <button id="again" title="R">Restart picture</button><button id="stops" title="S">Wait at each step</button><button id="line" title="T">Timeline</button><button id="full" title="F">Full screen</button>
+</div>
+<script>
+const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d"), $ = id => document.getElementById(id);
+let NOW = 0;                                                                   // never stops: the water and the fish keep moving while the film waits
+const ONE = (() => { 
+// Scenes of the documentary, part 1: the story. Drawn by documentary_film.py, which puts them into one page; W, H, X (the canvas) and NOW (a clock that never stops) come from there.
+// t is the time inside the scene: it stops when the speaker stops it. What only sways uses NOW.
+const DATA = {"rare": {"fen": "2kr2nr/ppp4p/2qb1p2/3pp3/P2P2b1/2P2NB1/1P3PPP/RN1Q1RK1 w - - 0 13", "played": "f3e5", "san": "Nxe5", "human": 0.4, "allie": 0.5, "maia3": 0.3, "rating": 2006, "best": 209, "second": 69, "evidence": 5.47, "helped": true, "people": [["dxe5", 74.6], ["h3", 12.6], ["Qb3", 4.6], ["Nbd2", 2.6], ["b4", 1.6]]}, "obvious": {"fen": "2r1r2k/pb4bp/1p3pn1/8/2BN4/1P4q1/PBP3PP/1K1R3R w - - 0 22", "played": "h2g3", "san": "hxg3", "human": 99.9, "allie": 99.9, "maia3": 99.9, "rating": 1851, "best": 254, "second": -663, "evidence": 0.01, "helped": false, "people": [["hxg3", 99.9], ["h3", 0.1], ["Ne6", 0.0], ["Nc6", 0.0], ["Nf5", 0.0]]}, "pulse": {"evidence": [-0.24, -1.12, -0.62, 0.48, -0.61, -3.91, -3.91, -0.71, -3.91, 0.64, -0.04, 1.34, 1.03, 6.26, -0.03, -0.06, 1.29, 0.96, 1.91, 0.2, 0.59, 0.01, 0.39, 0.47, 0.03, 0.6, -1.65, -3.91, -3.91, -3.89, -2.42, -3.91, -0.58, -1.96, -1.89], "helped": [false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false], "score": 8.46}, "crowd": [-3.75, -3.69, -3.66, -3.61, -3.6, -3.59, -3.58, -3.55, -3.55, -3.54, -3.54, -3.53, -3.53, -3.51, -3.51, -3.5, -3.47, -3.46, -3.46, -3.45, -3.44, -3.43, -3.43, -3.4, -3.39, -3.38, -3.37, -3.36, -3.35, -3.35, -3.34, -3.34, -3.33, -3.3, -3.3, -3.3, -3.29, -3.29, -3.29, -3.28, -3.28, -3.26, -3.26, -3.26, -3.25, -3.24, -3.23, -3.21, -3.21, -3.21, -3.21, -3.2, -3.2, -3.18, -3.18, -3.17, -3.16, -3.16, -3.16, -3.15, -3.15, -3.15, -3.14, -3.14, -3.14, -3.14, -3.13, -3.12, -3.12, -3.12, -3.11, -3.1, -3.1, -3.1, -3.09, -3.09, -3.09, -3.08, -3.08, -3.07, -3.07, -3.06, -3.05, -3.05, -3.05, -3.04, -3.03, -3.03, -3.02, -3.02, -3.02, -3.01, -3.01, -3.0, -2.99, -2.99, -2.99, -2.99, -2.98, -2.97, -2.97, -2.96, -2.96, -2.95, -2.95, -2.95, -2.95, -2.94, -2.94, -2.93, -2.93, -2.91, -2.91, -2.91, -2.91, -2.9, -2.9, -2.89, -2.89, -2.89, -2.88, -2.87, -2.87, -2.86, -2.86, -2.86, -2.85, -2.85, -2.85, -2.84, -2.82, -2.81, -2.81, -2.8, -2.79, -2.79, -2.78, -2.78, -2.78, -2.78, -2.77, -2.77, -2.76, -2.76, -2.75, -2.75, -2.75, -2.74, -2.74, -2.73, -2.71, -2.7, -2.69, -2.68, -2.68, -2.67, -2.67, -2.67, -2.67, -2.66, -2.66, -2.65, -2.64, -2.63, -2.61, -2.6, -2.59, -2.59, -2.58, -2.57, -2.56, -2.56, -2.52, -2.52, -2.49, -2.48, -2.48, -2.46, -2.46, -2.46, -2.44, -2.42, -2.42, -2.4, -2.4, -2.4, -2.39, -2.39, -2.38, -2.36, -2.35, -2.35, -2.35, -2.35, -2.35, -2.33, -2.32, -2.31, -2.3, -2.3, -2.3, -2.27, -2.27, -2.25, -2.24, -2.24, -2.22, -2.21, -2.19, -2.17, -2.12, -2.12, -2.11, -2.1, -2.1, -2.08, -2.07, -2.07, -2.05, -2.04, -2.03, -2.03, -2.02, -2.01, -2.0, -1.99, -1.99, -1.98, -1.95, -1.94, -1.94, -1.94, -1.78, -1.78, -1.68, -1.65, -1.65, -1.65, -1.64, -1.63, -1.62, -1.61, -1.58, -1.58, -1.55, -1.51, -1.51, -1.49, -1.49, -1.48, -1.46, -1.44, -1.37, -1.29, -1.27, -1.25, -1.23, -0.95, -0.9, -0.75, -0.63, -0.54, -0.51, -0.43, -0.38, -0.1, -0.06, 0.03, 0.17, 0.77, 0.78, 0.81, 1.18, 1.42, 1.56, 1.7, 1.93, 1.95, 2.48], "helped_sets": [5.65, 71.23, 71.85, 12.77, 9.75, 8.0, 195.08, 61.42, 24.44, 12.34, 5.25], "nets": [[75, "Two helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]], "ideas": [{"name": "Thinking time", "why": "People think longer when a move is hard. Someone waiting for a computer, less so.", "bring": "A second witness that does not depend on the moves at all.", "out": "The pattern is real. As an extra score it added nothing to the moves.", "big": "69%", "small": "on its own, one game at a time (50% is a coin flip)", "state": "The clock stays: Allie sees the time left at every move."}, {"name": "Playing style", "why": "Maybe everybody plays with a kind of fingerprint.", "bring": "You would notice when somebody else\u2019s moves appear in your games.", "out": "There is one, but it is far too faint to recognise a person.", "big": "3 of 24", "small": "masters recognised; we had asked for 5", "state": "Left out."}, {"name": "A sudden jump", "why": "When help starts, the level should jump.", "bring": "You are only compared with yourself, not with others.", "out": "It jumped for all 14 players. But honest play swings almost as much, by luck.", "big": "9 of 14", "small": "jumps were larger than luck alone can make", "state": "Left out."}, {"name": "Help after a shock", "why": "Something goes badly wrong, and the hand goes to the phone.", "bring": "We would know at which moments to look.", "out": "It looked strong at first. Tested properly, it could not be confirmed.", "big": "36% or 15%", "small": "help started, after a shock or after a calm move", "state": "Left out."}, {"name": "Better only when it counts", "why": "A strong player is better everywhere. A careful cheater, only at the key moments.", "bring": "It could protect honest strong players on a new account.", "out": "It helps, but still points at too many honest people.", "big": "13\u201315%", "small": "of strong honest players flagged; our limit was 10%", "state": "Left out."}, {"name": "Judged by the level you show", "why": "The rating can be wrong. Your moves show how strong you really are.", "bring": "The same protection, for anyone who is better than the number.", "out": "It protects them well. But one of our two models then misses most careful cheaters.", "big": "25%", "small": "of careful cheaters seen with Maia-3 (59% with Allie); we had asked for 50%", "state": "Left out."}, {"name": "Both models must agree", "why": "Two witnesses are better than one.", "bring": "Fewer honest people accused by one model\u2019s strange idea.", "out": "Too strict. We take the average of the two instead.", "big": "half", "small": "of what Allie alone notices was lost", "state": "Replaced by the average."}], "open": [["Critical moments", "The best next step: a second score, next to the first."], ["After a borrowed move", "Can the player go on alone? Only 53 cases so far, not enough."], ["Help from a chatbot", "It may play more like a person than like an engine. Never tested."], ["Slower games", "The score works there too, but it notices less."]], "games": [[-0.19, -0.34, 0.7, -0.56, -0.37, -0.39, -0.96, -3.91, 1.74, -3.91, -2.48, -3.91, -0.05, -3.91], [-0.81, -0.96, -1.94, -0.91, -1.13, -0.38, 0.0, -1.12, 0.42, 0.57, -3.91, -0.31, -2.17, 1.34, 0.17, -0.04, -0.79, 0.99, -0.76], [0.33, -1.08, -0.65, -3.91, 0.97, 0.31, 0.07, 0.75, 0.53, -0.02, 0.66, -0.26], [-2.01, -2.79, -3.91, -3.91, -2.22, 0.2, 0.34, -1.33, 1.44, 0.01], [-1.27, 1.2, 1.92, -0.02, 1.66, 1.61, 2.63, 0.56, 1.96, 0.07], [-3.91, -0.01, 0.01, 0.58, 0.01, -3.91, -3.91, -3.91, 1.44, 0.01, -0.08, 0.01, -0.44, -0.05, -3.91, 0.36, 0.18, 0.66, -1.53, 0.54, 0.79, -1.29, -3.91, 1.0, -0.1, 0.93, -3.91, -3.91, -3.91, -3.91], [-0.21, -1.61, -0.81, -3.91, -2.5, -1.28, 0.21, 0.27, -0.14, -3.91, -3.91, -3.91, -1.25, -3.91], [-1.33, 0.78, 0.1, -0.41, 1.01, 0.81, -0.04, 0.1, 1.35, 1.08, 0.08, -0.03, 1.28, 4.23, 0.19, 0.55, 1.06, 0.54, -0.21, 2.83, 2.34, 0.73, 1.1, 2.64, -0.78, 1.65, -3.91], [0.36, -1.29, 0.2, -3.91, -3.91, -3.91, 0.32, -3.91, -3.91, -3.91, -0.17, -1.34, -1.79, 1.27, 0.25, 0.19, -3.91, -0.29, 0.36, -3.91, 0.06, -0.85, 0.5, -1.97, -2.82, -1.61, 0.1, -3.91, 0.83, -3.91, -3.91, -0.06]], "depth": [["One move", "played in a few seconds, somewhere online"], ["300,000 positions", "looked at by the engine, to judge that one move"], ["800,000 searches", "like that one"], ["240 billion positions", "in total, at the very least"], ["One laptop.", "On a desk. With the lid open."]], "words": {"dxe5": "Pawn takes on e5", "h3": "Pawn to h3", "Qb3": "Queen to b3", "Nbd2": "Knight to d2", "Nxe5": "Knight takes on e5"}, "pieces": {"K": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-king\" class=\"white king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#fff\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#fff\" /><path d=\"M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" /></g></svg>", "Q": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-queen\" class=\"white queen\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z\" /><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0\" fill=\"none\" /></g></svg>", "R": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-rook\" class=\"white rook\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5\" stroke-linecap=\"butt\" /><path d=\"M34 14l-3 3H14l-3-3\" /><path d=\"M31 17v12.5H14V17\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M31 29.5l1.5 2.5h-20l1.5-2.5\" /><path d=\"M11 14h23\" fill=\"none\" stroke-linejoin=\"miter\" /></g></svg>", "B": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-bishop\" class=\"white bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#fff\" stroke-linecap=\"butt\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" /></g><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke-linejoin=\"miter\" /></g></svg>", "N": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-knight\" class=\"white knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#000000; stroke:#000000;\" /></g></svg>", "P": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-pawn\" class=\"white pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>", "k": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-king\" class=\"black king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#000\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#000\" /><path d=\"M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" stroke=\"#fff\" /></g></svg>", "q": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-queen\" class=\"black queen\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#000\" stroke=\"none\"><circle cx=\"6\" cy=\"12\" r=\"2.75\" /><circle cx=\"14\" cy=\"9\" r=\"2.75\" /><circle cx=\"22.5\" cy=\"8\" r=\"2.75\" /><circle cx=\"31\" cy=\"9\" r=\"2.75\" /><circle cx=\"39\" cy=\"12\" r=\"2.75\" /></g><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11 38.5a35 35 1 0 0 23 0\" fill=\"none\" stroke-linecap=\"butt\" /><path d=\"M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0\" fill=\"none\" stroke=\"#fff\" /></g></svg>", "r": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-rook\" class=\"black rook\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z\" stroke-linecap=\"butt\" /><path d=\"M14 29.5v-13h17v13H14z\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z\" stroke-linecap=\"butt\" /><path d=\"M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\" stroke-linejoin=\"miter\" /></g></svg>", "b": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-bishop\" class=\"black bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" fill=\"#000\" stroke-linecap=\"butt\" /><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke=\"#fff\" stroke-linejoin=\"miter\" /></g></svg>", "n": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-knight\" class=\"black knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z \" style=\"fill:#ececec; stroke:none;\" /></g></svg>", "p": "<svg width=\"180\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-pawn\" class=\"black pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#000\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>"}};
+const INK = "#08222b", DEEP = "#04161c", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf";
+const FONT = '"Avenir Next", Avenir, "Segoe UI", sans-serif';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const at = (t, start, length = 1) => ease((t - start) / length);          // 0 before start, 1 after start + length
+const mix = (a, b, k) => a + (b - a) * k;
+const noise = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1 } = {}) {
+  if (alpha <= 0) return;
+  X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.textBaseline = "alphabetic";
+  X.font = `${weight} ${size}px ${FONT}`; X.fillText(s, x, y); X.globalAlpha = 1;
+}
+function water(t, depth = 0) {
+  const g = X.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, depth ? "#0a2c36" : "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, DEEP);
+  X.globalAlpha = 1; X.fillStyle = g; X.fillRect(-W, -H, 3 * W, 3 * H);
+  if (depth) return;
+  for (let i = 0; i < 6; i++) {                                              // light from above
+    const x = 150 + i * 330 + 40 * Math.sin(NOW * 0.25 + i * 1.7), w = 70 + 50 * noise(i);
+    const l = X.createLinearGradient(0, 0, 0, 760);
+    l.addColorStop(0, "rgba(190,235,228,0.10)"); l.addColorStop(1, "rgba(190,235,228,0)");
+    X.fillStyle = l; X.beginPath(); X.moveTo(x + 87, -200); X.lineTo(x + w + 50, -200); X.lineTo(x + w - 190, 760); X.lineTo(x - 330, 760); X.fill();
+  }
+}
+const blend = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
+// A player: a chess pawn lying down, its foot is the tail. About 1 long, head to the right; turn = -PI / 2 stands it up.
+// swim, eye: 0 on the board, 1 in the water. hot: with a computer's help it turns red and grows fins, it gets fishy.
+function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, swim = 1, eye = 1, hot = color === CORAL ? 1 : 0 } = {}) {
+  if (alpha <= 0) return;
+  const w = swim * Math.sin(NOW * 7 + id * 2.3), c = hot > 0 && hot < 1 ? blend(color, CORAL, hot) : hot ? CORAL : color;
+  X.save(); X.translate(x, y); X.rotate(turn); X.scale(size, size); X.globalAlpha = alpha;
+  if (hot > 0) {
+    X.fillStyle = "#c9502f";
+    X.beginPath(); X.moveTo(0.13, -0.08); X.quadraticCurveTo(0.02, -0.08 - 0.26 * hot, -0.20, -0.10 - 0.20 * hot); X.quadraticCurveTo(-0.13, -0.12, -0.17, -0.08); X.fill();
+    X.beginPath(); X.moveTo(0.09, 0.08); X.quadraticCurveTo(0.02, 0.08 + 0.17 * hot, -0.13, 0.10 + 0.16 * hot); X.quadraticCurveTo(-0.07, 0.12, -0.08, 0.08); X.fill();
+  }
+  X.fillStyle = c;
+  X.beginPath(); X.arc(0.34, 0, 0.165, 0, 7); X.fill();
+  X.beginPath(); X.ellipse(0.17, 0, 0.045, 0.17, 0, 0, 7); X.fill();
+  X.beginPath(); X.moveTo(0.17, -0.10); X.quadraticCurveTo(-0.12, -0.07, -0.36, -0.20 + w * 0.05); X.lineTo(-0.36, 0.20 + w * 0.05); X.quadraticCurveTo(-0.12, 0.07, 0.17, 0.10); X.fill();
+  X.beginPath(); X.moveTo(-0.37, -0.24 + w * 0.07); X.quadraticCurveTo(-0.44, w * 0.07, -0.37, 0.24 + w * 0.07); X.lineTo(-0.47, 0.27 + w * 0.09); X.quadraticCurveTo(-0.54, w * 0.09, -0.47, -0.27 + w * 0.09); X.fill();
+  if (eye > 0) { X.fillStyle = INK; X.beginPath(); X.ellipse(0.40, -0.045, 0.028, 0.028 * eye * (1 - 0.5 * hot), -0.35 * hot, 0, 7); X.fill(); }
+  X.restore(); X.globalAlpha = 1;
+}
+
+// ---- chess board
+const PIECES = {};
+for (const [k, svg] of Object.entries(DATA.pieces)) { const im = new Image(); im.src = "data:image/svg+xml;base64," + btoa(svg); PIECES[k] = im; }
+function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) {
+  const s = size / 8, rows = fen.split(" ")[0].split("/"), sq = n => [n.charCodeAt(0) - 97, 8 - +n[1]];
+  const black = fen.split(" ")[1] === "b", flip = ([c, r]) => black ? [7 - c, 7 - r] : [c, r];
+  X.globalAlpha = alpha;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3a6672" : "#7fa3a3"; X.fillRect(x + c * s, y + r * s, s + 0.5, s + 0.5); }
+  const from = move && sq(move.slice(0, 2)), to = move && sq(move.slice(2, 4));
+  if (move) for (const p of [from, to]) { const [c, r] = flip(p); X.globalAlpha = alpha * (p === from ? 0.55 : 0.55 + 0.35 * k); X.fillStyle = color; X.fillRect(x + c * s, y + r * s, s, s); }
+  let moving = null;
+  rows.forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; }
+    if (from && c === from[0] && r === from[1]) moving = ch;
+    else if (!(to && k > 0.92 && c === to[0] && r === to[1])) { const [cc, rr] = flip([c, r]); X.globalAlpha = alpha; X.drawImage(PIECES[ch], x + cc * s, y + rr * s, s, s); }
+    c++; } });
+  if (moving) { const a = flip(from), b = flip(to); X.globalAlpha = alpha; X.drawImage(PIECES[moving], x + mix(a[0], b[0], k) * s, y + mix(a[1], b[1], k) * s, s, s); }
+  X.globalAlpha = 1;
+}
+
+// ---- 1. two moves
+function twoMoves(t) {
+  water(t);
+  const rare = DATA.rare, easy = DATA.obvious, k = at(t, 1.2, 1.1), n = at(t, 3.6, 2.2);
+  text("Two moves. The engine likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) });
+  board(easy.fen, 210, 190, 600, { move: easy.played, k, color: FISH, alpha: at(t, 0.3) });
+  board(rare.fen, 1110, 190, 600, { move: rare.played, k, color: CORAL, alpha: at(t, 0.3) });
+  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 925, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3.4) });
+  text(n < 0.05 ? "" : "under 1%", 1410, 925, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 5) });
+  text("of players at this level would play it", 510, 985, 32, { align: "center", color: SOFT, alpha: at(t, 4) });
+  text("of players at this level would play it", 1410, 985, 32, { align: "center", color: SOFT, alpha: at(t, 5.4) });
+}
+
+// ---- 2. what a human model sees
+function humanModel(t) {
+  water(t);
+  const m = DATA.rare, words = DATA.words;
+  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) });
+  text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
+  text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
+  const list = m.people.slice(0, 4);
+  list.forEach(([san, p], i) => {
+    const y = 330 + i * 116, a = at(t, 2 + i * 0.7), full = 800;
+    text(words[san], 950, y, 34, { alpha: a });
+    X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, full, 26);
+    X.fillStyle = FISH; X.fillRect(950, y + 18, full * p / 100 * at(t, 2.2 + i * 0.7, 1.2), 26); X.globalAlpha = 1;
+    text(`${Math.round(p)}%`, 950 + full, y, 34, { align: "right", weight: 600, color: FISH, alpha: a });
+  });
+  const y = 330 + 4 * 116 + 26, a = at(t, 6.6);
+  text(words[m.san], 950, y, 34, { color: CORAL, weight: 600, alpha: a });
+  X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, 800, 26); X.fillStyle = CORAL; X.fillRect(950, y + 18, 4, 26); X.globalAlpha = 1;
+  text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: a });
+  text("The engine’s choice. And the move that was played, with help.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
+}
+
+// ---- 3. one real game as a pulse
+function pulse(t) {
+  water(t, 1);
+  const e = DATA.pulse.evidence, h = DATA.pulse.helped, n = e.length, x0 = 150, step = (W - 300) / n, mid = 600, unit = 52;
+  const shown = clamp((t - 1) / 7) * n, truth = at(t, 9.6, 1.6);
+  text(truth > 0.02 ? "What we could not see" : "One real game, move by move", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text(truth > 0.02 ? "In the shaded stretch the player really had an engine’s help." : "Up: more like an engine’s help. Down: more like a person.", 150, 184, 32, { color: truth > 0.02 ? SAND : SOFT, alpha: at(t, 0.4) });
+  const first = h.indexOf(true), last = h.lastIndexOf(true);
+  X.globalAlpha = 0.22 * truth; X.fillStyle = SAND; X.fillRect(x0 + first * step - 4, 250, (last - first + 1) * step * truth, 660); X.globalAlpha = 1;
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, mid); X.lineTo(W - 150, mid); X.stroke();
+  let sum = 0;
+  e.forEach((v, i) => {
+    const k = ease(shown - i); if (k <= 0) return;
+    const hgt = Math.abs(v) * unit * k;
+    X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x0 + i * step + 5, v > 0 ? mid - hgt : mid, step - 10, Math.max(hgt, 3));
+    sum = i;
+  });
+  if (shown > 0 && shown < n) fish(x0 + shown * step, mid, 74, WHITE, { t: NOW, id: 1 });
+  text("start of the judged part", x0, 975, 26, { color: SOFT, alpha: at(t, 1) });
+  text("end of the game", W - 150, 975, 26, { color: SOFT, align: "right", alpha: at(t, 1) });
+}
+
+// ---- 4. a pawn becomes a fish, and gets fishy
+function pawn(t) {
+  water(t);
+  const zoom = at(t, 1.6, 1.8), s = mix(105, 330, zoom), cx = 960, cy = mix(760, 600, zoom), sink = at(t, 4.5, 1.5), tip = at(t, 4.6, 1.3), hot = at(t, 14.2, 1.1);
+  board("rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w", cx - 4.5 * s, cy - 6.5 * s + sink * 260, 8 * s, { alpha: at(t, 0.1) * (1 - sink) });
+  const drawn = at(t, 3.6, 0.7);                                             // the board's own pawn fades into ours
+  if (drawn < 1) { X.globalAlpha = at(t, 0.1) * (1 - drawn); X.drawImage(PIECES.P, cx - s / 2, cy - s / 2, s, s); X.globalAlpha = 1; }
+  for (let i = 0; i < 64; i++) {                                                // the others follow, and stay clear of the middle
+    const k = (t - 7.4 - 1.8 * noise(i)) / 3.6; if (k <= 0) continue;
+    const a = noise(i + 40) * 6.283, q = 0.62 + 0.38 * noise(i + 11);
+    fish(mix(-120, 960 + 780 * q * Math.cos(a), 1 - (1 - clamp(k)) ** 2) + 6 * Math.sin(NOW * 0.7 + i), 610 + 350 * q * Math.sin(a) + 8 * Math.sin(NOW + i), 50, FISH, { t: NOW, id: i, alpha: mix(0.9, 0.5, hot) });
+  }
+  const grow = mix(s * 0.67, 300, at(t, 7, 1.5)), y = mix(cy + 0.02 * s, 620, at(t, 7, 1.5)) + 12 * Math.sin(NOW * 1.5) * at(t, 6, 1), shake = 10 * Math.sin(t * 38) * hot * (1 - at(t, 15.3, 0.5));
+  if (sink < 1) fish(cx, y, grow * 1.09, "#04161c", { alpha: drawn * (1 - sink), turn: -Math.PI / 2 * (1 - tip), swim: 0, eye: 0 });   // a dark edge while it is on the light square
+  fish(cx + shake, y, grow, FISH, { t: NOW, alpha: drawn, turn: -Math.PI / 2 * (1 - tip), swim: at(t, 6, 0.8), eye: at(t, 5.9, 0.4), hot });
+  const w = at(t, 12.6, 0.5) * (1 - at(t, 16, 0.6));                            // the whisper
+  if (w > 0) { X.globalAlpha = w; X.fillStyle = CORAL; X.fillRect(1130, 330, 420, 104); X.beginPath(); X.moveTo(1150, 434); X.lineTo(1106, 500); X.lineTo(1210, 434); X.fill(); X.globalAlpha = 1; text("psst… knight to e5", 1340, 396, 40, { align: "center", weight: 700, color: INK, alpha: w }); }
+  if (t < 6.5) { X.globalAlpha = 0.86 * at(t, 0.3, 0.4) * (1 - sink); X.fillStyle = "#04161c"; X.fillRect(-W, 50, 3 * W, 116); X.globalAlpha = 1; }
+  const say = (line, from, to) => text(line, W / 2, 130, 60, { align: "center", weight: 700, alpha: at(t, from, 0.4) * (1 - at(t, to, 0.3)) });
+  say("This is a pawn.", 0.5, 4.2); say("Tip it over.", 4.5, 6.3); say("Now it swims. Every fish is a player.", 6.6, 11.8); say("But when a computer whispers the move…", 12.2, 14); say("…it gets fishy.", 14.4, 99);
+}
+
+// ---- 5. the shoal: the real scores
+const UNIT = 84, zero = 560, place = s => zero + s * UNIT;
+const shoal = (() => {
+  const bins = {}, out = [];
+  DATA.crowd.forEach((s, i) => { const b = Math.round(place(s) / 17); (bins[b] ||= []).push([s, i]); });
+  for (const [b, list] of Object.entries(bins)) list.forEach(([s, i], j) => out.push({ x: b * 17, y: 580 + (j - (list.length - 1) / 2) * 15.5 + 5 * (noise(i) - 0.5), i }));
+  return out;
+})();
+function shoalScene(t) {
+  water(t);
+  text("Every fish is a player", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("279 honest ones. The further right, the more their moves look like an engine’s help.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
+  for (const f of shoal) {
+    const k = at(t, 0.4 + 1.8 * noise(f.i), 1.8);
+    fish(mix(-120, f.x, k) + 5 * Math.sin(NOW * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(NOW * 1.1 + f.i * 1.3), 27, FISH, { t: NOW, id: f.i, alpha: 0.92 });
+  }
+  const sets = DATA.helped_sets.slice().sort((a, b) => a - b), right = W - 170;
+  const far = sets.filter(s => place(s) > right).length;
+  let e = 0;
+  sets.forEach((s, i) => {
+    const k = at(t, 5 + i * 0.28, 1.5), out = place(s) > right, x = out ? right : place(s), y = out ? 380 + 72 * e++ : 560 + 70 * Math.sin(i * 2.1);
+    fish(mix(zero, x, k) + 5 * Math.sin(NOW + i), mix(560, y, k) + 5 * Math.sin(NOW * 1.2 + i), 60, CORAL, { t: NOW * 1.3, id: i, alpha: k });
+  });
+  text("Volunteers, playing with real help", 1190, 790, 32, { color: CORAL, weight: 600, alpha: at(t, 8) });
+  text(`All leave the shoal. ${["None", "One", "Two", "Three", "Four", "Five", "Six"][far] || far} are far off this screen.`, 1190, 836, 28, { color: SOFT, alpha: at(t, 8.6) });
+  text("like a person", 150, 1000, 28, { color: FISH, alpha: at(t, 2) });
+  text("like an engine’s help", W - 150, 1000, 28, { color: CORAL, align: "right", alpha: at(t, 2) });
+  X.globalAlpha = at(t, 2); X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(350, 991); X.lineTo(W - 450, 991); X.lineTo(W - 466, 983); X.moveTo(W - 450, 991); X.lineTo(W - 466, 999); X.stroke(); X.globalAlpha = 1;
+}
+
+// ---- 6. three nets
+function nets(t) {
+  water(t);
+  text("The ones that get away", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("100 pretend cheaters in each group. How many does the net lift out?", 150, 184, 32, { color: SOFT, alpha: at(t, 0.5) });
+  DATA.nets.forEach(([share, a, b], g) => {
+    const x0 = 150 + g * 570, k = at(t, 2.4 + g * 1.9, 1.7), order = [...Array(100).keys()].sort((p, q) => noise(p + 100 * g) - noise(q + 100 * g)), caught = new Set(order.slice(0, share));
+    let up = 0;
+    for (let i = 0; i < 100; i++) {
+      const c = i % 10, r = Math.floor(i / 10), x = x0 + 28 + c * 45, y = 560 + r * 29 + 4 * Math.sin(NOW * 1.2 + i);
+      if (caught.has(i)) { const u = up++, tx = x0 + 28 + (u % 13) * 34, ty = 440 - Math.floor(u / 13) * 25; fish(mix(x, tx, k), mix(y, ty, k), mix(36, 31, k), k > 0.02 ? CORAL : FISH, { t: NOW, id: i }); }
+      else fish(x, y, 36, FISH, { t: NOW, id: i, alpha: mix(0.95, 0.55, k) });
+    }
+    X.globalAlpha = 0.8 * k; X.strokeStyle = SAND; X.lineWidth = 3; X.beginPath(); X.moveTo(x0, 480); X.quadraticCurveTo(x0 + 235, 512, x0 + 470, 480); X.stroke(); X.globalAlpha = 1;
+    text(`${Math.round(share * k)}%`, x0 + 470, 272, 76, { align: "right", weight: 700, color: CORAL, alpha: at(t, 2.4 + g * 1.9) });
+    text(a, x0, 925, 32, { weight: 600, alpha: at(t, 1 + g * 0.3) });
+    text(b, x0, 968, 28, { color: SOFT, alpha: at(t, 1 + g * 0.3) });
+  });
+}
+
+// ---- 8. one laptop: how deep
+function depth(t) {
+  const k = ease((t - 1) / 11), g = X.createLinearGradient(0, 0, 0, H);
+  const shade = (a, b) => { const p = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), u = p(a), w = p(b); return `rgb(${u.map((v, i) => Math.round(mix(v, w[i], k)))})`; };
+  g.addColorStop(0, shade("#1a6074", "#04161c")); g.addColorStop(1, shade("#08222b", "#020a0d")); X.fillStyle = g; X.fillRect(-W, -H, 3 * W, 3 * H);
+  const line = 330, marks = DATA.depth, gap = 520, y0 = 420 - k * gap * (marks.length - 1);
+  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(line, Math.max(0, y0)); X.lineTo(line, H); X.stroke();
+  for (let i = -4; i < 60; i++) { const y = y0 + i * 52; if (y > 0 && y < H && i >= 0) { X.beginPath(); X.moveTo(line, y); X.lineTo(line + (i % 10 ? 16 : 34), y); X.stroke(); } }
+  marks.forEach(([big, small], i) => {
+    const y = y0 + i * gap, a = clamp(1 - Math.abs(y - 470) / 480) ** 0.6 || 0;
+    text(big, 440, y + 30, 104, { weight: 700, alpha: a, color: i === marks.length - 1 ? SAND : WHITE }); text(small, 444, y + 88, 34, { color: SOFT, alpha: a });
+  });
+  fish(line, 450, 90, CORAL, { t: NOW, id: 1, turn: Math.PI / 2 * (1 - at(t, 11.5)) });
+  for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - k * 1500 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
+}
+
+// ---- 9. the seventeen
+function seventeen(t) {
+  water(t, 1);
+  const dark = at(t, 4.2, 2.2);
+  text(dark < 0.5 ? "49 volunteers. We looked at 32." : "17 we never opened.", W / 2, 130, 56, { align: "center", weight: 600, alpha: at(t, 0.1) * Math.max(0.05, Math.abs(1 - 2 * dark)) });
+  text("One attempt. Nobody knows what is in there. Not even us.", W / 2, 1000, 36, { align: "center", color: SAND, alpha: at(t, 8.2, 1.4) });
+  for (let i = 0; i < 49; i++) {
+    const c = i % 10, r = Math.floor(i / 10), closed = i >= 32, j = i - 32;
+    const ax = 285 + c * 150, ay = 270 + r * 150, bx = closed ? 390 + (j % 6) * 228 + (j >= 12 ? 114 : 0) : ax, by = closed ? 350 + Math.floor(j / 6) * 205 : ay;
+    const x = mix(ax, bx, dark), y = mix(ay, by, dark), rad = closed ? mix(56, 80, dark) : 56, a = at(t, 0.3 + i * 0.03, 0.6) * (closed ? 1 : 1 - dark);
+    if (a <= 0.01) continue;
+    X.globalAlpha = a; X.fillStyle = closed ? "#020a0d" : "#17586a"; X.beginPath(); X.arc(x, y, rad, 0, 7); X.fill();
+    X.strokeStyle = closed ? SAND : DIM; X.lineWidth = closed ? 5 : 4; X.stroke(); X.globalAlpha = 1;
+    if (!closed) fish(x, y, 62, FISH, { t: NOW, id: i, alpha: a });
+    else {
+      const glint = 0.5 + 0.5 * Math.sin(NOW * 1.4 + j * 0.9), s = rad / 80;
+      X.globalAlpha = a * mix(0.75, 1, glint); X.fillStyle = SAND; X.fillRect(x - 17 * s, y - 5 * s, 34 * s, 27 * s); X.strokeStyle = SAND; X.lineWidth = 5 * s; X.beginPath(); X.arc(x, y - 6 * s, 11 * s, Math.PI, 0); X.stroke(); X.globalAlpha = 1;
+    }
+  }
+}
+
+// ---- from a move to a game to a player: the whole detector in one picture, three steps
+function lean(x, y, a) { X.globalAlpha = a; X.strokeStyle = SOFT; X.lineWidth = 4; X.beginPath(); X.moveTo(x, y); X.lineTo(x + 46, y); X.moveTo(x + 34, y - 11); X.lineTo(x + 46, y); X.lineTo(x + 34, y + 11); X.stroke(); X.globalAlpha = 1; }
+function bars(list, x, y, w, unit, alpha, shown = 1) { const s = w / list.length; X.globalAlpha = alpha; list.forEach((v, i) => { const k = clamp(shown * list.length - i), h = Math.min(5, Math.abs(v)) * unit * k; if (k <= 0) return; X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x + i * s + s * 0.1, v > 0 ? y - h : y, s * 0.8, Math.max(h, 1.5 * k)); }); X.globalAlpha = 1; }
+function detector(t) {
+  water(t, 0.4); text("A move, a game, a player", 110, 120, 62, { weight: 700, alpha: at(t, 0.1) }); text("Each step becomes a small piece of the next one.", 110, 174, 32, { color: SOFT, alpha: at(t, 0.6) });
+  const col = [110, 720, 1330], w = 500, m = DATA.rare, y0 = 262;
+  [["1  One move", 1], ["2  One game", 9], ["3  One player", 15]].forEach(([n, s], i) => text(n, col[i], y0, 40, { weight: 700, color: SAND, alpha: at(t, s) }));
+  board(m.fen, col[0], 296, 400, { move: m.played, k: at(t, 1.6), alpha: at(t, 1.2) });
+  const ask = (y, who, says, c, s) => { const a = at(t, s, 0.5); X.globalAlpha = a; X.fillStyle = c; X.fillRect(col[0], y - 30, 6, 74); X.globalAlpha = 1; text(who, col[0] + 24, y, 27, { color: SOFT, alpha: a }); text(says, col[0] + 24, y + 38, 31, { weight: 600, color: c, alpha: a }); };
+  ask(752, "Stockfish: with a computer?", "very likely, the best move", CORAL, 3); ask(850, "Allie and Maia-3: a person?", "under 1%", FISH, 4.6);
+  text("Divide the two. That is one bar.", col[0], 956, 30, { weight: 600, alpha: at(t, 6.6) });
+  lean(636, 500, at(t, 8.6)); const g = at(t, 9.2); X.globalAlpha = g; X.fillStyle = DIM; X.fillRect(col[1], 520, w, 2); X.globalAlpha = 1; bars(DATA.pulse.evidence, col[1], 520, w, 34, g, at(t, 9.6, 2.6));
+  text("up: like a computer", col[1], 318, 26, { color: CORAL, alpha: g }); text("down: like a person", col[1], 750, 26, { color: FISH, alpha: g });
+  text("Add up the bars, in order.", col[1], 850, 31, { weight: 600, alpha: at(t, 12.2) }); text("Help often comes in rows, so the", col[1], 902, 28, { color: SOFT, alpha: at(t, 12.8) }); text("bars next to each other matter.", col[1], 940, 28, { color: SOFT, alpha: at(t, 12.8) });
+  lean(1246, 500, at(t, 14.6));
+  DATA.games.forEach((e, i) => { const x = col[2] + (i % 3) * 170, y = 350 + Math.floor(i / 3) * 100, a = at(t, 15.4 + i * 0.12, 0.4); X.globalAlpha = a; X.fillStyle = "#123b47"; X.fillRect(x, y - 44, 156, 88); X.globalAlpha = 1; bars(e, x + 8, y, 140, 7.5, a); });
+  text("10 to 25 games, one number.", col[2], 750, 31, { weight: 600, alpha: at(t, 17.6) });
+  for (let i = 0; i < 9; i++) fish(col[2] + 26 + i * 55, 812 + 5 * Math.sin(NOW * 1.2 + i), 44, FISH, { t: NOW, id: i, alpha: at(t, 19.4 + i * 0.05) });
+  text("How many of 279 honest players", col[2], 900, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) }); text("score higher? No line, no verdict.", col[2], 940, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) });
+  text("Real examples from ChessFraud (CC BY 4.0). The move, the game and the nine games are not from the same player.", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
+}
+
+// ---- bonus track: what we tested, one idea at a time: why, what it could bring, what came out. Numbers: docs/detector-design.md
+const EACH = 8;
+function wrapped(s, x, y, size, width, step, o) { X.font = `${o.weight || 500} ${size}px ${FONT}`; const lines = [""]; s.split(" ").forEach(w => { const q = (lines.at(-1) + " " + w).trim(); X.measureText(q).width > width ? lines.push(w) : lines[lines.length - 1] = q; }); lines.forEach((l, j) => text(l, x, y + j * step, size, o)); }
+function tested(t) {
+  water(t, 0.6); const n = Math.min(DATA.ideas.length - 1, Math.floor(t / EACH)), q = t - n * EACH, d = DATA.ideas[n];
+  text(`What we tested, ${n + 1} of ${DATA.ideas.length}`, 150, 120, 32, { color: SAND, weight: 600, alpha: at(q, 0.05, 0.3) }); text(d.name, 150, 204, 74, { weight: 700, alpha: at(q, 0.1, 0.4) });
+  [["Why we tried it", d.why, 0.7], ["What it could bring", d.bring, 2.4], ["What came out", d.out, 4.2]].forEach(([h, s, from], i) => { const y = 330 + i * 215, a = at(q, from, 0.5); X.globalAlpha = a; X.fillStyle = i === 2 ? SAND : DIM; X.fillRect(150, y - 34, 6, 150); X.globalAlpha = 1; text(h, 184, y, 30, { weight: 600, color: i === 2 ? SAND : SOFT, alpha: a }); wrapped(s, 184, y + 50, 36, 900, 46, { alpha: a }); });
+  const a = at(q, 4.6); text(d.big, 1490, 560, d.big.length > 7 ? 104 : 150, { align: "center", weight: 700, color: SAND, alpha: a }); wrapped(d.small, 1490, 630, 30, 520, 40, { align: "center", color: SOFT, alpha: a });
+  text(d.state, 184, 1000, 36, { weight: 700, color: SAND, alpha: at(q, 5.6) });
+}
+function openQuestions(t) {
+  water(t, 0.8); text("What is still open", 150, 140, 72, { weight: 700, alpha: at(t, 0.1) });
+  DATA.open.forEach(([name, says], i) => { const y = 300 + i * 175, a = at(t, 0.8 + i * 2, 0.5); fish(196, y + 8 + 6 * Math.sin(NOW + i), 92, i ? FISH : SAND, { t: NOW, id: i, alpha: a }); text(name, 290, y, 44, { weight: 700, alpha: a }); text(says, 290, y + 50, 32, { color: SOFT, alpha: a }); });
+}
+
+// ---- two quiet pictures, for the chapters that are a screen recording
+function quiet(t, title, line) { water(t, 0.8); text(title, W / 2, 500, 92, { align: "center", weight: 700, alpha: at(t, 0.2) }); text(line, W / 2, 580, 38, { align: "center", color: SOFT, alpha: at(t, 1.4) }); fish(W / 2 + 60 * Math.sin(NOW * 0.4), 760, 90, FISH, { t: NOW, id: 3, alpha: at(t, 2) }); }
+function night(t) { quiet(t, "The night before", "Seven problems found in our own work. Then we closed it."); }
+function wrong(t) { quiet(t, "Where we were wrong", "Back to the moves that fooled us."); }
+
+// ---- 11. chapter 4: four times we nearly believed ourselves, and the honest player who pays for it
+function traps(t) {
+  water(t, 0.4); const each = 7, n = Math.min(4, Math.floor(t / each)), q = t - n * each, big = (w, x, y, c, s, size = 190) => text(w, x, y, size, { weight: 700, color: c, align: "center", alpha: at(q, s, 0.5) });
+  const [title, line, last] = [["Robots among the humans", "Some of our honest players were computer programs.", "Check who is normal, before you look for strange."], ["A stupid pretend cheater", "It played moves no person would think of.", "A fantastic result is a reason to doubt yourself."],
+    ["The same computer on both sides", "Like writing the exam and grading yourself.", "Later, with another engine: 3 to 4 points less on average."], ["The best players are better than we thought", "Both human models expected too little of them, from 2400 up.", "Uncorrected, honest masters would have looked suspicious."],
+    ["A strong player on a new account", "Honest. Just much better than the number says.", "After 50 games, about half of them looked like cheaters."]][n];
+  text(n < 4 ? `Trap ${n + 1}` : "And this one stays", 150, 120, 34, { color: SAND, weight: 600, alpha: at(q, 0.1) }); text(title, 150, 190, 62, { weight: 700, alpha: at(q, 0.2) }); text(line, 150, 244, 34, { color: SOFT, alpha: at(q, 0.8) }); text(last, 150, 980, 40, { weight: 600, color: SAND, alpha: at(q, 4.6) });
+  const cross = (x, y, w, s) => { X.globalAlpha = at(q, s, 0.4); X.fillStyle = CORAL; X.fillRect(x - w / 2, y - 66, w * at(q, s, 0.4), 12); X.globalAlpha = 1; };
+  if (n === 0) for (let j = 0; j < 15; j++) {
+    const x = 330 + (j % 5) * 315 + 12 * Math.sin(NOW + j), y = 400 + Math.floor(j / 5) * 190 + 8 * Math.sin(NOW * 1.3 + j * 2), toy = j === 7 || j === 3 || j === 11, k = toy ? at(q, 2.6, 0.6) : 0; fish(x, y, 170, toy && k > 0.5 ? DIM : FISH, { t: toy && k > 0.5 ? 0 : NOW, id: j, alpha: at(q, 0.4 + j * 0.06) });
+    if (k > 0) { X.save(); X.globalAlpha = k; X.translate(x + 2, y - 14); X.fillStyle = SAND; X.fillRect(-4, -46, 8, 48); X.translate(0, -58); X.scale(Math.cos(NOW * 5), 1); X.strokeStyle = SAND; X.lineWidth = 8; for (const d of [-15, 15]) { X.beginPath(); X.arc(d, 0, 13, 0, 7); X.stroke(); } X.restore(); X.globalAlpha = 1; } }
+  if (n === 1 || n === 2) { big(n === 1 ? "98%" : "95%", 580, 600, WHITE, 1.4); text(n === 1 ? "caught, with the stupid one" : "caught, same analysis", 580, 680, 34, { align: "center", color: SOFT, alpha: at(q, 1.6) }); cross(580, 604, 440, 2.8);
+    big(n === 1 ? "29–49%" : "25%", 1330, 600, CORAL, 3.2); text(n === 1 ? "when it behaves like the volunteers" : "caught, slightly different analysis", 1330, 680, 34, { align: "center", color: SOFT, alpha: at(q, 3.4) }); }
+  if (n === 3) [["Allie", 5], ["Maia-3", 9]].forEach(([who, more], j) => { const y = 430 + j * 230, k = at(q, 1.4 + j * 0.8, 0.9); text(who, 150, y, 40, { weight: 600, alpha: k }); X.globalAlpha = k; X.fillStyle = DIM; X.fillRect(150, y + 24, 1200 * k, 60); X.fillStyle = CORAL; X.fillRect(150 + 1200 * k, y + 24, 1200 * more / 100 * at(q, 2.8), 60); X.globalAlpha = 1; text("best moves the model expected", 174, y + 66, 32, { alpha: k }); text(`+${more}% really found`, 1350 + 12 * more + 24, y + 68, 44, { weight: 700, color: CORAL, alpha: at(q, 3) }); });
+  if (n === 4) { fish(760, 590, 700, FISH, { t: NOW * 0.6, id: 2, alpha: at(q, 0.4) }); const a = at(q, 1.6); X.globalAlpha = a; X.fillStyle = SAND; X.fillRect(1330, 460, 340, 100); X.globalAlpha = 1; text("rating: 2000", 1500, 525, 42, { weight: 700, color: INK, align: "center", alpha: a }); text("plays like 2400", 1500, 625, 38, { weight: 600, color: SAND, align: "center", alpha: at(q, 2.6) }); }
+}
+
+// ---- 12. chapter 6: why there is no alarm line
+function tinyError(t) {
+  water(t, 0.3); text("A tiny error is not tiny", 150, 130, 62, { weight: 700, alpha: at(t, 0.1) }); text("Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000.", 150, 190, 33, { color: SOFT, alpha: at(t, 0.8) });
+  const shown = Math.floor(2900 * at(t, 2.6, 5)); for (let i = 0; i < shown; i++) { X.fillStyle = i % 7 ? FISH : SOFT; X.beginPath(); X.arc(160 + (i % 100) * 16.1, 260 + Math.floor(i / 100) * 16.1, 5, 0, 7); X.fill(); }
+  text(shown.toLocaleString("en-US"), 150, 880, 130, { weight: 700, color: CORAL, alpha: at(t, 2.6) }); text("honest people, wrongly accused", 570, 872, 46, { weight: 600, alpha: at(t, 7.8) });
+  text("Every dot is one of them.", 570, 806, 32, { color: SOFT, alpha: at(t, 7.8) }); text("An example, not a statement about any real site.", 150, 990, 27, { color: SOFT, alpha: at(t, 9) });
+}
+
+return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, humanModel, pulse, pawn, shoal: shoalScene, nets, depth, seventeen, traps, tinyError, detector, tested, open: openQuestions, night, wrong } };
+ })();
+const TWO = (() => { 
+// Scenes of the documentary, part 2: the papers, the two known methods, the critical moment. Drawn by documentary_film.py; W, H, X and NOW come from there.
+const DATA = {"sentence": {"words": ["d4", "e6", "c4", "Nf6", "g3", "b6", "Bg2", "d5", "Nf3", "Bb7", "O-O", "c5", "cxd5", "exd5", "Nc3", "Be7"], "fen": "rn1qk2r/pb2bppp/1p3n2/2pp4/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 w kq - 2 9", "next": [["Bf4", "c1f4", 38], ["Bg5", "c1g5", 20], ["Ne5", "f3e5", 13], ["dxc5", "d4c5", 9]]}, "dial": {"fen": "r3k1nr/pp1b1p1p/4p3/3pP1B1/1b6/5N2/Pq2BPPP/1R1Q1K1R b kq - 2 13", "ratings": [800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400], "moves": [{"uci": "b2a3", "san": "Qa3", "p": [21.2, 34.1, 49.7, 61.9, 70.0, 76.0, 81.2, 85.5, 88.2]}, {"uci": "b2a2", "san": "Qxa2", "p": [44.9, 32.0, 18.6, 9.8, 5.3, 3.1, 1.9, 1.3, 0.9]}, {"uci": "b2c3", "san": "Qc3", "p": [20.6, 24.3, 25.5, 24.6, 22.2, 19.0, 15.4, 11.7, 9.3]}, {"uci": "d7a4", "san": "Ba4", "p": [8.2, 6.5, 4.0, 2.4, 1.5, 1.1, 1.0, 1.1, 1.3]}]}, "look": {"layers": 8, "from": [{"piece": "queen", "square": "b2", "weights": {"a1": 3.29, "b1": 7.48, "c1": 3.35, "d1": 2.94, "e1": 1.94, "f1": 2.59, "g1": 0.74, "h1": 1.22, "a2": 3.18, "b2": 2.2, "c2": 2.31, "d2": 2.26, "e2": 1.77, "f2": 0.99, "g2": 0.72, "h2": 0.61, "a3": 4.72, "b3": 2.64, "c3": 4.38, "d3": 1.53, "e3": 0.92, "f3": 0.9, "g3": 0.7, "h3": 0.54, "a4": 1.56, "b4": 9.48, "c4": 1.67, "d4": 1.71, "e4": 0.71, "f4": 0.74, "g4": 0.52, "h4": 0.64, "a5": 1.15, "b5": 1.33, "c5": 0.99, "d5": 0.61, "e5": 1.44, "f5": 0.57, "g5": 0.79, "h5": 0.66, "a6": 0.75, "b6": 1.27, "c6": 0.8, "d6": 0.75, "e6": 0.62, "f6": 0.86, "g6": 0.57, "h6": 0.56, "a7": 0.68, "b7": 1.6, "c7": 0.78, "d7": 0.94, "e7": 0.77, "f7": 0.62, "g7": 0.83, "h7": 0.55, "a8": 1.12, "b8": 0.92, "c8": 1.01, "d8": 0.86, "e8": 1.25, "f8": 1.17, "g8": 0.94, "h8": 1.29}}, {"piece": "king", "square": "e8", "weights": {"a1": 0.7, "b1": 1.54, "c1": 0.84, "d1": 2.96, "e1": 1.23, "f1": 1.27, "g1": 0.74, "h1": 1.13, "a2": 1.04, "b2": 5.73, "c2": 0.67, "d2": 0.96, "e2": 1.6, "f2": 0.76, "g2": 0.7, "h2": 0.78, "a3": 1.82, "b3": 0.74, "c3": 1.47, "d3": 0.66, "e3": 1.01, "f3": 1.12, "g3": 0.64, "h3": 0.74, "a4": 1.05, "b4": 2.13, "c4": 0.62, "d4": 1.02, "e4": 1.07, "f4": 0.69, "g4": 0.61, "h4": 0.62, "a5": 0.76, "b5": 1.08, "c5": 0.73, "d5": 0.97, "e5": 2.15, "f5": 0.74, "g5": 1.43, "h5": 1.2, "a6": 0.57, "b6": 0.75, "c6": 1.4, "d6": 1.3, "e6": 3.67, "f6": 1.45, "g6": 1.24, "h6": 0.61, "a7": 0.78, "b7": 1.2, "c7": 1.52, "d7": 4.59, "e7": 3.92, "f7": 3.31, "g7": 1.67, "h7": 0.9, "a8": 2.96, "b8": 1.66, "c8": 2.54, "d8": 3.77, "e8": 2.22, "f8": 3.65, "g8": 4.02, "h8": 2.6}}, {"piece": "bishop", "square": "b4", "weights": {"a1": 1.02, "b1": 5.26, "c1": 1.08, "d1": 2.0, "e1": 3.71, "f1": 1.96, "g1": 0.65, "h1": 0.98, "a2": 2.41, "b2": 11.92, "c2": 1.59, "d2": 1.72, "e2": 0.98, "f2": 0.67, "g2": 0.51, "h2": 0.53, "a3": 5.02, "b3": 2.48, "c3": 4.21, "d3": 1.54, "e3": 0.83, "f3": 0.88, "g3": 0.66, "h3": 0.58, "a4": 1.57, "b4": 2.39, "c4": 1.8, "d4": 1.61, "e4": 0.95, "f4": 0.82, "g4": 0.67, "h4": 0.85, "a5": 2.66, "b5": 2.37, "c5": 2.46, "d5": 1.42, "e5": 0.91, "f5": 0.51, "g5": 0.83, "h5": 0.58, "a6": 1.5, "b6": 1.6, "c6": 1.58, "d6": 1.07, "e6": 0.77, "f6": 0.64, "g6": 0.47, "h6": 0.52, "a7": 0.82, "b7": 2.74, "c7": 0.72, "d7": 1.15, "e7": 1.12, "f7": 0.71, "g7": 0.65, "h7": 0.56, "a8": 1.01, "b8": 1.04, "c8": 0.8, "d8": 0.64, "e8": 1.07, "f8": 1.37, "g8": 1.02, "h8": 0.86}}]}, "score": {"first": [[83.5, 86.0], [71.4, 76.7], [88.6, 83.3], [74.9, 76.9], [89.1, 91.6], [89.6, 92.8], [79.8, 79.8], [86.0, 84.6], [75.1, 75.8], [90.2, 88.7], [90.1, 87.8], [79.8, 83.2], [70.9, 81.0], [73.9, 75.5], [73.0, 76.4], [82.8, 83.2], [94.0, 91.3], [84.0, 83.4], [87.2, 84.3], [92.5, 93.6], [77.1, 69.0], [69.4, 72.4], [73.2, 78.9], [75.0, 80.1], [94.8, 86.8], [91.7, 89.4], [85.6, 85.2], [91.0, 87.1], [85.8, 80.6], [83.6, 81.1], [84.7, 84.4], [86.8, 87.3], [86.8, 83.7], [75.9, 75.1], [99.8, 96.5], [75.8, 80.5], [92.1, 99.1], [74.1, 72.1], [89.8, 92.6], [85.0, 84.2], [82.1, 86.1], [89.8, 91.1], [94.1, 88.6], [82.0, 83.0], [76.3, 81.6], [86.6, 83.6], [87.0, 86.6], [81.9, 84.6], [87.8, 86.2], [84.6, 87.4], [91.8, 84.9], [80.8, 76.8], [76.3, 73.8], [85.9, 82.3], [81.2, 80.4], [70.0, 78.6], [84.2, 89.3], [87.6, 88.5], [93.3, 87.5], [86.6, 85.8], [89.0, 89.8], [84.1, 86.2], [90.9, 92.6], [88.8, 85.4], [67.3, 70.0], [86.6, 82.3], [85.4, 86.4], [72.1, 70.7], [78.9, 80.3], [86.5, 82.9], [79.2, 81.1], [81.6, 82.0], [80.8, 77.9], [94.8, 94.1]], "others": [[86.8, 88.3], [87.5, 92.7], [90.2, 86.8], [101.4, 100.0], [78.1, 82.3], [92.8, 90.5], [93.9, 97.4], [87.1, 85.8], [91.5, 89.7], [90.1, 92.7], [92.8, 91.4], [92.3, 93.7], [76.6, 79.9], [82.4, 81.7], [88.1, 89.9], [85.7, 85.0], [71.3, 75.2], [81.4, 85.0], [89.8, 89.6], [93.9, 93.9], [93.1, 93.6], [89.1, 90.7], [82.4, 82.2], [69.5, 70.5], [78.4, 79.8], [86.1, 87.2], [94.1, 90.2], [87.9, 89.2], [94.5, 92.6], [80.9, 80.3], [96.3, 97.0], [97.8, 91.9], [84.5, 87.7], [82.0, 82.5], [63.6, 65.6], [65.6, 64.4], [88.3, 86.3], [88.6, 85.4], [84.2, 83.5], [95.2, 93.3], [93.8, 87.5], [91.2, 85.9], [86.5, 86.2], [80.8, 85.1], [84.8, 86.2], [91.8, 92.7], [85.6, 90.7], [81.4, 87.9], [94.1, 92.3], [92.1, 97.1], [100.8, 94.2], [90.9, 88.6], [92.5, 87.7], [84.3, 86.3], [87.1, 83.5], [80.1, 83.2], [77.6, 77.7], [92.5, 89.3], [73.2, 75.8], [79.3, 83.3], [77.1, 79.3], [91.3, 89.4], [80.8, 81.4], [80.2, 85.4], [92.4, 93.9], [82.1, 85.8], [82.4, 76.9], [87.2, 85.1], [95.8, 90.9], [84.1, 82.9], [84.5, 81.9], [73.8, 82.5], [85.9, 87.5], [80.0, 76.8], [84.1, 86.4], [92.6, 88.4], [78.2, 82.1], [77.5, 83.0], [90.2, 88.8], [79.2, 84.8], [91.5, 91.9], [98.2, 95.8], [88.4, 86.0], [78.9, 85.0], [80.9, 81.5], [82.1, 86.8], [89.1, 85.6], [91.2, 91.4], [85.2, 83.0], [92.9, 91.4], [88.7, 90.8], [78.7, 80.0], [80.6, 83.0], [82.8, 78.5], [78.9, 81.4], [94.2, 94.9], [86.8, 84.8], [92.7, 92.1], [85.8, 84.9], [82.5, 79.1], [94.7, 87.8], [95.7, 91.5], [80.4, 81.3], [92.0, 94.4], [89.9, 93.5], [91.0, 91.3], [92.3, 94.3], [92.9, 94.0], [85.0, 88.2], [88.2, 85.8], [85.8, 85.5], [92.8, 93.1], [87.8, 91.1], [91.2, 89.2], [89.5, 85.0], [86.0, 84.4], [84.2, 82.3], [90.6, 86.7], [82.4, 81.5], [86.7, 89.1], [79.5, 80.9], [71.6, 76.5], [93.4, 90.7], [83.1, 83.5], [86.8, 84.7], [93.9, 90.3], [80.9, 84.6], [87.4, 84.4], [93.0, 91.1], [81.0, 77.5], [82.3, 80.3], [85.0, 89.1], [92.4, 83.7], [82.9, 77.6], [90.5, 88.7], [78.6, 89.1], [87.1, 86.7], [87.4, 80.4], [94.7, 91.9], [75.8, 77.2], [83.7, 87.9], [92.6, 96.5], [87.2, 86.9], [92.8, 91.8], [95.1, 87.7], [88.7, 94.6], [90.1, 88.6], [97.0, 88.2], [92.6, 98.0], [93.9, 89.5], [94.9, 88.3], [86.3, 89.7], [85.6, 87.7], [93.2, 89.5]]}, "critical": {"obvious": {"fen": "1r2r3/p1p3kp/2bp1Qp1/n1p5/2P2P2/2P1B1P1/P5BP/R4RK1 b - - 0 21", "rating": 2286, "best": "g7f6", "best_san": "Kxf6", "find": 100.0, "win": 76, "usual": "g7f6", "usual_san": "Kxf6", "play": 100.0, "then": 76}, "defend": {"fen": "8/PR6/2p5/r3n3/1kP5/1P6/3K4/8 b - - 4 45", "rating": 2291, "best": "b4a3", "best_san": "Ka3", "find": 8.2, "win": 47, "usual": "b4c5", "usual_san": "Kc5", "play": 91.8, "then": 4}, "punish": {"fen": "8/8/1R4p1/P4kn1/6r1/8/1PP2N1p/1K6 w - - 0 41", "rating": 2237, "best": "b6f6", "best_san": "Rf6+", "find": 0.6, "win": 79, "usual": "a5a6", "usual_san": "a6", "play": 36.6, "then": 28}}, "rare": {"fen": "2kr2nr/ppp4p/2qb1p2/3pp3/P2P2b1/2P2NB1/1P3PPP/RN1Q1RK1 w - - 0 13", "played": "f3e5", "allie": 0.5, "maia3": 0.3}, "pieces": {"K": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUta2luZyIgY2xhc3M9IndoaXRlIGtpbmciIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjIuNSAxMS42M1Y2TTIwIDhoNSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIiAvPjxwYXRoIGQ9Ik0xMS41IDMwYzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMCIgLz48L2c+PC9zdmc+", "Q": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUtcXVlZW4iIGNsYXNzPSJ3aGl0ZSBxdWVlbiIgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHpNMjQuNSA3LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIgLz48cGF0aCBkPSJNOSAyNmM4LjUtMS41IDIxLTEuNSAyNyAwbDItMTItNyAxMVYxMWwtNS41IDEzLjUtMy0xNS0zIDE1LTUuNS0xNFYyNUw3IDE0bDIgMTJ6TTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMTEuNSAzMGMzLjUtMSAxOC41LTEgMjIgME0xMiAzMy41YzYtMSAxNS0xIDIxIDAiIGZpbGw9Im5vbmUiIC8+PC9nPjwvc3ZnPg==", "R": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUtcm9vayIgY2xhc3M9IndoaXRlIHJvb2siIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzOWgyN3YtM0g5djN6TTEyIDM2di00aDIxdjRIMTJ6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIC8+PHBhdGggZD0iTTM0IDE0bC0zIDNIMTRsLTMtMyIgLz48cGF0aCBkPSJNMzEgMTd2MTIuNUgxNFYxNyIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIgLz48cGF0aCBkPSJNMTEgMTRoMjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PC9nPjwvc3ZnPg==", "B": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUtYmlzaG9wIiBjbGFzcz0id2hpdGUgYmlzaG9wIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiPjxwYXRoIGQ9Ik05IDM2YzMuMzktLjk3IDEwLjExLjQzIDEzLjUtMiAzLjM5IDIuNDMgMTAuMTEgMS4wMyAxMy41IDIgMCAwIDEuNjUuNTQgMyAyLS42OC45Ny0xLjY1Ljk5LTMgLjUtMy4zOS0uOTctMTAuMTEuNDYtMTMuNS0xLTMuMzkgMS40Ni0xMC4xMS4wMy0xMy41IDEtMS4zNTQuNDktMi4zMjMuNDctMy0uNSAxLjM1NC0xLjk0IDMtMiAzLTJ6TTE1IDMyYzIuNSAyLjUgMTIuNSAyLjUgMTUgMCAuNS0xLjUgMC0yIDAtMiAwLTIuNS0yLjUtNC0yLjUtNCA1LjUtMS41IDYtMTEuNS01LTE1LjUtMTEgNC0xMC41IDE0LTUgMTUuNSAwIDAtMi41IDEuNS0yLjUgNCAwIDAtLjUuNSAwIDJ6TTI1IDhhMi41IDIuNSAwIDEgMS01IDAgMi41IDIuNSAwIDEgMSA1IDB6IiAvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjwvZz48L3N2Zz4=", "N": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUta25pZ2h0IiBjbGFzcz0id2hpdGUga25pZ2h0IiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTSAyMiwxMCBDIDMyLjUsMTEgMzguNSwxOCAzOCwzOSBMIDE1LDM5IEMgMTUsMzAgMjUsMzIuNSAyMywxOCIgc3R5bGU9ImZpbGw6I2ZmZmZmZjsgc3Ryb2tlOiMwMDAwMDA7IiAvPjxwYXRoIGQ9Ik0gMjQsMTggQyAyNC4zOCwyMC45MSAxOC40NSwyNS4zNyAxNiwyNyBDIDEzLDI5IDEzLjE4LDMxLjM0IDExLDMxIEMgOS45NTgsMzAuMDYgMTIuNDEsMjcuOTYgMTEsMjggQyAxMCwyOCAxMS4xOSwyOS4yMyAxMCwzMCBDIDksMzAgNS45OTcsMzEgNiwyNiBDIDYsMjQgMTIsMTQgMTIsMTQgQyAxMiwxNCAxMy44OSwxMi4xIDE0LDEwLjUgQyAxMy4yNyw5LjUwNiAxMy41LDguNSAxMy41LDcuNSBDIDE0LjUsNi41IDE2LjUsMTAgMTYuNSwxMCBMIDE4LjUsMTAgQyAxOC41LDEwIDE5LjI4LDguMDA4IDIxLDcgQyAyMiw3IDIyLDEwIDIyLDEwIiBzdHlsZT0iZmlsbDojZmZmZmZmOyBzdHJva2U6IzAwMDAwMDsiIC8+PHBhdGggZD0iTSA5LjUgMjUuNSBBIDAuNSAwLjUgMCAxIDEgOC41LDI1LjUgQSAwLjUgMC41IDAgMSAxIDkuNSAyNS41IHoiIHN0eWxlPSJmaWxsOiMwMDAwMDA7IHN0cm9rZTojMDAwMDAwOyIgLz48cGF0aCBkPSJNIDE1IDE1LjUgQSAwLjUgMS41IDAgMSAxIDE0LDE1LjUgQSAwLjUgMS41IDAgMSAxIDE1IDE1LjUgeiIgdHJhbnNmb3JtPSJtYXRyaXgoMC44NjYsMC41LC0wLjUsMC44NjYsOS42OTMsLTUuMTczKSIgc3R5bGU9ImZpbGw6IzAwMDAwMDsgc3Ryb2tlOiMwMDAwMDA7IiAvPjwvZz48L3N2Zz4=", "P": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0id2hpdGUtcGF3biIgY2xhc3M9IndoaXRlIHBhd24iPjxwYXRoIGQ9Ik0yMi41IDljLTIuMjEgMC00IDEuNzktNCA0IDAgLjg5LjI5IDEuNzEuNzggMi4zOEMxNy4zMyAxNi41IDE2IDE4LjU5IDE2IDIxYzAgMi4wMy45NCAzLjg0IDIuNDEgNS4wMy0zIDEuMDYtNy40MSA1LjU1LTcuNDEgMTMuNDdoMjNjMC03LjkyLTQuNDEtMTIuNDEtNy40MS0xMy40NyAxLjQ3LTEuMTkgMi40MS0zIDIuNDEtNS4wMyAwLTIuNDEtMS4zMy00LjUtMy4yOC01LjYyLjQ5LS42Ny43OC0xLjQ5Ljc4LTIuMzggMC0yLjIxLTEuNzktNC00LTR6IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PC9nPjwvc3ZnPg==", "k": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2sta2luZyIgY2xhc3M9ImJsYWNrIGtpbmciIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjIuNSAxMS42M1Y2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0yMi41IDI1czQuNS03LjUgMy0xMC41YzAgMC0xLTIuNS0zLTIuNXMtMyAyLjUtMyAyLjVjLTEuNSAzIDMgMTAuNSAzIDEwLjUiIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiIC8+PHBhdGggZD0iTTIwIDhoNSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48cGF0aCBkPSJNMzIgMjkuNXM4LjUtNCA2LjAzLTkuNjVDMzQuMTUgMTQgMjUgMTggMjIuNSAyNC41bC4wMSAyLjEtLjAxLTIuMUMyMCAxOCA5LjkwNiAxNCA2Ljk5NyAxOS44NWMtMi40OTcgNS42NSA0Ljg1MyA5IDQuODUzIDlNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2ZmZiIgLz48L2c+PC9zdmc+", "q": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2stcXVlZW4iIGNsYXNzPSJibGFjayBxdWVlbiIgZmlsbD0iIzAwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1IiAvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIgLz48Y2lyY2xlIGN4PSIyMi41IiBjeT0iOCIgcj0iMi43NSIgLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiIC8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIgLz48L2c+PHBhdGggZD0iTTkgMjZjOC41LTEuNSAyMS0xLjUgMjcgMGwyLjUtMTIuNUwzMSAyNWwtLjMtMTQuMS01LjIgMTMuNi0zLTE0LjUtMyAxNC41LTUuMi0xMy42TDE0IDI1IDYuNSAxMy41IDkgMjZ6TTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMTEgMzguNWEzNSAzNSAxIDAgMCAyMyAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgME0xMi41IDMxLjVoMjBNMTEuNSAzNC41YTM1IDM1IDEgMCAwIDIyIDBNMTAuNSAzNy41YTM1IDM1IDEgMCAwIDI0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgLz48L2c+PC9zdmc+", "r": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2stcm9vayIgY2xhc3M9ImJsYWNrIHJvb2siIGZpbGw9IiMwMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzOWgyN3YtM0g5djN6TTEyLjUgMzJsMS41LTIuNWgxN2wxLjUgMi41aC0yMHpNMTIgMzZ2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0IiAvPjxwYXRoIGQ9Ik0xNCAyOS41di0xM2gxN3YxM0gxNHoiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0xNCAxNi41TDExIDE0aDIzbC0zIDIuNUgxNHpNMTEgMTRWOWg0djJoNVY5aDV2Mmg1VjloNHY1SDExeiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIC8+PHBhdGggZD0iTTEyIDM1LjVoMjFNMTMgMzEuNWgxOU0xNCAyOS41aDE3TTE0IDE2LjVoMTdNMTEgMTRoMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjwvZz48L3N2Zz4=", "b": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2stYmlzaG9wIiBjbGFzcz0iYmxhY2sgYmlzaG9wIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkgMzZjMy4zOS0uOTcgMTAuMTEuNDMgMTMuNS0yIDMuMzkgMi40MyAxMC4xMSAxLjAzIDEzLjUgMiAwIDAgMS42NS41NCAzIDItLjY4Ljk3LTEuNjUuOTktMyAuNS0zLjM5LS45Ny0xMC4xMS40Ni0xMy41LTEtMy4zOSAxLjQ2LTEwLjExLjAzLTEzLjUgMS0xLjM1NC40OS0yLjMyMy40Ny0zLS41IDEuMzU0LTEuOTQgMy0yIDMtMnptNi00YzIuNSAyLjUgMTIuNSAyLjUgMTUgMCAuNS0xLjUgMC0yIDAtMiAwLTIuNS0yLjUtNC0yLjUtNCA1LjUtMS41IDYtMTEuNS01LTE1LjUtMTEgNC0xMC41IDE0LTUgMTUuNSAwIDAtMi41IDEuNS0yLjUgNCAwIDAtLjUuNSAwIDJ6TTI1IDhhMi41IDIuNSAwIDEgMS01IDAgMi41IDIuNSAwIDEgMSA1IDB6IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PC9nPjwvc3ZnPg==", "n": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2sta25pZ2h0IiBjbGFzcz0iYmxhY2sga25pZ2h0IiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTSAyMiwxMCBDIDMyLjUsMTEgMzguNSwxOCAzOCwzOSBMIDE1LDM5IEMgMTUsMzAgMjUsMzIuNSAyMywxOCIgc3R5bGU9ImZpbGw6IzAwMDAwMDsgc3Ryb2tlOiMwMDAwMDA7IiAvPjxwYXRoIGQ9Ik0gMjQsMTggQyAyNC4zOCwyMC45MSAxOC40NSwyNS4zNyAxNiwyNyBDIDEzLDI5IDEzLjE4LDMxLjM0IDExLDMxIEMgOS45NTgsMzAuMDYgMTIuNDEsMjcuOTYgMTEsMjggQyAxMCwyOCAxMS4xOSwyOS4yMyAxMCwzMCBDIDksMzAgNS45OTcsMzEgNiwyNiBDIDYsMjQgMTIsMTQgMTIsMTQgQyAxMiwxNCAxMy44OSwxMi4xIDE0LDEwLjUgQyAxMy4yNyw5LjUwNiAxMy41LDguNSAxMy41LDcuNSBDIDE0LjUsNi41IDE2LjUsMTAgMTYuNSwxMCBMIDE4LjUsMTAgQyAxOC41LDEwIDE5LjI4LDguMDA4IDIxLDcgQyAyMiw3IDIyLDEwIDIyLDEwIiBzdHlsZT0iZmlsbDojMDAwMDAwOyBzdHJva2U6IzAwMDAwMDsiIC8+PHBhdGggZD0iTSA5LjUgMjUuNSBBIDAuNSAwLjUgMCAxIDEgOC41LDI1LjUgQSAwLjUgMC41IDAgMSAxIDkuNSAyNS41IHoiIHN0eWxlPSJmaWxsOiNlY2VjZWM7IHN0cm9rZTojZWNlY2VjOyIgLz48cGF0aCBkPSJNIDE1IDE1LjUgQSAwLjUgMS41IDAgMSAxIDE0LDE1LjUgQSAwLjUgMS41IDAgMSAxIDE1IDE1LjUgeiIgdHJhbnNmb3JtPSJtYXRyaXgoMC44NjYsMC41LC0wLjUsMC44NjYsOS42OTMsLTUuMTczKSIgc3R5bGU9ImZpbGw6I2VjZWNlYzsgc3Ryb2tlOiNlY2VjZWM7IiAvPjxwYXRoIGQ9Ik0gMjQuNTUsMTAuNCBMIDI0LjEsMTEuODUgTCAyNC42LDEyIEMgMjcuNzUsMTMgMzAuMjUsMTQuNDkgMzIuNSwxOC43NSBDIDM0Ljc1LDIzLjAxIDM1Ljc1LDI5LjA2IDM1LjI1LDM5IEwgMzUuMiwzOS41IEwgMzcuNDUsMzkuNSBMIDM3LjUsMzkgQyAzOCwyOC45NCAzNi42MiwyMi4xNSAzNC4yNSwxNy42NiBDIDMxLjg4LDEzLjE3IDI4LjQ2LDExLjAyIDI1LjA2LDEwLjUgTCAyNC41NSwxMC40IHogIiBzdHlsZT0iZmlsbDojZWNlY2VjOyBzdHJva2U6bm9uZTsiIC8+PC9nPjwvc3ZnPg==", "p": "PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBpZD0iYmxhY2stcGF3biIgY2xhc3M9ImJsYWNrIHBhd24iPjxwYXRoIGQ9Ik0yMi41IDljLTIuMjEgMC00IDEuNzktNCA0IDAgLjg5LjI5IDEuNzEuNzggMi4zOEMxNy4zMyAxNi41IDE2IDE4LjU5IDE2IDIxYzAgMi4wMy45NCAzLjg0IDIuNDEgNS4wMy0zIDEuMDYtNy40MSA1LjU1LTcuNDEgMTMuNDdoMjNjMC03LjkyLTQuNDEtMTIuNDEtNy40MS0xMy40NyAxLjQ3LTEuMTkgMi40MS0zIDIuNDEtNS4wMyAwLTIuNDEtMS4zMy00LjUtMy4yOC01LjYyLjQ5LS42Ny43OC0xLjQ5Ljc4LTIuMzggMC0yLjIxLTEuNzktNC00LTR6IiBmaWxsPSIjMDAwIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PC9nPjwvc3ZnPg=="}};
+const PALE = "#e0fff6", INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", PAPER = "#f1efe4";
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, at = (t, s, d = 1) => ease((t - s) / d), mix = (a, b, k) => a + (b - a) * k;
+const SANS = '"Avenir Next", Avenir, "Segoe UI", sans-serif', SERIF = 'Charter, Georgia, serif';
+function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1, face = SANS } = {}) { if (alpha <= 0) return 0; X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.font = `${weight} ${size}px ${face}`; X.fillText(s, x, y); X.globalAlpha = 1; return X.measureText(s).width; }
+function box(x, y, w, h, color, alpha = 1) { X.globalAlpha = alpha; X.fillStyle = color; X.fillRect(x, y, w, h); X.globalAlpha = 1; }
+function water() { const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, "#04161c"); X.fillStyle = g; X.fillRect(-W, -H, 3 * W, 3 * H); }
+const PIECES = {};
+for (const [k, b] of Object.entries(DATA.pieces)) { const im = new Image(); im.src = "data:image/svg+xml;base64," + b; PIECES[k] = im; }
+const spot = (q, black) => { const c = q.charCodeAt(0) - 97, r = 8 - +q[1]; return black ? [7 - c, 7 - r] : [c, r]; };
+function board(fen, x, y, size, alpha = 1) {
+  const s = size / 8, [rows, turn] = fen.split(" "), black = turn === "b"; X.globalAlpha = alpha;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { X.fillStyle = (r + c) % 2 ? "#3a6672" : "#7fa3a3"; X.fillRect(x + c * s, y + r * s, s, s); }
+  rows.split("/").forEach((row, r) => { let c = 0; for (const ch of row) { if (+ch) { c += +ch; continue; } const a = black ? 7 - c : c, b = black ? 7 - r : r; X.drawImage(PIECES[ch], x + a * s, y + b * s, s, s); c++; } });
+  X.globalAlpha = 1;
+}
+function arrow(move, black, x, y, size, color, alpha, wide = 1) {
+  if (alpha <= 0.02) return; const s = size / 8, mid = q => { const [c, r] = spot(q, black); return [x + (c + 0.5) * s, y + (r + 0.5) * s]; }, a = mid(move), b = mid(move.slice(2)), len = Math.hypot(b[0] - a[0], b[1] - a[1]), e = s * mix(0.02, 0.042, Math.min(1, wide)), g = s * mix(0.2, 0.3, Math.min(1, wide)), f = g * 0.47;
+  X.save(); X.globalAlpha = alpha; X.translate(...a); X.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); X.fillStyle = color === FISH ? PALE : color;
+  X.beginPath(); X.moveTo(0.2 * s, -e); X.lineTo(len - g * 0.87, -e); X.lineTo(len - g, -f); X.lineTo(len, 0); X.lineTo(len - g, f); X.lineTo(len - g * 0.87, e); X.lineTo(0.2 * s, e); X.arc(0.2 * s, 0, e, Math.PI / 2, Math.PI * 1.5); X.fill(); X.restore();
+}
+function bar(name, p, x, y, w, color, alpha, k = 1) { text(name, x, y, 34, { alpha, color: color === CORAL ? CORAL : WHITE }); box(x, y + 18, w, 24, "#17424f", alpha); box(x, y + 18, Math.max(3, w * p / 100 * k), 24, color, alpha); text(p < 1 ? "under 1%" : `${Math.round(p)}%`, x + w, y, 34, { align: "right", weight: 600, color, alpha }); }
+const NAMES = { N: "Knight", B: "Bishop", R: "Rook", Q: "Queen", K: "King" };
+const words = san => { if (san.startsWith("O-O-O")) return "Castles long"; if (san.startsWith("O-O")) return "Castles"; const m = san.replace(/[+#]/g, ""); return `${NAMES[m[0]] || "Pawn"} ${m.includes("x") ? "takes on" : "to"} ${m.match(/[a-h][1-8]/g).pop()}`; };
+
+// ---- 1. the two papers surface
+function paper(x, y, tilt, alpha, t, start, p) {
+  if (alpha <= 0) return; X.save(); X.translate(x, y); X.rotate(tilt); X.globalAlpha = alpha;
+  X.fillStyle = "rgba(2,14,18,.45)"; X.fillRect(-318, -372, 660, 770); X.fillStyle = PAPER; X.fillRect(-330, -385, 660, 770);
+  p.title.forEach((s, i) => text(s, 0, -290 + i * 46, 38, { color: "#16272c", weight: 700, align: "center", face: SERIF, alpha }));
+  p.who.forEach((s, i) => text(s, 0, -178 + i * 30, 21, { color: "#4b5b5e", align: "center", face: SERIF, alpha }));
+  for (let c = 0; c < 2; c++) for (let i = 0; i < 15; i++) box(-280 + c * 290, -92 + i * 27, i % 7 === 6 ? 160 : 270, 7, "#cfccbd", alpha);       // the text itself is only hinted at
+  const k = at(t, start, 1); box(-330, 48, 660 * k, 176, p.color, alpha * 0.96);
+  p.idea.forEach((s, i) => text(s, 0, 112 + i * 50, 36, { color: INK, weight: 700, align: "center", alpha: alpha * at(t, start + 0.6, 0.6) }));
+  text(p.where, 0, 345, 23, { color: "#4b5b5e", align: "center", face: SERIF, alpha }); X.restore(); X.globalAlpha = 1;
+}
+function papers(t) {
+  water(); text("Two machines that learned to be human", W / 2, 116, 56, { align: "center", weight: 700, alpha: at(t, 0.1) });
+  const a = at(t, 0.6, 1.6), b = at(t, 1.8, 1.6);
+  paper(530, mix(1500, 600, a) + 7 * Math.sin(NOW * 0.9), -0.035 + 0.006 * Math.sin(NOW * 0.7), a, t, 4, { title: ["Human-Aligned Chess", "With a Bit of Search"], who: ["Zhang, Jacob, Lai, Fried, Ippolito"], idea: ["Allie reads a game", "the way we read a sentence"], where: "ICLR 2025", color: FISH });
+  paper(1390, mix(1500, 600, b) + 7 * Math.sin(NOW * 0.8 + 2), 0.03 + 0.006 * Math.sin(NOW * 0.6 + 1), b, t, 6, { title: ["Chessformer: A Unified", "Architecture for Chess Modeling"], who: ["Monroe, Eilender, Chalmers, Tang, Anderson"], idea: ["Maia-3 looks at 64 squares", "and at how good you are"], where: "ICLR 2026", color: SAND });
+  foot(ALLIE, 1024); foot(MAIA);
+}
+
+// ---- nerd corner: formulas on a strip of paper, code in a terminal, the reference at the foot
+const MONO = 'Menlo, "SF Mono", Consolas, monospace';
+function math(parts, x, y, size, alpha, shown = 99) {                              // [text, "i" italic | "" plain | "_" below | "^" above, group]
+  for (const [w, how = "", group = 0] of parts) { const small = how === "_" || how === "^"; const dy = how === "_" ? size * 0.22 : how === "^" ? -size * 0.38 : 0;
+    x += text(w, x, y + dy, small ? size * 0.62 : size, { face: SERIF, weight: how === "" ? 500 : "italic 500", color: "#16272c", alpha: alpha * (group <= shown ? 1 : 0.18) || 0.001 }); }
+  return x;
+}
+function strip(x, y, w, h, alpha) { box(x + 8, y + 10, w, h, "#020e12", alpha * 0.45); box(x, y, w, h, PAPER, alpha); }
+function terminal(x, y, w, title, lines, t, start, size = 21) {
+  const a = at(t, start, 0.4), h = 58 + lines.length * size * 1.55; if (a <= 0) return;
+  box(x, y, w, h, "#000000", a); box(x, y, w, 34, "#1c1c1c", a); ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { X.globalAlpha = a; X.fillStyle = c; X.beginPath(); X.arc(x + 20 + i * 21, y + 17, 6, 0, 7); X.fill(); X.globalAlpha = 1; });
+  text(title, x + 92, y + 23, 16, { face: MONO, color: "#9a9a9a", alpha: a });
+  let left = Math.floor((t - start - 0.4) * 55);
+  lines.forEach((line, i) => { const said = line.slice(0, Math.max(0, left)), wide = text(said, x + 20, y + 40 + (i + 0.85) * size * 1.55, size, { face: MONO, color: line.trim().startsWith("#") ? "#7d8b8b" : "#e8f5ee", alpha: a }); if (left > 0 && left < line.length) box(x + 22 + wide, y + 40 + (i + 0.15) * size * 1.55, 11, size, "#e8f5ee", a); left -= line.length; });
+}
+const ALLIE = "Zhang, Y., Jacob, A. P., Lai, V., Fried, D., & Ippolito, D. (2025). Human-Aligned Chess With a Bit of Search. ICLR 2025. arXiv:2410.03893. https://doi.org/10.48550/arXiv.2410.03893";
+const MAIA = "Monroe, D., Eilender, G., Chalmers, P., Tang, Z., & Anderson, A. (2026). Chessformer: A Unified Architecture for Chess Modeling. ICLR 2026. arXiv:2605.19091. https://doi.org/10.48550/arXiv.2605.19091";
+function foot(line, y = 1056) { X.font = `500 20px ${SERIF}`; const size = Math.min(20, 20 * 1660 / X.measureText(line).width); text(line, 130, y, size, { face: SERIF, color: SOFT }); }
+
+// ---- 2. Allie: guess the next word
+function allie(t) {
+  water(); const s = DATA.sentence, x = 130, B = [1270, 160, 520];
+  text("Allie", x, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("A chatbot guesses the next word. Allie guesses the next move.", x + 210, 112, 36, { color: SOFT, alpha: at(t, 0.5) });
+  let q = x; X.font = `500 42px ${SERIF}`;
+  ["The", "cat", "sat", "on", "the"].forEach((w, i) => { q += text(w, q, 204, 42, { face: SERIF, color: PAPER, alpha: at(t, 1.2 + i * 0.25, 0.3) || 0.001 }) + 16; });
+  text("mat?", q, 204, 42, { face: SERIF, color: SAND, weight: 700, alpha: at(t, 3, 0.6) }); box(q, 216, 92, 4, SAND, at(t, 2.6, 0.3));
+  const start = 4.2, each = 0.25; let cx = x, cy = 256;                             // the game as a sentence
+  s.words.forEach((w, i) => { const a = at(t, start + i * each, 0.3), wide = 26 + w.length * 21; if (cx + wide > 1180) { cx = x; cy += 72; } box(cx, cy, wide, 58, i % 2 ? "#17424f" : "#c4ded8", a); text(w, cx + wide / 2, cy + 40, 31, { align: "center", weight: 600, color: i % 2 ? WHITE : INK, alpha: a }); cx += wide + 10; });
+  const end = start + s.words.length * each, a = at(t, end + 0.2, 0.4); if (cx + 90 > 1180) { cx = x; cy += 72; }
+  X.globalAlpha = a; X.strokeStyle = SAND; X.lineWidth = 5; X.strokeRect(cx + 3, cy + 3, 84, 52); X.globalAlpha = 1; text("?", cx + 45, cy + 41, 36, { align: "center", weight: 700, color: SAND, alpha: a });
+  s.next.forEach(([san, , p], i) => bar(words(san), p, x, 462 + i * 80, 1050, FISH, at(t, end + 0.9 + i * 0.35, 0.5), at(t, end + 1.1 + i * 0.35, 1)));
+  board(s.fen, ...B, at(t, end - 0.6)); s.next.forEach(([, m, p], i) => arrow(m, s.fen.split(" ")[1] === "b", ...B, FISH, at(t, end + 1.1 + i * 0.35) * 0.92, 0.35 + p / 45));
+  const n = end + 3.6, step = t < n + 2 ? 1 : t < n + 3.6 ? 2 : 3, f = at(t, n, 0.6), m = (w, how, g) => [w, how, g];
+  strip(x, 800, 930, 150, f);
+  math([m("−log p", "i", 1), m("θ", "_", 1), m("(m", "i", 1), m("i", "_", 1), m(" | m", "i", 1), m("<i", "_", 1), m(")", "i", 1), m("  +  (t", "i", 2), m("θ", "_", 2), m("(m", "i", 2), m("<i", "_", 2), m(") − t", "i", 2), m("i", "_", 2), m(")", "i", 2), m("2", "^", 2), m("  +  (v", "i", 3), m("θ", "_", 3), m("(m", "i", 3), m("<i", "_", 3), m(") − v)", "i", 3), m("2", "^", 3)], x + 30, 866, 35, f, step);
+  [["guess the move", 1, 40], ["guess the thinking time", 2, 330], ["guess the result", 3, 655]].forEach(([w, g, dx]) => text(w, x + dx, 922, 25, { color: "#8a4a1c", weight: 700, alpha: f * (g <= step ? 1 : 0.001) }));
+  terminal(1090, 796, 700, "allie/lichess/reference.py   MIT, © 2026 Yiming Zhang", ["# one look at the game, three answers", "lp, wdl, time = (z[..., s].log_softmax(-1)", "    for s in (MOVE, WDL, TIME))"], t, n + 4.4);
+  text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, n + 1) }); foot(ALLIE);
+}
+
+// ---- 3. Maia-3: what a square looks at, and the level
+function maia(t) {
+  water(); const d = DATA.dial, L = DATA.look, x = 130, y = 170, z = 650, s = z / 8, black = d.fen.split(" ")[1] === "b", phase = at(t, 13, 0.8), one = at(t, 1.2) * (1 - phase), R = 870, wide = 920;
+  text("Maia-3", x, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text(t < 13.4 ? "Before it guesses, every square asks: which others matter to me?" : "The same board, seen by a beginner or by a master.", x + 290, 112, 36, { color: SOFT, alpha: at(t, 0.5) * Math.max(0.02, Math.abs(1 - 2 * phase)) });
+  board(d.fen, x, y, z, at(t, 0.5));
+  if (one > 0) {                                                                   // the real attention, as light on the squares
+    const n = L.from.length, turn = clamp((t - 1.8) / 10.4) * n, i = Math.min(n - 1, Math.floor(turn)), f = turn - i, k = one * ease(f / 0.12) * (i === n - 1 ? 1 : 1 - ease((f - 0.9) / 0.1)), who = L.from[i], most = Math.max(...Object.entries(who.weights).filter(([q]) => q !== who.square).map(([, w]) => w));
+    for (const [q, w] of Object.entries(who.weights)) { const [c, r] = spot(q, black); if (q === who.square) continue; X.globalAlpha = k * 0.74 * (1 - Math.min(1, w / most)); X.fillStyle = "#04161c"; X.fillRect(x + c * s, y + r * s, s, s); X.globalAlpha = k * 0.55 * (w / most) ** 2; X.fillStyle = SAND; X.fillRect(x + c * s, y + r * s, s, s); }
+    const [c, r] = spot(who.square, black); X.globalAlpha = k; X.strokeStyle = SAND; X.lineWidth = 7; X.strokeRect(x + c * s + 4, y + r * s + 4, s - 8, s - 8); X.globalAlpha = 1;
+    text(`What matters to the ${who.piece}?`, R, 262, 54, { weight: 700, alpha: k || 0.001 });
+    text("Bright squares matter most, dark ones hardly at all.", R, 322, 30, { color: SOFT, alpha: one }); text(`Maia-3’s own numbers, averaged over its ${L.layers} layers.`, R, 364, 30, { color: SOFT, alpha: one });
+    const f1 = at(t, 4.5) * (1 - phase), hot = at(t, 6.5);
+    strip(R, 440, wide, 210, f1);
+    const q = math([["attention  =  softmax"], ["( "], ["Q K", "i"], ["⊤", "^"], [" / √d", "i"], ["  +  "]], R + 36, 528, 42, f1); box(q - 6, 490, 40, 52, CORAL, f1 * 0.45 * hot); math([["B", "i"], [" ) "], ["V", "i"]], q, 528, 42, f1);
+    text("which squares fit together", R + 310, 612, 24, { color: "#8a4a1c", weight: 700, alpha: f1 }); text("the paper’s idea", q - 60, 612, 24, { color: "#8a4a1c", weight: 700, alpha: f1 * hot });
+    text("B is worked out anew for every board: a file, a diagonal,", R, 712, 30, { color: SOFT, alpha: f1 * hot }); text("a knight’s jump can matter here and not there.", R, 754, 30, { color: SOFT, alpha: f1 * hot });
+  }
+  terminal(x, 850, 860, "maia3/models.py   CSSLab, AGPL-3.0", t < 13.4 ? ["# B: one number for every pair of squares, 64 x 64", 'b = torch.einsum("bhi,oi->bho", y, self.gab_weight)', "return b.view(B, self.num_heads, 64, 64)"] : ["# every square is told both ratings", "embs = torch.cat([tokens, self_elo_embs,", "                  oppo_elo_embs], dim=-1)"], t < 13.4 ? t : t - 13.4, t < 13.4 ? 7.5 : 1.2);
+  if (phase > 0) {
+    const n = d.ratings.length - 1, pos = n * ease((t - 15) / 9), i = Math.min(n - 1, Math.floor(pos)), f = pos - i, on = phase, cx = R + wide / 2, cy = 345, rad = 150, ang = k => Math.PI * (1 + k), rating = mix(d.ratings[i], d.ratings[i + 1], f);
+    X.globalAlpha = on; X.lineWidth = 20; X.lineCap = "round"; X.strokeStyle = "#17424f"; X.beginPath(); X.arc(cx, cy, rad, Math.PI, 2 * Math.PI); X.stroke(); X.strokeStyle = SAND; X.beginPath(); X.arc(cx, cy, rad, Math.PI, ang(pos / n + 0.001)); X.stroke();
+    X.lineWidth = 9; X.strokeStyle = WHITE; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + 115 * Math.cos(ang(pos / n)), cy + 115 * Math.sin(ang(pos / n))); X.stroke(); X.globalAlpha = 1;
+    text("beginner", cx - rad - 32, cy + 8, 28, { align: "right", color: SOFT, alpha: on }); text("master", cx + rad + 32, cy + 8, 28, { color: SOFT, alpha: on }); text(`rating ${Math.round(rating / 50) * 50}`, cx, cy + 62, 40, { align: "center", weight: 700, alpha: on });
+    d.moves.forEach((m, k) => { const p = mix(m.p[i], m.p[i + 1], f), best = k === 0; bar(words(m.san) + (best ? "  (the computer’s move)" : ""), p, R, 480 + k * 82, wide, best ? CORAL : FISH, on); arrow(m.uci, black, x, y, z, best ? CORAL : FISH, on * 0.92 * clamp(p / 8 - 0.12), 0.35 + Math.min(p, 45) / 60); });
+    const g = Math.round(100 * (5000 - rating) / 5000), f2 = at(t, 16, 0.6); strip(1020, 812, 770, 190, f2);
+    math([["e", "i"], ["k", "_"], ["  =  γ e", "i"], ["weak", "_"], ["  +  (1 − γ) e", "i"], ["strong", "_"]], 1050, 864, 38, f2);
+    math([["γ  =  (5000 − k) / 5000  =  " + g + "%", "i"]], 1050, 922, 34, f2);
+    text(`k is the rating: ${g}% weakest level + ${100 - g}% strongest level`, 1050, 976, 24, { color: "#8a4a1c", weight: 700, alpha: f2 });
+  }
+  foot(MAIA);
+}
+
+// ---- 4. why we needed them, and our own formula
+function why(t) {
+  water(); const r = DATA.rare, x = 130; text("They were built to play like us.", x, 116, 58, { weight: 700, alpha: at(t, 0.1) }); text("We use them backwards.", 1015, 116, 58, { weight: 700, color: SAND, alpha: at(t, 1.6) });
+  board(r.fen, x, 180, 780, at(t, 0.6)); arrow(r.played, false, x, 180, 780, CORAL, at(t, 2.6), 1);
+  const card = (y, who, says, color, s) => { const a = at(t, s, 0.6); box(970, y, 820, 128, "#123b47", a); box(970, y, 10, 128, color, a); text(who, 1008, y + 48, 29, { color: SOFT, alpha: a }); text(says, 1008, y + 98, 42, { weight: 700, color, alpha: a }); };
+  card(180, "The engine", "“The best move on the board.”", CORAL, 3.2); card(322, "Allie", "“Under 1% of players find it.”", FISH, 4.8); card(464, "Maia-3", "“Under 1%. I agree.”", FISH, 6.2);
+  const f = at(t, 8); strip(970, 632, 820, 150, f); math([["evidence", "i"], ["  =  log "]], 1000, 722, 35, f);
+  text("chance with a computer’s help", 1500, 696, 30, { face: SERIF, color: "#16272c", align: "center", alpha: f }); box(1262, 709, 476, 3, "#16272c", f); text("chance for a person of this level", 1500, 746, 30, { face: SERIF, color: "#16272c", align: "center", alpha: f });
+  terminal(970, 812, 820, "fishy/models/human_evidence.py   ours", ["return np.log(helped / honest)"], t, 9.4, 26);
+  text("A good move is not evidence. A good move that hardly anyone finds is a clue.", x, 1006, 32, { weight: 600, color: SAND, alpha: at(t, 10.6) });
+  foot("Allie: Zhang et al. (2025), https://doi.org/10.48550/arXiv.2410.03893     Maia-3: Monroe et al. (2026), https://doi.org/10.48550/arXiv.2605.19091");
+}
+
+// ---- 5. the Strength Score: a recipe nobody published
+// ---- 5. where the Strength Score comes from: the report, when and why
+function report(t) {
+  water(); text("It starts with a report", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) });
+  const y = 400, a = at(t, 0.6); box(190, y, 1540, 4, DIM, a);
+  [[190, "4 September 2022", "Hans Niemann beats", "Magnus Carlsen", 1.2], [760, "5 September", "Carlsen leaves the tournament,", "Chess.com closes Niemann’s account", 3.4], [1430, "4 October", "Chess.com publishes", "72 pages", 6.2]].forEach(([x, day, one, two, s], i) => {
+    const k = at(t, s, 0.5); if (k <= 0) return; X.globalAlpha = k; X.fillStyle = i === 2 ? SAND : FISH; X.beginPath(); X.arc(x + 8, y + 2, 14, 0, 7); X.fill(); X.globalAlpha = 1;
+    text(day, x, y - 50, 40, { weight: 700, color: i === 2 ? SAND : FISH, alpha: k }); text(one, x, y + 70, 32, { alpha: k }); text(two, x, y + 114, 32, { alpha: k }); });
+  text("Why: to explain a decision everybody was asking about.", 190, 660, 40, { weight: 600, alpha: at(t, 8.2) });
+  text("Online: “likely cheated” in more than 100 games. He had admitted less.", 190, 750, 32, { color: SOFT, alpha: at(t, 10.4) });
+  text("Over the board: no concrete statistical evidence.", 190, 800, 32, { color: SOFT, alpha: at(t, 12.4) });
+  text("And in between, a number with no recipe: the Strength Score.", 190, 910, 40, { weight: 600, color: SAND, alpha: at(t, 15) });
+  foot(REPORT);
+}
+
+const REPORT = "Chess.com (4 October 2022), Hans Niemann Report, https://www.chess.com/blog/CHESScom/hans-niemann-report. Used to test a formula, not to judge any player.";
+function recipe(t) {
+  water(); text("A secret recipe", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Chess.com gives play a Strength Score from 0 to 150. How, they do not say.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
+  const x = 190, y = 860, w = 700, h = 560, px = l => x + w * l / 12, py = c => y - h * c, a = at(t, 1.6), drawn = 12 * at(t, 2.6, 2.6);
+  box(x, y, w, 3, DIM, a); box(x, y - h, 3, h, DIM, a); text("how much the move gives away", x + w, y + 44, 27, { align: "right", color: SOFT, alpha: a }); text("what it earns", x, y - h - 62, 27, { color: SOFT, alpha: a });
+  X.strokeStyle = FISH; X.lineWidth = 7; X.globalAlpha = a; X.beginPath(); for (let l = 0; l <= drawn; l += 0.1) X.lineTo(px(l), py(Math.exp(-l / 4))); X.stroke(); X.globalAlpha = 1;
+  [[0, "the best move: 100%", 3.2, 36, 50], [1, "almost as good: 78%", 3.8, 26, -8], [5, "a small mistake: 29%", 4.6, 18, -26], [10, "a bigger one: 8%", 5.2, -60, -34]].forEach(([l, says, s, dx, dy]) => { const k = at(t, s, 0.4), c = Math.exp(-l / 4); X.globalAlpha = k; X.fillStyle = SAND; X.beginPath(); X.arc(px(l), py(c), 12, 0, 7); X.fill(); X.globalAlpha = 1; text(says, px(l) + dx, py(c) + (l ? dy : -20), 32, { weight: 600, alpha: k }); });
+  const R = 1000, f = at(t, 6.6); strip(R, 262, 790, 230, f);
+  math([["credit  =  e", "i"], ["−loss / 4", "^"]], R + 40, 350, 50, f); math([["score", "i"], ["  =  −65.1 + 179.7 × average "], ["credit", "i"]], R + 40, 444, 40, at(t, 8.2) || 0.001);
+  terminal(R, 540, 790, "strength_score_formula.py   ours", ["# what the move gives away, and what it earns", 'loss = np.maximum(0, best - wp(d["played_cp"].to_numpy()))', "credit=pl.Series(np.exp(-loss / K))", "b, a = np.polyfit(x, y, 1)"], t, 9.4, 20);
+  text("They published the results, never the recipe.", R, 830, 31, { weight: 600, color: SAND, alpha: at(t, 11.6) }); text("So we tried about 20. No other one clearly beat this.", R, 880, 31, { weight: 600, color: SAND, alpha: at(t, 12.6) });
+  foot(REPORT);
+}
+
+// ---- 7. and it holds for players it never saw
+function holds(t) {
+  water(); const S = DATA.score, x = 210, y = 940, z = 730, p = v => z * (v - 60) / 48, second = at(t, 6, 0.6); text("Does it work on players it never saw?", 130, 116, 64, { weight: 700, alpha: at(t, 0.1) });
+  const a = at(t, 0.8); box(x, y, z, 3, DIM, a); box(x, y - z, 3, z, DIM, a); X.globalAlpha = 0.6 * a; X.strokeStyle = SOFT; X.lineWidth = 3; X.setLineDash([10, 10]); X.beginPath(); X.moveTo(x, y); X.lineTo(x + z, y - z); X.stroke(); X.setLineDash([]); X.globalAlpha = 1;
+  text("Chess.com’s score", x + z, y + 42, 28, { align: "right", color: SOFT, alpha: a }); text("our score", x + 18, y - z + 22, 28, { color: SOFT, alpha: a });
+  const dots = (list, start, color, alpha) => list.forEach(([u, v], i) => { const k = at(t, start + 2.2 * i / list.length, 0.5); if (k <= 0) return; X.globalAlpha = alpha * k; X.fillStyle = color; X.beginPath(); X.arc(x + p(u), y - p(v) - 60 * (1 - k), 8, 0, 7); X.fill(); X.globalAlpha = 1; });
+  dots(S.first, 1.6, FISH, mix(0.95, 0.35, second)); dots(S.others, 6.6, SAND, 0.92);
+  const R = 1080; text("74%", R, 330, 130, { weight: 700, color: FISH, alpha: at(t, 3.8) }); text("of the differences explained:", R + 300, 282, 30, { color: SOFT, alpha: at(t, 3.8) }); text("Hans Niemann, 74 tournaments", R + 300, 326, 32, { weight: 600, alpha: at(t, 3.8) });
+  text("73%", R, 520, 130, { weight: 700, color: SAND, alpha: at(t, 9) }); text("with nothing changed:", R + 300, 472, 30, { color: SOFT, alpha: at(t, 9) }); text("Abdusattorov, Deac, Erigaisi, Esipenko, Firouzja, Gukesh,", R, 560, 22, { color: SOFT, alpha: at(t, 9.6) }); text("Keymer, Nihal Sarin, Praggnanandhaa, van Foreest, Xiong", R, 588, 22, { color: SOFT, alpha: at(t, 9.6) }); text("11 others, 154 tournaments", R + 300, 516, 32, { weight: 600, alpha: at(t, 9) });
+  box(R, 624, 710, 3, DIM, at(t, 11)); text("Close, but maybe not their exact recipe.", R, 680, 34, { weight: 600, alpha: at(t, 11) });
+  text("And alone, it is a weak detective:", R, 780, 34, { weight: 600, color: CORAL, alpha: at(t, 12.6) }); text("an easy position gives everyone a high score.", R, 828, 34, { weight: 600, color: CORAL, alpha: at(t, 13) });
+  foot(REPORT);
+}
+
+// ---- 8. the professor FIDE asks: Regan's choice model, theirs in the formulas, our rebuilt version in the terminal
+const REGAN = "Regan, K. W., & Biswas, T. (2013). Psychometric modeling of decision making via game play. IEEE Conference on Computational Intelligence in Games (CIG), 1–8. https://doi.org/10.1109/CIG.2013.6633653";
+function regan(t) {
+  water(); text("The professor", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Built to find cheating. Ken Regan checks games for FIDE, the world chess federation.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
+  const f = at(t, 1.6), g = at(t, 5.6), L = 130; strip(L, 240, 800, 250, f);
+  math([["p", "i"], ["i", "_"], ["  =  p", "i"], ["0", "_"], ["α", "^"], ["       α  =  exp( (δ", "i"], ["i", "_"], [" / s)", "i"], ["c", "^"], [" )", "i"]], L + 36, 322, 46, f);
+  [["p", "chance of playing move i"], ["δ", "how much worse than the best move"], ["s, c", "how sharp and how steady the player is, from the rating"]].forEach(([a, b], i) => { text(a, L + 36, 382 + i * 38, 27, { face: SERIF, weight: "italic 600", color: "#8a4a1c", alpha: f }); text(b, L + 110, 382 + i * 38, 25, { color: "#16272c", alpha: f }); });
+  strip(L, 540, 800, 190, g); math([["z", "i"], ["  =  "]], L + 36, 648, 50, g || 0.001);
+  text("best moves found − best moves expected", L + 470, 618, 32, { face: SERIF, color: "#16272c", align: "center", alpha: g }); box(L + 160, 636, 620, 3, "#16272c", g); math([["1.15 × √ Σ p", ""], ["1", "_"], [" (1 − p", ""], ["1", "_"], [")", ""]], L + 320, 684, 34, g || 0.001);
+  terminal(L, 780, 800, "regan.py   ours, from the paper; missing details guessed", ["# the chance of every move, then how far off", "p = np.where(real, np.exp(np.where(real, alpha, 0) * log_p0), 0)", '(pl.col("hit") - pl.col("p")).sum() / pl.col("pv").sum().sqrt()'], t, 8.6, 19);
+  const R = 1010; text("What FIDE got from the analysis", R, 282, 36, { weight: 700, color: FISH, alpha: at(t, 11) });
+  text("Online: cheating in 32 to 55 of the games checked.", R, 336, 31, { alpha: at(t, 11.6) }); text("Over the board: no statistical evidence.", R, 380, 31, { alpha: at(t, 13) });
+  text("Its limit, by Regan’s own estimate", R, 474, 36, { weight: 700, color: FISH, alpha: at(t, 14.6) }); text("It takes about three helped moves a game,", R, 528, 31, { alpha: at(t, 15) }); text("for six to nine games, for a fair chance.", R, 572, 31, { alpha: at(t, 15) });
+  box(R, 624, 780, 3, DIM, at(t, 17)); text("On our volunteers, one game at a time", R, 684, 36, { weight: 700, color: FISH, alpha: at(t, 17) });
+  text("79%", R, 800, 100, { weight: 700, alpha: at(t, 17.6) }); text("our version of Regan’s idea", R + 250, 788, 31, { color: SOFT, alpha: at(t, 17.6) });
+  text("90%", R, 912, 100, { weight: 700, color: SAND, alpha: at(t, 19) }); text("our detector: we get there later", R + 250, 900, 31, { color: SOFT, alpha: at(t, 19) });
+  foot("Regan’s analysis: FIDE Ethics & Disciplinary Commission, Case 2/2023, 10.5–10.13 and 12.7. Built for long games over the board. 79%: 395 blitz games; 90%: 364 of nearly the same games.", 1026); foot(REGAN);
+}
+
+// ---- one number among many: where the Strength Score sits, as far as published, and what a layer on top of the idea gives
+function layer(t) {
+  water(); text("One number among many", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("It is part of how Chess.com looks for cheating. The report says: alone, it does not decide.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
+  text("What they say they look at", 130, 272, 36, { weight: 700, color: FISH, alpha: at(t, 1.2) });
+  ["The Strength Score: how close to the engine?", "The player’s own past, and similar players", "Critical moments", "Time used, against how hard the move is", "Leaving the window during the game", "People: experts look at unclear cases"].forEach((s, i) => { const a = at(t, 1.8 + i * 0.7, 0.5), y = 304 + i * 98; box(130, y, 780, 80, i ? "#123b47" : SAND, a); text(s, 160, y + 51, 31, { weight: i ? 500 : 700, color: i ? WHITE : INK, alpha: a }); });
+  const R = 1010; text("What the idea is worth to others", R, 272, 36, { weight: 700, color: FISH, alpha: at(t, 7.4) });
+  text("Alone, an easy position gives everyone a high score.", R, 326, 30, { alpha: at(t, 8) }); text("So compare it: what do honest players earn", R, 390, 30, { alpha: at(t, 9.8) }); text("in the same kind of position?", R, 430, 30, { alpha: at(t, 9.8) });
+  [["the score alone", 12, SOFT, 11.6], ["compared with the position", 44, SAND, 13]].forEach(([n, v, c, s], i) => { const y = 540 + i * 150, a = at(t, s, 0.5); text(n, R, y, 31, { alpha: a }); box(R, y + 18, 640, 46, "#17424f", a); box(R, y + 18, 640 * v / 100 * at(t, s, 1.2), 46, c, a); text(`${v}%`, R + 664, y + 58, 50, { weight: 700, color: c, alpha: a }); });
+  text("pretend cheaters caught: a quarter of the moves, 10 games", R, 806, 26, { color: SOFT, alpha: at(t, 11.6) }); text("An extra layer, not a verdict.", R, 880, 38, { weight: 700, color: SAND, alpha: at(t, 15) });
+  foot("Their list: report, pp. 7–11. Right: our own test on Lichess rapid games, help made up, line set for 1% of honest players (ranges 7–17% and 34–56%, or 35–54% with the other kind of helper).", 1026); foot(REPORT);
+}
+
+// ---- 9. what a critical moment is: one ordinary position and two critical ones, all real
+function critical(t) {
+  water(); text("The critical moment", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("How much would a typical player of this level lose here?", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
+  [["obvious", "Take the queen", "Everybody finds it. Nothing at stake.", 1.4], ["defend", "Only one move holds", "Most people would let it slip.", 6], ["punish", "A hidden chance", "Hardly anybody would see it.", 11.4]].forEach(([kind, name, says, s], i) => {
+    const r = DATA.critical[kind], x = 130 + i * 575, a = at(t, s, 0.5), black = r.fen.split(" ")[1] === "b", c = i ? SAND : FISH; if (a <= 0) return;
+    const pc = p => p < 1 ? "under 1%" : p > 99 ? "over 99%" : `${Math.round(p)}%`;
+    text(name, x, 256, 38, { weight: 700, color: c, alpha: a }); board(r.fen, x, 284, 500, a);
+    if (i) arrow(r.usual, black, x, 284, 500, FISH, at(t, s + 1.2), 0.8); arrow(r.best, black, x, 284, 500, CORAL, at(t, s + (i ? 2.6 : 1.2)), 0.8);
+    text(`${black ? "Black" : "White"} to move`, x, 822, 26, { color: SOFT, alpha: a });
+    if (i) text(`usual move, ${pc(r.play)}: winning chance ${r.then}%`, x, 866, 26, { color: FISH, alpha: at(t, s + 1.2) });
+    text(`best move, ${pc(r.find)}: winning chance ${r.win}%`, x, i ? 906 : 866, 26, { color: CORAL, weight: 600, alpha: at(t, s + (i ? 2.6 : 1.2)) });
+    text(says, x, 962, 28, { alpha: at(t, s + (i ? 3.4 : 2)) });
+  });
+  foot("Real blitz positions from ChessFraud (CC BY 4.0), rated above 2000, picked because they are clear. Who plays what: mean of Allie and Maia-3. Winning chance: Stockfish.");
+}
+
+// ---- 10. why a strong player needs only one, and what our own tests say about looking there
+function oneMove(t) {
+  water(); text("One move can be enough", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("A strong player finds the rest alone.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
+  text("What help buys in one game", 130, 272, 36, { weight: 700, color: FISH, alpha: at(t, 1.4) });
+  [["1 move, at the most critical moment", 18.8, CORAL, 1.8], ["3 moves, at random moments", 17.9, FISH, 3.2], ["1 move, at a random moment", 6.3, FISH, 4.4]].forEach(([n, v, c, s], i) => { const a = at(t, s, 0.5), y = 336 + i * 104; text(n, 130, y, 30, { alpha: a }); box(130, y + 16, 700 * v / 20 * at(t, s, 1.2), 30, c, a); text(`+${Math.round(v)}`, 142 + 700 * v / 20, y + 42, 32, { weight: 700, color: c, alpha: at(t, s + 0.8) }); });
+  text("points of winning chance, at most", 130, 646, 26, { color: SOFT, alpha: at(t, 1.8) });
+  const R = 1000; text("So where should a detector look?", R, 272, 36, { weight: 700, color: FISH, alpha: at(t, 6.4) }); text("pretend cheaters noticed", R, 316, 27, { color: SOFT, alpha: at(t, 6.4) });
+  text("all moves", R + 560, 372, 27, { align: "right", color: SOFT, alpha: at(t, 6.8) }); text("3 most critical", R + 790, 372, 27, { align: "right", color: SAND, alpha: at(t, 6.8) });
+  [["2 careful moves, below 2400", 18, 60, 7.4], ["2 careful moves, from 2400 up", 22, 68, 8.8], ["help in rows, from 2400 up", 32, 13, 10.8]].forEach(([n, a, b, s], i) => { const y = 444 + i * 84, k = at(t, s, 0.5); text(n, R, y, 30, { alpha: k }); text(`${a}%`, R + 560, y, 46, { align: "right", weight: 700, color: a > b ? SAND : SOFT, alpha: k }); text(`${b}%`, R + 790, y, 46, { align: "right", weight: 700, color: b > a ? SAND : SOFT, alpha: k }); box(R, y + 26, 790, 2, DIM, 0.7 * k); });
+  strip(130, 720, 700, 130, at(t, 5.4)); math([["stakes", "i"], ["  =  Σ  "], ["chance of a move", "i"], ["  ×  "], ["what it costs", "i"]], 160, 798, 33, at(t, 5.4) || 0.001);
+  text("Not solved: from 2400 up it also flags 3 of 74 honest", R, 734, 30, { alpha: at(t, 12.6) }); text("players, not 1. And whoever picks the moment only", R, 774, 30, { alpha: at(t, 12.6) }); text("by feel is hidden again.", R, 814, 30, { alpha: at(t, 12.6) });
+  text("Next step: look at both, side by side.", R, 886, 38, { weight: 700, color: SAND, alpha: at(t, 14.6) });
+  foot("Pretend help in real games. Left: 28 players, 100 blitz games each. Right: 279 honest players, 74 of them from 2400 up, 15 games each, help in the newer half, line at 1%.", 1000);
+  foot("Numbers: Allie. Maia-3 points the same way: 8 to 44%, 5 to 27%, 14 to 5%, and 0 of 74 honest players flagged.", 1030);
+}
+
+return { scenes: { papers, allie, maia, why, report, recipe, holds, layer, regan, critical, oneMove }, ready: Object.values(PIECES) };
+ })();
+const P = { ...ONE.scenes, ...TWO.scenes };
+
+// The story in order: chapter, then its pictures [name, drawing, length in seconds, where it waits for the speaker]. The end is always a stop.
+const STORY = [
+  ["Two moves", [["Two moves", P.twoMoves, 7, [3]]]],
+  ["The obvious idea", [["The obvious idea", P.twoMoves, 7, [3]]]],
+  ["Two known methods", [["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 14.5, [2.4, 6.3, 9.2, 11.4]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.4]], ["The professor", P.regan, 21, [5.4, 8.4, 10.8, 14.4, 16.8]]]],
+  ["Machines that play like us", [["What a person would play", P.humanModel, 11, [1.8, 6.4, 8]], ["The two papers", P.papers, 9, []], ["Allie", P.allie, 19, []], ["Maia-3", P.maia, 26, [6.4, 12.9]], ["Why we needed them", P.why, 13, [2.5, 7.8, 10.5]]]],
+  ["The heartbeat", [["One game", P.pulse, 12, [0.9, 9.4]], ["A move, a game, a player", P.detector, 22, [2.8, 8.5, 14.5, 19.2]]]],
+  ["We fool ourselves", [["Four traps", P.traps, 34.9, [4.4, 6.9, 11.4, 13.9, 18.4, 20.9, 25.4, 27.9, 32.4]]]],
+  ["One laptop", [["One laptop", P.depth, 13, [1, 4.6, 6.5, 8.4]]]],
+  ["The shoal", [["Pawn to fish", P.pawn, 16.5, [4, 6.4, 11.7, 13.9]], ["The shoal", P.shoal, 11, [4.7]], ["A tiny error", P.tinyError, 10.5, [2.4, 7.7]]]],
+  ["The ones that get away", [["The ones that get away", P.nets, 9, [2.3, 4.2, 6.1]]]],
+  ["The night before", [["The night before", P.night, 4, []]]],
+  ["Seventeen doors", [["Seventeen doors", P.seventeen, 11, [4.1, 8.1]]]],
+  ["Where we were wrong", [["Where we were wrong", P.wrong, 4, []]]],
+  ["Bonus: what we tested", [["What we tested, and why", P.tested, 55.9, [0, 1, 2, 3, 4, 5, 6].flatMap(i => [i * 8 + 2.3, i * 8 + 4.1, ...(i < 6 ? [i * 8 + 7.9] : [])])], ["The critical moment", P.critical, 16.5, [5.9, 11.3]], ["One move can be enough", P.oneMove, 16.5, [5.3, 6.3, 10.7, 12.5, 14.5]], ["What is still open", P.open, 8, [2.7, 4.7, 6.7]]]],
+];
+const LIST = STORY.flatMap(([, pics], chapter) => pics.map(([name, draw, end, stops], i) => ({ name, draw, end, stops: [...stops, end], chapter, i, of: pics.length })));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S = { n: clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, LIST.length - 1), t: 0, playing: true, wait: true, line: true, at: 0, fade: 0 };
+
+function go(n, t = 0, playing = true) { n = clamp(n, 0, LIST.length - 1); if (n !== S.n) S.fade = still ? 0 : 1; S.n = n; S.t = t; S.playing = playing; history.replaceState(null, "", "#" + (n + 1)); C.setAttribute("aria-label", LIST[n].name); $("pick").value = n; label(); }
+function label() { const p = LIST[S.n]; $("play").textContent = S.playing ? "Pause" : S.t >= p.end ? "Next picture" : "Go on"; $("stops").setAttribute("aria-pressed", S.wait); $("line").setAttribute("aria-pressed", S.line); }
+function goOn() { const p = LIST[S.n]; if (S.t >= p.end) { if (S.n < LIST.length - 1) go(S.n + 1); return; } S.playing = true; if (still) S.t = p.stops.find(s => s > S.t + 0.01), S.playing = false; label(); }
+function toggle() { if (S.playing) { S.playing = false; label(); } else goOn(); }
+function next() { if (!S.playing) return goOn(); S.t = LIST[S.n].stops.find(s => s > S.t + 0.01) ?? LIST[S.n].end; S.playing = false; label(); }      // moving: finish this step at once
+function back() { const before = [0, ...LIST[S.n].stops].filter(s => s < S.t - 0.05); if (before.length > 1 || S.t > 0.05 && before.length) { S.t = before.at(-1); S.playing = false; label(); } else if (S.n) go(S.n - 1, LIST[S.n - 1].end, false); }
+function step(dt) {
+  if (!S.playing) return; const p = LIST[S.n], to = S.t + dt, stop = p.stops.find(s => s > S.t && s <= to && (S.wait || s === p.end));
+  S.t = stop ?? to; if (stop !== undefined) { S.playing = false; label(); }
+}
+
+// The timeline: the film goes down into the water, the pawn-fish swims along. Later chapters stay unnamed until we get there.
+const Y = i => 118 + i * 70;
+function timeline() {
+  const here = LIST[S.n], along = here.chapter + (here.i + S.t / here.end) / here.of; S.at = still ? along : S.at + (along - S.at) * 0.06;
+  X.strokeStyle = "#2f6470"; X.lineWidth = 3; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(STORY.length - 1)); X.stroke(); X.strokeStyle = "#a9d8cf"; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(Math.min(S.at, STORY.length - 1))); X.stroke();
+  STORY.forEach(([name], i) => {
+    const now = i === here.chapter, past = i < here.chapter; X.beginPath(); X.arc(64, Y(i), now ? 0.1 : past ? 7 : 6, 0, 7); X.fillStyle = past ? "#a9d8cf" : "#08222b"; X.fill(); if (!past && !now) { X.strokeStyle = "#4f8088"; X.lineWidth = 3; X.stroke(); }
+    if (now || past) ONE.text(name, 108, Y(i) + 8, now ? 25 : 21, { weight: now ? 700 : 500, color: now ? "#f3c677" : "#9cc2bf" });
+  });
+  ONE.fish(64, Y(clamp(S.at, 0, STORY.length - 1)), 54, "#f3c677", { t: NOW, id: 1, turn: Math.PI / 2 });
+}
+function draw() {
+  const p = LIST[S.n], k = S.line ? 0.81 : 1; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.setTransform(k, 0, 0, k, S.line ? W * (1 - k) - 6 : 0, H * (1 - k) / 2); p.draw(S.t); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.setLineDash([]);
+  if (S.fade > 0) { X.globalAlpha = S.fade; X.fillStyle = "#08222b"; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+  if (S.line) timeline();
+}
+
+STORY.forEach(([chapter], c) => { const g = document.createElement("optgroup"); g.label = chapter; LIST.forEach((p, i) => { if (p.chapter === c) g.append(new Option(p.name, i)); }); $("pick").append(g); });
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const flip = key => { S[key] = !S[key]; label(); };
+$("back").onclick = back; $("play").onclick = toggle; $("next").onclick = next; $("again").onclick = () => go(S.n); $("stops").onclick = () => flip("wait"); $("line").onclick = () => flip("line"); $("full").onclick = full;
+$("pick").onchange = e => { go(+e.target.value); e.target.blur(); };
+$("bar").addEventListener("click", e => { if (e.detail) e.target.closest("button")?.blur(); });                 // after a mouse click the space bar belongs to the film again
+const KEYS = { " ": toggle, ArrowRight: next, ArrowLeft: back, PageDown: next, PageUp: back, ArrowDown: () => go(S.n + 1), ArrowUp: () => go(S.n - 1), r: () => go(S.n), s: () => flip("wait"), t: () => flip("line"), f: full };
+addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey || e.altKey || document.activeElement.closest?.("#bar")) return; const f = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (f) { e.preventDefault(); f(); } });
+let quiet; const awake = () => { document.body.classList.remove("clean"); clearTimeout(quiet); quiet = setTimeout(() => document.body.classList.add("clean"), 2500); };
+addEventListener("mousemove", awake); addEventListener("touchstart", awake); awake();
+
+window.show = (name, t, line = true) => { const n = LIST.findIndex(p => p.name === name); go(n, t, false); S.fade = 0; S.line = line; S.at = LIST[n].chapter; draw(); };   // for checking one moment
+let last = null;
+Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {}))).then(() => { go(S.n); S.at = LIST[S.n].chapter; (function loop(now) { const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now; if (!still) NOW += dt; S.fade = Math.max(0, S.fade - dt * 2.5); step(dt); draw(); requestAnimationFrame(loop); })(performance.now()); });
+</script>
+</body>
+</html>

@@ -38,11 +38,6 @@ Measured here; each link holds the method, the sample and the limits. The one cl
 
 Real help is easier, because the volunteers used much more of it (about 23 moves per helped game): all 11 sets of 10 or more helped games from the open players land in the top 1%, and 0 of 17 honest sets.
 
-| Honest players on another site, 10 games each | In the top 1% | In the top 10% (10% is right) |
-|---|---:|---:|
-| Chess.com, titled, 2400 to 3199 (240) | 0.4% | 12% |
-| Chess.com, ordinary, 400 to 1199 (78) | 1.3% | 18% |
-
 **Rebuilding Chess.com's Strength Score** (smaller goal, finished): our formula explains 73% (54 to 84) of the differences between the published scores of 11 top players it was not fitted on ([strength-score.md](docs/strength-score.md)).
 
 ### What does not work yet
@@ -50,7 +45,6 @@ Real help is easier, because the volunteers used much more of it (about 23 moves
 - **New or fast-improving players** can score high without cheating: the honest players we compare with all have long-standing accounts.
 - **Long-time cheaters** whose rating has already risen are probably harder to see than our tests say. Not measured.
 - **From 2400 up** the human models need a correction, and we have fewer honest players to check it with.
-- **On Chess.com** the answer is limited: players rated 400 to 2399 (with a warning from 800 up), and titled players from 2400 to 3199 in 5-minute games only ([player-score.md](docs/player-score.md)).
 - **Real cheaters may differ from volunteers,** who were told to cheat and used an engine of the same family as ours.
 - **In rapid** the score works too for honest and made-up cheating players rated 800 to 2399, but catches less than in blitz (14% and 8% of made-up help, against 21% and 12%). The command does not take rapid games yet ([player-score.md](docs/player-score.md)).
 
@@ -63,7 +57,7 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Move evidence, and one score per player
 - [x] Larger honest set from Lichess: 279 trusted players, 25 games each
 - [x] One score per player and a count of the honest players who scored higher, in one command (it replaced a 1% line)
-- [ ] Chess.com as the second site: 69 Titled Tuesdays played with Proctor downloaded, human models corrected for these titled players: right up to 3199, not settled above, and the player score works there (false alarms near 1%, help noticed as rarely as on Lichess); for ordinary players the false alarms hold so far from 400 to 2399, with a warning from 800 up: honest players from 800 to 1199 look unusual about twice as often as they should, and from 1200 up the models miss our pass mark by little
+- [x] A second site: tried on Chess.com games as a side check, then **left out of everything we publish**, because its terms may not allow our way of collecting them ([audit](docs/audit-before-publishing.md)). No main result depends on it
 - [x] A cheater with another engine (lc0): noticed on average 3 to 4 points less than one using our own engine, up to 13 less where we notice most
 - [x] Rapid games tested, 800 to 2399
 - [x] Peer review of the whole method, and its fixes ([peer-review.md](docs/peer-review.md))

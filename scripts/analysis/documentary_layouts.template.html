@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Something Fishy: four layouts for the film (draft)</title>
+<style>
+body{margin:0;padding:28px clamp(16px,3vw,48px) 60px;background:#0b1216;color:#e9efee;font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",sans-serif}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:38px 0 2px}p{margin:0 0 12px;color:#a9bbba;max-width:75ch}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.f{container-type:inline-size;aspect-ratio:16/9;position:relative;overflow:hidden;cursor:zoom-in;border:0;padding:0;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.f:focus-visible{outline:3px solid #ecc67c}
+.f:fullscreen{width:100vw;height:100vh;cursor:zoom-out}
+.f *{box-sizing:border-box}.f .in{position:absolute;inset:0;font-size:2.2cqw;line-height:1.35}
+.f svg{display:block;width:100%;height:auto}.big{font-size:14cqw;font-weight:800;line-height:1}.t{font-size:4.2cqw;font-weight:800;line-height:1.1}.k{font-size:1.8cqw;opacity:.75}
+/* A: water and timeline */
+.A .in{background:linear-gradient(#244a5a,#08151a);color:#eef6f4;padding:7cqw 5cqw 4cqw 28cqw}
+.A ol{position:absolute;left:4cqw;top:7cqw;bottom:6cqw;margin:0;padding:0 0 0 2cqw;list-style:none;border-left:.25cqw solid #5d8585;display:flex;flex-direction:column;justify-content:space-between;font-size:1.5cqw;color:#9dbab7}
+.A li{position:relative}.A li:before{content:"";position:absolute;left:-2.6cqw;top:.5cqw;width:1cqw;height:1cqw;border-radius:50%;background:#b2d8cf}.A li.n{color:#ecc67c;font-weight:700}.A li.n:before{background:#ecc67c;width:1.6cqw;height:1.6cqw;left:-2.9cqw;top:.2cqw}
+.two{display:grid;grid-template-columns:36cqw 1fr;gap:4cqw;align-items:center;height:100%}
+.co{color:#ee8062}.am{color:#ecc67c}.gr{color:#b2d8cf}
+/* B: score sheet */
+.B .in{background:#efe7d6;color:#26231d;font-family:Georgia,"Times New Roman",serif;padding:5cqw 5cqw 4cqw 32cqw}
+.B .sheet{position:absolute;left:0;top:0;bottom:0;width:27cqw;background:#e4d9c2;border-right:.2cqw solid #26231d;padding:4cqw 0 0;font-size:1.6cqw}
+.B .sheet b{display:block;padding:0 2cqw 1cqw;font-size:1.8cqw}.B .sheet div{display:grid;grid-template-columns:3cqw 1fr;padding:.62cqw 2cqw;border-top:.1cqw solid #b7a98b}.B .sheet .n{background:#d9583b;color:#fff}.B .sheet .o{color:#a09478}
+.B .co{color:#bf4327}
+/* C: one thing at a time */
+.C .in{background:#101214;color:#fff;display:grid;place-items:center;padding:3cqw 5cqw 11cqw}.C .cap{position:absolute;left:0;right:0;bottom:4cqw;text-align:center;font-size:2.8cqw;font-weight:600}.C .bd{width:41cqw}.C .big{font-size:27cqw}
+/* D: person | computer */
+.D .in{display:grid;grid-template-columns:1fr 1fr}.D .p,.D .c{padding:5cqw 4cqw;display:flex;flex-direction:column;gap:1.6cqw}.D .p{background:#cfe3da;color:#17332f}.D .c{background:#14181b;color:#f3efe9}.D .bd{position:absolute;left:50%;top:50%;width:31cqw;transform:translate(-50%,-50%);box-shadow:0 0 0 .8cqw #fff}
+.D .c{text-align:right;align-items:flex-end}.D .c .big,.D .c .t{color:#ee8062}.D .x{max-width:31cqw}
+.D .mid .p,.D .mid .c{justify-content:center}
+@media (prefers-reduced-motion:no-preference){.f{transition:filter .15s}.f:hover{filter:brightness(1.08)}}
+</style></head><body>
+<h1>Four layouts for the film</h1>
+<p>The same three moments each time: a move, a number, an idea we tested. Click one to see it full screen, Escape to come back. Still pictures; everything can move in the end.</p>
+
+<h2>A. Water and timeline</h2><p>What the film has now. Calm, one world for everything, and you always see where you are in the story.</p>
+<div class="row A" id="A"></div>
+<h2>B. Score sheet</h2><p>Like the sheet players write their moves on: each chapter is a move. Feels like chess and paper, very readable. The fish fit less.</p>
+<div class="row B" id="B"></div>
+<h2>C. One thing at a time</h2><p>One picture or one number, one line under it. The strongest with a voice over it, and the quickest to follow. Formulas and code need their own pages.</p>
+<div class="row C" id="C"></div>
+<h2>D. Person against computer</h2><p>The screen itself is the question: left a person, right a machine. Perfect for moves, harder for chapters that are about something else.</p>
+<div class="row D" id="D"></div>
+
+<template id="water"><!--WATER--></template><template id="paper"><!--PAPER--></template><template id="dark"><!--DARK--></template>
+<script>
+const b = id => document.getElementById(id).innerHTML;
+const CH = ['Two moves','The obvious idea','Two known methods','Machines that play like us','The heartbeat','We fool ourselves','One laptop','The shoal','The ones that get away','The night before','Seventeen doors','Where we were wrong','Bonus: what we tested'];
+const line = n => `<ol>${CH.slice(0, n + 1).map((c, i) => `<li class="${i === n ? 'n' : ''}">${c}</li>`).join('')}${CH.slice(n + 1).map(() => '<li>&nbsp;</li>').join('')}</ol>`;
+const sheet = n => `<div class="sheet"><b>Something Fishy</b>${CH.map((c, i) => `<div class="${i === n ? 'n' : i > n ? 'o' : ''}"><span>${i + 1}.</span><span>${i > n ? '' : c}</span></div>`).join('')}</div>`;
+const F = {
+  A: [
+    line(0) + `<div class="two"><div>${b('water')}</div><div><div class="t">The best move on the board.</div><br><div class="big co" style="font-size:9cqw">under 1%</div>of players at this level would play it</div></div>`,
+    line(8) + `<div class="t">The ones that get away</div><div class="k">One helped move per game, chosen with care</div><div class="big co" style="margin-top:6cqw">4%</div>of pretend cheaters stand out`,
+    line(12) + `<div class="am">What we tested, 1 of 7</div><div class="t">Thinking time</div><br><b class="gr">Why we tried it</b><br>People think longer when a move is hard.<br><br><b class="gr">What came out</b><br>The pattern is real: 69% on its own. Added to the moves, nothing.<br><br><b class="am">The clock stays: Allie sees the time left.</b>`],
+  B: [
+    sheet(0) + `<div class="two"><div>${b('paper')}</div><div><div class="t">13. Knight to e5</div><br>The engine: <i>the best move.</i><br><br>People at this level: <b class="co">under 1%</b> would play it.</div></div>`,
+    sheet(8) + `<div class="t">The ones that get away</div><i>One helped move per game, chosen with care</i><div class="big co" style="margin-top:5cqw">4%</div>of pretend cheaters stand out`,
+    sheet(12) + `<i>Tested, 1 of 7</i><div class="t">Thinking time</div><br><b>Why.</b> People think longer when a move is hard.<br><br><b>Result.</b> The pattern is real: 69% on its own. Added to the moves, nothing.<br><br><b class="co">The clock stays: Allie sees the time left.</b>`],
+  C: [
+    `<div class="bd">${b('dark')}</div><div class="cap">The best move. <span class="co">Almost nobody finds it.</span></div>`,
+    `<div class="big co">4%</div><div class="cap">One careful move per game: this is all we see.</div>`,
+    `<svg viewBox="0 0 700 300" style="width:74cqw" role="img" aria-label="Drawing: people take longer on hard moves, helped players take about the same time">${[40,60,35,190,70,230,50,120].map((h, i) => `<rect x="${i * 40 + 5}" y="${260 - h}" width="28" height="${h}" fill="#b2d8cf"/>`).join('')}${[80,85,78,100,84,106,80,92].map((h, i) => `<rect x="${i * 40 + 375}" y="${260 - h}" width="28" height="${h}" fill="#ee8062"/>`).join('')}<g fill="#fff" font-size="20"><text x="5" y="290">a person (drawing)</text><text x="375" y="290">with help (drawing)</text></g></svg><div class="cap">Thinking time: a real pattern, but it adds nothing to the moves.</div>`],
+  D: [
+    `<div class="p"><div class="t">A person</div><div class="big" style="font-size:5.6cqw">under 1%</div></div><div class="c"><div class="t">A computer</div><div class="big" style="font-size:5.6cqw">best<br>move</div></div><div class="bd">${b('water')}</div>`,
+    `<div class="p"><div class="t x">What we don't see</div><div class="big">96%</div></div><div class="c"><div class="t x">What stands out</div><div class="big">4%</div><div class="x">one careful move per game</div></div>`,
+    `<div class="p"><div class="t x">A person thinks longer when it is hard</div><div class="x">That is why we tried thinking time.</div></div><div class="c"><div class="t x">With help, less so</div><div class="x">Real, 69% on its own. Added to the moves, nothing. The clock stays: Allie sees it.</div></div>`]};
+for (const k in F) F[k].forEach((h, i) => { const f = document.createElement('div'); f.className = 'f'; f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', `Layout ${k}, picture ${i + 1}, full screen`);
+  f.innerHTML = `<div class="in ${k === 'D' && i ? 'mid' : ''}">${h}</div>`;
+  const go = () => document.fullscreenElement ? document.exitFullscreen() : f.requestFullscreen?.(); f.onclick = go; f.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  document.getElementById(k).append(f); });
+</script></body></html>

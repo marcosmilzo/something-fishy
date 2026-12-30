@@ -2,17 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "documentary-visuals",
-      "runtimeExecutable": "uv",
-      "runtimeArgs": [
-        "run",
-        "python",
-        "scripts/analysis/documentary_frames.py",
-        "--serve"
-      ],
-      "port": 8017
-    },
-    {
       "name": "documentary-replay",
       "runtimeExecutable": "python3",
       "runtimeArgs": [

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something Fishy: the film's pictures (draft)</title>
+<!-- Made by scripts/analysis/documentary_film.py. Edit the template and the two .scenes.js files there, not this file. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04161c; color: #cfe6e1; font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  main { height: 100%; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 100%; display: block; }
+  #bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 24px); padding: 8px; background: #08222b; border: 1px solid #2c5660; border-radius: 6px; transition: opacity 0.2s; }
+  body.clean { cursor: none; } body.clean #bar:not(:focus-within) { opacity: 0; pointer-events: none; }
+  button, select { font: inherit; color: inherit; background: #0f3440; border: 1px solid #2c5660; border-radius: 4px; padding: 8px 12px; min-height: 44px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #a9d8cf; color: #08222b; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #f3c677; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
+</style>
+</head>
+<body>
+<main><canvas id="c" width="1920" height="1080" role="img" aria-label="Moving visual"></canvas></main>
+<div id="bar" role="toolbar" aria-label="Film controls">
+  <button id="back" title="Left arrow">Back</button><button id="play" title="Space">Pause</button><button id="next" title="Right arrow">Next step</button>
+  <select id="pick" aria-label="Go to a picture"></select>
+  <button id="again" title="R">Restart picture</button><button id="stops" title="S">Wait at each step</button><button id="line" title="T">Timeline</button><button id="full" title="F">Full screen</button>
+</div>
+<script>
+const W = 1920, H = 1080, C = document.getElementById("c"), X = C.getContext("2d"), $ = id => document.getElementById(id);
+let NOW = 0;                                                                   // never stops: the water and the fish keep moving while the film waits
+const ONE = (() => { /*FRAMES*/ })();
+const TWO = (() => { /*PAPERS*/ })();
+const P = { ...ONE.scenes, ...TWO.scenes };
+
+// The story in order: chapter, then its pictures [name, drawing, length in seconds, where it waits for the speaker]. The end is always a stop.
+const STORY = [
+  ["Two moves", [["Two moves", P.twoMoves, 7, [3]]]],
+  ["The obvious idea", [["The obvious idea", P.twoMoves, 7, [3]]]],
+  ["Two known methods", [["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 14.5, [2.4, 6.3, 9.2, 11.4]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.4]], ["The professor", P.regan, 21, [5.4, 8.4, 10.8, 14.4, 16.8]]]],
+  ["Machines that play like us", [["What a person would play", P.humanModel, 11, [1.8, 6.4, 8]], ["The two papers", P.papers, 9, []], ["Allie", P.allie, 19, []], ["Maia-3", P.maia, 26, [6.4, 12.9]], ["Why we needed them", P.why, 13, [2.5, 7.8, 10.5]]]],
+  ["The heartbeat", [["One game", P.pulse, 12, [0.9, 9.4]], ["A move, a game, a player", P.detector, 22, [2.8, 8.5, 14.5, 19.2]]]],
+  ["We fool ourselves", [["Four traps", P.traps, 34.9, [4.4, 6.9, 11.4, 13.9, 18.4, 20.9, 25.4, 27.9, 32.4]]]],
+  ["One laptop", [["One laptop", P.depth, 13, [1, 4.6, 6.5, 8.4]]]],
+  ["The shoal", [["Pawn to fish", P.pawn, 16.5, [4, 6.4, 11.7, 13.9]], ["The shoal", P.shoal, 11, [4.7]], ["A tiny error", P.tinyError, 10.5, [2.4, 7.7]]]],
+  ["The ones that get away", [["The ones that get away", P.nets, 9, [2.3, 4.2, 6.1]]]],
+  ["The night before", [["The night before", P.night, 4, []]]],
+  ["Seventeen doors", [["Seventeen doors", P.seventeen, 11, [4.1, 8.1]]]],
+  ["Where we were wrong", [["Where we were wrong", P.wrong, 4, []]]],
+  ["Bonus: what we tested", [["What we tested, and why", P.tested, 55.9, [0, 1, 2, 3, 4, 5, 6].flatMap(i => [i * 8 + 2.3, i * 8 + 4.1, ...(i < 6 ? [i * 8 + 7.9] : [])])], ["The critical moment", P.critical, 16.5, [5.9, 11.3]], ["One move can be enough", P.oneMove, 16.5, [5.3, 6.3, 10.7, 12.5, 14.5]], ["What is still open", P.open, 8, [2.7, 4.7, 6.7]]]],
+];
+const LIST = STORY.flatMap(([, pics], chapter) => pics.map(([name, draw, end, stops], i) => ({ name, draw, end, stops: [...stops, end], chapter, i, of: pics.length })));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S = { n: clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, LIST.length - 1), t: 0, playing: true, wait: true, line: true, at: 0, fade: 0 };
+
+function go(n, t = 0, playing = true) { n = clamp(n, 0, LIST.length - 1); if (n !== S.n) S.fade = still ? 0 : 1; S.n = n; S.t = t; S.playing = playing; history.replaceState(null, "", "#" + (n + 1)); C.setAttribute("aria-label", LIST[n].name); $("pick").value = n; label(); }
+function label() { const p = LIST[S.n]; $("play").textContent = S.playing ? "Pause" : S.t >= p.end ? "Next picture" : "Go on"; $("stops").setAttribute("aria-pressed", S.wait); $("line").setAttribute("aria-pressed", S.line); }
+function goOn() { const p = LIST[S.n]; if (S.t >= p.end) { if (S.n < LIST.length - 1) go(S.n + 1); return; } S.playing = true; if (still) S.t = p.stops.find(s => s > S.t + 0.01), S.playing = false; label(); }
+function toggle() { if (S.playing) { S.playing = false; label(); } else goOn(); }
+function next() { if (!S.playing) return goOn(); S.t = LIST[S.n].stops.find(s => s > S.t + 0.01) ?? LIST[S.n].end; S.playing = false; label(); }      // moving: finish this step at once
+function back() { const before = [0, ...LIST[S.n].stops].filter(s => s < S.t - 0.05); if (before.length > 1 || S.t > 0.05 && before.length) { S.t = before.at(-1); S.playing = false; label(); } else if (S.n) go(S.n - 1, LIST[S.n - 1].end, false); }
+function step(dt) {
+  if (!S.playing) return; const p = LIST[S.n], to = S.t + dt, stop = p.stops.find(s => s > S.t && s <= to && (S.wait || s === p.end));
+  S.t = stop ?? to; if (stop !== undefined) { S.playing = false; label(); }
+}
+
+// The timeline: the film goes down into the water, the pawn-fish swims along. Later chapters stay unnamed until we get there.
+const Y = i => 118 + i * 70;
+function timeline() {
+  const here = LIST[S.n], along = here.chapter + (here.i + S.t / here.end) / here.of; S.at = still ? along : S.at + (along - S.at) * 0.06;
+  X.strokeStyle = "#2f6470"; X.lineWidth = 3; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(STORY.length - 1)); X.stroke(); X.strokeStyle = "#a9d8cf"; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(Math.min(S.at, STORY.length - 1))); X.stroke();
+  STORY.forEach(([name], i) => {
+    const now = i === here.chapter, past = i < here.chapter; X.beginPath(); X.arc(64, Y(i), now ? 0.1 : past ? 7 : 6, 0, 7); X.fillStyle = past ? "#a9d8cf" : "#08222b"; X.fill(); if (!past && !now) { X.strokeStyle = "#4f8088"; X.lineWidth = 3; X.stroke(); }
+    if (now || past) ONE.text(name, 108, Y(i) + 8, now ? 25 : 21, { weight: now ? 700 : 500, color: now ? "#f3c677" : "#9cc2bf" });
+  });
+  ONE.fish(64, Y(clamp(S.at, 0, STORY.length - 1)), 54, "#f3c677", { t: NOW, id: 1, turn: Math.PI / 2 });
+}
+function draw() {
+  const p = LIST[S.n], k = S.line ? 0.81 : 1; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.setTransform(k, 0, 0, k, S.line ? W * (1 - k) - 6 : 0, H * (1 - k) / 2); p.draw(S.t); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.setLineDash([]);
+  if (S.fade > 0) { X.globalAlpha = S.fade; X.fillStyle = "#08222b"; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+  if (S.line) timeline();
+}
+
+STORY.forEach(([chapter], c) => { const g = document.createElement("optgroup"); g.label = chapter; LIST.forEach((p, i) => { if (p.chapter === c) g.append(new Option(p.name, i)); }); $("pick").append(g); });
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const flip = key => { S[key] = !S[key]; label(); };
+$("back").onclick = back; $("play").onclick = toggle; $("next").onclick = next; $("again").onclick = () => go(S.n); $("stops").onclick = () => flip("wait"); $("line").onclick = () => flip("line"); $("full").onclick = full;
+$("pick").onchange = e => { go(+e.target.value); e.target.blur(); };
+$("bar").addEventListener("click", e => { if (e.detail) e.target.closest("button")?.blur(); });                 // after a mouse click the space bar belongs to the film again
+const KEYS = { " ": toggle, ArrowRight: next, ArrowLeft: back, PageDown: next, PageUp: back, ArrowDown: () => go(S.n + 1), ArrowUp: () => go(S.n - 1), r: () => go(S.n), s: () => flip("wait"), t: () => flip("line"), f: full };
+addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey || e.altKey || document.activeElement.closest?.("#bar")) return; const f = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (f) { e.preventDefault(); f(); } });
+let quiet; const awake = () => { document.body.classList.remove("clean"); clearTimeout(quiet); quiet = setTimeout(() => document.body.classList.add("clean"), 2500); };
+addEventListener("mousemove", awake); addEventListener("touchstart", awake); awake();
+
+window.show = (name, t, line = true) => { const n = LIST.findIndex(p => p.name === name); go(n, t, false); S.fade = 0; S.line = line; S.at = LIST[n].chapter; draw(); };   // for checking one moment
+let last = null;
+Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {}))).then(() => { go(S.n); S.at = LIST[S.n].chapter; (function loop(now) { const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now; if (!still) NOW += dt; S.fade = Math.max(0, S.fade - dt * 2.5); step(dt); draw(); requestAnimationFrame(loop); })(performance.now()); });
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
     uv run python scripts/analysis/documentary_papers.py --choose      # 1. open positions to ask about
     sh scripts/locked_run.sh data/analysis/documentary_papers .venv/bin/python scripts/analysis/documentary_papers.py --ask    # 2. Maia-3 at nine ratings, locked in
-    uv run python scripts/analysis/documentary_papers.py               # 3. writes docs/post/documentary_papers.html
+    uv run python scripts/analysis/documentary_film.py                 # 3. builds the page with these scenes
 
 Real answers of the models on games of the 32 OPEN ChessFraud players. The dial position is PICKED among 150 honest ones because the change with the rating is clear:
 it illustrates, it is no result. Facts about the papers and their sources: docs/post/documentary.md.
@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-HERE, D, OPEN, OUT = Path(__file__).parent, Path("data/analysis/documentary_papers"), Path("data/analysis/final_test/open"), Path("docs/post/documentary_papers.html")
+HERE, D, OPEN = Path(__file__).parent, Path("data/analysis/documentary_papers"), Path("data/analysis/final_test/open")
 RATINGS = list(range(800, 2401, 200))
 
 
@@ -93,7 +93,7 @@ def look(row: dict) -> dict:
     return {"layers": len(kept), "from": out}
 
 
-def page():
+def build() -> str:
     import chess
     import chess.svg
 
@@ -104,15 +104,16 @@ def page():
     board = chess.Board(r["fen"])
     top = [r["best"], *sorted((m for m in a[0] if m != r["best"]), key=lambda m: -max(x[m] for x in a))[:3]]
     turn = {"fen": r["fen"], "ratings": RATINGS, "moves": [{"uci": m, "san": board.san(chess.Move.from_uci(m)), "p": [round(100 * x[m], 1) for x in a]} for m in top]}
-    print("dial:", turn)
     rare = json.loads(Path("data/analysis/documentary_data.json").read_text())["rare"][0]
     pieces = {p: base64.b64encode(re.sub(r"<svg ", '<svg width="180" height="180" ', re.sub(r' width="45"| height="45"', "", chess.svg.piece(chess.Piece.from_symbol(p))), count=1).encode()).decode()
               for p in "KQRBNPkqrbnp"}
-    html = (HERE / "documentary_papers.template.html").read_text()
+    html = (HERE / "documentary_papers.scenes.js").read_text()
     assert html.count("/*DATA*/null") == 1
-    OUT.write_text(html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "score": json.loads(Path("data/analysis/documentary_score.json").read_text()), "critical": json.loads(Path("data/analysis/documentary_critical.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces})))
-    print(OUT, len(OUT.read_text()) // 1000, "kB")
+    return html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "score": json.loads(Path("data/analysis/documentary_score.json").read_text()), "critical": json.loads(Path("data/analysis/documentary_critical.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces}))
 
 
 if __name__ == "__main__":
-    choose() if "--choose" in sys.argv else ask() if "--ask" in sys.argv else page()
+    if "--choose" in sys.argv:
+        choose()
+    elif "--ask" in sys.argv:
+        ask()

@@ -59,7 +59,7 @@ At first it looked as if help started more than twice as often right after thing
 
 ### 5. "Thinking time gives cheaters away"
 **Why:** people think longer when a move is hard. Someone who waits for a computer may not.
-**Result:** the pattern is real. Helped players slow down less when a move is hard. But the clock alone gives only 69 out of 100, and it added nothing to our best method. So it is not part of the tool.
+**Result:** the pattern is real. Helped players slow down less when a move is hard. But the clock alone gives only 69 out of 100, and as an extra score it added nothing to our best method. The clock is not gone, though: one of our two human models, Allie, sees the time left at every move.
 
 ### 6. "Helped players make fewer mistakes than they should"
 **Why:** everyone goes wrong in difficult positions. Someone who never does is unusual.
@@ -101,7 +101,7 @@ We first used a fixed alarm line, set to go off for 1 honest player in 100. We d
 
 So heavy help stands out, and a careful cheater with one move per game stays invisible.
 
-**It also works elsewhere, within limits.** Help from a different chess program is noticed nearly as well. On Chess.com it holds for titled players and, with a warning, for most others. In slower (rapid) games it works too, but notices less.
+**It also works elsewhere, within limits.** Help from a different chess program is noticed nearly as well. In slower (rapid) games it works too, but notices less.
 
 ## Mistakes that taught us something
 - **Computers hid among our "honest humans".** Some accounts were programs, not people. Before we removed them, a player's normal results looked suspicious. Now we check first who is in the honest group.

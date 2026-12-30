@@ -1,6 +1,6 @@
 """Data for the documentary's two slides on the Strength Score: our rebuilt score against Chess.com's published one, tournament by tournament.
 
-    uv run python scripts/analysis/documentary_score.py      # writes data/analysis/documentary_score.json, then run documentary_papers.py
+    uv run python scripts/analysis/documentary_score.py      # writes data/analysis/documentary_score.json, then run documentary_film.py
 
 First group: the 74 tournaments of the one player the formula was made with; each is predicted by a line fitted on the other 73.
 Second group: 154 tournaments of 11 other players, with the formula frozen (as in peer_strength_test.py). No names are written.

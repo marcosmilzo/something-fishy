@@ -38,7 +38,7 @@ We score each move by the log-likelihood ratio between an assisted player and an
 | H10 | Aggregating games exposes light assistance | at 25% yes; at 10% partly | 84–97% after 20 games; 29–49% after 50 |
 | H11 | The Strength Score can be reconstructed | largely | R² 0.74 fitted, 0.73 on other players |
 | H12 | Detection survives a different assisting engine | yes, reduced | lc0: −4 points (Allie), −3 (Maia-3) on average; −13 and −10 where detection is highest |
-| H13 | The score transfers to Chess.com and to rapid | partly | see *The finished detector* |
+| H13 | The score transfers to rapid | partly | see *The finished detector* |
 
 ### H1. Baselines
 395 player-games with enough moves for all detectors (223 honest, 172 assisted); null models fitted on Lichess rapid only ([detectors-test.md](../detectors-test.md)).
@@ -136,7 +136,6 @@ Synthetic assistance in half of the games, share of accounts with at most 3 of 2
 | Mean of ten scenarios | 11% | 21% |
 | Mean, assistance in the older half instead | 7% | 9% |
 
-- **Chess.com:** 240 titled players (2400–3199, 5+0) with a correction fitted on other players: 0.4% in the top 1%, 12% in the top 10%. 78 ordinary players rated 400–1199: 1.3% and 18%; the excess is at 800–1199 (22%). No ground truth for assistance there.
 - **Rapid** (Lichess 800–2399, 169 players, still with the 1% line): 2 honest players above it with each model; synthetic assistance noticed 14% (Allie) and 8% (Maia-3), against 21% and 12% in blitz.
 - **Marked accounts:** 44% of 200 in the top 1%. Not a recall: marks are noisy and partly based on accuracy.
 - **Robustness:** AUC of marked against honest accounts stays within 76.8–79.0% over eight alternative settings and four simpler versions (ours 78.1%).

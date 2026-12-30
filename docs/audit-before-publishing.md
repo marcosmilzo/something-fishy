@@ -3,12 +3,14 @@
 
 **In short:** nothing has been published, and the repository is private. Most of the material is fine with the right credits. **The open problem is Chess.com's terms.** They touch two things we did: collecting games with a program, and rebuilding the Strength Score.
 
+**Decided on 30 December:** Chess.com's games stay out of everything we publish. The Strength Score stays, from the public report only. A small risk remains there: see part 2.
+
 ## What to do before anything goes public
 
 | | Material | Verdict | What to do |
 |---|---|---|---|
-| 1 | **Chess.com games and accounts, fetched by our scripts** | **not clear** | ask Chess.com, or leave these results out |
-| 2 | **The rebuilt Strength Score** | **not clear** | ask Chess.com, or leave this part out |
+| 1 | **Chess.com games and accounts, fetched by our scripts** | **not clear** | **left out** (decided) |
+| 2 | **The rebuilt Strength Score** | **not clear** | stays (decided); say "similar numbers", never "their formula" |
 | 3 | **Tournament games from Lumbra's Gigabase** (behind the Strength Score test) | non-commercial only | no ads or payment on that part, or ask the author; credit it |
 | 4 | Real people | careful | keep to the rules below |
 | 5 | Chess pieces by Colin M.L. Burnett | fine | credit and notice |
@@ -42,7 +44,7 @@ We used the numbers printed in a public report and public tournament games. We d
 If it is shown: say "a formula that gives similar numbers", never "their formula". Use the name Chess.com as plain text only, no logo, board colours or piece designs.
 
 ## 3. Real people
-- **Hans Niemann and Magnus Carlsen** are named in the bonus track only, with facts from the report and FIDE's decision. "Likely cheated" is always said as Chess.com's finding. The missing evidence over the board is always said with it. Eleven other top players are named once, as the group the formula was tested on. Our own numbers never judge a player.
+- **Hans Niemann and Magnus Carlsen** are named in the chapter on known methods only, with facts from the report and FIDE's decision. "Likely cheated" is always said as Chess.com's finding. The missing evidence over the board is always said with it. Eleven other top players are named once, as the group the formula was tested on. Our own numbers never judge a player.
 - **Ken Regan:** always say "our version of the method". It was made for long games.
 - No account names are in the film's pages. Two titled players were named in one line of the notes about conflicting dates; the names were removed on 29 December. They remain in the Git history.
 - **On the laptop** there are files with user names and account status, including accounts closed for fair play. They are not in the repository. They should be deleted once the project is finished; that is the owner's decision.
