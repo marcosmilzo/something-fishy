@@ -1,8 +1,10 @@
 // Can the film's slides be saved as video files, without a screen recording? One file per slide, exactly as in docs/post/documentary_film.html.
 //
-//   swiftc -O scripts/analysis/documentary_videos.swift -o data/film/make_videos
-//   for k in 0 1 2; do data/film/make_videos docs/post/documentary_film.html data/film $k 3 & done; wait      # three at a time; add a slide's number at the end for only that one
+//   mkdir -p data/film && swiftc -O scripts/analysis/documentary_videos.swift -o data/film/make_videos      # once
+//   data/film/make_videos docs/post/documentary_film.html data/film 0 1 10                                   # one video: the last number is the slide, 10 = the heartbeat ("One real game")
+//   for k in 0 1 2; do data/film/make_videos docs/post/documentary_film.html data/film $k 3 & done; wait     # all slides, three at a time
 //
+// The owner keeps the animated slides for the film (30 December 2026); this stays for when a single video is wanted.
 // 1920 x 1080, 30 pictures a second, H.264, no sound. At every step where the slide waits for the speaker, the video holds for HOLD seconds while the water keeps
 // moving: cut it shorter or longer to fit the voice. Every frame is drawn on purpose, not filmed, so nothing stutters. Uses only macOS; no network.
 import AppKit
