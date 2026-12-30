@@ -4,7 +4,8 @@
 
 1. crowd: the 279 honest Lichess players' scores over about as many moves as a typical set below (no names), and the open players' honest and helped sets of
    10 to 25 games, exactly as in final_test.py part B.
-2. pulse: one helped game, move by move: our evidence (mean of the two models) and whether the player really had help on that move.
+2. pulse: one helped game, move by move: our evidence (mean of the two models), whether the player really had help on that move, the position, and the two chances
+   the evidence compares: for a person of this rating, and for a person with a computer's help.
 3. moments: helped moves that hardly anybody finds, and moves everybody finds.
 The game and the moments are PICKED because they show the idea clearly. They illustrate, they are not a result. ChessFraud: CC BY 4.0, consenting volunteers.
 """
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from judge_player import judge
 
 from fishy.models import verdict as v
+from fishy.models.human_evidence import MODEL_WRONG
 
 OPEN, OUT = Path("data/analysis/final_test/open"), Path("data/analysis/documentary_data.json")
 
@@ -60,7 +62,11 @@ def main():
             order = ev[real].mean() - ev[~real].mean()
             runs = int((np.diff(real.astype(int)) != 0).sum())
             if runs <= 6:
-                games.append((order, {"evidence": ev.round(2).tolist(), "helped": real.tolist(), "score": round(r["main"], 2)}))
+                size = np.array([chess.Board(f).legal_moves.count() for f in x["fen"]])
+                honest = [(1 - MODEL_WRONG) * m["chance"] + MODEL_WRONG / size for m in (a, b)]
+                computer = sum(h * np.exp(m["evidence"]) for h, m in zip(honest, (a, b), strict=True)) / 2
+                games.append((order, {"evidence": ev.round(2).tolist(), "helped": real.tolist(), "score": round(r["main"], 2), "rating": int(x["elo"][0]), "fens": x["fen"].to_list(),
+                                      "played": x["played"].to_list(), "person": (100 * chance).round(1).tolist(), "computer": (100 * computer).round(1).tolist()}))
         for i, row in enumerate(x.to_dicts()):
             top, board = row["values"], chess.Board(row["fen"])
             if len(top) < 2 or row["played"] != row["moves"][0] or abs(top[0]) > 350:

@@ -32,19 +32,21 @@ const TWO = (() => { /*PAPERS*/ })();
 const P = { ...ONE.scenes, ...TWO.scenes };
 
 // The story in order: chapter, then its pictures [name, drawing, length in seconds, where it waits for the speaker]. The end is always a stop.
+const B = ONE.beats;
 const STORY = [
-  ["Two moves", [["Two moves", P.twoMoves, 7, [3]]]],
-  ["The obvious idea", [["The obvious idea", P.twoMoves, 7, [3]]]],
-  ["Two known methods", [["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 14.5, [2.4, 6.3, 9.2, 11.4]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.4]], ["The professor", P.regan, 21, [5.4, 8.4, 10.8, 14.4, 16.8]]]],
+  ["Two moves", [["Two moves", P.twoMoves, 10.5, [1.1, 3, 6, 9]]]],
+  ["The obvious idea", [["The obvious idea", P.obviousIdea, 10, [1.3, 6.4, 8.8]]]],
   ["Machines that play like us", [["What a person would play", P.humanModel, 11, [1.8, 6.4, 8]], ["The two papers", P.papers, 9, []], ["Allie", P.allie, 19, []], ["Maia-3", P.maia, 26, [6.4, 12.9]], ["Why we needed them", P.why, 13, [2.5, 7.8, 10.5]]]],
-  ["The heartbeat", [["One game", P.pulse, 12, [0.9, 9.4]], ["A move, a game, a player", P.detector, 22, [2.8, 8.5, 14.5, 19.2]]]],
-  ["We fool ourselves", [["Four traps", P.traps, 34.9, [4.4, 6.9, 11.4, 13.9, 18.4, 20.9, 25.4, 27.9, 32.4]]]],
+  ["The volunteers", [["The volunteers", P.volunteers, 12.5, [1.5, 4.3, 7.1, 10.1]]]],
+  ["The heartbeat", [["A move, a game, a player", P.detector, 22, [2.8, 8.5, 14.5, 19.2]], ["One real game", P.pulse, B.after + 2.4, [0.9, ...B.shown, B.after]]]],
+  ["We fool ourselves", [["Four traps", P.traps, 34.9, [2.9, 4.4, 6.9, 9.9, 11.4, 13.9, 16.9, 18.4, 20.9, 25.4, 27.9, 32.4]]]],
   ["One laptop", [["One laptop", P.depth, 13, [1, 4.6, 6.5, 8.4]]]],
-  ["The shoal", [["Pawn to fish", P.pawn, 16.5, [4, 6.4, 11.7, 13.9]], ["The shoal", P.shoal, 11, [4.7]], ["A tiny error", P.tinyError, 10.5, [2.4, 7.7]]]],
-  ["The ones that get away", [["The ones that get away", P.nets, 9, [2.3, 4.2, 6.1]]]],
+  ["The shoal", [["The shoal", P.shoal, 11, [4.7]], ["A tiny error", P.tinyError, 8, [2.4]], ["2,900", P.accused, 3, []]]],
+  ["The ones that get away", [["The ones that get away", P.nets, 9, [2.3, 4.2, 6.1]], ["4%", P.fourPercent, 3, []]]],
   ["The night before", [["The night before", P.night, 4, []]]],
   ["Seventeen doors", [["Seventeen doors", P.seventeen, 11, [4.1, 8.1]]]],
   ["Where we were wrong", [["Where we were wrong", P.wrong, 4, []]]],
+  ["Bonus: known methods", [["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 14.5, [2.4, 6.3, 9.2, 11.4]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.4]], ["The professor", P.regan, 21, [5.4, 8.4, 10.8, 14.4, 16.8]]]],
   ["Bonus: what we tested", [["What we tested, and why", P.tested, 55.9, [0, 1, 2, 3, 4, 5, 6].flatMap(i => [i * 8 + 2.3, i * 8 + 4.1, ...(i < 6 ? [i * 8 + 7.9] : [])])], ["The critical moment", P.critical, 16.5, [5.9, 11.3]], ["One move can be enough", P.oneMove, 16.5, [5.3, 6.3, 10.7, 12.5, 14.5]], ["What is still open", P.open, 8, [2.7, 4.7, 6.7]]]],
 ];
 const LIST = STORY.flatMap(([, pics], chapter) => pics.map(([name, draw, end, stops], i) => ({ name, draw, end, stops: [...stops, end], chapter, i, of: pics.length })));
@@ -63,7 +65,7 @@ function step(dt) {
 }
 
 // The timeline: the film goes down into the water, the pawn-fish swims along. Later chapters stay unnamed until we get there.
-const Y = i => 118 + i * 70;
+const Y = i => 118 + i * 65;
 function timeline() {
   const here = LIST[S.n], along = here.chapter + (here.i + S.t / here.end) / here.of; S.at = still ? along : S.at + (along - S.at) * 0.06;
   X.strokeStyle = "#2f6470"; X.lineWidth = 3; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(STORY.length - 1)); X.stroke(); X.strokeStyle = "#a9d8cf"; X.beginPath(); X.moveTo(64, Y(0)); X.lineTo(64, Y(Math.min(S.at, STORY.length - 1))); X.stroke();

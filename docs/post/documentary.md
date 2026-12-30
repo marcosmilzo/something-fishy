@@ -25,28 +25,30 @@ What we borrow, as far as articles about them tell (I could not watch the videos
 **Titles to try:** *Something Fishy* · *17 Players I Was Not Allowed to Look At* · *Can You Catch a Chess Cheater With a Laptop?*
 
 ## The story, chapter by chapter
-About 20 minutes. Voice over moving pictures, no face. Lines in quotes are sample narration.
+About 15 minutes with the bonus parts. Voice over moving pictures, no face. The words: [documentary_script.md](documentary_script.md).
 
 | | Chapter | What happens | Picture |
 |---|---|---|---|
-| 0 | **Two moves** (1 min) | Two boards. The engine loves both moves. Over 99% of players would play one, under 1% the other. "One of these was whispered by a machine. Which one?" Then the locked doors, for three seconds. "We'll come back to those." | "Two moves", a flash of "Seventeen doors" |
-| 1 | **The obvious idea fails** (2 min) | "Just compare with the engine." But when a queen is hanging, everyone plays the engine's move. A good move proves nothing. A *surprising* good move might. | "The obvious idea" |
-| 2 | **Two known methods** (4 min) | The report of October 2022 and the Strength Score in it: rebuilt, tested on 11 others, one part of how Chess.com looks for cheating, and what a layer on top of it brings. Then Ken Regan's method, made to find cheating: formulas, paper, and what we had to guess. Both know how good a move is, neither how human | "The report", "A secret recipe", "Does it hold?", "One number among many", "The professor" |
-| 3 | **Machines that play like us** (3 min) | We need to know what a person would play. Meet Allie and Maia-3 ([below](#the-two-human-models)). | "What a person would play", then the papers |
-| 4 | **The heartbeat** (2 min) | Every move pushes a line up or down. One real game: flat, flat, then it jumps. Then we light up the truth: in exactly that stretch the volunteer had help. Then the whole detector in one picture: a move, a game, a player | "One game", "A move, a game, a player" |
-| 5 | **We fool ourselves** (3 min) | Four traps, told as failures ([below](#our-mistakes-are-the-turning-points)). | "Four traps" |
-| 6 | **The shoal** (2 min) | First a pawn tips over and swims: every fish is a player. A computer whispers a move, and it gets fishy. Then: No alarm line, no verdict. Only: how many honest players look stranger than you? | "Pawn to fish", "The shoal", "A tiny error" |
-| 7 | **The ones that get away** (2 min) | 75%, 23%, 4%. "A careful cheater swims straight through our net. You should know that before you trust it." | "The ones that get away" |
-| 8 | **The night before** (1 min) | We check our own work from scratch, as if somebody else had made it. Seven problems. We fix what we can and write down the rest. | screen recording, the review document |
-| 9 | **Seventeen doors** (5 min) | One attempt. What counts as success was written down before. Then one player at a time: replay, our call, reveal ([below](#the-finale-replay-our-call-reveal)). | "Seventeen doors", then the replay and the real recording |
-| 10 | **Where we were wrong** (3 min) | A proper review, two or three stops ([below](#the-review-after-the-finale)). | the replay again, at the moves that fooled us |
-| 11 | **Bonus track: what we tested, and why** (5 min, after the credits) | Each idea: why, what it could bring, what came out. Then the critical moment and what is still open ([below](#bonus-track)). | "What we tested, and why", "The critical moment", "One move can be enough", "What is still open" |
+| 0 | **Two moves** | The holidays, then two boards one after the other. The computer loves both moves; over 99% of players would play one, under 1% the other | "Two moves" |
+| 1 | **The obvious idea** | Compare with the computer? Three players of three levels play its move, and so does everybody else | "The obvious idea" |
+| 2 | **Machines that play like us** | We need to know what a person would play. Allie and Maia-3 ([below](#the-two-human-models)) | "What a person would play" to "Why we needed them" |
+| 3 | **The volunteers** | Where the games with help come from, who the honest players are, and what the fish and the colours mean | "The volunteers" |
+| 4 | **The heartbeat** | The detector in one picture. Then one real game: what each move measures, and its bar. Then the truth: 14 moves in a row with help | "A move, a game, a player", "One real game" |
+| 5 | **We fool ourselves** | Four traps, told as failures ([below](#our-mistakes-are-the-turning-points)) | "Four traps" |
+| 6 | **One laptop** | The computing, and who wrote the code | "One laptop" |
+| 7 | **The shoal** | No alarm line, no verdict, and why | "The shoal", "A tiny error", "2,900" |
+| 8 | **The ones that get away** | 75%, 23%, 4% | "The ones that get away", "4%" |
+| 9 | **The night before** | We check our own work. Seven problems | "The night before" |
+| 10 | **Seventeen doors** | What was fixed before, and what came out. The reveal only if it was recorded ([below](#the-finale-replay-our-call-reveal)) | "Seventeen doors" |
+| 11 | **Where we were wrong** | Two or three stops ([below](#the-review-after-the-finale)), then the last lines | "Where we were wrong" |
+| 12 | **Bonus: two known methods** | The Strength Score from Chess.com's report, and Ken Regan's method: what is public, what we had to guess, what a layer on top brings | "The report" to "The professor" |
+| 13 | **Bonus: what we tested, and why** | Each idea: why, what it could bring, what came out. Then the critical moment and what is still open ([below](#bonus-track)) | "What we tested, and why" to "What is still open" |
 
 ### The finale: replay, our call, reveal
 The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
 1. **Replay.** The player's games run on the board, next to a row of bars: up is like a computer, down is like a person. The first two moves of the first player are slow and explain it: two arrows (what the computer would play, what a person would most likely play), then the bar. After that the games fly by. **Twice per player** the film brakes, at the two strangest of the engine's moves in all his games, with the share of players who would play them.
 2. **Our guess.** All games of that player side by side. We click the ones we think had help, before seeing what the program says.
-3. **What the program saw.** Under each game: how many of the 279 honest players look more suspicious.
+3. **What the program saw.** Under each game: how many of the more than 250 honest players look stranger.
 4. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
 
 - **The reveal is per game, not per player.** Nearly all volunteers have both honest and helped games, so "cheater or not" would be the wrong question.
@@ -82,7 +84,7 @@ Every idea with what we hoped and what came out. Source: the table in [detector-
 
 **Added on 29 December, after reading all notes again for work the film did not mention:** the strongest players were better than our models thought (trap four), the test with a different engine, why a tiny error is huge (29 million players is an example; the size comes from [chesscom-critique.md](../chesscom-critique.md)), the safety rule, and help from a chatbot as an open question. Left out on purpose: our own numbers on Niemann's games, because the film judges nobody; everything measured on Chess.com's games ([audit](../audit-before-publishing.md)).
 
-**Where it stands** (the owner's wishes, 30 December): the tested ideas appear once, here, each with its reason. The Strength Score and Ken Regan have their own chapter in the story. The critical moment stays here, as the next step.
+**Where it stands** (the owner's wishes, 30 December): the tested ideas appear once, here, each with its reason. The Strength Score and Ken Regan have their own part just before. The critical moment stays here, as the next step.
 
 ### Two endings
 What counts as success was fixed before opening: the program must tell helped from honest games at most 10 points worse than on the players we knew, and at most one honest player may stand out ([final_test.py](../../scripts/analysis/final_test.py)).
@@ -168,12 +170,13 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 | Picture | Real data in it |
 |---|---|
 | Two moves, What a person would play | real positions and estimates; in both the coral move was really helped |
+| The obvious idea | three real moves from three volunteers, without help |
+| The volunteers | the ChessFraud paper; our honest Lichess players |
 | The report to The professor | the report, the FIDE decision, the 2013 paper; our own tests in [strength-score.md](../strength-score.md) and [detectors-test.md](../detectors-test.md) |
-| One game | one real helped game, 35 moves, 14 helped ones in a row |
+| One real game | one real helped game, 35 judged moves, 14 helped ones in a row; the two chances behind every bar |
 | A move, a game, a player | a real move, a real game and nine real games, from different volunteers |
 | Four traps | the results behind the table of mistakes above; the fish are drawings |
 | One laptop | `documentary_compute.py`: all the work done, side checks we don't show included |
-| Pawn to fish | none, it explains the picture |
 | The shoal | real scores of 279 honest players and 11 helped sets of the open volunteers; five are drawn at the edge because they lie far outside |
 | A tiny error | arithmetic: 29 million × 1 in 10,000 |
 | The ones that get away | results of `review_detection.py` |
@@ -182,20 +185,16 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 | The critical moment, One move can be enough | [critical-moments.md](../critical-moments.md), [player-score.md](../player-score.md) |
 
 ## To record: screen recordings only
-**Part 1, a minute or two**
+The test itself ran on 30 December in the background, without filming. Its result stays unopened.
 1. Start the screen recording (Shift-Command-5, whole screen, microphone on).
-2. Say the guess, as a percentage. Then start the test. Stop recording.
-
-**In between, about an hour, no recording:** everything is computed and written to a file that nobody opens. Then the replay page of the locked players is made, without printing anything about the truth.
-
-**Part 2, the finale**
-1. Recording on. The film jumps ahead to here ("fast forward").
-2. Player by player: replay, our guess, what the program saw, reveal.
+2. Player by player: replay, our guess, what the program saw, reveal. Two or three players in full.
 3. Then the overall result: open the file.
+
+If it is not recorded, the film tells the result over "Seventeen doors".
 
 ## Still to make
 - The two endings, after the result.
 - The review chapter, after the result.
 - The replay page for the locked players: ready and rehearsed on 28 open players, made on the day with one command ([NEXT.md](../NEXT.md)).
-- The script's gaps: chapter 10 and one ending, after the result. The owner picks a voice ([funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md); [diary](documentary_script_diary.md) for ideas) and a layout ([samples](documentary_layouts.html)).
+- The script's gaps: chapters 10 and 11, after the reveal. Other voices are kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
 - Saving the scenes as video files: record the screen, or a small program for it.

@@ -105,7 +105,7 @@ function deciding(now) {
   water(); const games = DATA.players[who], n = games.length, t = revealAt ? (now - revealAt) / 1000 : 0, open = i => ease((t - 0.8 - i * 0.7) / 0.35), finished = revealAt && t > 1.4 + n * 0.7, tool = mode !== "call";
   const title = { call: `Player ${who + 1}: which games had help?`, tool: "What the program saw", reveal: "The truth" }[mode];
   text(title, 110, 112, 60, { weight: 700 });
-  if (!finished) text({ call: "Up is like a computer, down is like a person. Click the games you think had help.", tool: "Out of 279 honest players, how many look more suspicious than this game? The fewer, the stranger.", reveal: "What the volunteer really did, game by game." }[mode], 110, 166, 32, { color: SOFT });
+  if (!finished) text({ call: "Up is like a computer, down is like a person. Click the games you think had help.", tool: "Of more than 250 honest players, how many look stranger than this game? The fewer, the stranger.", reveal: "What the volunteer really did, game by game." }[mode], 110, 166, 32, { color: SOFT });
   else { const right = games.filter((g, i) => calls.has(i) === g.helped).length; if (!added) { added = true; tally[0] += right; tally[1] += n; }
     text(`Our guess was right for ${Math.round(100 * right / n)}% of the games.${who ? ` All players so far: ${Math.round(100 * tally[0] / tally[1])}%.` : ""}`, 110, 166, 32, { color: SAND, weight: 600 }); }
   games.forEach((g, i) => {
@@ -113,7 +113,7 @@ function deciding(now) {
     X.fillStyle = CARD; X.fillRect(x, y, w, h); X.globalAlpha = 0.30 * o; X.fillStyle = c; X.fillRect(x, y, w, h); X.globalAlpha = 1;
     bars(g, 1e9, x + 16, y + h * 0.40, w - 32, h * 0.50, 2);
     if (o > 0) text(g.helped ? "HAD HELP" : "HONEST", x + 16, y + h - 46, 28, { weight: 700, color: c, alpha: o });
-    if (tool) text(`program: ${g.higher} of 279`, x + 16, y + h - 16, 24, { color: WHITE });
+    if (tool) text(`program: ${g.higher} look stranger`, x + 16, y + h - 16, 24, { color: WHITE });
     if (calls.has(i)) { X.strokeStyle = SAND; X.lineWidth = 7; X.strokeRect(x, y, w, h); text("our guess: help", x + w - 14, y + 30, 22, { color: SAND, align: "right", weight: 600 }); }
   });
 }

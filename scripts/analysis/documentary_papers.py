@@ -93,6 +93,13 @@ def look(row: dict) -> dict:
     return {"layers": len(kept), "from": out}
 
 
+def played(words: list[str]) -> list[str]:
+    import chess
+
+    board = chess.Board()
+    return [board.push_san(w).uci() for w in words]
+
+
 def build() -> str:
     import chess
     import chess.svg
@@ -104,12 +111,13 @@ def build() -> str:
     board = chess.Board(r["fen"])
     top = [r["best"], *sorted((m for m in a[0] if m != r["best"]), key=lambda m: -max(x[m] for x in a))[:3]]
     turn = {"fen": r["fen"], "ratings": RATINGS, "moves": [{"uci": m, "san": board.san(chess.Move.from_uci(m)), "p": [round(100 * x[m], 1) for x in a]} for m in top]}
+    rating = next(g["elo"][g["side"]] for g in json.loads((OPEN / "games.json").read_text()) if g["moves"][: len(kept["sentence"]["words"])] == played(kept["sentence"]["words"]))
     rare = json.loads(Path("data/analysis/documentary_data.json").read_text())["rare"][0]
     pieces = {p: base64.b64encode(re.sub(r"<svg ", '<svg width="180" height="180" ', re.sub(r' width="45"| height="45"', "", chess.svg.piece(chess.Piece.from_symbol(p))), count=1).encode()).decode()
               for p in "KQRBNPkqrbnp"}
     html = (HERE / "documentary_papers.scenes.js").read_text()
     assert html.count("/*DATA*/null") == 1
-    return html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"], "dial": turn, "look": json.loads((D / "look.json").read_text()), "score": json.loads(Path("data/analysis/documentary_score.json").read_text()), "critical": json.loads(Path("data/analysis/documentary_critical.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3")}, "pieces": pieces}))
+    return html.replace("/*DATA*/null", json.dumps({"sentence": kept["sentence"] | {"rating": rating}, "dial": turn, "look": json.loads((D / "look.json").read_text()), "score": json.loads(Path("data/analysis/documentary_score.json").read_text()), "critical": json.loads(Path("data/analysis/documentary_critical.json").read_text()), "rare": {k: rare[k] for k in ("fen", "played", "allie", "maia3", "rating")}, "pieces": pieces}))
 
 
 if __name__ == "__main__":

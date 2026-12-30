@@ -1,5 +1,5 @@
 # The script, dry and understated
-*Draft, 30 December 2026. Short sentences, no excitement. The numbers do the work. Same facts, same numbers and same pictures as the [plain version](documentary_script.md). Not published.*
+*Draft, 30 December 2026. Short sentences, no excitement. The numbers do the work. Same facts, same numbers and same pictures as the [plain version](documentary_script_plain.md). Not published. Kept for comparison: the one we work with is [documentary_script.md](documentary_script.md).*
 
 ---
 ## 0. Two moves
@@ -132,4 +132,4 @@
 ---
 
 ## The rest
-The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script.md). Once a voice is chosen, they get the same one.
+The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script_plain.md). Once a voice is chosen, they get the same one.

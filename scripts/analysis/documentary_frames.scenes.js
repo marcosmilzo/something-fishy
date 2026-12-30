@@ -28,6 +28,9 @@ function water(t, depth = 0) {
   }
 }
 const blend = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
+// ---- one number, nothing else
+function number(n, line, small) { return t => { water(t, 1); text(n, W / 2, 640, n.length > 4 ? 380 : 460, { align: "center", weight: 700, color: CORAL, alpha: at(t, 0.2, 0.8) }); text(line, W / 2, 800, 48, { align: "center", weight: 600, alpha: at(t, 1.4) }); text(small, W / 2, 866, 32, { align: "center", color: SOFT, alpha: at(t, 1.9) }); }; }
+const fourPercent = number("4%", "One careful move per game. This is all we see.", "Pretend cheaters who ended up among the strangest 1%."), accused = number("2,900", "honest people, wrongly accused", "An example, not a statement about any real site.");
 // A player: a chess pawn lying down, its foot is the tail. About 1 long, head to the right; turn = -PI / 2 stands it up.
 // swim, eye: 0 on the board, 1 in the water. hot: with a computer's help it turns red and grows fins, it gets fishy.
 function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, swim = 1, eye = 1, hot = color === CORAL ? 1 : 0 } = {}) {
@@ -67,24 +70,35 @@ function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) 
   X.globalAlpha = 1;
 }
 
-// ---- 1. two moves
+const about = r => `rated about ${Math.round(r / 50) * 50}`;
+// ---- 1. two moves: the left one first, the right one waits for the speaker
 function twoMoves(t) {
   water(t);
-  const rare = DATA.rare, easy = DATA.obvious, k = at(t, 1.2, 1.1), n = at(t, 3.6, 2.2);
-  text("Two moves. The engine likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) });
-  board(easy.fen, 210, 190, 600, { move: easy.played, k, color: FISH, alpha: at(t, 0.3) });
-  board(rare.fen, 1110, 190, 600, { move: rare.played, k, color: CORAL, alpha: at(t, 0.3) });
-  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 925, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3.4) });
-  text(n < 0.05 ? "" : "under 1%", 1410, 925, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 5) });
-  text("of players at this level would play it", 510, 985, 32, { align: "center", color: SOFT, alpha: at(t, 4) });
-  text("of players at this level would play it", 1410, 985, 32, { align: "center", color: SOFT, alpha: at(t, 5.4) });
+  const rare = DATA.rare, easy = DATA.obvious, n = at(t, 3.2, 1.8), both = at(t, 6.2, 0.6);
+  text("The computer’s favourite move.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) * (1 - both) }); text("Two moves. The computer likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: both });
+  board(easy.fen, 210, 180, 600, { move: easy.played, k: at(t, 1.2, 1.1), color: FISH, alpha: at(t, 0.3) }); text(`a player ${about(easy.rating)}`, 510, 822, 28, { align: "center", color: SOFT, alpha: at(t, 0.6) });
+  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 945, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3) });
+  text("of players at this level would play it", 510, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 3.6) });
+  board(rare.fen, 1110, 180, 600, { move: rare.played, k: at(t, 7.2, 1.1), color: CORAL, alpha: at(t, 6.3) }); text(`a player ${about(rare.rating)}`, 1410, 822, 28, { align: "center", color: SOFT, alpha: at(t, 6.6) });
+  text("under 1%", 1410, 945, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 9.2) }); text("of players at this level would play it", 1410, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 9.6) });
+}
+
+// ---- the obvious idea: same move as the computer? It accuses everybody
+function obviousIdea(t) {
+  water(t); text("The obvious idea", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Same move as the computer? Then it must be a cheater.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.7) });
+  DATA.easy.forEach((r, i) => {
+    const x = 130 + i * 575, s = 1.4 + i * 1.3, a = at(t, s, 0.5); board(r.fen, x, 250, 500, { move: r.played, k: at(t, s + 0.5, 0.8), color: FISH, alpha: a });
+    text(`a player ${about(r.rating)}`, x, 792, 28, { color: SOFT, alpha: a }); text(r.says, x, 844, 34, { weight: 700, alpha: at(t, s + 0.9, 0.5) }); text("the computer’s move", x, 890, 30, { weight: 600, color: CORAL, alpha: at(t, s + 1.2, 0.5) });
+    text("over 98% of people play it too", x, 932, 30, { weight: 600, color: FISH, alpha: at(t, 6.6 + i * 0.4, 0.5) });
+  });
+  text("This test accuses nearly everybody.", 130, 1018, 44, { weight: 700, color: SAND, alpha: at(t, 9) });
 }
 
 // ---- 2. what a human model sees
 function humanModel(t) {
   water(t);
   const m = DATA.rare, words = DATA.words;
-  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) });
+  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) }); text(`a player ${about(m.rating)}`, 130, 936, 28, { color: SOFT, alpha: at(t, 0.4) });
   text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
   text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
   const list = m.people.slice(0, 4);
@@ -99,51 +113,36 @@ function humanModel(t) {
   text(words[m.san], 950, y, 34, { color: CORAL, weight: 600, alpha: a });
   X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, 800, 26); X.fillStyle = CORAL; X.fillRect(950, y + 18, 4, 26); X.globalAlpha = 1;
   text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: a });
-  text("The engine’s choice. And the move that was played, with help.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
+  text("The computer’s choice. And the move that was really played.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
 }
 
-// ---- 3. one real game as a pulse
+// ---- the volunteers: where the games with help come from, and what the colours mean from here on
+function volunteers(t) {
+  water(t); text("Cheating, with permission", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("To test a detector, you need games where you know the truth.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.7) });
+  [["49", "volunteers", ["They agreed to use a computer’s help", "in some of their games, for a study."], 1.6, WHITE], ["every hint", "recorded", ["So we know in which games there was", "help, and at which moves."], 4.4, WHITE], ["250+", "honest players", ["Long-standing Lichess accounts,", "to know what normal looks like."], 7.2, FISH]].forEach(([n, what, lines, s, c], i) => {
+    const x = 130 + i * 575, a = at(t, s, 0.6); text(n, x, 430, n.length > 5 ? 92 : 170, { weight: 700, color: c, alpha: a }); text(what, x, 500, 44, { weight: 600, alpha: a }); lines.forEach((l, j) => text(l, x, 566 + j * 42, 29, { color: SOFT, alpha: at(t, s + 0.6, 0.5) })); });
+  const a = at(t, 10.2), b = at(t, 11.4); fish(190, 850 + 5 * Math.sin(NOW), 120, FISH, { t: NOW, id: 1, alpha: a }); text("From here on, every fish is a player.", 290, 862, 36, { weight: 600, alpha: a });
+  fish(1080, 850 + 5 * Math.sin(NOW + 1), 120, CORAL, { t: NOW, id: 2, alpha: b }); text("Red: played with a computer’s help.", 1180, 862, 36, { weight: 600, color: CORAL, alpha: b });
+  text("ChessFraud, Linich et al., KDD 2026, CC BY 4.0. https://doi.org/10.1145/3770855.3817587", 130, 1040, 22, { color: SOFT, alpha: at(t, 1.6) });
+}
+
+// ---- the heartbeat: one real game, the board next to what every move measures. Three moves are explained, the rest runs.
+const SLOW = [5, 10, 13], BEATS = (() => { let t = 1; return DATA.pulse.evidence.map((_, i) => { const from = t; t += SLOW.includes(i) ? 4.2 : i > 13 ? 0.34 : 0.42; return from; }); })();   // when each move begins
+const AFTER = BEATS.at(-1) + 0.6, SHOWN = SLOW.map(i => BEATS[i] + 3.9);
 function pulse(t) {
-  water(t, 1);
-  const e = DATA.pulse.evidence, h = DATA.pulse.helped, n = e.length, x0 = 150, step = (W - 300) / n, mid = 600, unit = 52;
-  const shown = clamp((t - 1) / 7) * n, truth = at(t, 9.6, 1.6);
-  text(truth > 0.02 ? "What we could not see" : "One real game, move by move", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
-  text(truth > 0.02 ? "In the shaded stretch the player really had an engine’s help." : "Up: more like an engine’s help. Down: more like a person.", 150, 184, 32, { color: truth > 0.02 ? SAND : SOFT, alpha: at(t, 0.4) });
-  const first = h.indexOf(true), last = h.lastIndexOf(true);
-  X.globalAlpha = 0.22 * truth; X.fillStyle = SAND; X.fillRect(x0 + first * step - 4, 250, (last - first + 1) * step * truth, 660); X.globalAlpha = 1;
-  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, mid); X.lineTo(W - 150, mid); X.stroke();
-  let sum = 0;
-  e.forEach((v, i) => {
-    const k = ease(shown - i); if (k <= 0) return;
-    const hgt = Math.abs(v) * unit * k;
-    X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x0 + i * step + 5, v > 0 ? mid - hgt : mid, step - 10, Math.max(hgt, 3));
-    sum = i;
-  });
-  if (shown > 0 && shown < n) fish(x0 + shown * step, mid, 74, WHITE, { t: NOW, id: 1 });
-  text("start of the judged part", x0, 975, 26, { color: SOFT, alpha: at(t, 1) });
-  text("end of the game", W - 150, 975, 26, { color: SOFT, align: "right", alpha: at(t, 1) });
-}
-
-// ---- 4. a pawn becomes a fish, and gets fishy
-function pawn(t) {
-  water(t);
-  const zoom = at(t, 1.6, 1.8), s = mix(105, 330, zoom), cx = 960, cy = mix(760, 600, zoom), sink = at(t, 4.5, 1.5), tip = at(t, 4.6, 1.3), hot = at(t, 14.2, 1.1);
-  board("rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w", cx - 4.5 * s, cy - 6.5 * s + sink * 260, 8 * s, { alpha: at(t, 0.1) * (1 - sink) });
-  const drawn = at(t, 3.6, 0.7);                                             // the board's own pawn fades into ours
-  if (drawn < 1) { X.globalAlpha = at(t, 0.1) * (1 - drawn); X.drawImage(PIECES.P, cx - s / 2, cy - s / 2, s, s); X.globalAlpha = 1; }
-  for (let i = 0; i < 64; i++) {                                                // the others follow, and stay clear of the middle
-    const k = (t - 7.4 - 1.8 * noise(i)) / 3.6; if (k <= 0) continue;
-    const a = noise(i + 40) * 6.283, q = 0.62 + 0.38 * noise(i + 11);
-    fish(mix(-120, 960 + 780 * q * Math.cos(a), 1 - (1 - clamp(k)) ** 2) + 6 * Math.sin(NOW * 0.7 + i), 610 + 350 * q * Math.sin(a) + 8 * Math.sin(NOW + i), 50, FISH, { t: NOW, id: i, alpha: mix(0.9, 0.5, hot) });
-  }
-  const grow = mix(s * 0.67, 300, at(t, 7, 1.5)), y = mix(cy + 0.02 * s, 620, at(t, 7, 1.5)) + 12 * Math.sin(NOW * 1.5) * at(t, 6, 1), shake = 10 * Math.sin(t * 38) * hot * (1 - at(t, 15.3, 0.5));
-  if (sink < 1) fish(cx, y, grow * 1.09, "#04161c", { alpha: drawn * (1 - sink), turn: -Math.PI / 2 * (1 - tip), swim: 0, eye: 0 });   // a dark edge while it is on the light square
-  fish(cx + shake, y, grow, FISH, { t: NOW, alpha: drawn, turn: -Math.PI / 2 * (1 - tip), swim: at(t, 6, 0.8), eye: at(t, 5.9, 0.4), hot });
-  const w = at(t, 12.6, 0.5) * (1 - at(t, 16, 0.6));                            // the whisper
-  if (w > 0) { X.globalAlpha = w; X.fillStyle = CORAL; X.fillRect(1130, 330, 420, 104); X.beginPath(); X.moveTo(1150, 434); X.lineTo(1106, 500); X.lineTo(1210, 434); X.fill(); X.globalAlpha = 1; text("psst… knight to e5", 1340, 396, 40, { align: "center", weight: 700, color: INK, alpha: w }); }
-  if (t < 6.5) { X.globalAlpha = 0.86 * at(t, 0.3, 0.4) * (1 - sink); X.fillStyle = "#04161c"; X.fillRect(-W, 50, 3 * W, 116); X.globalAlpha = 1; }
-  const say = (line, from, to) => text(line, W / 2, 130, 60, { align: "center", weight: 700, alpha: at(t, from, 0.4) * (1 - at(t, to, 0.3)) });
-  say("This is a pawn.", 0.5, 4.2); say("Tip it over.", 4.5, 6.3); say("Now it swims. Every fish is a player.", 6.6, 11.8); say("But when a computer whispers the move…", 12.2, 14); say("…it gets fishy.", 14.4, 99);
+  water(t, 1); const d = DATA.pulse, e = d.evidence, h = d.helped, truth = at(t, AFTER + 0.8, 1.4), n = Math.max(0, BEATS.filter(b => b <= t).length - 1), q = t - BEATS[n], slow = SLOW.includes(n), x = 840, w = 960;
+  text("One real game, move by move", 130, 116, 64, { weight: 700, alpha: at(t, 0.1) * (1 - truth) }); text("What we could not see", 130, 116, 64, { weight: 700, alpha: truth });
+  text("Every move gets one bar.", 130, 174, 34, { color: SOFT, alpha: at(t, 0.4) * (1 - truth) }); text("In the shaded stretch the player really had a computer’s help.", 130, 174, 34, { color: SAND, alpha: truth });
+  board(d.fens[n], 130, 240, 620, { move: d.played[n], k: at(q, slow ? 0.4 : 0.05, slow ? 0.8 : 0.2), color: e[n] > 0.3 ? CORAL : FISH, alpha: at(t, 0.3) }); text(`a player ${about(d.rating)}`, 130, 902, 28, { color: SOFT, alpha: at(t, 0.5) });
+  const chance = (name, v, y, c, s) => { const a = (slow ? at(q, s, 0.4) : 1) * at(t, 1) * (1 - truth); text(name, x, y, 30, { alpha: a }); X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(x, y + 16, w, 22); X.fillStyle = c; X.fillRect(x, y + 16, Math.max(3, w * v / 100), 22); X.globalAlpha = 1; text(v < 1 ? "under 1%" : `${Math.round(v)}%`, x + w, y, 32, { align: "right", weight: 700, color: c, alpha: a }); };
+  text(d.says[n], x, 270, 40, { weight: 700, alpha: at(t, 1) * (1 - truth) }); chance("Would somebody with a computer play this?", d.computer[n], 336, CORAL, 1.2); chance("Would a person of this level play this?", d.person[n], 426, FISH, 1.9);
+  if (slow) text(["More like a person. The bar goes down.", "Both would. No bar: this move tells us nothing.", "More like a computer. The bar goes up."][SLOW.indexOf(n)], x, 520, 34, { weight: 700, color: SAND, alpha: at(q, 2.8, 0.4) * (1 - truth) });
+  const mid = 770, step = w / e.length, unit = 38, first = h.indexOf(true), last = h.lastIndexOf(true);
+  X.globalAlpha = 0.24 * truth; X.fillStyle = SAND; X.fillRect(x + first * step - 2, 545, (last - first + 1) * step * truth, 400); X.globalAlpha = at(t, 0.8); X.fillStyle = DIM; X.fillRect(x, mid - 1, w, 2); X.globalAlpha = 1;
+  e.forEach((v, i) => { const from = BEATS[i] + (SLOW.includes(i) ? 2.6 : 0.1), k = at(t, from, SLOW.includes(i) ? 0.5 : 0.2); if (k <= 0) return; const tall = Math.min(5.5, Math.abs(v)) * unit * k; X.fillStyle = v > 0 ? CORAL : FISH; X.fillRect(x + i * step + 3, v > 0 ? mid - tall : mid, step - 6, Math.max(tall, 3)); });
+  text(String(last - first + 1), x, 400, 190, { weight: 700, color: SAND, alpha: at(t, AFTER + 1.6) }); text("moves in a row, all with help", x + 290, 398, 40, { weight: 600, alpha: at(t, AFTER + 1.9) });
+  text("up: like a computer", x, 985, 26, { color: CORAL, alpha: at(t, 0.8) }); text("down: like a person", x + w, 985, 26, { align: "right", color: FISH, alpha: at(t, 0.8) });
+  text("Real game from ChessFraud, picked because it is easy to see. Only positions that are still open are judged.", 130, 1045, 22, { color: SOFT, alpha: at(t, 0.5) });
 }
 
 // ---- 5. the shoal: the real scores
@@ -156,8 +155,8 @@ const shoal = (() => {
 })();
 function shoalScene(t) {
   water(t);
-  text("Every fish is a player", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
-  text("279 honest ones. The further right, the more their moves look like an engine’s help.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
+  text("The shoal", 150, 130, 56, { weight: 600, alpha: at(t, 0.1) });
+  text("More than 250 honest players. The further right, the more their moves look like a computer’s.", 150, 184, 32, { color: SOFT, alpha: at(t, 0.7) });
   for (const f of shoal) {
     const k = at(t, 0.4 + 1.8 * noise(f.i), 1.8);
     fish(mix(-120, f.x, k) + 5 * Math.sin(NOW * 0.8 + f.i), mix(300 + 500 * noise(f.i + 9), f.y, k) + 4 * Math.sin(NOW * 1.1 + f.i * 1.3), 27, FISH, { t: NOW, id: f.i, alpha: 0.92 });
@@ -216,8 +215,8 @@ function depth(t) {
 function seventeen(t) {
   water(t, 1);
   const dark = at(t, 4.2, 2.2);
-  text(dark < 0.5 ? "49 volunteers. We looked at 32." : "17 we never opened.", W / 2, 130, 56, { align: "center", weight: 600, alpha: at(t, 0.1) * Math.max(0.05, Math.abs(1 - 2 * dark)) });
-  text("One attempt. Nobody knows what is in there. Not even us.", W / 2, 1000, 36, { align: "center", color: SAND, alpha: at(t, 8.2, 1.4) });
+  text(dark < 0.5 ? "49 volunteers. We worked with 32." : "17 we kept closed until the end.", W / 2, 130, 56, { align: "center", weight: 600, alpha: at(t, 0.1) * Math.max(0.05, Math.abs(1 - 2 * dark)) });
+  text("We opened them once. After that, nothing could be changed.", W / 2, 1000, 36, { align: "center", color: SAND, alpha: at(t, 8.2, 1.4) });
   for (let i = 0; i < 49; i++) {
     const c = i % 10, r = Math.floor(i / 10), closed = i >= 32, j = i - 32;
     const ax = 285 + c * 150, ay = 270 + r * 150, bx = closed ? 390 + (j % 6) * 228 + (j >= 12 ? 114 : 0) : ax, by = closed ? 350 + Math.floor(j / 6) * 205 : ay;
@@ -240,18 +239,18 @@ function detector(t) {
   water(t, 0.4); text("A move, a game, a player", 110, 120, 62, { weight: 700, alpha: at(t, 0.1) }); text("Each step becomes a small piece of the next one.", 110, 174, 32, { color: SOFT, alpha: at(t, 0.6) });
   const col = [110, 720, 1330], w = 500, m = DATA.rare, y0 = 262;
   [["1  One move", 1], ["2  One game", 9], ["3  One player", 15]].forEach(([n, s], i) => text(n, col[i], y0, 40, { weight: 700, color: SAND, alpha: at(t, s) }));
-  board(m.fen, col[0], 296, 400, { move: m.played, k: at(t, 1.6), alpha: at(t, 1.2) });
+  board(m.fen, col[0], 288, 390, { move: m.played, k: at(t, 1.6), alpha: at(t, 1.2) }); text(`a player ${about(m.rating)}`, col[0], 708, 24, { color: SOFT, alpha: at(t, 1.4) });
   const ask = (y, who, says, c, s) => { const a = at(t, s, 0.5); X.globalAlpha = a; X.fillStyle = c; X.fillRect(col[0], y - 30, 6, 74); X.globalAlpha = 1; text(who, col[0] + 24, y, 27, { color: SOFT, alpha: a }); text(says, col[0] + 24, y + 38, 31, { weight: 600, color: c, alpha: a }); };
-  ask(752, "Stockfish: with a computer?", "very likely, the best move", CORAL, 3); ask(850, "Allie and Maia-3: a person?", "under 1%", FISH, 4.6);
+  ask(766, "Stockfish: with a computer?", "very likely, the best move", CORAL, 3); ask(860, "Allie and Maia-3: a person?", "under 1%", FISH, 4.6);
   text("Divide the two. That is one bar.", col[0], 956, 30, { weight: 600, alpha: at(t, 6.6) });
   lean(636, 500, at(t, 8.6)); const g = at(t, 9.2); X.globalAlpha = g; X.fillStyle = DIM; X.fillRect(col[1], 520, w, 2); X.globalAlpha = 1; bars(DATA.pulse.evidence, col[1], 520, w, 34, g, at(t, 9.6, 2.6));
-  text("up: like a computer", col[1], 318, 26, { color: CORAL, alpha: g }); text("down: like a person", col[1], 750, 26, { color: FISH, alpha: g });
+  text("up: like a computer", col[1], 304, 26, { color: CORAL, alpha: g }); text("down: like a person", col[1], 750, 26, { color: FISH, alpha: g });
   text("Add up the bars, in order.", col[1], 850, 31, { weight: 600, alpha: at(t, 12.2) }); text("Help often comes in rows, so the", col[1], 902, 28, { color: SOFT, alpha: at(t, 12.8) }); text("bars next to each other matter.", col[1], 940, 28, { color: SOFT, alpha: at(t, 12.8) });
   lean(1246, 500, at(t, 14.6));
   DATA.games.forEach((e, i) => { const x = col[2] + (i % 3) * 170, y = 350 + Math.floor(i / 3) * 100, a = at(t, 15.4 + i * 0.12, 0.4); X.globalAlpha = a; X.fillStyle = "#123b47"; X.fillRect(x, y - 44, 156, 88); X.globalAlpha = 1; bars(e, x + 8, y, 140, 7.5, a); });
   text("10 to 25 games, one number.", col[2], 750, 31, { weight: 600, alpha: at(t, 17.6) });
   for (let i = 0; i < 9; i++) fish(col[2] + 26 + i * 55, 812 + 5 * Math.sin(NOW * 1.2 + i), 44, FISH, { t: NOW, id: i, alpha: at(t, 19.4 + i * 0.05) });
-  text("How many of 279 honest players", col[2], 900, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) }); text("score higher? No line, no verdict.", col[2], 940, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) });
+  text("Of more than 250 honest players,", col[2], 900, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) }); text("how many score higher?", col[2], 940, 30, { weight: 600, color: SAND, alpha: at(t, 19.6) });
   text("Real examples from ChessFraud (CC BY 4.0). The move, the game and the nine games are not from the same player.", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
 }
 
@@ -277,17 +276,17 @@ function wrong(t) { quiet(t, "Where we were wrong", "Back to the moves that fool
 
 // ---- 11. chapter 4: four times we nearly believed ourselves, and the honest player who pays for it
 function traps(t) {
-  water(t, 0.4); const each = 7, n = Math.min(4, Math.floor(t / each)), q = t - n * each, big = (w, x, y, c, s, size = 190) => text(w, x, y, size, { weight: 700, color: c, align: "center", alpha: at(q, s, 0.5) });
+  water(t, 0.4); const each = 7, n = Math.min(4, Math.floor(t / each)), q = t - n * each;
   const [title, line, last] = [["Robots among the humans", "Some of our honest players were computer programs.", "Check who is normal, before you look for strange."], ["A stupid pretend cheater", "It played moves no person would think of.", "A fantastic result is a reason to doubt yourself."],
     ["The same computer on both sides", "Like writing the exam and grading yourself.", "Later, with another engine: 3 to 4 points less on average."], ["The best players are better than we thought", "Both human models expected too little of them, from 2400 up.", "Uncorrected, honest masters would have looked suspicious."],
     ["A strong player on a new account", "Honest. Just much better than the number says.", "After 50 games, about half of them looked like cheaters."]][n];
   text(n < 4 ? `Trap ${n + 1}` : "And this one stays", 150, 120, 34, { color: SAND, weight: 600, alpha: at(q, 0.1) }); text(title, 150, 190, 62, { weight: 700, alpha: at(q, 0.2) }); text(line, 150, 244, 34, { color: SOFT, alpha: at(q, 0.8) }); text(last, 150, 980, 40, { weight: 600, color: SAND, alpha: at(q, 4.6) });
-  const cross = (x, y, w, s) => { X.globalAlpha = at(q, s, 0.4); X.fillStyle = CORAL; X.fillRect(x - w / 2, y - 66, w * at(q, s, 0.4), 12); X.globalAlpha = 1; };
   if (n === 0) for (let j = 0; j < 15; j++) {
     const x = 330 + (j % 5) * 315 + 12 * Math.sin(NOW + j), y = 400 + Math.floor(j / 5) * 190 + 8 * Math.sin(NOW * 1.3 + j * 2), toy = j === 7 || j === 3 || j === 11, k = toy ? at(q, 2.6, 0.6) : 0; fish(x, y, 170, toy && k > 0.5 ? DIM : FISH, { t: toy && k > 0.5 ? 0 : NOW, id: j, alpha: at(q, 0.4 + j * 0.06) });
     if (k > 0) { X.save(); X.globalAlpha = k; X.translate(x + 2, y - 14); X.fillStyle = SAND; X.fillRect(-4, -46, 8, 48); X.translate(0, -58); X.scale(Math.cos(NOW * 5), 1); X.strokeStyle = SAND; X.lineWidth = 8; for (const d of [-15, 15]) { X.beginPath(); X.arc(d, 0, 13, 0, 7); X.stroke(); } X.restore(); X.globalAlpha = 1; } }
-  if (n === 1 || n === 2) { big(n === 1 ? "98%" : "95%", 580, 600, WHITE, 1.4); text(n === 1 ? "caught, with the stupid one" : "caught, same analysis", 580, 680, 34, { align: "center", color: SOFT, alpha: at(q, 1.6) }); cross(580, 604, 440, 2.8);
-    big(n === 1 ? "29–49%" : "25%", 1330, 600, CORAL, 3.2); text(n === 1 ? "when it behaves like the volunteers" : "caught, slightly different analysis", 1330, 680, 34, { align: "center", color: SOFT, alpha: at(q, 3.4) }); }
+  if (n === 1 || n === 2) { const old = at(q, 1.2, 0.5) * (1 - at(q, 3.0, 0.4)), now = at(q, 3.4, 0.5);                                           // one number at a time
+    text(n === 1 ? "98%" : "95%", W / 2, 660, 330, { align: "center", weight: 700, alpha: old }); text(n === 1 ? "caught, with the stupid one" : "caught, with the same analysis on both sides", W / 2, 760, 40, { align: "center", color: SOFT, alpha: old });
+    text(n === 1 ? "29–49%" : "25%", W / 2, 660, 330, { align: "center", weight: 700, color: CORAL, alpha: now }); text(n === 1 ? "when it behaves like the volunteers" : "caught, with a slightly different analysis", W / 2, 760, 40, { align: "center", color: SOFT, alpha: now }); }
   if (n === 3) [["Allie", 5], ["Maia-3", 9]].forEach(([who, more], j) => { const y = 430 + j * 230, k = at(q, 1.4 + j * 0.8, 0.9); text(who, 150, y, 40, { weight: 600, alpha: k }); X.globalAlpha = k; X.fillStyle = DIM; X.fillRect(150, y + 24, 1200 * k, 60); X.fillStyle = CORAL; X.fillRect(150 + 1200 * k, y + 24, 1200 * more / 100 * at(q, 2.8), 60); X.globalAlpha = 1; text("best moves the model expected", 174, y + 66, 32, { alpha: k }); text(`+${more}% really found`, 1350 + 12 * more + 24, y + 68, 44, { weight: 700, color: CORAL, alpha: at(q, 3) }); });
   if (n === 4) { fish(760, 590, 700, FISH, { t: NOW * 0.6, id: 2, alpha: at(q, 0.4) }); const a = at(q, 1.6); X.globalAlpha = a; X.fillStyle = SAND; X.fillRect(1330, 460, 340, 100); X.globalAlpha = 1; text("rating: 2000", 1500, 525, 42, { weight: 700, color: INK, align: "center", alpha: a }); text("plays like 2400", 1500, 625, 38, { weight: 600, color: SAND, align: "center", alpha: at(q, 2.6) }); }
 }
@@ -296,8 +295,7 @@ function traps(t) {
 function tinyError(t) {
   water(t, 0.3); text("A tiny error is not tiny", 150, 130, 62, { weight: 700, alpha: at(t, 0.1) }); text("Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000.", 150, 190, 33, { color: SOFT, alpha: at(t, 0.8) });
   const shown = Math.floor(2900 * at(t, 2.6, 5)); for (let i = 0; i < shown; i++) { X.fillStyle = i % 7 ? FISH : SOFT; X.beginPath(); X.arc(160 + (i % 100) * 16.1, 260 + Math.floor(i / 100) * 16.1, 5, 0, 7); X.fill(); }
-  text(shown.toLocaleString("en-US"), 150, 880, 130, { weight: 700, color: CORAL, alpha: at(t, 2.6) }); text("honest people, wrongly accused", 570, 872, 46, { weight: 600, alpha: at(t, 7.8) });
-  text("Every dot is one of them.", 570, 806, 32, { color: SOFT, alpha: at(t, 7.8) }); text("An example, not a statement about any real site.", 150, 990, 27, { color: SOFT, alpha: at(t, 9) });
+  text("Every dot is an honest person.", 150, 850, 46, { weight: 600, alpha: at(t, 5) });
 }
 
-return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, humanModel, pulse, pawn, shoal: shoalScene, nets, depth, seventeen, traps, tinyError, detector, tested, open: openQuestions, night, wrong } };
+return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, accused, tested, open: openQuestions, night, wrong }, beats: { shown: SHOWN, after: AFTER } };

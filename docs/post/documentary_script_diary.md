@@ -1,5 +1,5 @@
 # The script, as a diary (for ideas only)
-*Draft, 30 December 2026. **Kept as a source of ideas, not a candidate:** the film is about the exercise. The dates come from the project's own notes; it says what was done each day, nothing invented about feelings. Same facts, same numbers and same pictures as the [plain version](documentary_script.md). Not published.*
+*Draft, 30 December 2026. **Kept as a source of ideas, not a candidate:** the film is about the exercise. The dates come from the project's own notes; it says what was done each day, nothing invented about feelings. Same facts, same numbers and same pictures as the [plain version](documentary_script_plain.md). Not published. Kept for comparison: the one we work with is [documentary_script.md](documentary_script.md).*
 
 ---
 ## 21 December. Two moves
@@ -63,4 +63,4 @@
 ---
 
 ## The rest
-The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script.md). Once a voice is chosen, they get the same one.
+The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script_plain.md). Once a voice is chosen, they get the same one.

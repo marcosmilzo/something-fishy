@@ -5,23 +5,15 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 ## State in short
 - **The detector is finished and frozen:** one command, one score per player, and how many of the 279 honest Lichess players scored higher over about as many judged moves ([player-score.md](player-score.md), [drawing](how-the-score-works.svg)).
 - **The peer review is done and its fixes are in** ([peer-review.md](peer-review.md)). The count is fairer to players with short games, but not perfectly fair.
-- **The final test is rehearsed** on the 32 open ChessFraud players. The 17 locked players have not been opened.
+- **The final test has run** on the 17 locked players; its result is unopened.
 
 ## Next steps, in order
-1. **Final test, together with the owner, only on their "go",** in two parts ([how to record it](post/documentary.md#to-record-screen-recordings-only)). Mac plugged in, lid open. Record the screen at the start; it computes for about an hour and writes the result to a file **that nobody opens yet**. The reading is fixed in the header of `final_test.py`; it runs once.
-   ```bash
-   mkdir -p data/analysis/final_test && caffeinate -i nice -n 5 uv run python scripts/analysis/final_test.py locked --owner-said-yes > data/analysis/final_test/locked.txt
-   ```
-   Then make the replay page for the locked players. It prints nothing about the truth and was rehearsed on the open players:
-   ```bash
-   uv run python scripts/analysis/documentary_replay.py locked --owner-said-yes
-   ```
-   Open `data/analysis/final_test/locked/replay.html` in the browser, record replay and guesses, and only then open `locked.txt`.
+1. **The final test ran on 30 December;** nobody has opened the result (`data/analysis/final_test/locked.txt`). **Do not open or print it before the owner says so:** the reveal may be recorded with the replay page, `data/analysis/final_test/locked/replay.html` ([how](post/documentary.md#to-record-screen-recordings-only)).
    Passed if single games reach an AUC at most 10 points below the open players' 88%, and at most 1 honest set has 3 or fewer honest players above it.
 2. **Write the result down,** whatever it is: [player-score.md](player-score.md), the README and both post drafts. Nothing in the detector changes because of it.
 3. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
 4. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Shared only after the final test, with the owner's yes, with the rules and credits of the [audit](audit-before-publishing.md).
-5. **The documentary:** the owner chooses a [voice](post/documentary_script.md) and a [layout](post/documentary_layouts.html); then the voice recording over the [film page](post/documentary_film.html), chapter 10 and the ending after the test, the editing, and the owner's last yes.
+5. **The documentary:** the owner goes through the [slides](post/documentary_film.html) and the [script](post/documentary_script.md); then the reveal, chapters 10 and 11, the voice recording, the editing, and the owner's last yes.
 
 **Left out for now:** World Rapid and Blitz Championships, one player's personal style, the page with four tools ([mock-up](mockup/index.html), invented numbers).
 

@@ -1,8 +1,8 @@
 // Scenes of the documentary, part 2: the papers, the two known methods, the critical moment. Drawn by documentary_film.py; W, H, X and NOW come from there.
 const DATA = /*DATA*/null;
-const PALE = "#e0fff6", INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", PAPER = "#f1efe4";
+const PALE = "#e0fff6", INK = "#08222b", FISH = "#a9d8cf", DIM = "#4f8088", CORAL = "#ff7a59", SAND = "#f3c677", WHITE = "#eef7f4", SOFT = "#9cc2bf", PANEL = "#123b47";
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, at = (t, s, d = 1) => ease((t - s) / d), mix = (a, b, k) => a + (b - a) * k;
-const SANS = '"Avenir Next", Avenir, "Segoe UI", sans-serif', SERIF = 'Charter, Georgia, serif';
+const SANS = '"Avenir Next", Avenir, "Segoe UI", sans-serif';
 function text(s, x, y, size, { color = WHITE, weight = 500, align = "left", alpha = 1, face = SANS } = {}) { if (alpha <= 0) return 0; X.globalAlpha = alpha; X.fillStyle = color; X.textAlign = align; X.font = `${weight} ${size}px ${face}`; X.fillText(s, x, y); X.globalAlpha = 1; return X.measureText(s).width; }
 function box(x, y, w, h, color, alpha = 1) { X.globalAlpha = alpha; X.fillStyle = color; X.fillRect(x, y, w, h); X.globalAlpha = 1; }
 function water() { const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#12495a"); g.addColorStop(0.55, INK); g.addColorStop(1, "#04161c"); X.fillStyle = g; X.fillRect(-W, -H, 3 * W, 3 * H); }
@@ -27,13 +27,13 @@ const words = san => { if (san.startsWith("O-O-O")) return "Castles long"; if (s
 // ---- 1. the two papers surface
 function paper(x, y, tilt, alpha, t, start, p) {
   if (alpha <= 0) return; X.save(); X.translate(x, y); X.rotate(tilt); X.globalAlpha = alpha;
-  X.fillStyle = "rgba(2,14,18,.45)"; X.fillRect(-318, -372, 660, 770); X.fillStyle = PAPER; X.fillRect(-330, -385, 660, 770);
-  p.title.forEach((s, i) => text(s, 0, -290 + i * 46, 38, { color: "#16272c", weight: 700, align: "center", face: SERIF, alpha }));
-  p.who.forEach((s, i) => text(s, 0, -178 + i * 30, 21, { color: "#4b5b5e", align: "center", face: SERIF, alpha }));
-  for (let c = 0; c < 2; c++) for (let i = 0; i < 15; i++) box(-280 + c * 290, -92 + i * 27, i % 7 === 6 ? 160 : 270, 7, "#cfccbd", alpha);       // the text itself is only hinted at
+  X.fillStyle = "rgba(2,14,18,.45)"; X.fillRect(-318, -372, 660, 770); X.fillStyle = PANEL; X.fillRect(-330, -385, 660, 770);
+  p.title.forEach((s, i) => text(s, 0, -290 + i * 46, 38, { color: WHITE, weight: 700, align: "center", face: SANS, alpha }));
+  p.who.forEach((s, i) => text(s, 0, -178 + i * 30, 21, { color: SOFT, align: "center", face: SANS, alpha }));
+  for (let c = 0; c < 2; c++) for (let i = 0; i < 15; i++) box(-280 + c * 290, -92 + i * 27, i % 7 === 6 ? 160 : 270, 7, "#2c5660", alpha);       // the text itself is only hinted at
   const k = at(t, start, 1); box(-330, 48, 660 * k, 176, p.color, alpha * 0.96);
   p.idea.forEach((s, i) => text(s, 0, 112 + i * 50, 36, { color: INK, weight: 700, align: "center", alpha: alpha * at(t, start + 0.6, 0.6) }));
-  text(p.where, 0, 345, 23, { color: "#4b5b5e", align: "center", face: SERIF, alpha }); X.restore(); X.globalAlpha = 1;
+  text(p.where, 0, 345, 23, { color: SOFT, align: "center", face: SANS, alpha }); X.restore(); X.globalAlpha = 1;
 }
 function papers(t) {
   water(); text("Two machines that learned to be human", W / 2, 116, 56, { align: "center", weight: 700, alpha: at(t, 0.1) });
@@ -43,14 +43,15 @@ function papers(t) {
   foot(ALLIE, 1024); foot(MAIA);
 }
 
-// ---- nerd corner: formulas on a strip of paper, code in a terminal, the reference at the foot
+// ---- nerd corner: formulas on a panel in the colours of the water, code in a terminal, the reference at the foot
 const MONO = 'Menlo, "SF Mono", Consolas, monospace';
 function math(parts, x, y, size, alpha, shown = 99) {                              // [text, "i" italic | "" plain | "_" below | "^" above, group]
   for (const [w, how = "", group = 0] of parts) { const small = how === "_" || how === "^"; const dy = how === "_" ? size * 0.22 : how === "^" ? -size * 0.38 : 0;
-    x += text(w, x, y + dy, small ? size * 0.62 : size, { face: SERIF, weight: how === "" ? 500 : "italic 500", color: "#16272c", alpha: alpha * (group <= shown ? 1 : 0.18) || 0.001 }); }
+    x += text(w, x, y + dy, small ? size * 0.62 : size, { face: SANS, weight: how === "" ? 500 : "italic 500", color: WHITE, alpha: alpha * (group <= shown ? 1 : 0.18) || 0.001 }); }
   return x;
 }
-function strip(x, y, w, h, alpha) { box(x + 8, y + 10, w, h, "#020e12", alpha * 0.45); box(x, y, w, h, PAPER, alpha); }
+function strip(x, y, w, h, alpha) { box(x, y, w, h, PANEL, alpha); box(x, y, 6, h, SAND, alpha); }
+const about = r => `rated about ${Math.round(r / 50) * 50}`;
 function terminal(x, y, w, title, lines, t, start, size = 21) {
   const a = at(t, start, 0.4), h = 58 + lines.length * size * 1.55; if (a <= 0) return;
   box(x, y, w, h, "#000000", a); box(x, y, w, 34, "#1c1c1c", a); ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { X.globalAlpha = a; X.fillStyle = c; X.beginPath(); X.arc(x + 20 + i * 21, y + 17, 6, 0, 7); X.fill(); X.globalAlpha = 1; });
@@ -60,25 +61,25 @@ function terminal(x, y, w, title, lines, t, start, size = 21) {
 }
 const ALLIE = "Zhang, Y., Jacob, A. P., Lai, V., Fried, D., & Ippolito, D. (2025). Human-Aligned Chess With a Bit of Search. ICLR 2025. arXiv:2410.03893. https://doi.org/10.48550/arXiv.2410.03893";
 const MAIA = "Monroe, D., Eilender, G., Chalmers, P., Tang, Z., & Anderson, A. (2026). Chessformer: A Unified Architecture for Chess Modeling. ICLR 2026. arXiv:2605.19091. https://doi.org/10.48550/arXiv.2605.19091";
-function foot(line, y = 1056) { X.font = `500 20px ${SERIF}`; const size = Math.min(20, 20 * 1660 / X.measureText(line).width); text(line, 130, y, size, { face: SERIF, color: SOFT }); }
+function foot(line, y = 1056) { X.font = `500 20px ${SANS}`; const size = Math.min(20, 20 * 1660 / X.measureText(line).width); text(line, 130, y, size, { face: SANS, color: SOFT }); }
 
 // ---- 2. Allie: guess the next word
 function allie(t) {
   water(); const s = DATA.sentence, x = 130, B = [1270, 160, 520];
   text("Allie", x, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("A chatbot guesses the next word. Allie guesses the next move.", x + 210, 112, 36, { color: SOFT, alpha: at(t, 0.5) });
-  let q = x; X.font = `500 42px ${SERIF}`;
-  ["The", "cat", "sat", "on", "the"].forEach((w, i) => { q += text(w, q, 204, 42, { face: SERIF, color: PAPER, alpha: at(t, 1.2 + i * 0.25, 0.3) || 0.001 }) + 16; });
-  text("mat?", q, 204, 42, { face: SERIF, color: SAND, weight: 700, alpha: at(t, 3, 0.6) }); box(q, 216, 92, 4, SAND, at(t, 2.6, 0.3));
+  let q = x; X.font = `500 42px ${SANS}`;
+  ["The", "cat", "sat", "on", "the"].forEach((w, i) => { q += text(w, q, 204, 42, { face: SANS, color: WHITE, alpha: at(t, 1.2 + i * 0.25, 0.3) || 0.001 }) + 16; });
+  text("mat?", q, 204, 42, { face: SANS, color: SAND, weight: 700, alpha: at(t, 3, 0.6) }); box(q, 216, 92, 4, SAND, at(t, 2.6, 0.3));
   const start = 4.2, each = 0.25; let cx = x, cy = 256;                             // the game as a sentence
   s.words.forEach((w, i) => { const a = at(t, start + i * each, 0.3), wide = 26 + w.length * 21; if (cx + wide > 1180) { cx = x; cy += 72; } box(cx, cy, wide, 58, i % 2 ? "#17424f" : "#c4ded8", a); text(w, cx + wide / 2, cy + 40, 31, { align: "center", weight: 600, color: i % 2 ? WHITE : INK, alpha: a }); cx += wide + 10; });
   const end = start + s.words.length * each, a = at(t, end + 0.2, 0.4); if (cx + 90 > 1180) { cx = x; cy += 72; }
   X.globalAlpha = a; X.strokeStyle = SAND; X.lineWidth = 5; X.strokeRect(cx + 3, cy + 3, 84, 52); X.globalAlpha = 1; text("?", cx + 45, cy + 41, 36, { align: "center", weight: 700, color: SAND, alpha: a });
   s.next.forEach(([san, , p], i) => bar(words(san), p, x, 462 + i * 80, 1050, FISH, at(t, end + 0.9 + i * 0.35, 0.5), at(t, end + 1.1 + i * 0.35, 1)));
-  board(s.fen, ...B, at(t, end - 0.6)); s.next.forEach(([, m, p], i) => arrow(m, s.fen.split(" ")[1] === "b", ...B, FISH, at(t, end + 1.1 + i * 0.35) * 0.92, 0.35 + p / 45));
+  board(s.fen, ...B, at(t, end - 0.6)); text(`a player ${about(s.rating)}`, B[0], 722, 26, { color: SOFT, alpha: at(t, end - 0.4) }); s.next.forEach(([, m, p], i) => arrow(m, s.fen.split(" ")[1] === "b", ...B, FISH, at(t, end + 1.1 + i * 0.35) * 0.92, 0.35 + p / 45));
   const n = end + 3.6, step = t < n + 2 ? 1 : t < n + 3.6 ? 2 : 3, f = at(t, n, 0.6), m = (w, how, g) => [w, how, g];
   strip(x, 800, 930, 150, f);
   math([m("−log p", "i", 1), m("θ", "_", 1), m("(m", "i", 1), m("i", "_", 1), m(" | m", "i", 1), m("<i", "_", 1), m(")", "i", 1), m("  +  (t", "i", 2), m("θ", "_", 2), m("(m", "i", 2), m("<i", "_", 2), m(") − t", "i", 2), m("i", "_", 2), m(")", "i", 2), m("2", "^", 2), m("  +  (v", "i", 3), m("θ", "_", 3), m("(m", "i", 3), m("<i", "_", 3), m(") − v)", "i", 3), m("2", "^", 3)], x + 30, 866, 35, f, step);
-  [["guess the move", 1, 40], ["guess the thinking time", 2, 330], ["guess the result", 3, 655]].forEach(([w, g, dx]) => text(w, x + dx, 922, 25, { color: "#8a4a1c", weight: 700, alpha: f * (g <= step ? 1 : 0.001) }));
+  [["guess the move", 1, 40], ["guess the thinking time", 2, 330], ["guess the result", 3, 655]].forEach(([w, g, dx]) => text(w, x + dx, 922, 25, { color: SAND, weight: 700, alpha: f * (g <= step ? 1 : 0.001) }));
   terminal(1090, 796, 700, "allie/lichess/reference.py   MIT, © 2026 Yiming Zhang", ["# one look at the game, three answers", "lp, wdl, time = (z[..., s].log_softmax(-1)", "    for s in (MOVE, WDL, TIME))"], t, n + 4.4);
   text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, n + 1) }); foot(ALLIE);
 }
@@ -87,7 +88,7 @@ function allie(t) {
 function maia(t) {
   water(); const d = DATA.dial, L = DATA.look, x = 130, y = 170, z = 650, s = z / 8, black = d.fen.split(" ")[1] === "b", phase = at(t, 13, 0.8), one = at(t, 1.2) * (1 - phase), R = 870, wide = 920;
   text("Maia-3", x, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text(t < 13.4 ? "Before it guesses, every square asks: which others matter to me?" : "The same board, seen by a beginner or by a master.", x + 290, 112, 36, { color: SOFT, alpha: at(t, 0.5) * Math.max(0.02, Math.abs(1 - 2 * phase)) });
-  board(d.fen, x, y, z, at(t, 0.5));
+  board(d.fen, x, y, z, at(t, 0.5)); text("asked about a player rated 1600", x, 848, 22, { color: SOFT, alpha: one });
   if (one > 0) {                                                                   // the real attention, as light on the squares
     const n = L.from.length, turn = clamp((t - 1.8) / 10.4) * n, i = Math.min(n - 1, Math.floor(turn)), f = turn - i, k = one * ease(f / 0.12) * (i === n - 1 ? 1 : 1 - ease((f - 0.9) / 0.1)), who = L.from[i], most = Math.max(...Object.entries(who.weights).filter(([q]) => q !== who.square).map(([, w]) => w));
     for (const [q, w] of Object.entries(who.weights)) { const [c, r] = spot(q, black); if (q === who.square) continue; X.globalAlpha = k * 0.74 * (1 - Math.min(1, w / most)); X.fillStyle = "#04161c"; X.fillRect(x + c * s, y + r * s, s, s); X.globalAlpha = k * 0.55 * (w / most) ** 2; X.fillStyle = SAND; X.fillRect(x + c * s, y + r * s, s, s); }
@@ -97,10 +98,10 @@ function maia(t) {
     const f1 = at(t, 4.5) * (1 - phase), hot = at(t, 6.5);
     strip(R, 440, wide, 210, f1);
     const q = math([["attention  =  softmax"], ["( "], ["Q K", "i"], ["⊤", "^"], [" / √d", "i"], ["  +  "]], R + 36, 528, 42, f1); box(q - 6, 490, 40, 52, CORAL, f1 * 0.45 * hot); math([["B", "i"], [" ) "], ["V", "i"]], q, 528, 42, f1);
-    text("which squares fit together", R + 310, 612, 24, { color: "#8a4a1c", weight: 700, alpha: f1 }); text("the paper’s idea", q - 60, 612, 24, { color: "#8a4a1c", weight: 700, alpha: f1 * hot });
+    text("which squares fit together", R + 310, 612, 24, { color: SAND, weight: 700, alpha: f1 }); text("the paper’s idea", q - 60, 612, 24, { color: SAND, weight: 700, alpha: f1 * hot });
     text("B is worked out anew for every board: a file, a diagonal,", R, 712, 30, { color: SOFT, alpha: f1 * hot }); text("a knight’s jump can matter here and not there.", R, 754, 30, { color: SOFT, alpha: f1 * hot });
   }
-  terminal(x, 850, 860, "maia3/models.py   CSSLab, AGPL-3.0", t < 13.4 ? ["# B: one number for every pair of squares, 64 x 64", 'b = torch.einsum("bhi,oi->bho", y, self.gab_weight)', "return b.view(B, self.num_heads, 64, 64)"] : ["# every square is told both ratings", "embs = torch.cat([tokens, self_elo_embs,", "                  oppo_elo_embs], dim=-1)"], t < 13.4 ? t : t - 13.4, t < 13.4 ? 7.5 : 1.2);
+  terminal(x, 862, 860, "maia3/models.py   CSSLab, AGPL-3.0", t < 13.4 ? ["# B: one number for every pair of squares, 64 x 64", 'b = torch.einsum("bhi,oi->bho", y, self.gab_weight)', "return b.view(B, self.num_heads, 64, 64)"] : ["# every square is told both ratings", "embs = torch.cat([tokens, self_elo_embs,", "                  oppo_elo_embs], dim=-1)"], t < 13.4 ? t : t - 13.4, t < 13.4 ? 7.5 : 1.2);
   if (phase > 0) {
     const n = d.ratings.length - 1, pos = n * ease((t - 15) / 9), i = Math.min(n - 1, Math.floor(pos)), f = pos - i, on = phase, cx = R + wide / 2, cy = 345, rad = 150, ang = k => Math.PI * (1 + k), rating = mix(d.ratings[i], d.ratings[i + 1], f);
     X.globalAlpha = on; X.lineWidth = 20; X.lineCap = "round"; X.strokeStyle = "#17424f"; X.beginPath(); X.arc(cx, cy, rad, Math.PI, 2 * Math.PI); X.stroke(); X.strokeStyle = SAND; X.beginPath(); X.arc(cx, cy, rad, Math.PI, ang(pos / n + 0.001)); X.stroke();
@@ -110,7 +111,7 @@ function maia(t) {
     const g = Math.round(100 * (5000 - rating) / 5000), f2 = at(t, 16, 0.6); strip(1020, 812, 770, 190, f2);
     math([["e", "i"], ["k", "_"], ["  =  γ e", "i"], ["weak", "_"], ["  +  (1 − γ) e", "i"], ["strong", "_"]], 1050, 864, 38, f2);
     math([["γ  =  (5000 − k) / 5000  =  " + g + "%", "i"]], 1050, 922, 34, f2);
-    text(`k is the rating: ${g}% weakest level + ${100 - g}% strongest level`, 1050, 976, 24, { color: "#8a4a1c", weight: 700, alpha: f2 });
+    text(`k is the rating: ${g}% weakest level + ${100 - g}% strongest level`, 1050, 976, 24, { color: SAND, weight: 700, alpha: f2 });
   }
   foot(MAIA);
 }
@@ -118,11 +119,11 @@ function maia(t) {
 // ---- 4. why we needed them, and our own formula
 function why(t) {
   water(); const r = DATA.rare, x = 130; text("They were built to play like us.", x, 116, 58, { weight: 700, alpha: at(t, 0.1) }); text("We use them backwards.", 1015, 116, 58, { weight: 700, color: SAND, alpha: at(t, 1.6) });
-  board(r.fen, x, 180, 780, at(t, 0.6)); arrow(r.played, false, x, 180, 780, CORAL, at(t, 2.6), 1);
+  board(r.fen, x, 180, 730, at(t, 0.6)); arrow(r.played, false, x, 180, 730, CORAL, at(t, 2.6), 1); text(`a player ${about(r.rating)}`, x, 948, 28, { color: SOFT, alpha: at(t, 0.8) });
   const card = (y, who, says, color, s) => { const a = at(t, s, 0.6); box(970, y, 820, 128, "#123b47", a); box(970, y, 10, 128, color, a); text(who, 1008, y + 48, 29, { color: SOFT, alpha: a }); text(says, 1008, y + 98, 42, { weight: 700, color, alpha: a }); };
   card(180, "The engine", "“The best move on the board.”", CORAL, 3.2); card(322, "Allie", "“Under 1% of players find it.”", FISH, 4.8); card(464, "Maia-3", "“Under 1%. I agree.”", FISH, 6.2);
   const f = at(t, 8); strip(970, 632, 820, 150, f); math([["evidence", "i"], ["  =  log "]], 1000, 722, 35, f);
-  text("chance with a computer’s help", 1500, 696, 30, { face: SERIF, color: "#16272c", align: "center", alpha: f }); box(1262, 709, 476, 3, "#16272c", f); text("chance for a person of this level", 1500, 746, 30, { face: SERIF, color: "#16272c", align: "center", alpha: f });
+  text("chance with a computer’s help", 1500, 696, 30, { face: SANS, color: WHITE, align: "center", alpha: f }); box(1262, 709, 476, 3, WHITE, f); text("chance for a person of this level", 1500, 746, 30, { face: SANS, color: WHITE, align: "center", alpha: f });
   terminal(970, 812, 820, "fishy/models/human_evidence.py   ours", ["return np.log(helped / honest)"], t, 9.4, 26);
   text("A good move is not evidence. A good move that hardly anyone finds is a clue.", x, 1006, 32, { weight: 600, color: SAND, alpha: at(t, 10.6) });
   foot("Allie: Zhang et al. (2025), https://doi.org/10.48550/arXiv.2410.03893     Maia-3: Monroe et al. (2026), https://doi.org/10.48550/arXiv.2605.19091");
@@ -177,16 +178,16 @@ function regan(t) {
   water(); text("The professor", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Built to find cheating. Ken Regan checks games for FIDE, the world chess federation.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
   const f = at(t, 1.6), g = at(t, 5.6), L = 130; strip(L, 240, 800, 250, f);
   math([["p", "i"], ["i", "_"], ["  =  p", "i"], ["0", "_"], ["α", "^"], ["       α  =  exp( (δ", "i"], ["i", "_"], [" / s)", "i"], ["c", "^"], [" )", "i"]], L + 36, 322, 46, f);
-  [["p", "chance of playing move i"], ["δ", "how much worse than the best move"], ["s, c", "how sharp and how steady the player is, from the rating"]].forEach(([a, b], i) => { text(a, L + 36, 382 + i * 38, 27, { face: SERIF, weight: "italic 600", color: "#8a4a1c", alpha: f }); text(b, L + 110, 382 + i * 38, 25, { color: "#16272c", alpha: f }); });
+  [["p", "chance of playing move i"], ["δ", "how much worse than the best move"], ["s, c", "how sharp and how steady the player is, from the rating"]].forEach(([a, b], i) => { text(a, L + 36, 382 + i * 38, 27, { face: SANS, weight: "italic 600", color: SAND, alpha: f }); text(b, L + 110, 382 + i * 38, 25, { color: WHITE, alpha: f }); });
   strip(L, 540, 800, 190, g); math([["z", "i"], ["  =  "]], L + 36, 648, 50, g || 0.001);
-  text("best moves found − best moves expected", L + 470, 618, 32, { face: SERIF, color: "#16272c", align: "center", alpha: g }); box(L + 160, 636, 620, 3, "#16272c", g); math([["1.15 × √ Σ p", ""], ["1", "_"], [" (1 − p", ""], ["1", "_"], [")", ""]], L + 320, 684, 34, g || 0.001);
+  text("best moves found − best moves expected", L + 470, 618, 32, { face: SANS, color: WHITE, align: "center", alpha: g }); box(L + 160, 636, 620, 3, WHITE, g); math([["1.15 × √ Σ p", ""], ["1", "_"], [" (1 − p", ""], ["1", "_"], [")", ""]], L + 320, 684, 34, g || 0.001);
   terminal(L, 780, 800, "regan.py   ours, from the paper; missing details guessed", ["# the chance of every move, then how far off", "p = np.where(real, np.exp(np.where(real, alpha, 0) * log_p0), 0)", '(pl.col("hit") - pl.col("p")).sum() / pl.col("pv").sum().sqrt()'], t, 8.6, 19);
   const R = 1010; text("What FIDE got from the analysis", R, 282, 36, { weight: 700, color: FISH, alpha: at(t, 11) });
   text("Online: cheating in 32 to 55 of the games checked.", R, 336, 31, { alpha: at(t, 11.6) }); text("Over the board: no statistical evidence.", R, 380, 31, { alpha: at(t, 13) });
   text("Its limit, by Regan’s own estimate", R, 474, 36, { weight: 700, color: FISH, alpha: at(t, 14.6) }); text("It takes about three helped moves a game,", R, 528, 31, { alpha: at(t, 15) }); text("for six to nine games, for a fair chance.", R, 572, 31, { alpha: at(t, 15) });
   box(R, 624, 780, 3, DIM, at(t, 17)); text("On our volunteers, one game at a time", R, 684, 36, { weight: 700, color: FISH, alpha: at(t, 17) });
   text("79%", R, 800, 100, { weight: 700, alpha: at(t, 17.6) }); text("our version of Regan’s idea", R + 250, 788, 31, { color: SOFT, alpha: at(t, 17.6) });
-  text("90%", R, 912, 100, { weight: 700, color: SAND, alpha: at(t, 19) }); text("our detector: we get there later", R + 250, 900, 31, { color: SOFT, alpha: at(t, 19) });
+  text("90%", R, 912, 100, { weight: 700, color: SAND, alpha: at(t, 19) }); text("our detector", R + 250, 900, 31, { color: SOFT, alpha: at(t, 19) });
   foot("Regan’s analysis: FIDE Ethics & Disciplinary Commission, Case 2/2023, 10.5–10.13 and 12.7. Built for long games over the board. 79%: 395 blitz games; 90%: 364 of nearly the same games.", 1026); foot(REGAN);
 }
 
@@ -205,12 +206,12 @@ function layer(t) {
 // ---- 9. what a critical moment is: one ordinary position and two critical ones, all real
 function critical(t) {
   water(); text("The critical moment", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("How much would a typical player of this level lose here?", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
-  [["obvious", "Take the queen", "Everybody finds it. Nothing at stake.", 1.4], ["defend", "Only one move holds", "Most people would let it slip.", 6], ["punish", "A hidden chance", "Hardly anybody would see it.", 11.4]].forEach(([kind, name, says, s], i) => {
+  [["obvious", "A clear pin", "The rook can’t move: the king is behind it.", 1.4], ["defend", "Only one move holds", "Most people would let it slip.", 6], ["punish", "A hidden chance", "Hardly anybody would see it.", 11.4]].forEach(([kind, name, says, s], i) => {
     const r = DATA.critical[kind], x = 130 + i * 575, a = at(t, s, 0.5), black = r.fen.split(" ")[1] === "b", c = i ? SAND : FISH; if (a <= 0) return;
     const pc = p => p < 1 ? "under 1%" : p > 99 ? "over 99%" : `${Math.round(p)}%`;
     text(name, x, 256, 38, { weight: 700, color: c, alpha: a }); board(r.fen, x, 284, 500, a);
-    if (i) arrow(r.usual, black, x, 284, 500, FISH, at(t, s + 1.2), 0.8); arrow(r.best, black, x, 284, 500, CORAL, at(t, s + (i ? 2.6 : 1.2)), 0.8);
-    text(`${black ? "Black" : "White"} to move`, x, 822, 26, { color: SOFT, alpha: a });
+    if (i) arrow(r.usual, black, x, 284, 500, FISH, at(t, s + 1.2), 0.8); arrow(r.best, black, x, 284, 500, CORAL, at(t, s + (i ? 2.6 : 1.2)), 0.8); if (!i) arrow("b5e2", black, x, 284, 500, SAND, at(t, s + 2), 0.8);
+    text(`${black ? "Black" : "White"} to move, ${about(r.rating)}`, x, 822, 26, { color: SOFT, alpha: a });
     if (i) text(`usual move, ${pc(r.play)}: winning chance ${r.then}%`, x, 866, 26, { color: FISH, alpha: at(t, s + 1.2) });
     text(`best move, ${pc(r.find)}: winning chance ${r.win}%`, x, i ? 906 : 866, 26, { color: CORAL, weight: 600, alpha: at(t, s + (i ? 2.6 : 1.2)) });
     text(says, x, 962, 28, { alpha: at(t, s + (i ? 3.4 : 2)) });
@@ -230,7 +231,7 @@ function oneMove(t) {
   strip(130, 720, 700, 130, at(t, 5.4)); math([["stakes", "i"], ["  =  Σ  "], ["chance of a move", "i"], ["  ×  "], ["what it costs", "i"]], 160, 798, 33, at(t, 5.4) || 0.001);
   text("Not solved: from 2400 up it also flags 3 of 74 honest", R, 734, 30, { alpha: at(t, 12.6) }); text("players, not 1. And whoever picks the moment only", R, 774, 30, { alpha: at(t, 12.6) }); text("by feel is hidden again.", R, 814, 30, { alpha: at(t, 12.6) });
   text("Next step: look at both, side by side.", R, 886, 38, { weight: 700, color: SAND, alpha: at(t, 14.6) });
-  foot("Pretend help in real games. Left: 28 players, 100 blitz games each. Right: 279 honest players, 74 of them from 2400 up, 15 games each, help in the newer half, line at 1%.", 1000);
+  foot("Pretend help in real games. Left: 28 players, 100 blitz games each. Right: more than 250 honest players, 74 of them from 2400 up, 15 games each, help in the newer half, line at 1%.", 1000);
   foot("Numbers: Allie. Maia-3 points the same way: 8 to 44%, 5 to 27%, 14 to 5%, and 0 of 74 honest players flagged.", 1030);
 }
 

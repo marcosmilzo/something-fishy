@@ -17,13 +17,13 @@ import chess.svg
 HERE = Path(__file__).parent
 NETS = [[75, "Two helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]]
 IDEAS = [
-    {"name": "Thinking time", "why": "People think longer when a move is hard. Someone waiting for a computer, less so.", "bring": "A second witness that does not depend on the moves at all.",
+    {"name": "Thinking time", "why": "People think longer when a move is hard. With a computer’s help, less so.", "bring": "A second witness that does not depend on the moves at all.",
      "out": "The pattern is real. As an extra score it added nothing to the moves.", "big": "69%", "small": "on its own, one game at a time (50% is a coin flip)", "state": "The clock stays: Allie sees the time left at every move."},
     {"name": "Playing style", "why": "Maybe everybody plays with a kind of fingerprint.", "bring": "You would notice when somebody else’s moves appear in your games.",
-     "out": "There is one, but it is far too faint to recognise a person.", "big": "3 of 24", "small": "masters recognised; we had asked for 5", "state": "Left out."},
+     "out": "There is one, but our way of measuring it is too faint to recognise a person.", "big": "3 of 24", "small": "masters recognised; we had asked for 5", "state": "Next to try: Maia4All, a model that learns how one player plays."},
     {"name": "A sudden jump", "why": "When help starts, the level should jump.", "bring": "You are only compared with yourself, not with others.",
      "out": "It jumped for all 14 players. But honest play swings almost as much, by luck.", "big": "9 of 14", "small": "jumps were larger than luck alone can make", "state": "Left out."},
-    {"name": "Help after a shock", "why": "Something goes badly wrong, and the hand goes to the phone.", "bring": "We would know at which moments to look.",
+    {"name": "Help after a shock", "why": "After something goes badly wrong, the temptation is biggest.", "bring": "We would know at which moments to look.",
      "out": "It looked strong at first. Tested properly, it could not be confirmed.", "big": "36% or 15%", "small": "help started, after a shock or after a calm move", "state": "Left out."},
     {"name": "Better only when it counts", "why": "A strong player is better everywhere. A careful cheater, only at the key moments.", "bring": "It could protect honest strong players on a new account.",
      "out": "It helps, but still points at too many honest people.", "big": "13–15%", "small": "of strong honest players flagged; our limit was 10%", "state": "Left out."},
@@ -33,10 +33,17 @@ IDEAS = [
      "out": "Too strict. We take the average of the two instead.", "big": "half", "small": "of what Allie alone notices was lost", "state": "Replaced by the average."},
 ]
 OPEN = [["Critical moments", "The best next step: a second score, next to the first."], ["After a borrowed move", "Can the player go on alone? Only 53 cases so far, not enough."],
-        ["Help from a chatbot", "It may play more like a person than like an engine. Never tested."], ["Slower games", "The score works there too, but it notices less."]]
+        ["One player’s own style", "Maia4All learns it from that player’s games. It needs more games than we have."], ["Slower games", "The score works there too, but it notices less."]]
 DEPTH = [["One move", "played in a few seconds, somewhere online"], ["300,000 positions", "looked at by the engine, to judge that one move"], ["800,000 searches", "like that one"],
          ["240 billion positions", "in total, at the very least"], ["One laptop.", "On a desk. With the lid open."]]
 WORDS = {"dxe5": "Pawn takes on e5", "h3": "Pawn to h3", "Qb3": "Queen to b3", "Nbd2": "Knight to d2", "Nxe5": "Knight takes on e5"}
+
+
+def spoken(san: str) -> str:
+    if san.startswith("O-O"):
+        return "Castles"
+    piece = {"N": "Knight", "B": "Bishop", "R": "Rook", "Q": "Queen", "K": "King"}.get(san[0], "Pawn")
+    return f"{piece} {'takes on' if 'x' in san else 'to'} {re.findall('[a-h][1-8]', san)[-1]}"
 
 
 def build() -> str:
@@ -48,7 +55,10 @@ def build() -> str:
     games = [[m[3] for m in g["judged"].values()] for g in volunteer]
     pieces = {p: re.sub(r"<svg ", '<svg width="180" height="180" ', chess.svg.piece(chess.Piece.from_symbol(p)), count=1) for p in "KQRBNPkqrbnp"}
     pieces = {k: re.sub(r'(<svg [^>]*?) width="45" height="45"', r"\1", x) for k, x in pieces.items()}
-    data = {"rare": d["rare"][0], "obvious": d["obvious"][0], "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
+    easy = [d["obvious"][i] | {"says": spoken(d["obvious"][i]["san"])} for i in (2, 7, 4)]  # three ratings, a piece to take each time
+    assert min(e["human"] for e in easy) > 98
+    d["pulse"]["says"] = [spoken(chess.Board(f).san(chess.Move.from_uci(m))) for f, m in zip(d["pulse"]["fens"], d["pulse"]["played"], strict=True)]
+    data = {"rare": d["rare"][0], "obvious": d["obvious"][0], "easy": easy, "volunteers": 49, "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
             "words": WORDS, "pieces": pieces}
     page = (HERE / "documentary_frames.scenes.js").read_text()
     assert page.count("/*DATA*/null") == 1

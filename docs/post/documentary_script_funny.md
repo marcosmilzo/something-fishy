@@ -1,5 +1,5 @@
 # The script, the funny voice
-*Draft, 30 December 2026. Jokes about us and the machines, never about a real person or a volunteer. Same facts, same numbers and same pictures as the [plain version](documentary_script.md). Not published.*
+*Draft, 30 December 2026. Jokes about us and the machines, never about a real person or a volunteer. Same facts, same numbers and same pictures as the [plain version](documentary_script_plain.md). Not published. Kept for comparison: the one we work with is [documentary_script.md](documentary_script.md).*
 
 ---
 ## 0. Two moves
@@ -52,7 +52,7 @@
 > Both methods know how good a move is. Neither knows how human it is. For that, you need a machine that also makes mistakes.
 
 ## 3. Machines that play like us
-> Good news: they exist. Someone spent years making computers worse at chess. On purpose.
+> Good news: they exist. Someone made computers worse at chess. On purpose.
 >
 > This is Allie. Allie read 91 million games and learned to guess what you do next. Like your phone finishing your sentences, but in chess, and more often right.
 >
@@ -130,4 +130,4 @@
 ---
 
 ## The rest
-The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script.md). Once a voice is chosen, they get the same one.
+The live part, the ending, "Where we were wrong" and the bonus track are in the [plain version](documentary_script_plain.md). Once a voice is chosen, they get the same one.
