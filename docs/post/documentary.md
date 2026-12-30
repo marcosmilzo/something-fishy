@@ -185,6 +185,8 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 | The critical moment, One move can be enough | [critical-moments.md](../critical-moments.md), [player-score.md](../player-score.md) |
 
 ## To record: screen recordings only
+**The slides need no recording:** [documentary_videos.swift](../../scripts/analysis/documentary_videos.swift) saves each one as a video in `data/film/`, with 3 seconds of waiting at every step. Run it again after a slide changes. What follows is only for the reveal.
+
 The test itself ran on 30 December in the background, without filming. Its result stays unopened.
 1. Start the screen recording (Shift-Command-5, whole screen, microphone on).
 2. Player by player: replay, our guess, what the program saw, reveal. Two or three players in full.
