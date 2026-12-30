@@ -1,6 +1,6 @@
 # Detecting engine assistance with human move models: technical summary
 
-*Draft, updated 29 December 2026, before the final test. Simple version: [simple.md](simple.md). Every number links to a note that names the script and sample behind it.*
+*Draft, updated 30 December 2026, with the final test. Simple version: [simple.md](simple.md). Every number links to a note that names the script and sample behind it.*
 
 ## Abstract
 We score each move by the log-likelihood ratio between an assisted player and an honest player of the same rating, taking the honest side from a pretrained human move model. On ChessFraud (KDD 2026; hint-level ground truth, 5+0 blitz) this reaches a per-game AUC of **0.90** (95% CI 0.85–0.94) on 364 player-games of 30 open players rated below 2400, against 0.81 for the best score without a human model, and **0.73** (0.67–0.81) against 0.58 when at most 25% of moves were assisted. No parameter was fitted to assisted games. At a threshold set for 1% FPR on 1,279 honest Lichess blitz games, recall is 49% (38–61) and 0 of 200 honest ChessFraud games are flagged. The finished detector returns one score per player and its rank among 279 honest players, with no threshold; synthetic assistance on two critical moves per game over half of 25 games puts 75% of accounts in the top 1%, careful assistance on one move per game 4%. A held-out set of 17 players is still unopened. Separately, a three-constant formula reproduces 73–74% of the variance in Chess.com's published Strength Scores.
@@ -148,7 +148,7 @@ Synthetic assistance in half of the games, share of accounts with at most 3 of 2
 
 ## Limitations
 - **Few players.** The headline AUC rests on 30 volunteers who were instructed to cheat, the ≤25% result on 39 games.
-- **Reused open set.** Many scores were tried on the same open players, so optimism from selection is possible. The 17 locked players are the only clean confirmation.
+- **Reused open set.** Many scores were tried on the same open players, so optimism from selection is possible. The 17 locked players are the only clean confirmation (AUC 0.87).
 - **Same engine family.** ChessFraud's plugin showed Stockfish 15 lines; we use Stockfish too. lc0 was tested with synthetic assistance only (H12); a language model is untested.
 - **FPR.** The per-game 1% rests on about 13 honest games, and by rating varies between 0.3% and 1.9%. The rank of a player cannot resolve below 1 in 279.
 - **Comparison group.** Long-standing, active accounts only; new or fast-improving players can rank high without assistance.
@@ -156,8 +156,10 @@ Synthetic assistance in half of the games, share of accounts with at most 3 of 2
 - **Null purity.** "Trusted" players may include undetected cheaters.
 - **Scope.** H1–H10 cover blitz below 2400 only; the finished detector's scope is given in its section.
 
-## Next
-One final evaluation on the 17 locked players, with everything frozen. Its reading is fixed in `scripts/analysis/final_test.py`: single-game AUC at most 10 points below the open players' (0.88 with the finished score, both models, all ratings), and at most one honest set of 10 to 25 games with 3 or fewer of 279 honest players above it. The result goes here whatever it is.
+## Final evaluation
+One evaluation on the 17 locked players, with everything frozen. Its reading was fixed in `scripts/analysis/final_test.py`: single-game AUC at most 10 points below the open players' (0.88 with the finished score, both models, all ratings), and at most one honest set of 10 to 25 games with 3 or fewer of 279 honest players above it.
+
+**Result: passed, at the limit on honest play.** AUC 0.87 (95% range 0.80 to 0.93; 125 helped and 151 honest games) against 0.88. One of 8 honest sets had 3 or fewer of 279 above it, the maximum allowed; so did 7 of 7 helped sets. Eight honest sets cannot measure a false positive rate. Details and the largest mistakes: [player-score.md](../player-score.md).
 
 A remedy for under-rated strong players was tested and left out: marginalising over an honest level 0–800 points above the account flags 1% (Allie) and 6% (Maia-3) of the 2400+ group, but detects careful two-moves-per-game assistance at only 59% and 25%; the pre-set criterion (≥50% with both) is not met ([critical-moments.md](../critical-moments.md)).
 

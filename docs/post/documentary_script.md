@@ -4,7 +4,6 @@
 **How to use it**
 - Read aloud only the lines with a bar on the left. *(click)* = next step of the picture.
 - One line is one breath. A longer stop at *(pause)*.
-- **[Square brackets]** are the numbers of the final test, filled in after the reveal.
 - Other voices, kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
 
 ---
@@ -219,7 +218,7 @@
 ---
 
 ## 10. Seventeen doors
-*Picture: "Seventeen doors". If the reveal was recorded, it follows here.*
+*Picture: "Seventeen doors".*
 
 > 49 volunteers. We worked with 32.
 >
@@ -231,35 +230,54 @@
 >
 > *(click)* We opened them once.
 
-*Record the one that happened:*
-
-**A: it held**
-> **[Result]** out of 100, on people it had never met. And **[number]** of **[number]** honest sets ended up at the top.
+**What came out**
+*Picture: "What came out", one number at a time.*
+> *(click)* 87 out of 100. On the players we knew, it was 88. So it did not just learn them by heart.
 >
-> It passed. On 17 people who were asked to cheat. That is worth something. It is not proof against everyone.
-
-**B: it did not hold**
-> **[Result]** out of 100, on people it had never met. And **[number]** of **[number]** honest sets ended up at the top.
+> *(click)* Seven people had enough games with help to judge them properly. All seven ended up at the very top.
 >
-> It did not pass. That is what the closed doors were for. Without them, this film would be telling you that it works.
+> *(click)* And eight had enough honest games. One of those ended up at the top too. We had allowed one.
+>
+> *(click)* So it passed. The way you pass an exam when the last question was a guess.
+>
+> It is 17 people, who were asked to cheat. That is worth something. It is not proof against everyone.
 
 ---
 
 ## 11. Where we were wrong
-*Written after the reveal; this is the frame. Picture: "Where we were wrong", then the replay at the moves that fooled us.*
+*Pictures: "The help we did not see", "The honest game that looked like help", "Honest games, at the very top", "The last lines".*
 
-> One game had help, and looked completely normal. **[Which move, and why it was missed.]**
+**The help we did not see**
+> We looked at the biggest mistakes. One of each kind.
 >
-> One game was honest, and looked strange. **[What fooled us.]** Imagine it was yours.
+> *(click)* Here, somebody had help for 27 moves. We saw nothing.
 >
-> And no, we did not go back and fix the program.
+> *(click)* Because 19 of those moves are what most people would play anyway. Asking a computer whether to push the last pawn. It said yes.
+
+**The honest game that looked like help**
+> And the other way round. No help at all.
+>
+> *(click)* 40 of 49 moves are the computer's first choice. This one, 3 people in 100 would find.
+>
+> *(click)* Not one of our honest players looks stranger. It was simply a very good day.
+>
+> *(pause)* Imagine it was yours. And somebody shows you a chart.
+
+**Honest games, at the very top**
+> This is the one that made it to the top. 19 games, all honest.
+>
+> *(click)* 16 look normal. Three do not. *(click)* And three are enough.
+>
+> We did not go back and fix the program. That was the deal.
 
 **The last lines**
 > So can you catch a chess cheater with a laptop?
 >
-> Sometimes. The loud ones.
+> *(click)* Sometimes. The loud ones.
 >
-> The program can tell you where to look. *(pause)* It can't tell you who cheated.
+> *(click)* The program can tell you where to look.
+>
+> *(click)* It can't tell you who cheated.
 
 ---
 
@@ -370,6 +388,7 @@
 ---
 
 ## Credits, to show or to read
+*Picture: "Credits".*
 > The games with help come from ChessFraud, and from volunteers who agreed to take part. The human models are Allie and Maia-3. The code was written with an AI, Claude. The engine is Stockfish. The honest games come from Lichess. The chess pieces were drawn by Colin Burnett. Thank you.
 
 *On screen: the exact credit lines from the [audit](../audit-before-publishing.md#credits-to-put-on-screen-and-in-the-description), and the full paper references as at the foot of the pictures.*

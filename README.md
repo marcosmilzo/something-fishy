@@ -61,7 +61,7 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] A cheater with another engine (lc0): noticed on average 3 to 4 points less than one using our own engine, up to 13 less where we notice most
 - [x] Rapid games tested, 800 to 2399
 - [x] Peer review of the whole method, and its fixes ([peer-review.md](docs/peer-review.md))
-- [ ] Final test, once, on 17 locked ChessFraud players
+- [x] Final test, once, on 17 locked ChessFraud players: **passed.** One helped and one honest game are told apart 87% of the time (88% on the players we knew); 1 of 8 honest sets ended at the very top, the most we had allowed ([player-score.md](docs/player-score.md))
 - [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
 
 ## Our rules

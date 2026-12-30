@@ -267,10 +267,26 @@ The tables above this section use the replaced 1% line, model by model; this one
 - **With the count** (`rapid_count.py`, added afterwards, honest players over the same number of games): 1 of 169 honest rapid players (0.6%) scores above all 279 honest blitz players, 24 (14%) have at most 28 above them.
 - Limits: nothing from 2400 up; only 15 players below 1200; made-up help.
 
+### The final test on the 17 locked players (2026-12-30): passed, at the limit for honest games
+`scripts/analysis/final_test.py locked`, output `data/analysis/final_test/locked.txt`. Run once, with the detector frozen; reading fixed before. 125 helped and 151 honest games.
+
+| | Needed | Locked players | Open players |
+|---|---:|---:|---:|
+| One game at a time: AUC | 78% or more | **87%** (80 to 93) | 88% (83 to 92) |
+| Honest sets with 3 or fewer of 279 higher | at most 1 | **1 of 8** | 0 of 17 |
+| Helped sets with 3 or fewer of 279 higher | not part of the reading | 7 of 7 | 11 of 11 |
+
+- **What it says:** the score did not fall apart on people it had never seen. **What it does not say:** that false alarms are rare. 1 of 8 is the most we had allowed, and 8 sets cannot measure a rate.
+- **The largest mistakes** (`scripts/analysis/documentary_wrong.py`, chosen by rule):
+  - *Missed:* a helped game, rated about 2600, 119 of 279 higher. 27 of 62 judged moves had help, but 19 of those are what most people would play anyway.
+  - *Honest, looked helped:* rated about 1900, 0 of 279 higher. 40 of 49 judged moves were the engine's first choice; no help recorded.
+  - *The honest set at the top:* rated about 2250, 19 games, 0 of 279 higher. 16 games look normal, 3 do not. Without those 3, 96 honest players are higher (looked at afterwards).
+- "Honest" means: no help recorded in that game by ChessFraud. Nothing was changed because of these mistakes.
+
 ### Cautions
 - The made-up helper picks among near-equal moves by Allie's own chances and from our engine's search, so Allie's numbers in the first table are on the kind side. Maia-3 does not have the first advantage.
 - 0 of 28 honest players cannot prove a 1% false alarm rate: up to about 1 in 10 would still fit. That needs the full honest set.
 - The lines come from accounts put together from other players' single games, without personal habits.
-- The same 32 open players were used for many earlier tests. The locked 17 decide.
+- The same 32 open players were used for many earlier tests. The locked 17 were the clean check: passed, see above.
 - Honest players much stronger than their account are still flagged ([human-evidence.md](human-evidence.md)); not tested here.
 - **A mistake on the way:** the first run counted the noise in thinking time per game instead of per move. A unit test caught it and the run was repeated with the same pass mark. Only the thinking-time numbers changed; both runs put time out.

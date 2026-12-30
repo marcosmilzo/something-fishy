@@ -5,15 +5,12 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 ## State in short
 - **The detector is finished and frozen:** one command, one score per player, and how many of the 279 honest Lichess players scored higher over about as many judged moves ([player-score.md](player-score.md), [drawing](how-the-score-works.svg)).
 - **The peer review is done and its fixes are in** ([peer-review.md](peer-review.md)). The count is fairer to players with short games, but not perfectly fair.
-- **The final test has run** on the 17 locked players; its result is unopened.
+- **The final test is passed,** at the limit for honest play: AUC 87% on the 17 locked players (88% on the open ones), 1 of 8 honest sets at the very top ([player-score.md](player-score.md)). Nothing in the detector changes because of it.
 
 ## Next steps, in order
-1. **The final test ran on 30 December;** nobody has opened the result (`data/analysis/final_test/locked.txt`). **Do not open or print it before the owner says so:** the reveal may be recorded with the replay page, `data/analysis/final_test/locked/replay.html` ([how](post/documentary.md#to-record-screen-recordings-only)).
-   Passed if single games reach an AUC at most 10 points below the open players' 88%, and at most 1 honest set has 3 or fewer honest players above it.
-2. **Write the result down,** whatever it is: [player-score.md](player-score.md), the README and both post drafts. Nothing in the detector changes because of it.
-3. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
-4. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Shared only after the final test, with the owner's yes, with the rules and credits of the [audit](audit-before-publishing.md).
-5. **The documentary:** the owner goes through the [slides](post/documentary_film.html) and the [script](post/documentary_script.md); then the reveal, chapters 10 and 11, the voice recording, the editing, and the owner's last yes.
+1. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
+2. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Both have the final result. Shared only with the owner's yes, with the rules and credits of the [audit](audit-before-publishing.md).
+3. **The documentary:** the [slides](post/documentary_film.html) and the [script](post/documentary_script.md) are complete, with the result. Left: the owner goes through them, the voice recording, the editing, and the owner's last yes.
 
 **Left out for now:** World Rapid and Blitz Championships, one player's personal style, the page with four tools ([mock-up](mockup/index.html), invented numbers).
 

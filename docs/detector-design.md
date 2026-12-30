@@ -1,6 +1,6 @@
 # The detector: how the pieces fit together (agreed 2026-12-26)
 
-**State 2026-12-29: built and frozen** as one command ([player-score.md](player-score.md)); reviewed in [peer-review.md](peer-review.md); only the final test is left. What follows is the plan it was built from.
+**State 2026-12-29: built and frozen** as one command ([player-score.md](player-score.md)); reviewed in [peer-review.md](peer-review.md); the final test was passed on 2026-12-30. What follows is the plan it was built from.
 
 The main plan for objective 1. It says what each tool is for, what is missing and in which order we build it. Terms: `GLOSSARY.md`.
 

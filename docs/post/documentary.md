@@ -1,5 +1,5 @@
 # The documentary: ideas, script outline, visuals
-*Draft, 30 December 2026, before the final test. Nothing here is published without the owner's yes ([DECISIONS.md](../DECISIONS.md)). Results are provisional until the locked players are opened.*
+*Draft, 30 December 2026, with the final test. Nothing here is published without the owner's yes ([DECISIONS.md](../DECISIONS.md)).*
 
 **In one sentence:** one person, one laptop and an AI assistant try to find out whether you can tell, from the moves alone, that a chess player had help, and then bet everything on 17 players nobody has looked at.
 
@@ -39,29 +39,13 @@ About 15 minutes with the bonus parts. Voice over moving pictures, no face. The 
 | 7 | **The shoal** | No alarm line, no verdict, and why | "The shoal", "A tiny error", "2,900" |
 | 8 | **The ones that get away** | 75%, 23%, 4% | "The ones that get away", "4%" |
 | 9 | **The night before** | We check our own work. Seven problems | "The night before" |
-| 10 | **Seventeen doors** | What was fixed before, and what came out. The reveal only if it was recorded ([below](#the-finale-replay-our-call-reveal)) | "Seventeen doors" |
-| 11 | **Where we were wrong** | Two or three stops ([below](#the-review-after-the-finale)), then the last lines | "Where we were wrong" |
+| 10 | **Seventeen doors** | What was fixed before, and what came out: 87%, 7 of 7, 1 of 8, passed | "Seventeen doors", "What came out" |
+| 11 | **Where we were wrong** | The largest mistake of each kind, then the last lines | "The help we did not see" to "The last lines" |
 | 12 | **Bonus: two known methods** | The Strength Score from Chess.com's report, and Ken Regan's method: what is public, what we had to guess, what a layer on top brings | "The report" to "The professor" |
 | 13 | **Bonus: what we tested, and why** | Each idea: why, what it could bring, what came out. Then the critical moment and what is still open ([below](#bonus-track)) | "What we tested, and why" to "What is still open" |
 
-### The finale: replay, our call, reveal
-The owner's idea, 29 December. A working sample with three open players: [documentary_replay.html](documentary_replay.html).
-1. **Replay.** The player's games run on the board, next to a row of bars: up is like a computer, down is like a person. The first two moves of the first player are slow and explain it: two arrows (what the computer would play, what a person would most likely play), then the bar. After that the games fly by. **Twice per player** the film brakes, at the two strangest of the engine's moves in all his games, with the share of players who would play them.
-2. **Our guess.** All games of that player side by side. We click the ones we think had help, before seeing what the program says.
-3. **What the program saw.** Under each game: how many of the more than 250 honest players look stranger.
-4. **Reveal.** The games light up one after the other: had help, or honest. Then the next player.
-
-- **The reveal is per game, not per player.** Nearly all volunteers have both honest and helped games, so "cheater or not" would be the wrong question.
-- **The braking gives nothing away.** It happens for every player, honest games included, and players and games are drawn at random without looking at the truth. It never enters the score.
-- **The call is ours, for the film.** Whether the final test is passed is decided only by the reading fixed before.
-- Seventeen players in full would be too long: two or three at length, the rest in fast forward.
-
-### The review after the finale
-Filled in after the reveal; it explains and changes nothing, because the detector is closed.
-- **Which games to stop at:** the helped game that looked most honest, the honest game that looked most helped, and a game where our guess and the program disagreed. Chosen by these rules, not by taste.
-- **What to ask at each:** which moves fooled us? Was the help rare, or on moves a person finds anyway? Did an honest player know the opening or simply have a very good day? Did we fall for the same thing as the program?
-- **Who was better,** we or the program, as a percentage of games, and what we saw that it did not.
-- Two or three games explain a mistake; they do not prove a pattern. Say so.
+### Where we were wrong
+The games were chosen by rule, not by taste: the helped game that looked most normal, the honest game that looked most helped, and the honest set that reached the top ([documentary_wrong.py](../../scripts/analysis/documentary_wrong.py), numbers in [player-score.md](../player-score.md)). They explain; nothing in the detector changes.
 
 ### Bonus track
 Every idea with what we hoped and what came out. Source: the table in [detector-design.md](../detector-design.md).
@@ -154,7 +138,7 @@ Counted by [documentary_compute.py](../../scripts/analysis/documentary_compute.p
 - **The assistant:** the code was written with an AI, Claude. The owner asked the questions, made the decisions and stopped the wrong turns. Worth saying openly.
 
 ## What may be said, and how
-- **Provisional, from the 32 players we knew:** shown one helped and one honest game, the program ranks the helped one higher 88% of the time (range 83 to 92%). All of the helped sets stood out among honest players, none of the honest sets did at the strictest level. These are small groups and the program was built with them: **the locked players are the real test.**
+- **The result, on the 17 players it had never seen:** shown one helped and one honest game, the program ranks the helped one higher 87% of the time (range 80 to 93%); on the 32 we knew it was 88%. All 7 helped sets ended at the very top, and so did 1 of 8 honest sets, the most we had allowed ([player-score.md](../player-score.md)).
 - **Pretend cheaters** (help we added ourselves, 25 games, half with help): 75%, 23% and 4%. Say "pretend" every time.
 - The game in "One game" and the moves on the first boards were **picked because they are clear**. Say so on screen: "one example, chosen because it is easy to see".
 - The percentages on the first boards are the **human models' estimates**, not a poll of players.
@@ -181,22 +165,16 @@ Everything happens under water. **Pale green = people, coral = an engine's help,
 | A tiny error | arithmetic: 29 million × 1 in 10,000 |
 | The ones that get away | results of `review_detection.py` |
 | Seventeen doors | 32 open, 17 locked |
+| What came out | `data/analysis/final_test/locked.txt` |
+| The help we did not see to Honest games, at the very top | `data/analysis/documentary_wrong.json`, real games of the locked players |
 | What we tested, and why; What is still open | [detector-design.md](../detector-design.md) and the notes linked there |
 | The critical moment, One move can be enough | [critical-moments.md](../critical-moments.md), [player-score.md](../player-score.md) |
 
-## To record: screen recordings only
-**The slides need no recording:** [documentary_videos.swift](../../scripts/analysis/documentary_videos.swift) saves each one as a video in `data/film/`, with 3 seconds of waiting at every step. Run it again after a slide changes. What follows is only for the reveal.
-
-The test itself ran on 30 December in the background, without filming. Its result stays unopened.
-1. Start the screen recording (Shift-Command-5, whole screen, microphone on).
-2. Player by player: replay, our guess, what the program saw, reveal. Two or three players in full.
-3. Then the overall result: open the file.
-
-If it is not recorded, the film tells the result over "Seventeen doors".
+## Recording
+The [slides](documentary_film.html) are the picture: play them full screen (F) while speaking, the right arrow goes to the next step. There is no reveal to record. If video files are ever wanted, [documentary_videos.swift](../../scripts/analysis/documentary_videos.swift) makes one per slide.
 
 ## Still to make
 - The two endings, after the result.
 - The review chapter, after the result.
-- The replay page for the locked players: ready and rehearsed on 28 open players, made on the day with one command ([NEXT.md](../NEXT.md)).
-- The script's gaps: chapters 10 and 11, after the reveal. Other voices are kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
+- Other voices of the script are kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
 - Saving the scenes as video files: record the screen, or a small program for it.

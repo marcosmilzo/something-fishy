@@ -58,7 +58,16 @@ def build() -> str:
     easy = [d["obvious"][i] | {"says": spoken(d["obvious"][i]["san"])} for i in (2, 7, 4)]  # three ratings, a piece to take each time
     assert min(e["human"] for e in easy) > 98
     d["pulse"]["says"] = [spoken(chess.Board(f).san(chess.Move.from_uci(m))) for f, m in zip(d["pulse"]["fens"], d["pulse"]["played"], strict=True)]
-    data = {"rare": d["rare"][0], "obvious": d["obvious"][0], "easy": easy, "volunteers": 49, "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
+    wrong = json.loads(Path("data/analysis/documentary_wrong.json").read_text())  # documentary_wrong.py: the final test's own mistakes, chosen by rule
+    result = json.loads(Path("data/analysis/final_test/locked/result.json").read_text())
+    assert round(result["auc"]) == 87 and result["honest_top"] == 1  # the page may not drift from the result
+    cases = {}
+    for name, i in (("missed", 52), ("accused", 15)):  # the board shows one typical helped move, and the move with the most evidence
+        c = wrong[name]
+        cases[name] = c["moves"][i] | {"rating": c["rating"], "says": spoken(c["moves"][i]["san"]), "evidence": c["evidence"], "helped": c["helped"], "at": i}
+    assert wrong["missed"]["helped"][52] and wrong["accused"]["top"] == 15
+    cases["set"] = {"rating": wrong["set"]["rating"], "games": [g["evidence"] for g in wrong["set"]["games"]], "strange": [g["score"] > 1 for g in wrong["set"]["games"]]}
+    data = {"cases": cases, "rare": d["rare"][0], "obvious": d["obvious"][0], "easy": easy, "volunteers": 49, "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
             "words": WORDS, "pieces": pieces}
     page = (HERE / "documentary_frames.scenes.js").read_text()
     assert page.count("/*DATA*/null") == 1

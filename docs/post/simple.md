@@ -1,6 +1,6 @@
 # Can you tell when a chess player gets help from a computer?
 
-*Draft, updated 29 December 2026, before the final test. The version with methods and full numbers is [technical.md](technical.md).*
+*Draft, updated 30 December 2026, with the final test. The version with methods and full numbers is [technical.md](technical.md).*
 
 A free chess program on a phone plays better than the world champion. So online, anyone can cheat: look at the phone, play its move. Sites close many accounts for this, but they publish little about how they decide, or how often they are wrong.
 
@@ -20,7 +20,7 @@ The useful question is: **how surprising is this move for a person of this level
 ## How we tested
 To know whether a method works, you need games where you know the truth. Two kinds helped us:
 
-- **Real help.** Researchers let 49 volunteers cheat on purpose in online tournaments, and recorded every hint they used. The data is called ChessFraud. We work with 32 of these players. The other 17 stay locked away for one final test.
+- **Real help.** Researchers let 49 volunteers cheat on purpose in online tournaments, and recorded every hint they used. The data is called ChessFraud. We work with 32 of these players. The other 17 stayed locked away for one final test.
 - **Honest games.** Thousands of games from Lichess, a free chess site, by players with old accounts that were never flagged. We cannot be certain that all of them are honest.
 
 We give each game a score. Then we ask: if you pick one helped game and one honest game at random, how often does the helped one score higher? **50 out of 100 is a coin flip, 100 is perfect.**
@@ -115,8 +115,14 @@ So heavy help stands out, and a careful cheater with one move per game stays inv
 - We tested mostly fast games of 3 to 5 minutes per player.
 - New players and fast improvers can score high without cheating. No score from this tool is enough to accuse anyone.
 
-## What comes next
-Once, and only once, we open the 17 locked players and see if it all holds. Whatever comes out goes into this post.
+## The final test
+Once, and only once, we opened the 17 locked players. What counts as success was written down before.
+
+- **Shown one game with help and one without, the tool picks the right one 87 times out of 100.** On the players we knew it was 88. We had asked for at least 78.
+- All 7 people with enough helped games ended up at the very top.
+- **1 of 8 people judged on honest games ended up there too.** We had allowed one.
+
+So it passed, with nothing to spare on the honest side. That one honest person had 16 normal games and 3 very strange ones, and three were enough. It is a good reminder of why this tool must never accuse anyone.
 
 ## Thanks to
 The authors of [ChessFraud](https://huggingface.co/datasets/artemlepin/chess-fraud), [Allie](https://github.com/y0mingzhang/allie) and [Maia](https://github.com/CSSLab/maia3), the [Lichess open database](https://database.lichess.org/), the makers of Stockfish, and Ken Regan, whose papers started much of this field.

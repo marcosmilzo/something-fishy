@@ -272,7 +272,47 @@ function openQuestions(t) {
 // ---- two quiet pictures, for the chapters that are a screen recording
 function quiet(t, title, line) { water(t, 0.8); text(title, W / 2, 500, 92, { align: "center", weight: 700, alpha: at(t, 0.2) }); text(line, W / 2, 580, 38, { align: "center", color: SOFT, alpha: at(t, 1.4) }); fish(W / 2 + 60 * Math.sin(NOW * 0.4), 760, 90, FISH, { t: NOW, id: 3, alpha: at(t, 2) }); }
 function night(t) { quiet(t, "The night before", "Seven problems found in our own work. Then we closed it."); }
-function wrong(t) { quiet(t, "Where we were wrong", "Back to the moves that fooled us."); }
+// ---- after the doors: the result, one number at a time (data/analysis/final_test/locked.txt)
+function result(t) {
+  water(t, 0.8); const each = 5, n = Math.min(3, Math.floor(t / each)), q = t - n * each;
+  text("Seventeen people it had never seen", 110, 120, 54, { weight: 700, alpha: at(t, 0.1) });
+  const says = [["87%", "of the time, it picks the game with help", "One game with help, one without. On the 32 we knew: 88%. A coin: 50%. We had asked for 78% or more.", FISH],
+    ["7 of 7", "sets of games with help ended up at the very top", "A set: 10 to 25 games of one person. The top: at most 3 of more than 250 honest players look stranger.", FISH],
+    ["1 of 8", "sets of honest games ended up there too", "We had allowed one. Two would have been a fail.", CORAL]];
+  if (n < 3) { const [big, line, small, c] = says[n]; text(big, W / 2, 610, 380, { align: "center", weight: 700, color: c, alpha: at(q, 0.4, 0.8) }); text(line, W / 2, 760, 50, { align: "center", weight: 600, alpha: at(q, 1.4) }); text(small, W / 2, 826, 31, { align: "center", color: SOFT, alpha: at(q, 1.9) }); }
+  else { says.forEach(([big, line, , c], i) => { text(big, 640, 340 + i * 160, 110, { align: "right", weight: 700, color: c, alpha: at(q, 0.2 + i * 0.3) }); text(line, 710, 326 + i * 160, 40, { alpha: at(q, 0.2 + i * 0.3) }); }); text("Passed. With nothing to spare on the honest side.", W / 2, 860, 54, { align: "center", weight: 700, color: SAND, alpha: at(q, 1.6) }); }
+  text("125 games with help, 151 without. With so few players, the 87% could also be 80 or 93.", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
+}
+// ---- where we were wrong: one real game each, chosen by rule (documentary_wrong.py)
+function mistake(d, title, line, facts, end) { return t => {
+  water(t, 0.5); text(title, 110, 120, 60, { weight: 700, alpha: at(t, 0.1) }); text(line, 110, 174, 32, { color: SOFT, alpha: at(t, 0.6) });
+  board(d.fen, 110, 230, 560, { move: d.played, k: at(t, 2), alpha: at(t, 1), color: d.helped[d.at] ? CORAL : FISH }); text(`a player ${about(d.rating)}`, 110, 830, 26, { color: SOFT, alpha: at(t, 1.2) });
+  text(d.says, 110, 884, 36, { weight: 700, alpha: at(t, 2.2) }); text(`${Math.round(d.person)}% of people at this level would play it`, 110, 930, 30, { weight: 600, color: FISH, alpha: at(t, 2.6) });
+  const x = 760, w = 1050, s = w / d.evidence.length, y = 470, a = at(t, 4.6);
+  d.helped.forEach((h, i) => { if (h) { X.globalAlpha = 0.22 * at(t, 6.4); X.fillStyle = SAND; X.fillRect(x + i * s, 270, s, 370); } }); X.globalAlpha = a; X.fillStyle = DIM; X.fillRect(x, y, w, 2); X.globalAlpha = 1;
+  bars(d.evidence, x, y, w, 34, a, at(t, 4.8, 1.6)); text("up: like a computer", x, 254, 26, { color: CORAL, alpha: a }); text("down: like a person", x + w, 676, 26, { color: FISH, align: "right", alpha: a });
+  if (d.helped.some(h => h)) text("shaded: really had help", x, 676, 26, { color: SAND, alpha: at(t, 6.6) });
+  facts.forEach((f, i) => text(f, x, 772 + i * 54, 36, { weight: 600, alpha: at(t, 6.8 + i * 0.6) })); text(end, x, 930, 38, { weight: 700, color: SAND, alpha: at(t, 9.4) });
+  text("Real game from the final test, ChessFraud (CC BY 4.0). Chosen by a rule fixed before: the program’s largest mistake of this kind.", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
+}; }
+const missed = mistake(DATA.cases.missed, "The help we did not see", "Of all the games with help, this one looked the most normal.", ["27 moves with help.", "19 of them are what most people would play anyway."], "Help with moves anybody finds leaves no trace."),
+  honestGame = mistake(DATA.cases.accused, "The honest game that looked like help", "No help was recorded in this game. Not in a single move.", ["40 of 49 moves: the computer’s first choice.", "None of our honest players looks stranger."], "Sometimes, people are just good. Imagine it was yours.");
+function honestPlayer(t) {
+  water(t, 0.5); const d = DATA.cases.set; text("Honest games, at the very top", 110, 120, 60, { weight: 700, alpha: at(t, 0.1) }); text(`A volunteer ${about(d.rating)}. 19 games, all without help.`, 110, 174, 32, { color: SOFT, alpha: at(t, 0.6) });
+  d.games.forEach((e, i) => { const x = 110 + (i % 5) * 344, y = 300 + Math.floor(i / 5) * 160, a = at(t, 1 + i * 0.1, 0.4), hot = d.strange[i] ? at(t, 4.8) : 0; X.globalAlpha = a; X.fillStyle = "#123b47"; X.fillRect(x, y - 68, 324, 142); if (hot) { X.globalAlpha = hot; X.strokeStyle = SAND; X.lineWidth = 5; X.strokeRect(x, y - 68, 324, 142); } X.globalAlpha = 1; const wide = Math.min(296, e.length * 40); bars(e, x + 162 - wide / 2, y, wide, 12, a); });
+  text("16 look normal. 3 do not.", 110, 920, 42, { weight: 700, alpha: at(t, 5) }); text("Three strange games are enough to lift the whole player to the top.", 110, 976, 36, { weight: 600, color: SAND, alpha: at(t, 7.4) });
+  text("Real games from the final test, ChessFraud (CC BY 4.0).", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
+}
+// ---- the last lines, and the credits
+function ending(t) {
+  water(t); text("Can you catch a chess cheater with a laptop?", W / 2, 330, 62, { align: "center", weight: 700, alpha: at(t, 0.2) }); text("Sometimes. The loud ones.", W / 2, 450, 52, { align: "center", weight: 600, color: CORAL, alpha: at(t, 2.2) });
+  text("The program can tell you where to look.", W / 2, 640, 46, { align: "center", weight: 600, alpha: at(t, 4.4) }); text("It can’t tell you who cheated.", W / 2, 720, 46, { align: "center", weight: 600, color: SAND, alpha: at(t, 6.6) });
+  for (let i = 0; i < 9; i++) fish(330 + i * 160 + 14 * Math.sin(NOW * 0.5 + i), 900 + 24 * Math.sin(NOW * 0.8 + i * 1.9), 80, i === 6 ? CORAL : FISH, { t: NOW, id: i, alpha: at(t, 0.6 + i * 0.1) });
+}
+const CREDITS = [["Games with help", "ChessFraud, Linich et al., KDD 2026, CC BY 4.0. Selected and analysed by us."], ["", "doi.org/10.1145/3770855.3817587, creativecommons.org/licenses/by/4.0"], ["Volunteers", "49 people who agreed to take part. Thank you."], ["Honest games", "Lichess open database, CC0"],
+  ["Human models", "Allie, © 2026 Yiming Zhang, MIT. Maia-3, CSSLab, University of Toronto, AGPL-3.0."], ["Engine", "Stockfish, GPL-3.0, stockfishchess.org"], ["Tournament games", "Lumbra’s Gigabase, Michael Jansen, CC BY-NC 4.0"],
+  ["Chess pieces", "Colin M.L. Burnett (Cburnett), BSD licence"], ["Code", "written with Claude, an AI"]];
+function credits(t) { water(t, 0.8); text("Credits", 110, 150, 72, { weight: 700, alpha: at(t, 0.1) }); CREDITS.forEach(([who, what], i) => { const y = 260 + i * 84, a = at(t, 0.5 + i * 0.25); text(who, 110, y, 30, { weight: 600, color: SAND, alpha: a }); text(what, 430, y, 30, { alpha: a }); }); }
 
 // ---- 11. chapter 4: four times we nearly believed ourselves, and the honest player who pays for it
 function traps(t) {
@@ -298,4 +338,4 @@ function tinyError(t) {
   text("Every dot is an honest person.", 150, 850, 46, { weight: 600, alpha: at(t, 5) });
 }
 
-return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, accused, tested, open: openQuestions, night, wrong }, beats: { shown: SHOWN, after: AFTER } };
+return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, accused, tested, open: openQuestions, night, result, missed, honestGame, honestPlayer, ending, credits }, beats: { shown: SHOWN, after: AFTER } };
