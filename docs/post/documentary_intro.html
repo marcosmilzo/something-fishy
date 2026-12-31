@@ -11,7 +11,7 @@ Run: the "documentary-replay" server (.claude/launch.json), then http://localhos
      It has to come from a server: YouTube refuses to play inside a page opened as a file.
 Keys: space or click = play from the start, F = full screen, E = list of the clips, a click in the list = one clip.
 With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
-With ?only=12: click or space plays only that clip, as often as you like.
+With ?only=12: click or space plays only that clip, as often as you like; left and right arrow: stop 0.05 s earlier or later (only on the page, not saved).
 To change a cut, edit CLIPS: from and to are seconds in the video.
 -->
 <style>
@@ -25,7 +25,8 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #opening { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #000 }
   #opening.on { display: block }
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity 1.4s }
-  #title.on { opacity: 1 }
+  #title.on, #title.on + #link { opacity: 1 }
+  #link { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; letter-spacing: .03em; color: #9fb6bc; opacity: 0; transition: opacity 1.4s }
   #hint { position: absolute; bottom: 7%; width: 100%; color: #7f979e; font-size: 16px }
   #list { position: fixed; right: 0; top: 0; bottom: 0; width: 330px; background: #0b1a20ee; padding: 14px; overflow: auto; display: none; font-size: 14px }
   #list.on { display: block }
@@ -35,7 +36,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <div id="stage">
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
-  <div id="black"><div id="title">Something Fishy</div><div id="hint">loading the clips…</div></div>
+  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="hint">loading the clips…</div></div>
 </div>
 <div id="list"></div>
 <script src="documentary_intro.clips.js"></script>
@@ -75,7 +76,7 @@ function status() {
   const ready = slots.filter(s => s.ready).length, bad = slots.filter(s => s.error).length;
   const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), opening?.duration || 0);
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
-    : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to}`
+    : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to.toFixed(2)}   ← shorter   → longer`
     : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
     `<button data-i="${i}" class="${slots[i]?.error ? 'bad' : ''}">${i + 1}. <b>${c.who}</b> ${dur(c).toFixed(1)} s<br>${c.note}</button>`).join('');
@@ -103,7 +104,7 @@ async function play(from = 0, to = CLIPS.length) {
   if (own) { opening.currentTime = 0; await opening.play(); if (me !== run) return; opening.classList.add('on'); $('black').classList.add('off'); }
   const t0 = performance.now(), now = () => (performance.now() - t0) / 1000 - slip;
   let slip = 0, n = 0;                             // slip: how far the cuts have moved back so far
-  const end = at;
+  let end = at;
   while (me === run && now() < end) {
     for (const x of list) if (!x.warm && now() >= x.at - lead(x.c) - LATE) { x.warm = true; x.s.player.mute(); x.s.player.setPlaybackRate(x.c.rate ?? 1); x.s.player.playVideo(); }
     const x = list[n];
@@ -115,6 +116,7 @@ async function play(from = 0, to = CLIPS.length) {
       if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from) || now() - x.at > 1) {
         log.push([x.c.who, +x.at.toFixed(1), +now().toFixed(2), +sec.toFixed(2), x.c.from]);
         slip += now() - x.at;
+        if (n === list.length - 1) end = now() + (x.c.to - sec) / (x.c.rate ?? 1);   // the last clip stops at its second of the video, also when it started late
         noCaptions(p); p.setVolume(x.c.vol ?? 80); p.unMute();
         slots.forEach(o => o.box.classList.toggle('on', o === x.s));
         $('black').classList.add('off'); opening?.classList.remove('on');
@@ -135,7 +137,9 @@ async function play(from = 0, to = CLIPS.length) {
 $('black').onclick = start;
 $('list').onclick = e => { const b = e.target.closest('button'); if (b) play(+b.dataset.i, +b.dataset.i + 1); };
 addEventListener('keydown', e => {
-  if (e.key === ' ') { e.preventDefault(); start(); }
+  const step = only && { ArrowLeft: -0.05, ArrowRight: 0.05 }[e.key];
+  if (step) { e.preventDefault(); CLIPS[only - 1].to += step; start(); }
+  else if (e.key === ' ') { e.preventDefault(); start(); }
   else if (/^f$/i.test(e.key)) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   else if (/^e$/i.test(e.key)) $('list').classList.toggle('on');
 });

@@ -20,8 +20,8 @@
 
 ---
 
-## 0a. Something Fishy
-*The title "Something Fishy" stays on the screen. Your voice only.*
+## 0a. something-fishy
+*The title "something-fishy" stays on the screen, with the GitHub link at the bottom. Your voice only.*
 
 > So I went for something fishy. A different way to look for cheating in chess.
 >

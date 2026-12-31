@@ -5,7 +5,7 @@
 //
 // Before it: documentary_sync.py, documentary_voice.py (same seconds), documentary_videos.swift for the slide. Uses only macOS (Vision for the cut-out); nothing leaves this Mac.
 // With "alone" as a last word: the person in the middle, over the second video (the film's moving water, documentary_water.py) from the first picture to the last:
-//   data/film/camera_test documentary/video/IMG_2405.MP4 data/film/water/01_two_moves.mp4 data/film/camera/voice_ready.m4a 22.35 33.3 documentary/video/opening.mp4 alone
+//   data/film/camera_test documentary/video/DO01030013.MP4 data/film/water/01_two_moves.mp4 data/film/camera/voice_ready.m4a 32.6 44.5 documentary/video/opening.mp4 alone
 // Without it: first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
 import AVFoundation
 import AppKit
@@ -41,6 +41,22 @@ func mask(_ p: CVPixelBuffer, _ q: VNGeneratePersonSegmentationRequest, _ h: VNS
     .applyingFilter("CIColorClamp")                                                       // a little tighter, so that no white wall shines around the edge
 }
 
+// Take 4: a lit door behind the left side of the hair, and a scrap of the room at the elbow (places in the camera's picture, from the bottom left).
+func soft(_ r: CGRect, _ s: Double) -> CIImage { CIImage(color: .white).cropped(to: r).composited(over: CIImage(color: .black)).applyingGaussianBlur(sigma: s).cropped(to: frame) }
+let hair = soft(CGRect(x: 560, y: 590, width: 260, height: 490), 20), elbow = soft(CGRect(x: 1290, y: -40, width: 400, height: 170), 8)
+func grow(_ m: CIImage, _ r: Double, _ name: String) -> CIImage { m.clampedToExtent().applyingFilter(name, parameters: ["inputRadius": r]).cropped(to: frame) }
+func tidy(_ m: CIImage) -> CIImage {                                                      // 3 pixels tighter; thin pieces at the elbow go
+  let opened = grow(grow(m, 22, "CIMorphologyMinimum"), 22, "CIMorphologyMaximum")
+  let one = opened.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": m, "inputMaskImage": elbow])
+  return grow(one, 3, "CIMorphologyMinimum").clampedToExtent().applyingGaussianBlur(sigma: 1.2).cropped(to: frame)
+}
+func unlit(_ me: CIImage, _ m: CIImage) -> CIImage {                                      // the hair's left edge: less yellow, darker
+  let inside = grow(m, 16, "CIMorphologyMinimum").clampedToExtent().applyingGaussianBlur(sigma: 7).cropped(to: frame)
+  let dark = me.applyingFilter("CIColorControls", parameters: ["inputSaturation": 0.25]).applyingFilter("CIExposureAdjust", parameters: ["inputEV": -1.0])
+  let fixed = me.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": dark, "inputMaskImage": inside])
+  return fixed.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": me, "inputMaskImage": hair])
+}
+
 let done = DispatchSemaphore(value: 0)
 Task {
   do {
@@ -62,8 +78,9 @@ Task {
       var result = me
       if alone {
         if let s = slide.copyNextSampleBuffer(), let sp = CMSampleBufferGetImageBuffer(s) { picture = CIImage(cvPixelBuffer: sp) }
-        let lit = me.applyingFilter("CIExposureAdjust", parameters: ["inputEV": 0.3])     // the face was a little dark
-        result = lit.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": CIImage(color: .clear).cropped(to: frame), "inputMaskImage": try mask(p, q, h)])
+        let m = tidy(try mask(p, q, h))
+        let lit = unlit(me, m).applyingFilter("CIExposureAdjust", parameters: ["inputEV": 0.3])     // the face was a little dark
+        result = lit.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": CIImage(color: .clear).cropped(to: frame), "inputMaskImage": m])
           .transformed(by: CGAffineTransform(translationX: 60, y: 0)).composited(over: picture!)   // sat a little left of the middle
       } else if wet > 0 {
         let m = try mask(p, q, h), edge = -300 + wet * (W + 300)
