@@ -2,7 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Intro montage</title>
+<title>something-fishy: the opening</title>
+<link rel="icon" href="documentary_icon.svg">
 <!--
 Question: how does the intro feel, with the real clips one after the other?
 Plays each moment from YouTube's own player; nothing is copied or saved. Needs internet.
@@ -27,6 +28,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #opening.on { display: block }
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity .3s }
   #title.on { transition-duration: 1.4s }
+  #title img { width: 50cqw; display: block }
   #title.up { transform: translateY(-13cqw) }
   #title.on, #title.on ~ #link.on, #source.on { opacity: 1 }
   #source { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; line-height: 1.5; color: #dfe9ec; opacity: 0; transition: opacity .5s }
@@ -50,7 +52,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <div id="stage">
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
-  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
+  <div id="black"><div id="title"><img src="documentary_logo.svg" alt="something-fishy"></div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
     <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks experts</div></div>
     <div class="site" id="ours"><div class="logo"></div><div class="say">the moves</div><div class="say">the clock</div><div class="say">a rating</div></div>
     <div class="site" id="lichess"><div class="logo"><img src="documentary_logos/lichess.svg" alt="" style="height: 10cqw">lichess.org</div><div class="name">Kaladin</div><div class="say">how long you think</div><div class="say">how often you leave the window</div><div class="say">how your rating grows</div></div>

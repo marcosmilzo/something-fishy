@@ -1,4 +1,9 @@
-# something-fishy 🐟
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img src="docs/logo/logo-light.svg" alt="something-fishy" width="560">
+  </picture>
+</h1>
 
 *Stockfish, but suspicious.* A research project: can you tell from the moves when an online chess player gets help from a computer, **without accusing honest players?**
 
