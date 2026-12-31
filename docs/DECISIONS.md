@@ -20,6 +20,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **The intro builds up:** first a long look at one player's reaction, then each clip shorter than the last, Danny Rensch at the very end so that the voice comes in right after. More players in: Levy Rozman, Eric Rosen, chessbrah, Anna Cramling, Dina Belenkaya, the Botez sisters, Oleksandr Bortnyk (GMGauri if a moment turns up). Daniel Naroditsky stays out ([documentary_intro.md](post/documentary_intro.md)) | the owner: "I want to build climax" |
 | 2026-12-30 | **No recorded reveal, no video files:** the animated slides hold the results directly, through to the end. Replaces the finale with replay, guess and reveal | the owner: "just prepare the slides until the end with the results directly"; "we keep the slides animated" |
 | 2026-12-30 | **The final test runs now, without filming the start; its result stays unopened** until the owner looks, so that the reveal can be recorded | "I don't want to create the suspense about the 17 players, I think you can run it" |
 | 2026-12-30 | **Look and voice of the film:** water and timeline, with one thing at a time for the big numbers; the dry voice with a few jokes. The other voices stay for now | the owner's choice |
