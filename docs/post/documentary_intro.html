@@ -29,6 +29,8 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity .3s }
   #title.on { transition-duration: 1.4s }
   #title img { width: 50cqw; display: block }
+  #tag { position: absolute; top: calc(50% + 5.2cqw); width: 100%; font-size: 2.9cqw; line-height: 1.3; font-weight: 600; color: #9cc2bf; opacity: 0; transition: opacity .3s }
+  #tag.on { opacity: 1; transition-duration: .5s }
   #title.up { transform: translateY(-13cqw) }
   #title.on, #title.on ~ #link.on, #source.on { opacity: 1 }
   #source { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; line-height: 1.5; color: #dfe9ec; opacity: 0; transition: opacity .5s }
@@ -52,7 +54,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <div id="stage">
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
-  <div id="black"><div id="title"><img src="documentary_logo.svg" alt="something-fishy"></div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
+  <div id="black"><div id="title"><img src="documentary_logo.svg" alt="something-fishy"></div><div id="tag">Stockfish, but suspicious.</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
     <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks experts</div></div>
     <div class="site" id="ours"><div class="logo"></div><div class="say">the moves</div><div class="say">the clock</div><div class="say">a rating</div></div>
     <div class="site" id="lichess"><div class="logo"><img src="documentary_logos/lichess.svg" alt="" style="height: 10cqw">lichess.org</div><div class="name">Kaladin</div><div class="say">how long you think</div><div class="say">how often you leave the window</div><div class="say">how your rating grows</div></div>
@@ -78,6 +80,7 @@ const SITES = [
   { id: 'lichess', from: 22.7, to: 36.6, name: 24.5, say: [31.0, 32.6, 34.5] },
   { id: 'ours', from: 37.0, to: Infinity, say: [37.4, 38.2, 38.9] },         // under the title, which moves up to where the logos were
 ];
+const TAG = 2.5;                                   // "Stockfish, but suspicious.": under the title until the title leaves
 const BACK = 37.0;                                 // "We have the moves": the title and the link again
 function sites(t) {
   for (const x of SITES) {
@@ -86,10 +89,10 @@ function sites(t) {
     $(x.id).querySelector('.name')?.classList.toggle('in', t >= x.name);
     lines.forEach((l, i) => { l.classList.toggle('in', i <= last); l.classList.toggle('now', i === last); });
   }
-  $('title').classList.toggle('on', t < SITES[0].from || t >= BACK); $('title').classList.toggle('up', t >= SITES[1].to);
+  $('title').classList.toggle('on', t < SITES[0].from || t >= BACK); $('title').classList.toggle('up', t >= SITES[1].to); $('tag').classList.toggle('on', t >= TAG && t < SITES[0].from);
 }
 async function ending(me) {                        // the title, the link, and the voice
-  $('title').classList.remove('up'); $('title').classList.add('on'); $('link').classList.add('on');
+  $('tag').classList.remove('on'); $('title').classList.remove('up'); $('title').classList.add('on'); $('link').classList.add('on');
   if (!voice?.duration) return;
   await sleep(1200);
   if (me !== run) return;
@@ -101,7 +104,7 @@ async function ending(me) {                        // the title, the link, and t
     await sleep(30);
   }
 }
-const quiet = () => { voice?.pause(); $('source').classList.remove('on'); $('link').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
+const quiet = () => { voice?.pause(); $('source').classList.remove('on'); $('link').classList.remove('on'); $('tag').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
 const titleOnly = new URLSearchParams(location.search).has('title');
 const only = +new URLSearchParams(location.search).get('only') || 0;
 const start = () => titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : play();
