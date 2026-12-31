@@ -25,7 +25,7 @@ What we borrow, as far as articles about them tell (I could not watch the videos
 **Titles to try:** *Something Fishy* · *17 Players I Was Not Allowed to Look At* · *Can You Catch a Chess Cheater With a Laptop?*
 
 ## The story, chapter by chapter
-About 15 minutes with the bonus parts. Voice over moving pictures, no face. The words: [documentary_script.md](documentary_script.md).
+About 15 minutes with the bonus parts. Voice over moving pictures; the owner on camera in a few places only. After the short holiday opening comes the [clip](documentary_intro.md) with the players. The words: [documentary_script.md](documentary_script.md).
 
 | | Chapter | What happens | Picture |
 |---|---|---|---|

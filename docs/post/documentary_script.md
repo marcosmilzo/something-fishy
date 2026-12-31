@@ -3,18 +3,26 @@
 
 **How to use it**
 - Read aloud only the lines with a bar on the left. *(click)* = next step of the picture.
+- You are on camera only where it says so. Everywhere else: your voice over the slides.
 - One line is one breath. A longer stop at *(pause)*.
 - Other voices, kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
 
 ---
 
-## 0. Two moves
-*Picture: "Two moves". The right board waits for your click.*
+## 0. The opening
+*You, on camera.*
 
 > It's the holidays. There is an interview with Chess.com to prepare. And Anthropic is giving twice the usage until they're over.
 >
-> So this happened.
->
+> So what to work on?
+
+*The [clip](documentary_intro.md): players meeting cheaters, 38 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating. A moment of black, then the title "Something Fishy".*
+
+---
+
+## 0b. Two moves
+*Picture: "Two moves". The right board waits for your click.*
+
 > *(the left board)* A move. The computer's favourite. Over 99 percent of players at this level would find it too.
 >
 > *(click, the right board)* Another one. Also the computer's favourite.
