@@ -10,7 +10,7 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 ## Next steps, in order
 1. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
 2. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Both have the final result. Shared only with the owner's yes, with the rules and credits of the [audit](audit-before-publishing.md).
-3. **The documentary:** the [slides](post/documentary_film.html) and the [script](post/documentary_script.md) are complete, with the result. The [intro](post/documentary_intro.md) plays in the browser with the real clips; the owner still has to watch and listen to the cuts. Left: the owner goes through them, the voice recording, the editing, and the owner's last yes.
+3. **The documentary:** the [slides](post/documentary_film.html) and the [script](post/documentary_script.md) are complete, with the result. The [intro](post/documentary_intro.md) plays in the browser with the real clips and is approved. Left: the owner goes through them, the voice recording, the editing, and the owner's last yes.
 
 **Left out for now:** World Rapid and Blitz Championships, one player's personal style, the page with four tools ([mock-up](mockup/index.html), invented numbers).
 

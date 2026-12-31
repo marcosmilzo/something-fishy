@@ -18,11 +18,11 @@ let part = Int(args[3])!, parts = Int(args[4])!
 let page = URL(fileURLWithPath: args[1]), folder = URL(fileURLWithPath: args[2]), only = args.count > 5 ? Int(args[5]) : nil
 
 let setup = """
-S.line = true; S.playing = false;
+S.playing = false;
 window.plan = n => { const p = LIST[n], out = []; let t = 0;                                       // the time inside the slide, frame by frame, with the waits
   for (const stop of [...new Set(p.stops)].sort((a, b) => a - b)) { while (t < stop - 1e-6) { out.push(t); t += 1 / \(FPS); } t = stop; for (let i = 0; i < \(HOLD) * \(FPS); i++) out.push(stop); }
   return out; };
-window.begin = n => { S.n = n; S.t = 0; S.playing = false; S.fade = 1; S.at = LIST[n].chapter + LIST[n].i / LIST[n].of; window.todo = plan(n); return todo.length; };
+window.begin = n => { S.n = n; S.t = 0; S.playing = false; S.fade = 1; window.todo = plan(n); return todo.length; };
 window.frames = (from, count) => todo.slice(from, from + count).map(t => { S.t = t; NOW += 1 / \(FPS); S.fade = Math.max(0, S.fade - 2.5 / \(FPS)); draw(); return C.toDataURL("image/jpeg", 0.95).slice(23); });
 await Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {})));
 return LIST.map(p => p.name);

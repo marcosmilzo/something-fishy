@@ -5,7 +5,7 @@
 
 **The script to read, part by part (first draft):** [documentary_script.md](documentary_script.md).
 
-**Moving pictures (draft):** open [documentary_film.html](documentary_film.html) in a browser. All pictures are in the order of the story, with a timeline on the left. The picture waits at every step: space = pause or go on, right = next step, left = back, down = next picture, T = timeline, S = run through, F = full screen. The buttons appear when the mouse moves.
+**Moving pictures (draft):** open [documentary_film.html](documentary_film.html) in a browser. All pictures are in the order of the story. The picture waits at every step: space = pause or go on, right = next step, left = back, down = next picture, S = run through, F = full screen. The buttons appear when the mouse moves.
 
 ## Four ways to tell it
 

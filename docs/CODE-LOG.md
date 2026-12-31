@@ -251,7 +251,7 @@ Every script and module we wrote, what question it answers, and where its result
 | Dec 29 | `documentary_script_length.py` | How long is each part of the film's script when read aloud? | printed, at an assumed 140 words a minute ([script](post/documentary_script.md)) |
 | Dec 29 | `documentary_score.py` | How close are our rebuilt Strength Scores to the published ones, tournament by tournament? For the slide | `data/analysis/documentary_score.json`; 74% and 73% explained, as in [strength-score.md](strength-score.md) |
 | Dec 29 | `documentary_critical.py` | Which real positions show what a critical moment is? Picked, not a result | `data/analysis/documentary_critical.json`, shown in `docs/post/documentary_film.html` |
-| Dec 30 | `documentary_film.py`, `documentary_film.template.html` | All pictures of the film in one page, in the order of the story: they wait for the speaker, with a timeline on the left | `docs/post/documentary_film.html` |
+| Dec 30 | `documentary_film.py`, `documentary_film.template.html` | All pictures of the film in one page, in the order of the story: they wait for the speaker | `docs/post/documentary_film.html` |
 | Dec 30 | `documentary_wrong.py` | Where was the program wrong in the final test? | Missed help: moves anybody plays. One honest set at the top because of 3 games of 19 ([player-score.md](player-score.md)) |
 | Dec 30 | `documentary_wrong_facts.py` | Which few numbers does the film say about those mistakes? | Printed: 19 of 27 helped moves are most people's move; 40 of 49 honest moves the engine's first choice |
 | Dec 30 | `documentary_videos.swift` | Can the film's slides be saved as video files, without a screen recording? | Works, one full HD file per slide. Not used: the owner keeps the animated slides |
