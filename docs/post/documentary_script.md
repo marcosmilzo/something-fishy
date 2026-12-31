@@ -2,7 +2,7 @@
 *Draft, 30 December 2026: the dry voice with a few jokes, in the order of the [slides](documentary_film.html). The plan and all sources: [documentary.md](documentary.md). Nothing is published without the owner's yes.*
 
 **How to use it**
-- Read aloud only the lines with a bar on the left. *(click)* = next step of the picture.
+- Read aloud only the lines with a bar on the left. *(click)* = next step of the picture; chapters 0a to 3 have none, there your voice moves the slides.
 - You are on camera only where it says so. Everywhere else: your voice over the slides.
 - One line is one breath. A longer stop at *(pause)*.
 - Other voices, kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
@@ -14,16 +14,16 @@
 
 *You, on camera.*
 
-> It's the holidays. There is an interview with Chess.com to prepare. Anthropic has doubled my limits until they're over. Other people get socks.
+> It's the holidays. There is a Chess.com interview to prepare, and Claude is giving me double the usage until they're over. Other people get socks.
 >
 > So what to work on?
 
-*The [clip](documentary_intro.md): players meeting cheaters, 39 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating in chess. A moment of black, then the title.*
+*The [clip](documentary_intro.md): 20 clips of players meeting cheaters, about 45 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating in chess. A moment of black, then the title.*
 
 ---
 
 ## 0a. something-fishy
-*Voice recorded, 31 December 2026 (New Recording 23, the second take). On screen: the logo of Chess.com, then of Lichess, in place of the title, with each thing as it is said; the source at the bottom. The title comes back at "We have the moves".*
+*On screen: the logo of Chess.com, then of Lichess, in place of the title, with each thing as it is said; the source at the bottom. The title comes back at "We have the moves".*
 
 *The title "something-fishy" stays on the screen, with the GitHub link at the bottom. Your voice only.*
 
@@ -46,32 +46,32 @@
 ---
 
 ## 0b. Two moves
-*Picture: "Two moves". The right board waits for your click.*
+*Picture: "Two moves".*
 
-> *(the left board)* A move. The computer's favourite. Over 99 percent of players at this level would find it too.
+> A move. The computer's favourite. Over 99 percent of players at this level will find it too.
 >
-> *(click, the right board)* Another one. Also the computer's favourite.
+> Another one. Also the computer's favourite.
 >
-> *(click)* Under 1 percent.
+> Under 1 percent.
 >
 > *(pause)* One of these two came from a machine. You already know which one.
 >
-> It took you five seconds. The laptop needed nine days.
+> It took you five seconds. For my laptop, nine days.
 
 ---
 
 ## 1. The obvious idea
 *Picture: "The obvious idea", three boards.*
 
-> A phone plays better chess than the world champion. The same phone that can't find your headphones.
+> A phone plays better chess than the world champion.
 >
-> So how do you catch somebody who uses it?
+> So how do we catch somebody who gets help?
 >
-> The obvious idea: compare every move with the computer. Same move? Cheater.
+> The obvious idea: compare every move with a computer. Same move? Cheater.
 >
-> *(click)* Here are three players. Three very different levels. All three play the computer's move.
+> Here are three players. Three very different levels. All three play the computer's move.
 >
-> *(click)* So does everybody else. There is a piece to take, and they take it. That's not cheating. That's Tuesday.
+> So does everybody else. There is a piece to take, and they take it. That's not cheating. That's Tuesday.
 >
 > This test accuses nearly everybody. It is not a good test.
 >
@@ -89,12 +89,12 @@
 >
 > They exist. They have watched millions of games between people.
 >
-> In this position, three out of four would take with the pawn. A few play something else.
+> In this position, three out of four will take with the pawn. A few play something else.
 >
-> *(click)* And this one? Under 1 percent. It is the best move on the board. It is also the one that was played.
+> And this one? Under 1 percent. It is the best move on the board. It is also the one that was played.
 
 **The papers**
-> Two research groups worked on this. They made computers worse at chess. On purpose.
+> Two research groups work on this. They make computers worse at chess. On purpose.
 
 **Allie**
 > A chatbot guesses the next word. Allie guesses the next move. It reads a game like a sentence.
@@ -106,7 +106,7 @@
 **Maia-3**
 > Maia looks at the board. Every square asks: which other squares matter to me?
 >
-> *(click)* And it has a dial: how good are you?
+> And it has a dial: how good are you?
 >
 > Turn it down, a beginner: 21 percent find this move. Turn it up: 88. Same board.
 
@@ -115,7 +115,7 @@
 >
 > The engine says: best move on the board. Allie says: under 1 percent. Maia agrees.
 >
-> *(click)* How likely is this move with a computer? How likely is it without? Divide one by the other.
+> How likely is this move with a computer? How likely is it without? Divide one by the other.
 >
 > That is the method. It never learned what a cheater looks like. It only knows people.
 
@@ -124,15 +124,15 @@
 ## 3. The volunteers
 *Picture: "The volunteers".*
 
-> Now we need cheaters. That sounds easier than it is. Nobody signs up as one.
+> Now we need the cheaters. That sounds easier than it is. Nobody signs up as one.
 >
-> *(click)* Actually, 49 people did. For a study called ChessFraud. They were asked to use a computer's help in some of their games.
+> Actually, 49 people did. For a study called ChessFraud. They were asked to use a computer's help in some of their games.
 >
-> *(click)* Every hint was recorded. So for every move, we know the truth.
+> Every hint was recorded. So for every move, we know the truth.
 >
-> *(click)* And next to them, more than 250 honest players from Lichess. Honest, as far as anyone can know.
+> And next to them, more than 250 honest players from Lichess. Honest, as far as anyone can know.
 >
-> *(click)* From here on, every fish is a player. It's a pawn lying down. Don't think about it too much.
+> From here on, every fish is a player. It's a pawn lying down. Don't think about it too much.
 >
 > Red means: the player had help. The kind you plug in.
 
