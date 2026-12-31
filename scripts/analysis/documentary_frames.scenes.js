@@ -74,11 +74,13 @@ const about = r => `rated about ${Math.round(r / 50) * 50}`;
 // ---- 1. two moves: the left one first, the right one waits for the speaker
 function twoMoves(t) {
   water(t);
-  const rare = DATA.rare, easy = DATA.obvious, n = at(t, 3.2, 1.8), both = at(t, 6.2, 0.6);
-  text("The computer’s favourite move.", W / 2, 118, 56, { align: "center", weight: 600, alpha: at(t, 0.1, 0.8) * (1 - both) }); text("Two moves. The computer likes both best.", W / 2, 118, 56, { align: "center", weight: 600, alpha: both });
-  board(easy.fen, 210, 180, 600, { move: easy.played, k: at(t, 1.2, 1.1), color: FISH, alpha: at(t, 0.3) }); text(`a player ${about(easy.rating)}`, 510, 822, 28, { align: "center", color: SOFT, alpha: at(t, 0.6) });
-  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 945, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3) });
-  text("of players at this level would play it", 510, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 3.6) });
+  const rare = DATA.rare, easy = DATA.obvious, n = at(t, 3.2, 1.8), both = at(t, 8.3, 0.6), one = at(t, 10.6, 0.6), dim = 1 - 0.7 * at(t, 12.6, 0.8), you = at(t, 14.6, 0.6), nine = at(t, 16.6, 0.6);
+  const title = (s, alpha) => text(s, W / 2, 118, 56, { align: "center", weight: 600, alpha });
+  title("The computer’s favourite move.", at(t, 2.2, 0.6) * (1 - both)); title("Two moves. The computer likes both best.", both * (1 - one)); title("One of these two came from a machine.", one * (1 - you));
+  text("You: five seconds.", W / 2 - 40, 118, 56, { align: "right", weight: 600, alpha: you }); text("The laptop: nine days.", W / 2 + 40, 118, 56, { weight: 600, color: SAND, alpha: nine });
+  board(easy.fen, 210, 180, 600, { move: easy.played, k: at(t, 1.2, 1.1), color: FISH, alpha: at(t, 0.3) * dim }); text(`a player ${about(easy.rating)}`, 510, 822, 28, { align: "center", color: SOFT, alpha: at(t, 0.6) * dim });
+  text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 945, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3) * dim });
+  text("of players at this level would play it", 510, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 3.6) * dim });
   board(rare.fen, 1110, 180, 600, { move: rare.played, k: at(t, 7.2, 1.1), color: CORAL, alpha: at(t, 6.3) }); text(`a player ${about(rare.rating)}`, 1410, 822, 28, { align: "center", color: SOFT, alpha: at(t, 6.6) });
   text("under 1%", 1410, 945, 120, { align: "center", weight: 700, color: CORAL, alpha: at(t, 9.2) }); text("of players at this level would play it", 1410, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 9.6) });
 }
