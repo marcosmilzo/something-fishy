@@ -5,6 +5,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 
 ## Waiting for the owner (proposed, not decided)
 *Looked through on 2026-12-29: overtaken proposals are marked.*
+- **The owner on camera?** They are thinking about filming themselves with a Leica Q2, background removed (2026-12-31). Until they decide, the film stays voice-over on slides.
 - **Delete the local files with user names and account status** once the project is finished (proposed 2026-12-29, same audit).
 - *(overtaken: the command exists since 2026-12-29; only the page is open)* **When to build the pipeline** (proposed 2026-12-26): not the finished product yet. After the correction layer, a thin version for research: one command that takes one player's games and gives the saved tables and a continuous score, with the pieces we have. Each new piece is then added there and tested. An app or website for others would be a separate decision, after the final test on the locked players. Why: the correction layer and the labels can still change what goes in, but a common path keeps the pieces comparable.
 - *(built this way, 2026-12-29)* **How to be independent of the rating system** (proposed 2026-12-26): the score is in units of evidence (how much more likely with help than without), never in rating points. A site's rating is only a first guess of the player's level, translated to one common scale by a small part per site. Honest games from each site check that the score means the same there. Lichess is only the first site tested.
@@ -20,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Danny Rensch says only "time to talk about cheating",** a bit slower (80% speed). Replaces the longer ending in the line on how the intro builds up. The rest of the intro is approved | the owner: the shorter part was better |
 | 2026-12-31 | **The intro builds up:** first a long look at one player's reaction, then each clip shorter than the last, Danny Rensch at the very end, longer, as the end of the climax, so that the voice comes in right after. More players in: Levy Rozman, Eric Rosen, chessbrah, Anna Cramling, Dina Belenkaya, the Botez sisters, Oleksandr Bortnyk (GMGauri if a moment turns up). Daniel Naroditsky stays out ([documentary_intro.md](post/documentary_intro.md)) | the owner: "I want to build climax" |
 | 2026-12-31 | **No material twice in the intro:** every player appears once. The clip of Levy with the Botez sisters is out (changes the list of players in the line above). | Repeats feel cheap, and that clip was only a comment, with no strange move happening |
 | 2026-12-30 | **No recorded reveal, no video files:** the animated slides hold the results directly, through to the end. Replaces the finale with replay, guess and reveal | the owner: "just prepare the slides until the end with the results directly"; "we keep the slides animated" |

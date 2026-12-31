@@ -1,7 +1,7 @@
 # The intro: short clips, faster and faster
 *31 December 2026. Replaces the first proposal of 30 December (seven clips, about 20 seconds). Nothing is downloaded, nobody is contacted.*
 
-A long look at one player's reaction, then each clip shorter than the last, down to one word. A moment of black silence, then Danny Rensch with a whole sentence. Then black again, where the voice comes in, then the title. 12 clips, 44 seconds. Every player appears once and no scene is used twice.
+A long look at one player's reaction, then each clip shorter than the last, down to one word. A moment of black silence, then Danny Rensch with one short line, slowed down a little. Then black again, where the voice comes in, then the title. 12 clips, 38 seconds. Every player appears once and no scene is used twice.
 
 | # | Who | Moment | Length | What |
 |---|---|---|---|---|
@@ -16,14 +16,14 @@ A long look at one player's reaction, then each clip shorter than the last, down
 | 9 | Dina Belenkaya | [21:22](https://www.youtube.com/watch?v=3b7XYz1P0Bg&t=1282s) | 1.2 s | zero respect for it |
 | 10 | Eric Rosen | [23:07](https://www.youtube.com/watch?v=XwAnhaOeLNg&t=1387s) | 0.8 s | one word: suspicious |
 | 11 | Ian Nepomniachtchi | [1:55](https://www.youtube.com/watch?v=sW-i4CPCa_w&t=115s) | 0.6 s | one word: cheating |
-| 12 | Danny Rensch, Chess.com | [0:00](https://www.youtube.com/watch?v=o2hBrVsJ9_k&t=0s) | 8.4 s | time to talk about cheating (after 0.9 s of black) |
+| 12 | Danny Rensch, Chess.com | [0:00](https://www.youtube.com/watch?v=o2hBrVsJ9_k&t=0s) | 2.8 s | time to talk about cheating (after 0.9 s of black, at 80% speed) |
 
 **To watch it:** start the `documentary-replay` server and open `http://localhost:8018/documentary_intro.html`. Click or space = play, F = full screen, E = list of the clips. It begins with 9 seconds of black, in which the first players get ready. It plays from YouTube's own player, so it needs internet. Cuts are changed in [documentary_intro.clips.js](documentary_intro.clips.js).
 
 **Checked:** the seconds come from the times of the words in YouTube's automatic captions (Levy Rozman's from the transcript lines), and the pictures were looked at. The full run was checked: every cut within about 0.1 s of the plan. Nobody has listened to the cuts yet.
 
 ## Know before using
-- **Danny Rensch:** YouTube's title shows for the first seconds, because the clip starts at the very first second of the video.
+- **Danny Rensch:** YouTube's title and buttons cover the whole clip, because it is short and starts at the very first second of the video.
 - **Fan uploads:** Hikaru's, Eric Hansen's and Bortnyk's clips (ZugzwangEnjoyer) and Magnus's (MovereForYou, from the Joe Rogan podcast) are not from their own channels.
 - **Opponents' names** can be read in some clips. For anything shown in public they must be blurred.
 

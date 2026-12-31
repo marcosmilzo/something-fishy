@@ -1,7 +1,7 @@
 // The clips of the intro, in order: a long look at Hikaru first, then shorter and shorter down to one word,
 // a moment of black, and Danny Rensch last. Every player appears once and no scene is used twice.
 // from, to: seconds in the YouTube video, taken from the caption time of each word. vol: 0-100.
-// pause: seconds of black silence before the clip.
+// pause: seconds of black silence before the clip. rate: speed, 1 = normal; only a clip that starts at second 0 can be slowed.
 const CLIPS = [
   { who: 'Hikaru Nakamura', id: 'JKBUm3TX8j8', from: 41.5, to: 49.4, note: 'does not feel good about this' },
   { who: 'Aman Hambleton, chessbrah', id: 'ijhTiB986wY', from: 153.2, to: 159.6, note: 'laughs at a strange move: no, no, no' },
@@ -14,5 +14,5 @@ const CLIPS = [
   { who: 'Dina Belenkaya', id: '3b7XYz1P0Bg', from: 1282.5, to: 1283.7, note: 'zero respect for it' },
   { who: 'Eric Rosen', id: 'XwAnhaOeLNg', from: 1387.92, to: 1388.75, note: 'one word: suspicious' },
   { who: 'Ian Nepomniachtchi', id: 'sW-i4CPCa_w', from: 115.22, to: 115.85, note: 'one word: cheating' },
-  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 8.42, pause: 0.9, vol: 100, note: 'time to talk about cheating' },
+  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 2.2, rate: 0.8, pause: 0.9, vol: 100, note: 'time to talk about cheating' },
 ];
