@@ -16,7 +16,28 @@
 >
 > So what to work on?
 
-*The [clip](documentary_intro.md): players meeting cheaters, 38 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating. A moment of black, then the title "Something Fishy".*
+*The [clip](documentary_intro.md): players meeting cheaters, 38 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating. A moment of black, then the title.*
+
+---
+
+## 0a. Something Fishy
+*The title "Something Fishy" stays on the screen. Your voice only.*
+
+> So I went for something fishy. A different way to look for cheating in chess.
+>
+> One thing first. The websites know much more than we do.
+>
+> *(pause)* They can see when you leave the window in the middle of a game. We only see you come back with a very good move.
+>
+> Chess.com also looks at your past, at your time, and asks experts.
+>
+> Lichess has a program called Kaladin. It doesn't even ask a computer if your moves are good. It looks at your habits: how long you think, how often you leave the window, how your rating grows.
+>
+> We have the moves, the clock and a rating. That's it.
+>
+> We wanted to try anyway.
+
+*Sources: [the Chess.com report](../literature/niemann-report.md), [Kaladin's public code](../literature/lichess-irwin-kaladin.md).*
 
 ---
 

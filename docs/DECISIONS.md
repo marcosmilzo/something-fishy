@@ -22,6 +22,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-31 | **No timeline in the slides:** the vertical line on the left is gone and each picture fills the screen. Replaces the timeline part of the two lines of 2026-12-30 on the look of the film and on pictures that wait for the speaker | the owner: not necessary |
+| 2026-12-31 | **Over the title, the film says what we do not have:** leaving the window and the rest that Chess.com and Lichess can see, with Lichess's Kaladin named; we try with the moves, the clock and the rating only | the owner's idea: honest from the start |
 | 2026-12-31 | **The clip comes after the holiday opening.** "So this happened." becomes "So what to work on?", then the clip, the title, and the first board | the owner's idea |
 | 2026-12-31 | **The owner is on camera in a few places only,** filmed with the Leica Q2 and the background removed; the slides and the voice carry the rest. Replaces "a video without a face" (2026-12-29) and loosens "screen recordings only" (2026-12-30); still about the exercise, not about feelings | the test looked and sounded good; a face all the time makes no sense |
 | 2026-12-31 | **The intro is approved as it is** (12 clips, 38 seconds) | the owner: "the clip is perfect" |

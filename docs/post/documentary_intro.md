@@ -1,7 +1,7 @@
 # The intro: short clips, faster and faster
 *31 December 2026. Replaces the first proposal of 30 December (seven clips, about 20 seconds). Nothing is downloaded, nobody is contacted.*
 
-A long look at one player's reaction, then each clip shorter than the last, down to one word. A moment of black silence, then Danny Rensch with one short line, slowed down a little. Then black again, then the title. **Its place in the film:** after the holiday opening, right after "So what to work on?"; the first board follows the title. 12 clips, 38 seconds. Every player appears once and no scene is used twice.
+A long look at one player's reaction, then each clip shorter than the last, down to one word. A moment of black silence, then Danny Rensch with one short line, slowed down a little. Then black again, then the title. **Its place in the film:** after the holiday opening, right after "So what to work on?"; the voice comes in over the title, then the first board. 12 clips, 38 seconds. Every player appears once and no scene is used twice.
 
 | # | Who | Moment | Length | What |
 |---|---|---|---|---|
