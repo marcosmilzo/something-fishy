@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Chapter 1: the voice will be New Recording 26** (replaces 36 when the film is put together), with a new ending: "Would a person like me have found this move? I don't think so." It replaces "a person like you" and "No offence.", also on the slide and in the script | the owner recorded it that way and said "Keep 26" |
 | 2026-12-31 | **Chapter 0b: the voice will be the New Recording 24 of 18:55** (replaces 30 when the film is put together); with it "at this rating" on the slide and in the script | the owner: "We use this one! It's the best." |
 | 2026-12-31 | **First all the recordings, then the film.** Nothing in the film changes while the owner records; each take is only checked (noise, words, how close it sounds to New Recording 73) | asked by the owner |
 | 2026-12-31 | **Chapter 0a: the voice is New Recording 73** (replaces 24), the first of the new session; the pictures are matched to it | asked by the owner ("Use 73"). Measured with `documentary_voice_noise.py`, voice above the noise as recorded: 73 and 24 both 42 dB, 70 only 38 |
