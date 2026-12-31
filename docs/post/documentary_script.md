@@ -12,7 +12,7 @@
 ## 0. The opening
 *You, on camera.*
 
-> It's the holidays. There is an interview with Chess.com to prepare. And Anthropic is giving twice the usage until they're over.
+> It's the holidays. There is an interview with Chess.com to prepare. And for the holidays, Anthropic is giving me twice as much AI. Other people get socks.
 >
 > So what to work on?
 
