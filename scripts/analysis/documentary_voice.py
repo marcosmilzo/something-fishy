@@ -1,6 +1,6 @@
 """Makes the iPhone voice ready for the film: the right stretch, no rumble, an even loudness. Nothing is added or removed from the speech. Run after documentary_sync.py.
 
-    uv run python scripts/analysis/documentary_voice.py 1.0 11.0          # camera seconds from, to; writes data/film/camera/voice_ready.m4a
+    uv run python scripts/analysis/documentary_voice.py 1.0 11.0 voice_clean.wav          # camera seconds from, to; writes data/film/camera/voice_ready.m4a
 """
 
 import json
@@ -17,7 +17,7 @@ from scipy.signal import butter, sosfiltfilt
 warnings.simplefilter("ignore")
 OUT, TARGET, TOP = Path("data/film/camera"), -20.0, 10 ** (-1.5 / 20)      # speech at -20 dB, never above -1.5 dB
 
-r, x = wavfile.read(OUT / "voice.wav")
+r, x = wavfile.read(OUT / (sys.argv[3] if len(sys.argv) > 3 else "voice.wav"))
 offset = json.loads((OUT / "sync.json").read_text())["offset"]
 a, b = (round((float(s) + offset) * r) for s in sys.argv[1:3])
 x = sosfiltfilt(butter(2, 70, btype="high", fs=r, output="sos"), x.astype(float) / 32768)[a:b]
