@@ -134,7 +134,7 @@
 >
 > *(click)* From here on, every fish is a player. It's a pawn lying down. Don't think about it too much.
 >
-> Red means: played with a computer's help.
+> Red means: the player had help. The kind you plug in.
 
 ---
 

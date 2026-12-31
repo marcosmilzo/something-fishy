@@ -10,6 +10,8 @@ The voice in the film is New Recording 24 with 41.9-42.8 and 1.15, nothing made 
 Chapter 0b is New Recording 30 with 8.6-9.6 and 0.7-25.9 (a click at 26.2 is cut off), saved as documentary/voice/0b_ready.m4a.
 Chapter 1 is New Recording 36 with 25.1-25.9 and 0.8-36.15, saved as documentary/voice/1_ready.m4a.
 Chapter 2 is New Recording 44 with 56.1-56.9 and 2.5-94.4 (clicks at both ends are cut off), saved as documentary/voice/2_ready.m4a.
+cut=FROM-TO takes a piece of a long pause out (seconds of the recording, like all the others).
+Chapter 3 is New Recording 50 with 33.0-37.0, 0.55-42.7 and cut=32.5-37.9, saved as documentary/voice/3_ready.m4a.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.
 Prints the pieces of speech and the silences, to compare with the lines of the script.
 """
@@ -24,6 +26,8 @@ import numpy as np
 from scipy.io import wavfile
 
 D, S = Path("data/film/camera"), "scripts/analysis/documentary_"
+cut = next(([float(v) for v in a[4:].split("-")] for a in sys.argv if a.startswith("cut=")), None)
+sys.argv = [a for a in sys.argv if not a.startswith("cut=")]
 src, quiet, out = sys.argv[1:4]
 start, end = ([float(v) for v in sys.argv[4].split("-")] + [None])[:2] if len(sys.argv) > 4 else (None, None)
 lift = [float(v) for v in re.split(r"[-:]", sys.argv[5])] if len(sys.argv) > 5 else None
@@ -42,6 +46,12 @@ said = run(sys.executable, S + "clean.py")
 parts = [(float(a), float(b)) for a, b in re.findall(r"([\d.]+)-([\d.]+)(?=,|\n)", said.split("speech at:")[1])]
 a, b = max(0, parts[0][0] - 0.1) if start is None else start, end or parts[-1][1] + 0.35
 print("\n".join(f"{p:6.2f} to {q:6.2f}   then {(parts[i + 1][0] - q if i + 1 < len(parts) else 0):.2f} s of silence" for i, (p, q) in enumerate(parts)))
+if cut:                                                                    # a long pause made shorter, after the cleaning
+    r, x = wavfile.read(D / "voice_clean.wav")
+    i, j, n = round(cut[0] * r), round(cut[1] * r), r // 50                # 20 ms from one silence into the other
+    k = np.linspace(0, 1, n).reshape(-1, *[1] * (x.ndim - 1))
+    wavfile.write(D / "voice_clean.wav", r, np.concatenate([x[:i], (x[i : i + n] * (1 - k) + x[j : j + n] * k).astype(x.dtype), x[j + n :]]))
+    b -= cut[1] - cut[0]
 print(run(sys.executable, S + "voice.py", f"{a:.2f}", f"{b:.2f}", "voice_clean.wav"), end="")
 shutil.copy(D / "voice_ready.m4a", out)
 print(f"kept {a:.2f} to {b:.2f}, saved {out}")

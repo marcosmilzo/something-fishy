@@ -21,6 +21,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Chapter 3: the voice is New Recording 50** (`documentary_film.html?voice#8`), with the long pause before the last sentence cut to about a second. **The red line is now "Red means: the player had help. The kind you plug in."**, in the script and on the slide (replaces "played with a computer's help") | asked by the owner, who recorded it that way |
+| 2026-12-31 | **Chapter 2 will be recorded again**; New Recording 44 stays in until then | the owner: "I will retake all 2" |
 | 2026-12-31 | **Chapter 2: the voice is New Recording 44**, one take over its five pictures (`documentary_film.html?voice#3`) | asked by the owner. Claude's changes to the pictures, to follow the words: the surprise move is played before its number appears, "2:00 left is not 0:05 left." on Allie, and the two chances appear one at a time |
 | 2026-12-31 | **Chapter 1: the voice is New Recording 36** (without the headphones line; `documentary_film.html?voice#2`) | asked by the owner. The opening words ("A phone plays better chess…") and the last question on the slide are Claude's addition: the picture had nothing for those lines |
 | 2026-12-31 | **Chapter 0b: the voice is New Recording 30** (replaces 25); its last line is "For my laptop, nine days.", so the slide says "My laptop: nine days." | asked by the owner ("Use recording 30 instead") |

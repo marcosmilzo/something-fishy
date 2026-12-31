@@ -126,10 +126,10 @@ function humanModel(t) {
 function volunteers(t) {
   water(t); text("Cheating, with permission", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("To test a detector, you need games where you know the truth.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.7) });
   [["49", "volunteers", ["They agreed to use a computer’s help", "in some of their games, for a study."], 1.6, WHITE], ["every hint", "recorded", ["So we know in which games there was", "help, and at which moves."], 4.4, WHITE], ["250+", "honest players", ["Long-standing Lichess accounts,", "to know what normal looks like."], 7.2, FISH]].forEach(([n, what, lines, s, c], i) => {
-    const x = 130 + i * 575, a = at(t, s, 0.6); text(n, x, 430, n.length > 5 ? 92 : 170, { weight: 700, color: c, alpha: a }); text(what, x, 500, 44, { weight: 600, alpha: a }); lines.forEach((l, j) => text(l, x, 566 + j * 42, 29, { color: SOFT, alpha: at(t, s + 0.6, 0.5) })); });
+    const x = 130 + i * 575, a = at(t, s, 0.6); text(n, x, 430, n.length > 5 ? 92 : 170, { weight: 700, color: c, alpha: a }); text(what, x, 500, 44, { weight: 600, alpha: a }); lines.forEach((l, j) => text(l, x, 566 + j * 42, 29, { color: SOFT, alpha: at(t, s + (i ? 0.6 : 1.4), 0.5) })); });
   const a = at(t, 10.2), b = at(t, 11.4); fish(190, 850 + 5 * Math.sin(NOW), 120, FISH, { t: NOW, id: 1, alpha: a }); text("From here on, every fish is a player.", 290, 862, 36, { weight: 600, alpha: a });
-  fish(1080, 850 + 5 * Math.sin(NOW + 1), 120, CORAL, { t: NOW, id: 2, alpha: b }); text("Red: played with a computer’s help.", 1180, 862, 36, { weight: 600, color: CORAL, alpha: b });
-  text("ChessFraud, Linich et al., KDD 2026, CC BY 4.0. https://doi.org/10.1145/3770855.3817587", 130, 1040, 22, { color: SOFT, alpha: at(t, 1.6) });
+  fish(1080, 850 + 5 * Math.sin(NOW + 1), 120, CORAL, { t: NOW, id: 2, alpha: b }); text("Red means: the player had help.", 1180, 842, 36, { weight: 600, color: CORAL, alpha: b }); text("The kind you plug in.", 1180, 890, 36, { weight: 600, color: CORAL, alpha: at(t, 12.4) });
+  text("ChessFraud, Linich et al., KDD 2026, CC BY 4.0. https://doi.org/10.1145/3770855.3817587", 130, 1040, 22, { color: SOFT, alpha: at(t, 2.3, 0.6) });
 }
 
 // ---- the heartbeat: one real game, the board next to what every move measures. Three moves are explained, the rest runs.
