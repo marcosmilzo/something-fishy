@@ -27,3 +27,8 @@ models/*
 
 # Paper PDFs (copyrighted; kept locally only)
 docs/literature/papers/*.pdf
+
+# The owner's recordings for the documentary (kept locally only)
+documentary/voice/*
+documentary/video/*
+!documentary/*/.gitkeep

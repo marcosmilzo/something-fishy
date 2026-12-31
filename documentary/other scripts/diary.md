@@ -1,0 +1,1 @@
+../../docs/post/documentary_script_diary.md
