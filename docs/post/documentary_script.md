@@ -12,7 +12,7 @@
 ## 0. The opening
 *You, on camera.*
 
-> It's the holidays. There is an interview with Chess.com to prepare. My present from Anthropic: until they're over, Claude works double shifts. Other people get socks.
+> It's the holidays. There is an interview with Chess.com to prepare. Anthropic has doubled my limits until they're over. Other people get socks.
 >
 > So what to work on?
 
