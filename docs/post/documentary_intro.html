@@ -25,9 +25,19 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #black.off { display: none }
   #opening { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #000 }
   #opening.on { display: block }
-  #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity 1.4s }
+  #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity .3s }
+  #title.on { transition-duration: 1.4s }
   #title.on, #title.on ~ #link.on, #source.on { opacity: 1 }
   #source { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; line-height: 1.5; color: #dfe9ec; opacity: 0; transition: opacity .5s }
+  #black { container-type: size }
+  .site { position: absolute; inset: 0 0 16% 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity .45s }
+  .site.on { opacity: 1 }
+  .site .logo { height: 15cqw; display: flex; align-items: center; gap: 2cqw; font: 600 6cqw/1 -apple-system, sans-serif; color: #fff }
+  .site .name { height: 4cqw; margin: .6cqw 0 1.2cqw; font-size: 2.9cqw; color: #f3c677; font-weight: 600 }
+  .site .say { font-size: 3.6cqw; line-height: 1.55; font-weight: 600; opacity: 0; transform: translateY(1.2cqw); transition: opacity .35s, transform .35s, color .35s; color: #9cc2bf }
+  .site .name { opacity: 0; transition: opacity .35s }
+  .site .in { opacity: 1; transform: none }
+  .site .now { color: #fff }
   #source span { color: #9fb6bc }
   #link { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; letter-spacing: .03em; color: #9fb6bc; opacity: 0; transition: opacity 1.4s }
   #hint { position: absolute; bottom: 7%; width: 100%; color: #7f979e; font-size: 16px }
@@ -39,7 +49,10 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <div id="stage">
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
-  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div><div id="hint">loading the clips…</div></div>
+  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
+    <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks experts</div></div>
+    <div class="site" id="lichess"><div class="logo"><img src="documentary_logos/lichess.svg" alt="" style="height: 10cqw">lichess.org</div><div class="name">Kaladin</div><div class="say">how long you think</div><div class="say">how often you leave the window</div><div class="say">how your rating grows</div></div>
+    <div id="hint">loading the clips…</div></div>
 </div>
 <div id="list"></div>
 <script src="documentary_intro.clips.js"></script>
@@ -52,9 +65,24 @@ if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_ope
 const voice = opening ? new Audio() : null;
 if (voice) { voice.onloadedmetadata = () => status(); fetch('documentary_0a.m4a').then(r => r.ok ? r.blob() : null).then(b => { if (b) voice.src = URL.createObjectURL(b); }); }
 const SOURCES = [
-  { from: 16.0, to: 21.4, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
-  { from: 24.5, to: 35.6, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
+  { from: 16.0, to: 22.2, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
+  { from: 24.5, to: 36.6, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
 ];
+// The site's logo takes the title's place while it is talked about; each line comes when it is said, the one being said is the bright one.
+const SITES = [
+  { id: 'chesscom', from: 16.0, to: 22.3, say: [17.6, 18.8, 20.2] },
+  { id: 'lichess', from: 22.7, to: 36.6, name: 24.5, say: [31.0, 32.6, 34.5] },
+];
+const BACK = 37.0;                                 // "We have the moves": the title and the link again
+function sites(t) {
+  for (const x of SITES) {
+    const on = t >= x.from && t < x.to, lines = [...$(x.id).querySelectorAll('.say')], last = x.say.filter(s => t >= s).length - 1;
+    $(x.id).classList.toggle('on', on);
+    $(x.id).querySelector('.name')?.classList.toggle('in', t >= x.name);
+    lines.forEach((l, i) => { l.classList.toggle('in', i <= last); l.classList.toggle('now', i === last); });
+  }
+  $('title').classList.toggle('on', t < SITES[0].from || t >= BACK);
+}
 async function ending(me) {                        // the title, the link, and the voice
   $('title').classList.add('on'); $('link').classList.add('on');
   if (!voice?.duration) return;
@@ -64,11 +92,11 @@ async function ending(me) {                        // the title, the link, and t
   while (me === run && !voice.ended) {
     const s = SOURCES.find(x => voice.currentTime >= x.from && voice.currentTime < x.to);
     if (s && $('source').dataset.now !== String(s.from)) { $('source').innerHTML = s.html; $('source').dataset.now = s.from; }
-    $('source').classList.toggle('on', !!s); $('link').classList.toggle('on', voice.currentTime < SOURCES[0].from || voice.currentTime >= SOURCES.at(-1).to);   // not between two sources
+    $('source').classList.toggle('on', !!s); sites(voice.currentTime); $('link').classList.toggle('on', voice.currentTime < SOURCES[0].from || voice.currentTime >= BACK);   // not between two sources
     await sleep(30);
   }
 }
-const quiet = () => { voice?.pause(); $('source').classList.remove('on'); $('link').classList.remove('on'); };
+const quiet = () => { voice?.pause(); $('source').classList.remove('on'); $('link').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
 const titleOnly = new URLSearchParams(location.search).has('title');
 const only = +new URLSearchParams(location.search).get('only') || 0;
 const start = () => titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : play();

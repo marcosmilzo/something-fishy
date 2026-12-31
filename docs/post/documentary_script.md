@@ -23,7 +23,7 @@
 ---
 
 ## 0a. something-fishy
-*Voice recorded, 31 December 2026 (New Recording 23, the second take). On screen, at the bottom, each source while it is named.*
+*Voice recorded, 31 December 2026 (New Recording 23, the second take). On screen: the logo of Chess.com, then of Lichess, in place of the title, with each thing as it is said; the source at the bottom. The title comes back at "We have the moves".*
 
 *The title "something-fishy" stays on the screen, with the GitHub link at the bottom. Your voice only.*
 

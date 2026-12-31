@@ -41,7 +41,9 @@
 ## 2. The Strength Score
 We used the numbers printed in a public report and public tournament games. We did not touch their software. But 4.C forbids reverse engineering of the "Services", including an underlying idea or algorithm. Whether a published report counts is not stated.
 
-If it is shown: say "a formula that gives similar numbers", never "their formula". Use the name Chess.com as plain text only, no logo, board colours or piece designs.
+If it is shown: say "a formula that gives similar numbers", never "their formula". Here, use the name Chess.com as plain text only, no logo, board colours or piece designs.
+
+**The logo in chapter 0a** (owner, 2026-12-31): Chess.com offers its logos for use in content on its [brand page](https://www.chess.com/article/view/chess-com-brand-resources). [Its rules](https://support.chess.com/en/articles/8709017-what-kind-of-content-can-i-stream-or-post): do not change them, do not look sponsored or endorsed, not in content that promotes or explains how to cheat, free content only. We use the file unchanged and say what its own report says. Before publishing: add "Not made with or approved by Chess.com or Lichess" to the credits. Lichess's logo may only be used to refer to lichess.org, which is what we do.
 
 ## 3. Real people
 - **Hans Niemann and Magnus Carlsen** are named in the chapter on known methods only, with facts from the report and FIDE's decision. "Likely cheated" is always said as Chess.com's finding. The missing evidence over the board is always said with it. Eleven other top players are named once, as the group the formula was tested on. Our own numbers never judge a player.

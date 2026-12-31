@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Chapter 0a shows the logos of Chess.com and Lichess** with each thing as it is said; "something-fishy" goes away meanwhile and comes back at "We have the moves". The voice (New Recording 23) is approved. The rules for the logos: [audit](audit-before-publishing.md), part 2 | the owner: the title alone was too static |
 | 2026-12-31 | **Sources show at the bottom of the picture while they are named** (chapter 0a: the Chess.com report, Kaladin's code); the GitHub link shows before the first and after the last one, never in between | the owner's idea |
 | 2026-12-31 | **Chapter 0, the opening, is finished:** take 4, the 12 clips, Danny Rensch up to second 3.27, the title with the link. No more changes unless the owner asks | the owner: "it's perfect" |
 | 2026-12-31 | **The title on screen is written "something-fishy", with the link of the GitHub page at the bottom** (github.com/marcosmilzo/something-fishy). The page is still private and must be public before the film is | the owner's choice |
