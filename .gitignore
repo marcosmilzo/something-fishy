@@ -32,3 +32,4 @@ docs/literature/papers/*.pdf
 documentary/voice/*
 documentary/video/*
 !documentary/*/.gitkeep
+docs/post/documentary_opening.mp4

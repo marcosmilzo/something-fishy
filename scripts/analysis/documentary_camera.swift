@@ -4,7 +4,9 @@
 //   data/film/camera_test documentary/video/DO01030011.MP4 data/film/01_two_moves.mp4 data/film/camera/voice_ready.m4a 1.0 11.0 documentary/video/test_with_background_removed.mp4
 //
 // Before it: documentary_sync.py, documentary_voice.py (same seconds), documentary_videos.swift for the slide. Uses only macOS (Vision for the cut-out); nothing leaves this Mac.
-// First the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
+// With "alone" as a last word: the person in the middle, over the second video (the film's moving water, documentary_water.py) from the first picture to the last:
+//   data/film/camera_test documentary/video/IMG_2405.MP4 data/film/water/01_two_moves.mp4 data/film/camera/voice_ready.m4a 22.35 33.3 documentary/video/opening.mp4 alone
+// Without it: first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
 import AVFoundation
 import AppKit
 import CoreImage
@@ -13,6 +15,7 @@ import Vision
 let a = CommandLine.arguments, W = 1920.0, H = 1080.0, from = Double(a[4])!, to = Double(a[5])!, out = URL(fileURLWithPath: a[6])
 let frame = CGRect(x: 0, y: 0, width: W, height: H), rgb = CGColorSpace(name: CGColorSpace.itur_709)!, ctx = CIContext(options: [.workingColorSpace: rgb])
 let WATER = (2.0, 3.6), ASIDE = (5.0, 6.2)                                                 // seconds in the test
+let alone = a.count > 7 && a[7] == "alone"
 let ease = { (t: Double, s: (Double, Double)) -> Double in let k = min(1, max(0, (t - s.0) / (s.1 - s.0))); return k * k * (3 - 2 * k) }
 
 let water: CIImage = {                                                                    // the same colours as the slides
@@ -43,7 +46,7 @@ Task {
   do {
     let silent = out.deletingLastPathComponent().appendingPathComponent(".silent.mp4")
     for f in [silent, out] { try? FileManager.default.removeItem(at: f) }                 // only this test's own two files
-    let (r1, cam) = try await reader(a[1], from), (r2, slide) = try await reader(a[2], 0); defer { r1.cancelReading(); r2.cancelReading() }
+    let (r1, cam) = try await reader(a[1], from), (r2, slide) = try await reader(a[2], alone ? 1 : 0); defer { r1.cancelReading(); r2.cancelReading() }
     let w = try AVAssetWriter(outputURL: silent, fileType: .mp4)
     let i = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: W, AVVideoHeightKey: H, AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 14_000_000],
       AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2]])
@@ -57,7 +60,12 @@ Task {
       let t = b.presentationTimeStamp.seconds - from; if t < 0 { continue }; if t > to - from { break }
       let me = CIImage(cvPixelBuffer: p), wet = ease(t, WATER), side = ease(t, ASIDE)
       var result = me
-      if wet > 0 {
+      if alone {
+        if let s = slide.copyNextSampleBuffer(), let sp = CMSampleBufferGetImageBuffer(s) { picture = CIImage(cvPixelBuffer: sp) }
+        let lit = me.applyingFilter("CIExposureAdjust", parameters: ["inputEV": 0.3])     // the face was a little dark
+        result = lit.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": CIImage(color: .clear).cropped(to: frame), "inputMaskImage": try mask(p, q, h)])
+          .transformed(by: CGAffineTransform(translationX: 60, y: 0)).composited(over: picture!)   // sat a little left of the middle
+      } else if wet > 0 {
         let m = try mask(p, q, h), edge = -300 + wet * (W + 300)
         let wipe = CIFilter(name: "CILinearGradient", parameters: ["inputPoint0": CIVector(x: edge, y: 0), "inputPoint1": CIVector(x: edge + 300, y: 0), "inputColor0": CIColor.white, "inputColor1": CIColor.black])!.outputImage!.cropped(to: frame)
         var back = water.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": me, "inputMaskImage": wipe])

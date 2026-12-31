@@ -10,6 +10,7 @@ Run: the "documentary-replay" server (.claude/launch.json), then http://localhos
      by hand: python3 -m http.server 8018 --bind 127.0.0.1 --directory docs/post
      It has to come from a server: YouTube refuses to play inside a page opened as a file.
 Keys: space or click = play from the start, F = full screen, E = list of the clips, a click in the list = one clip.
+With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
 To change a cut, edit CLIPS: from and to are seconds in the video.
 -->
 <style>
@@ -20,6 +21,8 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   .slot iframe { width: 100%; height: 100%; border: 0 }
   #black { position: absolute; inset: 0; background: #000; display: grid; place-items: center; text-align: center; cursor: pointer }
   #black.off { display: none }
+  #opening { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #000 }
+  #opening.on { display: block }
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity 1.4s }
   #title.on { opacity: 1 }
   #hint { position: absolute; bottom: 7%; width: 100%; color: #7f979e; font-size: 16px }
@@ -30,6 +33,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 </style>
 <div id="stage">
   <div id="slots"></div>
+  <video id="opening" preload="auto" playsinline></video>
   <div id="black"><div id="title">Something Fishy</div><div id="hint">loading the clips…</div></div>
 </div>
 <div id="list"></div>
@@ -37,6 +41,8 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <script>
 const $ = id => document.getElementById(id);
 const slots = [];
+const opening = new URLSearchParams(location.search).has('opening') ? $('opening') : null;     // its length replaces the black at the start
+if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_opening.mp4').then(r => r.blob()).then(b => { opening.src = URL.createObjectURL(b); }); }   // whole file first: the small server cannot jump inside a video
 let run = 0;
 const dur = c => (c.to - c.from) / (c.rate ?? 1);  // seconds on screen: a slower clip lasts longer
 
@@ -64,7 +70,7 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 function status() {
   const ready = slots.filter(s => s.ready).length, bad = slots.filter(s => s.error).length;
-  const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), 0);
+  const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), opening?.duration || 0);
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
     : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
@@ -85,9 +91,12 @@ async function play(from = 0, to = CLIPS.length) {
   log = [];
   slots.forEach(s => { stop(s); s.box.classList.remove('on'); });
   $('black').classList.remove('off'); $('hint').textContent = ''; $('title').classList.remove('on');
-  let at = LEAD;                                   // black, while the first player puts its title away
+  const own = opening && from === 0;
+  opening?.pause(); opening?.classList.remove('on');
+  let at = own ? opening.duration : LEAD;                                   // black, while the first player puts its title away
   for (let i = from; i < to; i++) if (!slots[i].error) { at += CLIPS[i].pause ?? 0; list.push({ c: CLIPS[i], s: slots[i], at }); at += dur(CLIPS[i]); }
   list.forEach(({ c, s }) => s.player.seekTo(c.from - lead(c), true));
+  if (own) { opening.currentTime = 0; await opening.play(); if (me !== run) return; opening.classList.add('on'); $('black').classList.add('off'); }
   const t0 = performance.now(), now = () => (performance.now() - t0) / 1000 - slip;
   let slip = 0, n = 0;                             // slip: how far the cuts have moved back so far
   const end = at;
@@ -104,7 +113,7 @@ async function play(from = 0, to = CLIPS.length) {
         slip += now() - x.at;
         noCaptions(p); p.setVolume(x.c.vol ?? 80); p.unMute();
         slots.forEach(o => o.box.classList.toggle('on', o === x.s));
-        $('black').classList.add('off');
+        $('black').classList.add('off'); opening?.classList.remove('on');
         if (n) stop(list[n - 1].s);
         n++;
       }
