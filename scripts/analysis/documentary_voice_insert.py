@@ -2,7 +2,7 @@
 
     uv run python scripts/analysis/documentary_voice_insert.py data/film/voice_0a/2_from_51.m4a 31.2-52.9 data/film/voice_0a/allie_53.m4a documentary/voice/2_ready.m4a
 
-Both files come from documentary_chapter_voice.py. FROM-TO are seconds of the first file and must lie in silences (71.2-end replaces the last part); the joins fade over 20 ms.
+Both files come from documentary_chapter_voice.py. FROM-TO are seconds of the first file and must lie in silences (71.2-end replaces the last part); PIECE@FROM-TO takes only those seconds of the piece; the joins fade over 20 ms.
 Prints the loudness of speech in the old and the new part, and by how much everything after it moves.
 """
 import subprocess
@@ -35,7 +35,10 @@ def join(x, y, n=960):
     return np.concatenate([x[:-n], x[-n:] * (1 - k) + y[:n] * k, y[n:]])
 
 
+piece, _, part = piece.partition("@")
 x, new = read(base), read(piece)
+if part:
+    new = new[slice(*(round(float(v) * 48000) for v in part.split("-")))]
 i, j = round(a * 48000), round(min(b, len(x) / 48000) * 48000)
 rest = np.concatenate([x[:i], x[j:]])
 print(f"speech: old part {speech(x[i:j]):.1f} dB, new part {speech(new):.1f} dB, the rest {speech(rest):.1f} dB")
