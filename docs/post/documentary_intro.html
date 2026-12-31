@@ -11,6 +11,7 @@ Run: the "documentary-replay" server (.claude/launch.json), then http://localhos
      It has to come from a server: YouTube refuses to play inside a page opened as a file.
 Keys: space or click = play from the start, F = full screen, E = list of the clips, a click in the list = one clip.
 With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
+With ?only=12: click or space plays only that clip, as often as you like.
 To change a cut, edit CLIPS: from and to are seconds in the video.
 -->
 <style>
@@ -43,6 +44,8 @@ const $ = id => document.getElementById(id);
 const slots = [];
 const opening = new URLSearchParams(location.search).has('opening') ? $('opening') : null;     // its length replaces the black at the start
 if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_opening.mp4').then(r => r.blob()).then(b => { opening.src = URL.createObjectURL(b); }); }   // whole file first: the small server cannot jump inside a video
+const only = +new URLSearchParams(location.search).get('only') || 0;
+const start = () => only ? play(only - 1, only) : play();
 let run = 0;
 const dur = c => (c.to - c.from) / (c.rate ?? 1);  // seconds on screen: a slower clip lasts longer
 
@@ -72,6 +75,7 @@ function status() {
   const ready = slots.filter(s => s.ready).length, bad = slots.filter(s => s.error).length;
   const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), opening?.duration || 0);
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
+    : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to}`
     : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
     `<button data-i="${i}" class="${slots[i]?.error ? 'bad' : ''}">${i + 1}. <b>${c.who}</b> ${dur(c).toFixed(1)} s<br>${c.note}</button>`).join('');
@@ -93,7 +97,7 @@ async function play(from = 0, to = CLIPS.length) {
   $('black').classList.remove('off'); $('hint').textContent = ''; $('title').classList.remove('on');
   const own = opening && from === 0;
   opening?.pause(); opening?.classList.remove('on');
-  let at = own ? opening.duration : LEAD;                                   // black, while the first player puts its title away
+  let at = own ? opening.duration : only ? lead(CLIPS[from]) : LEAD;                                   // black, while the first player puts its title away
   for (let i = from; i < to; i++) if (!slots[i].error) { at += CLIPS[i].pause ?? 0; list.push({ c: CLIPS[i], s: slots[i], at }); at += dur(CLIPS[i]); }
   list.forEach(({ c, s }) => s.player.seekTo(c.from - lead(c), true));
   if (own) { opening.currentTime = 0; await opening.play(); if (me !== run) return; opening.classList.add('on'); $('black').classList.add('off'); }
@@ -128,10 +132,10 @@ async function play(from = 0, to = CLIPS.length) {
   await sleep(1500);                               // black: the voice comes in here
   if (me === run) $('title').classList.add('on');
 }
-$('black').onclick = () => play();
+$('black').onclick = start;
 $('list').onclick = e => { const b = e.target.closest('button'); if (b) play(+b.dataset.i, +b.dataset.i + 1); };
 addEventListener('keydown', e => {
-  if (e.key === ' ') { e.preventDefault(); play(); }
+  if (e.key === ' ') { e.preventDefault(); start(); }
   else if (/^f$/i.test(e.key)) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   else if (/^e$/i.test(e.key)) $('list').classList.toggle('on');
 });

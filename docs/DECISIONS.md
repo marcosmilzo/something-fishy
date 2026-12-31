@@ -23,7 +23,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 |---|---|---|
 | 2026-12-31 | **The title on screen is written "something-fishy", with the link of the GitHub page at the bottom** (github.com/marcosmilzo/something-fishy). To do when everything is built; the page is still private and must be public before the film is | the owner's choice |
 | 2026-12-31 | **The opening is filmed again:** take 4 of the second recording (New Recording 21, DO01030013) instead of the first one. The owner looks at the take alone before it is joined to the clips | the owner did not like the first video |
-| 2026-12-31 | **Danny Rensch finishes the sentence:** "time to talk about cheating in chess", still at 80% speed, up to second 3.2 of the video. Replaces the shorter cut | the owner: the last part was missing |
+| 2026-12-31 | **Danny Rensch finishes the sentence:** "time to talk about cheating in chess", still at 80% speed, up to second 3.5 of the video. Replaces the shorter cut | the owner: the last part was missing |
 | 2026-12-31 | **No timeline in the slides:** the vertical line on the left is gone and each picture fills the screen. Replaces the timeline part of the two lines of 2026-12-30 on the look of the film and on pictures that wait for the speaker | the owner: not necessary |
 | 2026-12-31 | **The holiday line is:** "Anthropic has doubled my limits until they're over. Other people get socks." | the owner's choice |
 | 2026-12-31 | **Over the title, the film says what we do not have:** leaving the window and the rest that Chess.com and Lichess can see, with Lichess's Kaladin named; we try with the moves, the clock and the rating only | the owner's idea: honest from the start |
