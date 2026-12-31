@@ -1,32 +1,30 @@
-"""How much background noise is in a voice recording, and of what kind? Compares two or more files.
+"""What noise does the camera add to the iPhone's recording while it films? Compares silent stretches before and during filming. Run after documentary_sync.py.
 
-    uv run python scripts/analysis/documentary_noise.py data/film/voice_0a/raw24.wav data/film/voice_0a/raw70.wav
-
-Speech: the loud 50 ms pieces. Pauses: the quietest fifth of the file, digital silence left out. The gap between them is what one hears: a larger gap = cleaner.
-Then the noise in the pauses by pitch, measured from the speech of the same file, so that files of different loudness can be compared.
+    uv run python scripts/analysis/documentary_noise.py data/film/camera/voice.wav 8-10.5 22.6-24.6      # quiet seconds: camera off, camera on
 """
-import subprocess
 import sys
-import tempfile
 import warnings
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import welch
+from scipy.signal import find_peaks, welch
 
 warnings.simplefilter("ignore")
-BANDS = {"hum 50-150": (50, 150), "low 150-500": (150, 500), "middle 500-2000": (500, 2000), "hiss 2-6 kHz": (2000, 6000), "hiss 6-14 kHz": (6000, 14000)}
-db = lambda p: 10 * np.log10(p + 1e-14)
-print(f"{'file':34}{'speech':>8}{'pauses':>8}{'gap':>6}   noise under the speech, by pitch: " + ", ".join(BANDS))
-for f in sys.argv[1:]:
-    with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@48000", "-c", "1", f, f"{d}/x.wav"], check=True)
-        r, x = wavfile.read(f"{d}/x.wav")
-    p = x[: len(x) // 2400 * 2400].reshape(-1, 2400) / 32768
-    e = (p**2).mean(1)
-    loud, real = p[e > e.max() / 100], e > 1e-10
-    quiet = p[real & (e <= np.quantile(e[real], 0.2))]
-    s, n = (loud**2).mean(), np.median((quiet**2).mean(1))
-    w, q = welch(quiet - quiet.mean(1, keepdims=True), r, nperseg=2400)
-    q = np.median(q, 0) * (w[1] - w[0])
-    print(f"{f.split('/')[-1]:34}{db(s):8.1f}{db(n):8.1f}{db(s) - db(n):6.1f}   " + "  ".join(f"{db(q[(w >= a) & (w < b)].sum()) - db(s):6.1f}" for a, b in BANDS.values()))
+r, x = wavfile.read(sys.argv[1])
+x = x.astype(float) / 32768
+spectra = []
+for span in sys.argv[2:4]:
+    a, b = (int(float(s) * r) for s in span.split("-"))
+    f, p = welch(x[a:b], r, nperseg=8192)
+    spectra.append(10 * np.log10(p + 1e-20))
+    fast = np.sqrt((x[a:b][: (b - a) // 480 * 480].reshape(-1, 480) ** 2).mean(1))
+    print(f"{span} s: level {20 * np.log10(np.sqrt((x[a:b] ** 2).mean())):.1f} dB, loudest hundredth {20 * np.log10(fast.max()):.1f}, quietest {20 * np.log10(fast.min()):.1f}")
+off, on = spectra
+print("band Hz: off, on, difference (dB)")
+for lo, hi in ((20, 80), (80, 150), (150, 300), (300, 600), (600, 1200), (1200, 2500), (2500, 5000), (5000, 10000), (10000, 20000)):
+    k = (f >= lo) & (f < hi)
+    u, v = (10 * np.log10((10 ** (s[k] / 10)).sum() * (f[1] - f[0])) for s in (off, on))
+    print(f"  {lo:5d}-{hi:5d}: {u:6.1f} {v:6.1f} {v - u:+6.1f}")
+base = np.array([np.median(on[max(0, i - 40) : i + 41]) for i in range(len(on))])
+peaks, _ = find_peaks(on - base, height=8)
+print("steady tones while filming (Hz, dB above their surroundings):", [(round(f[i]), round(on[i] - base[i])) for i in sorted(peaks, key=lambda i: base[i] - on[i])[:12]])
