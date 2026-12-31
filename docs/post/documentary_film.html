@@ -107,7 +107,7 @@ function twoMoves(t) {
   const rare = DATA.rare, easy = DATA.obvious, n = at(t, 3.2, 1.8), both = at(t, 8.3, 0.6), one = at(t, 10.6, 0.6), dim = 1 - 0.7 * at(t, 12.6, 0.8), you = at(t, 14.6, 0.6), nine = at(t, 16.6, 0.6);
   const title = (s, alpha) => text(s, W / 2, 118, 56, { align: "center", weight: 600, alpha });
   title("The computer’s favourite move.", at(t, 2.2, 0.6) * (1 - both)); title("Two moves. The computer likes both best.", both * (1 - one)); title("One of these two came from a machine.", one * (1 - you));
-  text("You: five seconds.", W / 2 - 40, 118, 56, { align: "right", weight: 600, alpha: you }); text("The laptop: nine days.", W / 2 + 40, 118, 56, { weight: 600, color: SAND, alpha: nine });
+  text("You: five seconds.", W / 2 - 40, 118, 56, { align: "right", weight: 600, alpha: you }); text("My laptop: nine days.", W / 2 + 40, 118, 56, { weight: 600, color: SAND, alpha: nine });
   board(easy.fen, 210, 180, 600, { move: easy.played, k: at(t, 1.2, 1.1), color: FISH, alpha: at(t, 0.3) * dim }); text(`a player ${about(easy.rating)}`, 510, 822, 28, { align: "center", color: SOFT, alpha: at(t, 0.6) * dim });
   text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 945, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3) * dim });
   text("of players at this level would play it", 510, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 3.6) * dim });
@@ -644,7 +644,7 @@ function toggle() { if (S.playing) { S.playing = false; label(); } else goOn(); 
 function next() { if (!S.playing) return goOn(); S.t = LIST[S.n].stops.find(s => s > S.t + 0.01) ?? LIST[S.n].end; S.playing = false; label(); }      // moving: finish this step at once
 function back() { const before = [0, ...LIST[S.n].stops].filter(s => s < S.t - 0.05); if (before.length > 1 || S.t > 0.05 && before.length) { S.t = before.at(-1); S.playing = false; label(); } else if (S.n) go(S.n - 1, LIST[S.n - 1].end, false); }
 // ?voice: the owner's recording moves the picture, not the clicks. Pairs: second of the voice, moment of the picture (times from documentary_words.swift and the pauses).
-const VOICE = { "Two moves": { file: "documentary_0b.m4a", at: [[0, 0], [0.6, 1.1], [1.7, 2.2], [2.4, 3], [3.5, 3], [4.6, 5], [7.4, 6], [8, 6.2], [8.8, 7.2], [9.4, 8.3], [10.4, 9], [11.6, 9.1], [12.8, 10.5], [14, 10.5], [14.7, 11.3], [16.6, 12.5], [17.5, 13.5], [18.1, 14.5], [18.8, 15.3], [20.1, 16.5], [21, 17.4]] } };
+const VOICE = { "Two moves": { file: "documentary_0b.m4a", at: [[0, 0], [0.3, 1.1], [1.4, 2.2], [2.2, 3], [3.9, 3.1], [5.1, 5], [8, 6], [8.7, 6.2], [9.1, 7.2], [10.2, 8.2], [10.7, 8.3], [11.6, 9], [13.1, 9.1], [14.2, 10.5], [15.8, 10.5], [16.6, 11.3], [18.6, 12.5], [19.5, 13.5], [20.2, 14.5], [21, 15.3], [23.4, 16.5], [24.2, 17.4]] } };
 const talk = new URLSearchParams(location.search).has("voice") && VOICE[LIST[S.n].name], voice = talk ? new Audio() : null;
 if (talk) { S.playing = false; fetch(talk.file).then(r => r.blob()).then(b => { voice.src = URL.createObjectURL(b); }); $("bar").style.display = "none"; }
 function along(v) { const p = talk.at, i = p.findIndex(([a]) => a > v); if (i < 0) return p.at(-1)[1]; const [a, x] = p[i - 1], [b, y] = p[i]; return x + (y - x) * (v - a) / (b - a); }

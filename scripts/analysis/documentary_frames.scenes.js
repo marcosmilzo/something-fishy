@@ -77,7 +77,7 @@ function twoMoves(t) {
   const rare = DATA.rare, easy = DATA.obvious, n = at(t, 3.2, 1.8), both = at(t, 8.3, 0.6), one = at(t, 10.6, 0.6), dim = 1 - 0.7 * at(t, 12.6, 0.8), you = at(t, 14.6, 0.6), nine = at(t, 16.6, 0.6);
   const title = (s, alpha) => text(s, W / 2, 118, 56, { align: "center", weight: 600, alpha });
   title("The computer’s favourite move.", at(t, 2.2, 0.6) * (1 - both)); title("Two moves. The computer likes both best.", both * (1 - one)); title("One of these two came from a machine.", one * (1 - you));
-  text("You: five seconds.", W / 2 - 40, 118, 56, { align: "right", weight: 600, alpha: you }); text("The laptop: nine days.", W / 2 + 40, 118, 56, { weight: 600, color: SAND, alpha: nine });
+  text("You: five seconds.", W / 2 - 40, 118, 56, { align: "right", weight: 600, alpha: you }); text("My laptop: nine days.", W / 2 + 40, 118, 56, { weight: 600, color: SAND, alpha: nine });
   board(easy.fen, 210, 180, 600, { move: easy.played, k: at(t, 1.2, 1.1), color: FISH, alpha: at(t, 0.3) * dim }); text(`a player ${about(easy.rating)}`, 510, 822, 28, { align: "center", color: SOFT, alpha: at(t, 0.6) * dim });
   text(n > 0.99 ? "over 99%" : `${Math.floor(easy.human * n)}%`, 510, 945, 120, { align: "center", weight: 700, color: FISH, alpha: at(t, 3) * dim });
   text("of players at this level would play it", 510, 1000, 32, { align: "center", color: SOFT, alpha: at(t, 3.6) * dim });

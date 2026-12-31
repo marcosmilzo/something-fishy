@@ -4,9 +4,10 @@
 
 The second value is a silent stretch of the recording (documentary_envelope.py shows them): the room's noise is learned from it.
 A fourth value sets the start by hand, for first words said too softly to be noticed (documentary_words.swift finds them): New Recording 22 starts at 2.1.
+START-END sets the end too, for last words said softly or a click after them.
 A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. New Recording 22 needed 2.1-4.7:9.
 The voice in the film is New Recording 24 with 41.9-42.8 and 1.15, nothing made louder.
-Chapter 0b is New Recording 25 with 13.6-14.3 and 0.3, saved as documentary/voice/0b_ready.m4a.
+Chapter 0b is New Recording 30 with 8.6-9.6 and 0.7-25.9 (a click at 26.2 is cut off), saved as documentary/voice/0b_ready.m4a.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.
 Prints the pieces of speech and the silences, to compare with the lines of the script.
 """
@@ -22,7 +23,7 @@ from scipy.io import wavfile
 
 D, S = Path("data/film/camera"), "scripts/analysis/documentary_"
 src, quiet, out = sys.argv[1:4]
-start = float(sys.argv[4]) if len(sys.argv) > 4 else None
+start, end = ([float(v) for v in sys.argv[4].split("-")] + [None])[:2] if len(sys.argv) > 4 else (None, None)
 lift = [float(v) for v in re.split(r"[-:]", sys.argv[5])] if len(sys.argv) > 5 else None
 run = lambda *c: subprocess.run(c, check=True, capture_output=True, text=True).stdout
 run("afconvert", "-f", "WAVE", "-d", "LEI16@48000", "-c", "1", src, str(D / "voice.wav"))
@@ -37,7 +38,7 @@ jobs = [subprocess.Popen(c, stdout=subprocess.DEVNULL) for c in
 assert all(j.wait() == 0 for j in jobs)
 said = run(sys.executable, S + "clean.py")
 parts = [(float(a), float(b)) for a, b in re.findall(r"([\d.]+)-([\d.]+)(?=,|\n)", said.split("speech at:")[1])]
-a, b = max(0, parts[0][0] - 0.1) if start is None else start, parts[-1][1] + 0.35
+a, b = max(0, parts[0][0] - 0.1) if start is None else start, end or parts[-1][1] + 0.35
 print("\n".join(f"{p:6.2f} to {q:6.2f}   then {(parts[i + 1][0] - q if i + 1 < len(parts) else 0):.2f} s of silence" for i, (p, q) in enumerate(parts)))
 print(run(sys.executable, S + "voice.py", f"{a:.2f}", f"{b:.2f}", "voice_clean.wav"), end="")
 shutil.copy(D / "voice_ready.m4a", out)
