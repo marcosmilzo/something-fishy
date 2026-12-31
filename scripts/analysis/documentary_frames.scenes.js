@@ -87,13 +87,17 @@ function twoMoves(t) {
 
 // ---- the obvious idea: same move as the computer? It accuses everybody
 function obviousIdea(t) {
-  water(t); text("The obvious idea", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Same move as the computer? Then it must be a cheater.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.7) });
+  const intro = 1 - at(t, 2.3, 0.3), d = 1 - 0.88 * at(t, 12.2, 0.4), mid = (s, y, size, o) => text(s, W / 2, y, size, { align: "center", ...o });
+  water(t); mid("A phone plays better chess", 440, 84, { weight: 700, alpha: at(t, 0.1) * intro }); mid("than the world champion.", 545, 84, { weight: 700, alpha: at(t, 0.1) * intro });
+  mid("How do we catch somebody who gets help?", 690, 48, { color: SOFT, alpha: at(t, 1.3) * intro });
+  text("The obvious idea", 130, 116, 72, { weight: 700, alpha: at(t, 2.6, 0.8) * d }); text("Same move as the computer? Then it must be a cheater.", 130, 176, 34, { color: SOFT, alpha: at(t, 4.4, 0.6) * d });
   DATA.easy.forEach((r, i) => {
-    const x = 130 + i * 575, s = 1.4 + i * 1.3, a = at(t, s, 0.5); board(r.fen, x, 250, 500, { move: r.played, k: at(t, s + 0.5, 0.8), color: FISH, alpha: a });
-    text(`a player ${about(r.rating)}`, x, 792, 28, { color: SOFT, alpha: a }); text(r.says, x, 844, 34, { weight: 700, alpha: at(t, s + 0.9, 0.5) }); text("the computer’s move", x, 890, 30, { weight: 600, color: CORAL, alpha: at(t, s + 1.2, 0.5) });
-    text("over 98% of people play it too", x, 932, 30, { weight: 600, color: FISH, alpha: at(t, 6.6 + i * 0.4, 0.5) });
+    const x = 130 + i * 575, a = at(t, 5.2 + i * 0.6, 0.5) * d, s = 7.1 + i * 0.5; board(r.fen, x, 250, 500, { move: r.played, k: at(t, s, 0.8), color: FISH, alpha: a });
+    text(`a player ${about(r.rating)}`, x, 792, 28, { color: SOFT, alpha: a }); text(r.says, x, 844, 34, { weight: 700, alpha: at(t, s + 0.4, 0.5) * d }); text("the computer’s move", x, 890, 30, { weight: 600, color: CORAL, alpha: at(t, s + 0.7, 0.5) * d });
+    text("over 98% of people play it too", x, 932, 30, { weight: 600, color: FISH, alpha: at(t, 9.5 + i * 0.4, 0.5) * d });
   });
-  text("This test accuses nearly everybody.", 130, 1018, 44, { weight: 700, color: SAND, alpha: at(t, 9) });
+  text("This test accuses nearly everybody.", 130, 1018, 44, { weight: 700, color: SAND, alpha: at(t, 11) * d });
+  mid("Would a person like you", 510, 92, { weight: 700, color: SAND, alpha: at(t, 12.5, 0.8) }); mid("have found this move?", 625, 92, { weight: 700, color: SAND, alpha: at(t, 12.5, 0.8) });
 }
 
 // ---- 2. what a human model sees
