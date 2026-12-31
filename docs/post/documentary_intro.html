@@ -11,6 +11,7 @@ Run: the "documentary-replay" server (.claude/launch.json), then http://localhos
      It has to come from a server: YouTube refuses to play inside a page opened as a file.
 Keys: space or click = play from the start, F = full screen, E = list of the clips, a click in the list = one clip.
 With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
+With ?opening the owner's voice also comes in over the title (chapter 0a), with each source at the bottom while it is named. With ?opening&title: only that part.
 With ?only=12: click or space plays only that clip, as often as you like; left and right arrow: stop 0.05 s earlier or later (only on the page, not saved).
 To change a cut, edit CLIPS: from and to are seconds in the video.
 -->
@@ -25,7 +26,9 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #opening { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #000 }
   #opening.on { display: block }
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity 1.4s }
-  #title.on, #title.on + #link { opacity: 1 }
+  #title.on, #title.on ~ #link.on, #source.on { opacity: 1 }
+  #source { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; line-height: 1.5; color: #dfe9ec; opacity: 0; transition: opacity .5s }
+  #source span { color: #9fb6bc }
   #link { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; letter-spacing: .03em; color: #9fb6bc; opacity: 0; transition: opacity 1.4s }
   #hint { position: absolute; bottom: 7%; width: 100%; color: #7f979e; font-size: 16px }
   #list { position: fixed; right: 0; top: 0; bottom: 0; width: 330px; background: #0b1a20ee; padding: 14px; overflow: auto; display: none; font-size: 14px }
@@ -36,7 +39,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
 <div id="stage">
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
-  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="hint">loading the clips…</div></div>
+  <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div><div id="hint">loading the clips…</div></div>
 </div>
 <div id="list"></div>
 <script src="documentary_intro.clips.js"></script>
@@ -45,8 +48,30 @@ const $ = id => document.getElementById(id);
 const slots = [];
 const opening = new URLSearchParams(location.search).has('opening') ? $('opening') : null;     // its length replaces the black at the start
 if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_opening.mp4').then(r => r.blob()).then(b => { opening.src = URL.createObjectURL(b); }); }   // whole file first: the small server cannot jump inside a video
+// Chapter 0a: the owner's voice over the title. Seconds in the recording, from its pauses (documentary_chapter_voice.py): the source shows while it is named.
+const voice = opening ? new Audio() : null;
+if (voice) { voice.onloadedmetadata = () => status(); fetch('documentary_0a.m4a').then(r => r.ok ? r.blob() : null).then(b => { if (b) voice.src = URL.createObjectURL(b); }); }
+const SOURCES = [
+  { from: 17.3, to: 22.4, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
+  { from: 24.0, to: 34.9, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
+];
+async function ending(me) {                        // the title, the link, and the voice
+  $('title').classList.add('on'); $('link').classList.add('on');
+  if (!voice?.duration) return;
+  await sleep(1200);
+  if (me !== run) return;
+  voice.currentTime = 0; await voice.play();
+  while (me === run && !voice.ended) {
+    const s = SOURCES.find(x => voice.currentTime >= x.from && voice.currentTime < x.to);
+    if (s && $('source').dataset.now !== String(s.from)) { $('source').innerHTML = s.html; $('source').dataset.now = s.from; }
+    $('source').classList.toggle('on', !!s); $('link').classList.toggle('on', !s);
+    await sleep(30);
+  }
+}
+const quiet = () => { voice?.pause(); $('source').classList.remove('on'); $('link').classList.remove('on'); };
+const titleOnly = new URLSearchParams(location.search).has('title');
 const only = +new URLSearchParams(location.search).get('only') || 0;
-const start = () => only ? play(only - 1, only) : play();
+const start = () => titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : play();
 let run = 0;
 const dur = c => (c.to - c.from) / (c.rate ?? 1);  // seconds on screen: a slower clip lasts longer
 
@@ -70,11 +95,12 @@ window.onYouTubeIframeAPIReady = () => CLIPS.forEach((c, i) => {
     },
   });
 });
-document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' }));
+if (!titleOnly) document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' }));
 
 function status() {
+  if (titleOnly) { if (!run && voice.duration) $('hint').textContent = 'click = your voice over the title'; return; }
   const ready = slots.filter(s => s.ready).length, bad = slots.filter(s => s.error).length;
-  const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), opening?.duration || 0);
+  const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), (opening?.duration || 0) + (voice?.duration ? voice.duration + 2.7 : 0));
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
     : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to.toFixed(2)}   ← shorter   → longer`
     : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
@@ -97,7 +123,7 @@ async function play(from = 0, to = CLIPS.length) {
   slots.forEach(s => { stop(s); s.box.classList.remove('on'); });
   $('black').classList.remove('off'); $('hint').textContent = ''; $('title').classList.remove('on');
   const own = opening && from === 0;
-  opening?.pause(); opening?.classList.remove('on');
+  quiet(); opening?.pause(); opening?.classList.remove('on');
   let at = own ? opening.duration : only ? lead(CLIPS[from]) : LEAD;                                   // black, while the first player puts its title away
   for (let i = from; i < to; i++) if (!slots[i].error) { at += CLIPS[i].pause ?? 0; list.push({ c: CLIPS[i], s: slots[i], at }); at += dur(CLIPS[i]); }
   list.forEach(({ c, s }) => s.player.seekTo(c.from - lead(c), true));
@@ -132,7 +158,7 @@ async function play(from = 0, to = CLIPS.length) {
   $('black').classList.remove('off');
   if (to < CLIPS.length || from > 0) return status();
   await sleep(1500);                               // black: the voice comes in here
-  if (me === run) $('title').classList.add('on');
+  if (me === run) ending(me);
 }
 $('black').onclick = start;
 $('list').onclick = e => { const b = e.target.closest('button'); if (b) play(+b.dataset.i, +b.dataset.i + 1); };

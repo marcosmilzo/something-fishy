@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Sources show at the bottom of the picture while they are named** (chapter 0a: the Chess.com report, Kaladin's code); the GitHub link comes back in between | the owner's idea |
 | 2026-12-31 | **Chapter 0, the opening, is finished:** take 4, the 12 clips, Danny Rensch up to second 3.27, the title with the link. No more changes unless the owner asks | the owner: "it's perfect" |
 | 2026-12-31 | **The title on screen is written "something-fishy", with the link of the GitHub page at the bottom** (github.com/marcosmilzo/something-fishy). The page is still private and must be public before the film is | the owner's choice |
 | 2026-12-31 | **The opening is filmed again:** take 4 of the second recording (New Recording 21, DO01030013) instead of the first one. Approved together with Danny's ending and joined to the clips | the owner did not like the first video |
