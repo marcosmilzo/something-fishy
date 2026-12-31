@@ -11,6 +11,7 @@ Run: the "documentary-replay" server (.claude/launch.json), then http://localhos
      by hand: python3 -m http.server 8018 --bind 127.0.0.1 --directory docs/post
      It has to come from a server: YouTube refuses to play inside a page opened as a file.
 Keys: space or click = play from the start, F = full screen, E = list of the clips, a click in the list = one clip.
+With ?opening&all: the whole video so far, the opening, the clips, 0a and every chapter that has a voice.
 With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
 With ?opening the owner's voice also comes in over the title (chapter 0a), with each source at the bottom while it is named. With ?opening&title: only that part.
 With ?only=12: click or space plays only that clip, as often as you like; left and right arrow: stop 0.05 s earlier or later (only on the page, not saved).
@@ -49,6 +50,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #source span { color: #9fb6bc }
   #link { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; letter-spacing: .03em; color: #9fb6bc; opacity: 0; transition: opacity 1.4s }
   #zoom { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  #film { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden } #film.on { visibility: visible }
   #hint { position: absolute; bottom: 7%; width: 100%; color: #7f979e; font-size: 16px }
   #list { position: fixed; right: 0; top: 0; bottom: 0; width: 330px; background: #0b1a20ee; padding: 14px; overflow: auto; display: none; font-size: 14px }
   #list.on { display: block }
@@ -85,6 +87,9 @@ const SITES = [
   { id: 'lichess', from: 22.75, to: 36.4, name: 25.75, say: [32.1, 33.1, 35.0] },
   { id: 'ours', from: 37.1, to: Infinity, say: [37.7, 38.5, 39.5] },         // under the title, which moves up to where the logos were
 ];
+// ?opening&all: after 0a the chapters with the owner's voice follow, from documentary_film.html, loaded and waiting from the start.
+const film = new URLSearchParams(location.search).has('all') ? Object.assign(document.createElement('iframe'), { id: 'film', src: 'documentary_film.html?voice&all', allow: 'autoplay; fullscreen' }) : null;
+if (film) $('stage').append(film);
 const TITLE = 1.0, TAG = 2.55;                     // "something fishy", then "Stockfish, but suspicious.": each comes as it is said, and stays until Chess.com
 const FISH = 41.4;                                 // the fish leaves as "We wanted to try anyway" begins (41.85), after the lines have faded
 const BACK = 37.1;                                 // "We have the moves": the title and the link again
@@ -145,9 +150,9 @@ async function swimToTheCentre(me) {
     await new Promise(requestAnimationFrame);
   }
   $('title').style.transition = '';
-  if (me === run) { $('black').style.background = '#08222b'; $('zoom').replaceChildren(); if (swim) $('hint').textContent = 'click = again'; }
+  if (me === run) { $('black').style.background = '#08222b'; $('zoom').replaceChildren(); if (film) { film.classList.add('on'); film.focus(); film.contentWindow.begin(); } else if (swim) $('hint').textContent = 'click = again'; }
 }
-const quiet = () => { voice?.pause(); $('zoom').replaceChildren(); $('black').style.background = ''; $('title').style.transition = ''; $('source').classList.remove('on'); $('link').classList.remove('on'); $('tag').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
+const quiet = () => { voice?.pause(); if (film?.classList.contains('on')) { film.classList.remove('on'); film.contentWindow.rewind(); } $('zoom').replaceChildren(); $('black').style.background = ''; $('title').style.transition = ''; $('source').classList.remove('on'); $('link').classList.remove('on'); $('tag').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
 const titleOnly = new URLSearchParams(location.search).has('title');
 const only = +new URLSearchParams(location.search).get('only') || 0;
 const start = () => swim ? (quiet(), $('hint').textContent = '', swimToTheCentre(++run)) : titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : play();
@@ -185,7 +190,7 @@ function status() {
   const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), (opening?.duration || 0) + (voice?.duration ? voice.duration + 2.7 : 0));
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
     : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to.toFixed(2)}   ← shorter   → longer`
-    : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
+    : `space = play (${film ? 'the whole video so far' : Math.round(len) + ' s'})   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
     `<button data-i="${i}" class="${slots[i]?.error ? 'bad' : ''}">${i + 1}. <b>${c.who}</b> ${dur(c).toFixed(1)} s<br>${c.note}</button>`).join('');
 }

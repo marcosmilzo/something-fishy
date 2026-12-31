@@ -69,14 +69,25 @@ const VOICE = { "Two moves": { file: "documentary_0b.m4a", at: [[0, 0], [0.3, 1.
     [51.76, 0, "Maia-3"], [52.56, 0.9], [53.86, 1.7], [59.26, 12.5], [59.66, 13], [60.46, 13.9], [62.86, 14.6], [64.96, 16.8], [66.96, 17], [68.76, 26], [70.9, 28],
     [71.1, 0, "Why we needed them"], [71.6, 0.9], [73.5, 1.5], [74.6, 2.5], [75.6, 2.6], [76.4, 3.2], [77.6, 4.2], [78.8, 4.8], [80.5, 6.1], [81.3, 7], [82.7, 8], [84, 8.8], [85.2, 9], [86.7, 9.9], [87.3, 10], [88.4, 11], [89.6, 12.9], [90.8, 14.2], [95.3, 14.5]] },
   "The volunteers": { file: "documentary_3.m4a", at: [[0, 0], [0.3, 0.4], [1.5, 0.7], [2.8, 1.55], [5.9, 1.6], [6.7, 2.25], [8.6, 2.3], [9.8, 2.95], [10.4, 3], [11.2, 3.6], [13.9, 4.4], [14.6, 5], [15.6, 5.05], [16.2, 5.6], [19.2, 7.2], [20, 7.8], [21, 7.85], [21.8, 8.4], [25.1, 10.2], [26.5, 11.2], [32.7, 11.4], [33.9, 12.35], [35, 12.4], [36, 13.4], [36.8, 13.6]] } };
-const talk = new URLSearchParams(location.search).has("voice") && VOICE[LIST[S.n].name], voice = talk ? new Audio() : null, first = S.n;
-if (talk) { S.playing = false; fetch(talk.file).then(r => r.blob()).then(b => { voice.src = URL.createObjectURL(b); }); $("bar").style.display = "none"; }
+// ?voice&all: every chapter that has a voice, one after the other. documentary_intro.html?opening&all shows that inside itself after chapter 0a and calls begin().
+const ASK = new URLSearchParams(location.search), ALL = ASK.has("voice") && ASK.has("all"), CHAIN = Object.keys(VOICE), inside = window.parent !== window, REST = 0.9;      // REST: seconds between two chapters
+if (ALL) S.n = LIST.findIndex(p => p.name === CHAIN[0]);
+let talk = ASK.has("voice") && VOICE[LIST[S.n].name], first = S.n, chapter = 0, begun = false, waiting = 0;
+const voice = talk ? new Audio() : null, sound = {};
+if (talk) { S.playing = false; $("bar").style.display = "none"; for (const v of ALL ? Object.values(VOICE) : [talk]) fetch(v.file).then(r => r.blob()).then(b => { sound[v.file] = URL.createObjectURL(b); if (v === talk && !voice.src) voice.src = sound[v.file]; }); }
+function turn(k) { clearTimeout(waiting); chapter = k; talk = VOICE[CHAIN[k]]; first = LIST.findIndex(p => p.name === CHAIN[k]); voice.src = sound[talk.file]; S.fade = 1; }
+if (ALL) voice.onended = () => { if (chapter < CHAIN.length - 1) waiting = setTimeout(() => { turn(chapter + 1); voice.play(); }, REST * 1000); };
+function rewind() { voice.pause(); begun = false; turn(0); }
+function begin() { rewind(); begun = true; return voice.play(); }
 function along(v) {
   const p = talk.at, next = p.findIndex(([a]) => a > v), i = (next < 0 ? p.length : next) - 1, [a, x] = p[i], name = p.slice(0, i + 1).findLast(q => q[2])?.[2], n = name ? LIST.findIndex(q => q.name === name) : first;
   if (n !== S.n) { S.n = n; S.fade = 1; C.setAttribute("aria-label", LIST[n].name); }
   S.t = next < 0 || p[next][2] ? x : x + (p[next][1] - x) * (v - a) / (p[next][0] - a);
 }
-function speak() { if (!voice.paused) return voice.pause(); if (voice.ended || !voice.currentTime) { voice.currentTime = 0; S.fade = 1; } voice.play(); }
+function speak() {
+  if (ALL) { if (!begun || voice.ended && chapter === CHAIN.length - 1) return begin(); if (voice.ended) return; }
+  begun = true; if (!voice.paused) return voice.pause(); if (voice.ended || !voice.currentTime) { voice.currentTime = 0; S.fade = 1; } voice.play();
+}
 if (talk) C.onclick = speak;
 function step(dt) {
   if (talk) return along(voice.currentTime);
@@ -86,12 +97,12 @@ function step(dt) {
 
 function draw() {
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; LIST[S.n].draw(S.t); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.setLineDash([]);
-  if (talk && !voice.currentTime) { X.fillStyle = "#08222b"; X.fillRect(0, 0, W, H); X.fillStyle = "#4f8088"; X.font = "32px Avenir Next, sans-serif"; X.textAlign = "center"; X.fillText("click = the chapter with your voice", W / 2, H - 80); }
+  if (talk && !begun) { X.fillStyle = "#08222b"; X.fillRect(0, 0, W, H); X.fillStyle = "#4f8088"; X.font = "32px Avenir Next, sans-serif"; X.textAlign = "center"; if (!inside) X.fillText(ALL ? "click = the chapters with your voice" : "click = the chapter with your voice", W / 2, H - 80); }
   if (S.fade > 0) { X.globalAlpha = S.fade; X.fillStyle = "#08222b"; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
 }
 
 STORY.forEach(([chapter], c) => { const g = document.createElement("optgroup"); g.label = chapter; LIST.forEach((p, i) => { if (p.chapter === c) g.append(new Option(p.name, i)); }); $("pick").append(g); });
-const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const full = () => { const d = window.parent.document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen(); };
 const flip = key => { S[key] = !S[key]; label(); };
 $("back").onclick = back; $("play").onclick = toggle; $("next").onclick = next; $("again").onclick = () => go(S.n); $("stops").onclick = () => flip("wait"); $("full").onclick = full;
 $("pick").onchange = e => { go(+e.target.value); e.target.blur(); };
@@ -103,7 +114,7 @@ addEventListener("mousemove", awake); addEventListener("touchstart", awake); awa
 
 window.show = (name, t) => { const n = LIST.findIndex(p => p.name === name); go(n, t, false); S.fade = 0; draw(); };   // for checking one moment
 let last = null;
-Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {}))).then(() => { go(S.n); (function loop(now) { const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now; if (!still) NOW += dt; S.fade = Math.max(0, S.fade - dt * 2.5); step(dt); draw(); requestAnimationFrame(loop); })(performance.now()); });
+Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {}))).then(() => { go(S.n); (function loop(now) { const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now; if (!still) NOW += dt; S.fade = Math.max(0, S.fade - dt * 2.5); if (!inside || begun) { step(dt); draw(); } requestAnimationFrame(loop); })(performance.now()); });
 </script>
 </body>
 </html>
