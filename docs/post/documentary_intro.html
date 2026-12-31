@@ -27,6 +27,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   #opening.on { display: block }
   #title { font: 600 7vmin/1.1 Georgia, serif; letter-spacing: .02em; opacity: 0; transition: opacity .3s }
   #title.on { transition-duration: 1.4s }
+  #title.up { transform: translateY(-13cqw) }
   #title.on, #title.on ~ #link.on, #source.on { opacity: 1 }
   #source { position: absolute; bottom: 7%; width: 100%; font-size: 2.6vmin; line-height: 1.5; color: #dfe9ec; opacity: 0; transition: opacity .5s }
   #black { container-type: size }
@@ -51,6 +52,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   <video id="opening" preload="auto" playsinline></video>
   <div id="black"><div id="title">something-fishy</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
     <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks experts</div></div>
+    <div class="site" id="ours"><div class="logo"></div><div class="say">the moves</div><div class="say">the clock</div><div class="say">a rating</div></div>
     <div class="site" id="lichess"><div class="logo"><img src="documentary_logos/lichess.svg" alt="" style="height: 10cqw">lichess.org</div><div class="name">Kaladin</div><div class="say">how long you think</div><div class="say">how often you leave the window</div><div class="say">how your rating grows</div></div>
     <div id="hint">loading the clips…</div></div>
 </div>
@@ -72,6 +74,7 @@ const SOURCES = [
 const SITES = [
   { id: 'chesscom', from: 16.0, to: 22.3, say: [17.6, 18.8, 20.2] },
   { id: 'lichess', from: 22.7, to: 36.6, name: 24.5, say: [31.0, 32.6, 34.5] },
+  { id: 'ours', from: 37.0, to: Infinity, say: [37.4, 38.2, 38.9] },         // under the title, which moves up to where the logos were
 ];
 const BACK = 37.0;                                 // "We have the moves": the title and the link again
 function sites(t) {
@@ -81,10 +84,10 @@ function sites(t) {
     $(x.id).querySelector('.name')?.classList.toggle('in', t >= x.name);
     lines.forEach((l, i) => { l.classList.toggle('in', i <= last); l.classList.toggle('now', i === last); });
   }
-  $('title').classList.toggle('on', t < SITES[0].from || t >= BACK);
+  $('title').classList.toggle('on', t < SITES[0].from || t >= BACK); $('title').classList.toggle('up', t >= SITES[1].to);
 }
 async function ending(me) {                        // the title, the link, and the voice
-  $('title').classList.add('on'); $('link').classList.add('on');
+  $('title').classList.remove('up'); $('title').classList.add('on'); $('link').classList.add('on');
   if (!voice?.duration) return;
   await sleep(1200);
   if (me !== run) return;
