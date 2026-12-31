@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>something-fishy: who is on screen?</title>
+<!-- Question: who is on screen at the second where a word is said? Several YouTube players side by side, muted, each stopped at its second.
+     http://localhost:8018/documentary_clip_check.html?ID@SECOND,ID@SECOND,...      nothing is downloaded or saved -->
+<style>body{margin:0;background:#000;color:#fff;font:12px sans-serif;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}div.c{position:relative;aspect-ratio:16/9}iframe{width:100%;height:100%;border:0}b{position:absolute;left:4px;top:2px;background:#000c;padding:1px 4px;z-index:2}</style>
+<script>
+const LIST = decodeURIComponent(location.search.slice(1)).split(',').map(x => x.split('@')), done = [];
+LIST.forEach(([id, t], i) => document.write(`<div class="c"><b>${i + 1} ${id} ${t}</b><div id="p${i}"></div></div>`));
+window.onYouTubeIframeAPIReady = () => LIST.forEach(([id, t], i) => { let seen = 0;
+  new YT.Player('p' + i, { videoId: id, width: '100%', height: '100%', playerVars: { start: Math.floor(t), controls: 0, rel: 0, iv_load_policy: 3 }, events: {
+    onReady: e => { e.target.mute(); e.target.seekTo(+t, true); e.target.playVideo(); },
+    onStateChange: e => { if (e.data === 1 && !seen) { seen = 1; setTimeout(() => { e.target.pauseVideo(); e.target.seekTo(+t, true); done[i] = 'ok'; }, 250); } }, onError: e => { done[i] = 'error ' + e.data; } } }); });
+</script><script src="https://www.youtube.com/iframe_api"></script>

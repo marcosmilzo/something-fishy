@@ -17,5 +17,14 @@ const CLIPS = [
   { who: 'Dina Belenkaya', id: '3b7XYz1P0Bg', from: 1282.5, to: 1283.7, note: 'zero respect for it' },
   { who: 'Eric Rosen', id: 'XwAnhaOeLNg', from: 1387.92, to: 1388.75, note: 'one word: suspicious' },
   { who: 'Ian Nepomniachtchi', id: 'sW-i4CPCa_w', from: 115.22, to: 115.85, note: 'one word: cheating' },
+  // the burst: eight new faces, one word each, "cheating", faster and faster until the black before Danny
+  { who: 'Lex Fridman', id: 'OtXjmFj4xXI', from: 6.55, to: 7.12, crop: [1.5, 7, 3], note: 'cheating' },
+  { who: 'Charlie, penguinz0', id: 'qg2CuHxmuh4', from: 413.82, to: 414.42, crop: [1.3, 12, 4], note: 'cheating' },
+  { who: 'Ben Finegold', id: 'VrqKnaHcONc', from: 124.82, to: 125.4, crop: [2.4, 132, 13], note: 'cheating' },
+  { who: 'Joe Rogan', id: 'Zh7AeWGJ37E', from: 591.34, to: 591.84, crop: [1.3, 20, 8], note: 'cheating' },
+  { who: 'Anish Giri', id: 'aGyXmSCkJ5s', from: 356.48, to: 357.03, crop: [2.7, 160, 57], note: 'cheating' },
+  { who: 'Piers Morgan', id: 'gqVYln9IVwk', from: 73.34, to: 73.8, crop: [3.6, 13, 66], note: 'cheating' },
+  { who: 'D.J. Demers', id: 'ShoKScHCPEE', from: 84.06, to: 84.56, crop: [2.5, 55, 0], note: 'cheating?' },
+  { who: 'Jynxzi', id: 'KvvnBSmf3oo', from: 314.70, to: 315.15, crop: [3.2, 211, 195], note: 'cheating' },
   { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 3.27, rate: 0.8, pause: 0.9, warm: 1.5, crop: [1.75, 37.5, 12.2], big: 6, bright: 1.5, vol: 100, note: 'time to talk about cheating in chess' },
 ];
