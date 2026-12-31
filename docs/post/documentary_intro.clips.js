@@ -14,5 +14,5 @@ const CLIPS = [
   { who: 'Dina Belenkaya', id: '3b7XYz1P0Bg', from: 1282.5, to: 1283.7, note: 'zero respect for it' },
   { who: 'Eric Rosen', id: 'XwAnhaOeLNg', from: 1387.92, to: 1388.75, note: 'one word: suspicious' },
   { who: 'Ian Nepomniachtchi', id: 'sW-i4CPCa_w', from: 115.22, to: 115.85, note: 'one word: cheating' },
-  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 3.35, rate: 0.8, pause: 0.9, vol: 100, note: 'time to talk about cheating in chess' },
+  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 3.32, rate: 0.8, pause: 0.9, vol: 100, note: 'time to talk about cheating in chess' },
 ];
