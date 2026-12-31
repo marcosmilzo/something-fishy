@@ -21,7 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-31 | **Chapter 0a: the voice is New Recording 22** (replaces 23); the logo and "Stockfish, but suspicious." each come when they are said; at the end the logo's fish zooms in until it fills the screen, then 0b | asked by the owner. My addition: the zoom goes on into its eye, which has the colour of the film's water |
+| 2026-12-31 | **Chapter 0a: the voice is New Recording 22** (replaces 23); the logo and "Stockfish, but suspicious." each come when they are said; at the end the logo's fish leaves the name, swims a loop to the centre and grows until it fills the screen, then 0b | asked by the owner, who saw the swim and called it perfect. My addition: it goes on into its eye, which has the colour of the film's water |
 | 2026-12-31 | **The line under the title is "Stockfish, but suspicious."**, shown when it is said; it replaces "A different way to look for cheating in chess." The owner records chapter 0a again with the changed script | the owner chose it from five ideas |
 | 2026-12-31 | **The logo:** the name with the film's fish, a coral pawn lying down, as the hyphen; the fish alone as the icon. Used on GitHub and in the film. Files: [logo](logo/) | the owner chose it from four ideas |
 | 2026-12-31 | **Chapter 0a shows the logos of Chess.com and Lichess** with each thing as it is said; "something-fishy" goes away meanwhile and comes back at "We have the moves", with "the moves", "the clock", "a rating" under it. The voice (New Recording 23) is approved. The rules for the logos: [audit](audit-before-publishing.md), part 2 | the owner: the title alone was too static |
