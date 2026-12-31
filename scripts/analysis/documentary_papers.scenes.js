@@ -81,7 +81,7 @@ function allie(t) {
   math([m("−log p", "i", 1), m("θ", "_", 1), m("(m", "i", 1), m("i", "_", 1), m(" | m", "i", 1), m("<i", "_", 1), m(")", "i", 1), m("  +  (t", "i", 2), m("θ", "_", 2), m("(m", "i", 2), m("<i", "_", 2), m(") − t", "i", 2), m("i", "_", 2), m(")", "i", 2), m("2", "^", 2), m("  +  (v", "i", 3), m("θ", "_", 3), m("(m", "i", 3), m("<i", "_", 3), m(") − v)", "i", 3), m("2", "^", 3)], x + 30, 866, 35, f, step);
   [["guess the move", 1, 40], ["guess the thinking time", 2, 330], ["guess the result", 3, 655]].forEach(([w, g, dx]) => text(w, x + dx, 922, 25, { color: SAND, weight: 700, alpha: f * (g <= step ? 1 : 0.001) }));
   terminal(1090, 796, 700, "allie/lichess/reference.py   MIT, © 2026 Yiming Zhang", ["# one look at the game, three answers", "lp, wdl, time = (z[..., s].log_softmax(-1)", "    for s in (MOVE, WDL, TIME))"], t, n + 4.4);
-  text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, n + 1) }); foot(ALLIE);
+  text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, n - 0.6, 0.5) }); text("2:00 left is not 0:05 left.", B[0], 770, 38, { weight: 700, color: SAND, alpha: at(t, n + 5.9, 0.6) }); foot(ALLIE);
 }
 
 // ---- 3. Maia-3: what a square looks at, and the level
@@ -103,7 +103,7 @@ function maia(t) {
   }
   terminal(x, 862, 860, "maia3/models.py   CSSLab, AGPL-3.0", t < 13.4 ? ["# B: one number for every pair of squares, 64 x 64", 'b = torch.einsum("bhi,oi->bho", y, self.gab_weight)', "return b.view(B, self.num_heads, 64, 64)"] : ["# every square is told both ratings", "embs = torch.cat([tokens, self_elo_embs,", "                  oppo_elo_embs], dim=-1)"], t < 13.4 ? t : t - 13.4, t < 13.4 ? 7.5 : 1.2);
   if (phase > 0) {
-    const n = d.ratings.length - 1, pos = n * ease((t - 15) / 9), i = Math.min(n - 1, Math.floor(pos)), f = pos - i, on = phase, cx = R + wide / 2, cy = 345, rad = 150, ang = k => Math.PI * (1 + k), rating = mix(d.ratings[i], d.ratings[i + 1], f);
+    const n = d.ratings.length - 1, pos = n * ease((t - 17) / 9), i = Math.min(n - 1, Math.floor(pos)), f = pos - i, on = phase, cx = R + wide / 2, cy = 345, rad = 150, ang = k => Math.PI * (1 + k), rating = mix(d.ratings[i], d.ratings[i + 1], f);
     X.globalAlpha = on; X.lineWidth = 20; X.lineCap = "round"; X.strokeStyle = "#17424f"; X.beginPath(); X.arc(cx, cy, rad, Math.PI, 2 * Math.PI); X.stroke(); X.strokeStyle = SAND; X.beginPath(); X.arc(cx, cy, rad, Math.PI, ang(pos / n + 0.001)); X.stroke();
     X.lineWidth = 9; X.strokeStyle = WHITE; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + 115 * Math.cos(ang(pos / n)), cy + 115 * Math.sin(ang(pos / n))); X.stroke(); X.globalAlpha = 1;
     text("beginner", cx - rad - 32, cy + 8, 28, { align: "right", color: SOFT, alpha: on }); text("master", cx + rad + 32, cy + 8, 28, { color: SOFT, alpha: on }); text(`rating ${Math.round(rating / 50) * 50}`, cx, cy + 62, 40, { align: "center", weight: 700, alpha: on });
@@ -122,10 +122,10 @@ function why(t) {
   board(r.fen, x, 180, 730, at(t, 0.6)); arrow(r.played, false, x, 180, 730, CORAL, at(t, 2.6), 1); text(`a player ${about(r.rating)}`, x, 948, 28, { color: SOFT, alpha: at(t, 0.8) });
   const card = (y, who, says, color, s) => { const a = at(t, s, 0.6); box(970, y, 820, 128, "#123b47", a); box(970, y, 10, 128, color, a); text(who, 1008, y + 48, 29, { color: SOFT, alpha: a }); text(says, 1008, y + 98, 42, { weight: 700, color, alpha: a }); };
   card(180, "The engine", "“The best move on the board.”", CORAL, 3.2); card(322, "Allie", "“Under 1% of players find it.”", FISH, 4.8); card(464, "Maia-3", "“Under 1%. I agree.”", FISH, 6.2);
-  const f = at(t, 8); strip(970, 632, 820, 150, f); math([["evidence", "i"], ["  =  log "]], 1000, 722, 35, f);
-  text("chance with a computer’s help", 1500, 696, 30, { face: SANS, color: WHITE, align: "center", alpha: f }); box(1262, 709, 476, 3, WHITE, f); text("chance for a person of this level", 1500, 746, 30, { face: SANS, color: WHITE, align: "center", alpha: f });
-  terminal(970, 812, 820, "fishy/models/human_evidence.py   ours", ["return np.log(helped / honest)"], t, 9.4, 26);
-  text("A good move is not evidence. A good move that hardly anyone finds is a clue.", x, 1006, 32, { weight: 600, color: SAND, alpha: at(t, 10.6) });
+  const f = at(t, 8); strip(970, 632, 820, 150, f); math([["evidence", "i"], ["  =  log "]], 1000, 722, 35, at(t, 10));
+  text("chance with a computer’s help", 1500, 696, 30, { face: SANS, color: WHITE, align: "center", alpha: f }); box(1262, 709, 476, 3, WHITE, at(t, 10)); text("chance for a person of this level", 1500, 746, 30, { face: SANS, color: WHITE, align: "center", alpha: at(t, 9) });
+  terminal(970, 812, 820, "fishy/models/human_evidence.py   ours", ["return np.log(helped / honest)"], t, 11, 26);
+  text("A good move is not evidence. A good move that hardly anyone finds is a clue.", x, 1006, 32, { weight: 600, color: SAND, alpha: at(t, 13) });
   foot("Allie: Zhang et al. (2025), https://doi.org/10.48550/arXiv.2410.03893     Maia-3: Monroe et al. (2026), https://doi.org/10.48550/arXiv.2605.19091");
 }
 

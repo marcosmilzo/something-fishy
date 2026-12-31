@@ -104,7 +104,7 @@ function obviousIdea(t) {
 function humanModel(t) {
   water(t);
   const m = DATA.rare, words = DATA.words;
-  board(m.fen, 130, 190, 700, { move: m.played, k: at(t, 8.2, 1), alpha: at(t, 0.1) }); text(`a player ${about(m.rating)}`, 130, 936, 28, { color: SOFT, alpha: at(t, 0.4) });
+  board(m.fen, 130, 190, 700, { move: t > 6.5 ? m.played : undefined, k: at(t, 6.6, 1), alpha: at(t, 0.1) }); text(`a player ${about(m.rating)}`, 130, 936, 28, { color: SOFT, alpha: at(t, 0.4) });
   text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
   text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
   const list = m.people.slice(0, 4);
@@ -118,8 +118,8 @@ function humanModel(t) {
   const y = 330 + 4 * 116 + 26, a = at(t, 6.6);
   text(words[m.san], 950, y, 34, { color: CORAL, weight: 600, alpha: a });
   X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, 800, 26); X.fillStyle = CORAL; X.fillRect(950, y + 18, 4, 26); X.globalAlpha = 1;
-  text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: a });
-  text("The computer’s choice. And the move that was really played.", 950, y + 92, 30, { color: SAND, alpha: at(t, 9.4) });
+  text("under 1%", 1750, y, 34, { align: "right", weight: 600, color: CORAL, alpha: at(t, 7.8, 0.6) });
+  text("The computer’s choice.", 950, y + 92, 34, { weight: 600, color: SAND, alpha: at(t, 8.8, 0.6) }); text("And the move that was really played.", 950, y + 138, 34, { weight: 600, color: SAND, alpha: at(t, 9.8, 0.6) });
 }
 
 // ---- the volunteers: where the games with help come from, and what the colours mean from here on
