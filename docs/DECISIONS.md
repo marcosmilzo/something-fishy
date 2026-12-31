@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **The intro with its 20 clips stays as it is,** played from YouTube; no video file of it is built now. The owner asks for the permissions | the owner: "Leave it as it is, it's perfect" |
 | 2026-12-31 | **Chapter 1: the voice will be New Recording 26** (replaces 36 when the film is put together), with a new ending: "Would a person like me have found this move? I don't think so." It replaces "a person like you" and "No offence.", also on the slide and in the script | the owner recorded it that way and said "Keep 26" |
 | 2026-12-31 | **Chapter 0b: the voice will be the New Recording 24 of 18:55** (replaces 30 when the film is put together); with it "at this rating" on the slide and in the script | the owner: "We use this one! It's the best." |
 | 2026-12-31 | **First all the recordings, then the film.** Nothing in the film changes while the owner records; each take is only checked (noise, words, how close it sounds to New Recording 73) | asked by the owner |
