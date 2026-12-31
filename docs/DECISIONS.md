@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Chapter 0b: the voice will be the New Recording 24 of 18:55** (replaces 30 when the film is put together); with it "at this rating" on the slide and in the script | the owner: "We use this one! It's the best." |
 | 2026-12-31 | **First all the recordings, then the film.** Nothing in the film changes while the owner records; each take is only checked (noise, words, how close it sounds to New Recording 73) | asked by the owner |
 | 2026-12-31 | **Chapter 0a: the voice is New Recording 73** (replaces 24), the first of the new session; the pictures are matched to it | asked by the owner ("Use 73"). Measured with `documentary_voice_noise.py`, voice above the noise as recorded: 73 and 24 both 42 dB, 70 only 38 |
 | 2026-12-31 | **The script follows what the owner said** in the recordings, chapters 0 to 3: "For my laptop, nine days.", no headphones, "how do we catch somebody who gets help?", and small words. Clicks are gone there, the voice moves the slides. Chapters 4 to 13 are unchanged: not recorded yet | asked by the owner ("change all the script based on what I said so far") |
