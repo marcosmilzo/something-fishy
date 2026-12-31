@@ -1,6 +1,6 @@
 """One chapter of voice without a camera: clean it, cut the silence at both ends, same loudness as the filmed opening.
 
-    uv run python scripts/analysis/documentary_chapter_voice.py "documentary/voice/New Recording 22.m4a" 35.3-36.4 documentary/voice/0a_ready.m4a
+    uv run python scripts/analysis/documentary_chapter_voice.py "documentary/voice/New Recording 23.m4a" 36.4-37.3 documentary/voice/0a_ready.m4a
 
 The second value is a silent stretch of the recording (documentary_envelope.py shows them): the room's noise is learned from it.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.

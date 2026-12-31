@@ -23,7 +23,7 @@
 ---
 
 ## 0a. something-fishy
-*Voice recorded, 31 December 2026 (New Recording 22). On screen, at the bottom, each source while it is named.*
+*Voice recorded, 31 December 2026 (New Recording 23, the second take). On screen, at the bottom, each source while it is named.*
 
 *The title "something-fishy" stays on the screen, with the GitHub link at the bottom. Your voice only.*
 

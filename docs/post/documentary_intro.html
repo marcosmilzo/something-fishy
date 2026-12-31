@@ -52,8 +52,8 @@ if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_ope
 const voice = opening ? new Audio() : null;
 if (voice) { voice.onloadedmetadata = () => status(); fetch('documentary_0a.m4a').then(r => r.ok ? r.blob() : null).then(b => { if (b) voice.src = URL.createObjectURL(b); }); }
 const SOURCES = [
-  { from: 17.3, to: 22.4, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
-  { from: 24.0, to: 34.9, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
+  { from: 16.0, to: 21.4, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
+  { from: 24.5, to: 35.6, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
 ];
 async function ending(me) {                        // the title, the link, and the voice
   $('title').classList.add('on'); $('link').classList.add('on');
@@ -64,7 +64,7 @@ async function ending(me) {                        // the title, the link, and t
   while (me === run && !voice.ended) {
     const s = SOURCES.find(x => voice.currentTime >= x.from && voice.currentTime < x.to);
     if (s && $('source').dataset.now !== String(s.from)) { $('source').innerHTML = s.html; $('source').dataset.now = s.from; }
-    $('source').classList.toggle('on', !!s); $('link').classList.toggle('on', !s);
+    $('source').classList.toggle('on', !!s); $('link').classList.toggle('on', voice.currentTime < SOURCES[0].from || voice.currentTime >= SOURCES.at(-1).to);   // not between two sources
     await sleep(30);
   }
 }
