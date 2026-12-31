@@ -63,7 +63,7 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 function status() {
   const ready = slots.filter(s => s.ready).length, bad = slots.filter(s => s.error).length;
-  const len = CLIPS.reduce((a, c) => a + c.to - c.from, 0);
+  const len = CLIPS.reduce((a, c) => a + c.to - c.from + (c.pause ?? 0), 0);
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
     : `space = play (${Math.round(len)} s)   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
@@ -85,7 +85,7 @@ async function play(from = 0, to = CLIPS.length) {
   slots.forEach(s => { stop(s); s.box.classList.remove('on'); });
   $('black').classList.remove('off'); $('hint').textContent = ''; $('title').classList.remove('on');
   let at = LEAD;                                   // black, while the first player puts its title away
-  for (let i = from; i < to; i++) if (!slots[i].error) { list.push({ c: CLIPS[i], s: slots[i], at }); at += CLIPS[i].to - CLIPS[i].from; }
+  for (let i = from; i < to; i++) if (!slots[i].error) { at += CLIPS[i].pause ?? 0; list.push({ c: CLIPS[i], s: slots[i], at }); at += CLIPS[i].to - CLIPS[i].from; }
   list.forEach(({ c, s }) => s.player.seekTo(c.from - lead(c), true));
   const t0 = performance.now(), now = () => (performance.now() - t0) / 1000 - slip;
   let slip = 0, n = 0;                             // slip: how far the cuts have moved back so far
@@ -93,6 +93,9 @@ async function play(from = 0, to = CLIPS.length) {
   while (me === run && now() < end) {
     for (const x of list) if (!x.warm && now() >= x.at - lead(x.c) - LATE) { x.warm = true; x.s.player.mute(); x.s.player.playVideo(); }
     const x = list[n];
+    if (x?.c.pause && n && !x.dark && now() >= x.at - x.c.pause) {   // black silence before this clip
+      x.dark = true; stop(list[n - 1].s); list[n - 1].s.box.classList.remove('on'); $('black').classList.remove('off');
+    }
     if (x && now() >= x.at) {
       const p = x.s.player, sec = p.getCurrentTime();
       if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from) || now() - x.at > 1) {

@@ -1,5 +1,7 @@
-// The clips of the intro, in order: a long look at Hikaru first, then shorter and shorter, Danny Rensch last.
+// The clips of the intro, in order: a long look at Hikaru first, then shorter and shorter down to flashes of one word,
+// a moment of black, and Danny Rensch last.
 // from, to: seconds in the YouTube video, taken from the caption time of each word. vol: 0-100.
+// pause: seconds of black silence before the clip.
 const CLIPS = [
   { who: 'Hikaru Nakamura', id: 'JKBUm3TX8j8', from: 41.5, to: 49.4, note: 'does not feel good about this' },
   { who: 'Hikaru Nakamura', id: 'JKBUm3TX8j8', from: 106.8, to: 114.3, note: 'counts: 3 seconds, still 3 seconds' },
@@ -14,5 +16,9 @@ const CLIPS = [
   { who: 'Oleksandr Bortnyk', id: 'lqQbqQ0qEdw', from: 695.7, to: 697.0, note: 'huge problem' },
   { who: 'Dina Belenkaya', id: '3b7XYz1P0Bg', from: 1282.5, to: 1283.7, note: 'zero respect for it' },
   { who: 'Hikaru Nakamura', id: 'JKBUm3TX8j8', from: 132.2, to: 133.1, note: 'blatant' },
-  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 3.3, note: 'time to talk about cheating' },
+  { who: 'Eric Rosen', id: 'XwAnhaOeLNg', from: 1387.92, to: 1388.75, note: 'flash: suspicious' },
+  { who: 'Anna Cramling', id: 'l_ISPW_6oyA', from: 455.28, to: 456.0, note: 'flash: suspicious' },
+  { who: 'Ian Nepomniachtchi', id: 'sW-i4CPCa_w', from: 115.22, to: 115.85, note: 'flash: cheating' },
+  { who: 'Eric Hansen, chessbrah', id: 'NJCO9aXeJcM', from: 79.62, to: 80.3, note: 'flash: no no no' },
+  { who: 'Danny Rensch, Chess.com', id: 'o2hBrVsJ9_k', from: 0, to: 8.42, pause: 0.9, vol: 100, note: 'time to talk about cheating' },
 ];

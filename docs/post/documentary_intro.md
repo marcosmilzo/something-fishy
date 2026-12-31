@@ -1,7 +1,7 @@
 # The intro: short clips, faster and faster
 *31 December 2026. Replaces the first proposal of 30 December (seven clips, about 20 seconds). Nothing is downloaded, nobody is contacted.*
 
-A long look at one player's reaction, then each clip shorter than the last, Danny Rensch at the very end. Then black, where the voice comes in, then the title. 14 clips, 45 seconds.
+A long look at one player's reaction, then each clip shorter than the last, down to flashes of one word. A moment of black silence, then Danny Rensch with a whole sentence. Then black again, where the voice comes in, then the title. 18 clips, 54 seconds.
 
 | # | Who | Moment | Length | What |
 |---|---|---|---|---|
@@ -18,14 +18,18 @@ A long look at one player's reaction, then each clip shorter than the last, Dann
 | 11 | Oleksandr Bortnyk | [11:35](https://www.youtube.com/watch?v=lqQbqQ0qEdw&t=695s) | 1.3 s | huge problem |
 | 12 | Dina Belenkaya | [21:22](https://www.youtube.com/watch?v=3b7XYz1P0Bg&t=1282s) | 1.2 s | zero respect for it |
 | 13 | Hikaru Nakamura | [2:12](https://www.youtube.com/watch?v=JKBUm3TX8j8&t=132s) | 0.9 s | blatant |
-| 14 | Danny Rensch, Chess.com | [0:00](https://www.youtube.com/watch?v=o2hBrVsJ9_k&t=0s) | 3.3 s | time to talk about cheating |
+| 14 | Eric Rosen | [23:07](https://www.youtube.com/watch?v=XwAnhaOeLNg&t=1387s) | 0.8 s | flash: suspicious |
+| 15 | Anna Cramling | [7:35](https://www.youtube.com/watch?v=l_ISPW_6oyA&t=455s) | 0.7 s | flash: suspicious |
+| 16 | Ian Nepomniachtchi | [1:55](https://www.youtube.com/watch?v=sW-i4CPCa_w&t=115s) | 0.6 s | flash: cheating |
+| 17 | Eric Hansen, chessbrah | [1:19](https://www.youtube.com/watch?v=NJCO9aXeJcM&t=79s) | 0.7 s | flash: no no no |
+| 18 | Danny Rensch, Chess.com | [0:00](https://www.youtube.com/watch?v=o2hBrVsJ9_k&t=0s) | 8.4 s | time to talk about cheating (after 0.9 s of black) |
 
 **To watch it:** start the `documentary-replay` server and open `http://localhost:8018/documentary_intro.html`. Click or space = play, F = full screen, E = list of the clips. It begins with 9 seconds of black, in which the first players get ready. It plays from YouTube's own player, so it needs internet. Cuts are changed in [documentary_intro.clips.js](documentary_intro.clips.js).
 
 **Checked:** the seconds come from the times of the words in YouTube's automatic captions (Levy Rozman's from the transcript lines), and the pictures were looked at, except clip 13. Nobody has listened to the cuts yet.
 
 ## Know before using
-- **Danny Rensch:** YouTube's title may show, because the clip starts at the very first second of the video.
+- **Danny Rensch:** YouTube's title shows for the first seconds, because the clip starts at the very first second of the video.
 - **Fan uploads:** Hikaru's clips (ZugzwangEnjoyer) and Magnus's (MovereForYou, from the Joe Rogan podcast) are not from their own channels.
 - **The Botez clip is a prank,** not a real case: the sisters test smart glasses against Levy.
 - **Opponents' names** can be read in some clips. For anything shown in public they must be blurred.
