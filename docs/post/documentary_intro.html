@@ -129,12 +129,12 @@ async function swimToTheCentre(me) {
   const at = (x, y) => `${cx + x * W} ${cy + y * W}`;                       // hundredths of the picture's width, from the centre
   way.setAttribute('d', `M${x0} ${y0}C${x0 + 14 * W} ${y0} ${at(35, -10)} ${at(35, -1)}S${at(22, 15)} ${at(8, 15)}S${at(-22, 12)} ${at(-22, 6)}S${at(-12, 0)} ${at(0, 0)}`);
   const L = way.getTotalLength(), [body, tail] = g.querySelectorAll(':scope > g > path'), mix = (a, b, p) => a + (b - a) * p;
-  const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p), t0 = performance.now(), SWIM = 3.2;
+  const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p), t0 = performance.now(), SWIM = 2.1;
   for (let t = 0; t < SWIM + 2.9 && me === run; t = (performance.now() - t0) / 1000) {
     const q = ease(t / SWIM), p = way.getPointAtLength(q * L), a = way.getPointAtLength(Math.max(0, q * L - 1)), b = way.getPointAtLength(Math.min(L, q * L + 1));
-    const w = Math.sin(t * 11) * ease(t / 0.4), grow = ease((t - SWIM + 0.35) / 1.5), eye = ease((t - SWIM + 0.35) / 0.7);
+    const w = Math.sin(t * 16) * ease(t / 0.3), grow = ease((t - SWIM + 0.35) / 1.5), eye = ease((t - SWIM + 0.35) / 0.7);
     const s = k * fs * 3.2 ** ease(t / SWIM) * (FULL / 3.2) ** grow * (EYE / FULL) ** ease((t - SWIM - 1.7) / 0.9);
-    word.style.opacity = 1 - ease((t - 0.3) / 0.7);
+    word.style.opacity = 1 - ease((t - 0.15) / 0.5);
     body.setAttribute('d', `M17-10Q-12-7-36 ${-20 + 5 * w}L-36 ${20 + 5 * w}Q-12 7 17 10Z`);
     tail.setAttribute('d', `M-37 ${-24 + 7 * w}Q-44 ${7 * w}-37 ${24 + 7 * w}L-47 ${27 + 9 * w}Q-54 ${9 * w}-47 ${-27 + 9 * w}Z`);
     g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 2.5 * w * (1 - grow)}) scale(${s}) translate(${mix(0, -40, eye)} ${mix(0, 4.5, eye)})`);
@@ -157,6 +157,7 @@ window.onYouTubeIframeAPIReady = () => CLIPS.forEach((c, i) => {
   const inner = document.createElement('div');
   box.append(inner);
   $('slots').append(box);
+  if (c.crop) box.style.cssText = `width: ${c.crop[0] * 100}%; height: ${c.crop[0] * 100}%; left: -${c.crop[1]}%; top: -${c.crop[2]}%`;
   const s = slots[i] = { box, ready: false, error: null };
   s.player = new YT.Player(inner, {
     videoId: c.id, width: '100%', height: '100%',
@@ -188,7 +189,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // A player shows its title and buttons for about three seconds after it starts or jumps. So each one starts
 // LEAD seconds early, silent and hidden under the clips before it, and simply reaches its first word at the cut.
 const LEAD = 9, LATE = 0.08;                       // LATE: what a player needs to get going, in seconds
-const lead = c => Math.min(LEAD, c.from);
+const lead = c => Math.min(LEAD, c.from), early = c => c.warm ?? lead(c);      // early: how long before its cut a player starts
 const noCaptions = p => { try { p.unloadModule('captions'); p.setOption('captions', 'track', {}); } catch { /* not loaded yet */ } };
 function stop(s) { s.player.pauseVideo?.(); s.player.mute?.(); }
 let log = [];                                      // who, seconds planned, seconds at the cut, second of the video at the cut
@@ -200,22 +201,25 @@ async function play(from = 0, to = CLIPS.length) {
   $('black').classList.remove('off'); $('hint').textContent = ''; $('title').classList.remove('on');
   const own = opening && from === 0;
   quiet(); opening?.pause(); opening?.classList.remove('on');
-  let at = own ? opening.duration : only ? lead(CLIPS[from]) : LEAD;                                   // black, while the first player puts its title away
+  let at = own ? opening.duration : only ? early(CLIPS[from]) : LEAD;                                   // black, while the first player puts its title away
   for (let i = from; i < to; i++) if (!slots[i].error) { at += CLIPS[i].pause ?? 0; list.push({ c: CLIPS[i], s: slots[i], at }); at += dur(CLIPS[i]); }
   list.forEach(({ c, s }) => s.player.seekTo(c.from - lead(c), true));
+  if (only) list[0]?.s.box.classList.add('on');
   if (own) { opening.currentTime = 0; await opening.play(); if (me !== run) return; opening.classList.add('on'); $('black').classList.add('off'); }
   const t0 = performance.now(), now = () => (performance.now() - t0) / 1000 - slip;
   let slip = 0, n = 0;                             // slip: how far the cuts have moved back so far
   let end = at;
   while (me === run && now() < end) {
-    for (const x of list) if (!x.warm && now() >= x.at - lead(x.c) - LATE) { x.warm = true; x.s.player.mute(); x.s.player.setPlaybackRate(x.c.rate ?? 1); x.s.player.playVideo(); }
+    for (const x of list) if (!x.warm && now() >= x.at - early(x.c) - LATE) { x.warm = true; x.s.player.mute(); x.s.player.setPlaybackRate(x.c.rate ?? 1); x.s.player.playVideo(); }
     const x = list[n];
     if (x?.c.pause && n && !x.dark && now() >= x.at - x.c.pause) {   // black silence before this clip
-      x.dark = true; stop(list[n - 1].s); list[n - 1].s.box.classList.remove('on'); $('black').classList.remove('off');
+      x.dark = true; $('black').classList.remove('off'); stop(list[n - 1].s); list[n - 1].s.box.classList.remove('on');
+      x.s.box.classList.add('on');               // drawn already, behind the black
     }
+    if (x?.c.warm && !x.back && now() >= x.at - LATE) { x.back = true; x.s.player.seekTo(x.c.from, false); }      // this kind of jump, while it plays, brings no buttons back
     if (x && now() >= x.at) {
       const p = x.s.player, sec = p.getCurrentTime();
-      if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from) || now() - x.at > 1) {
+      if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from && (!x.c.warm || sec < x.c.from + 1)) || now() - x.at > 1) {
         log.push([x.c.who, +x.at.toFixed(1), +now().toFixed(2), +sec.toFixed(2), x.c.from]);
         slip += now() - x.at;
         if (n === list.length - 1) end = now() + (x.c.to - sec) / (x.c.rate ?? 1);   // the last clip stops at its second of the video, also when it started late
@@ -226,7 +230,7 @@ async function play(from = 0, to = CLIPS.length) {
         n++;
       }
     }
-    for (const y of list) if (y.warm && !y.quiet && now() >= y.at - lead(y.c) + 1) { y.quiet = true; noCaptions(y.s.player); }
+    for (const y of list) if (y.warm && !y.quiet && now() >= y.at - early(y.c) + 1) { y.quiet = true; noCaptions(y.s.player); }
     await sleep(15);
   }
   if (me !== run) return;
