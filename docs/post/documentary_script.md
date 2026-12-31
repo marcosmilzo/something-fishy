@@ -16,7 +16,7 @@
 >
 > So what to work on?
 
-*The [clip](documentary_intro.md): players meeting cheaters, 38 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating. A moment of black, then the title.*
+*The [clip](documentary_intro.md): players meeting cheaters, 39 seconds. Say nothing. It ends with Danny Rensch: time to talk about cheating in chess. A moment of black, then the title.*
 
 ---
 
