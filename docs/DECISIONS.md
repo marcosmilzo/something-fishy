@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-31 | **Chapter 0a: the voice is New Recording 24** (replaces 22); the fish starts to swim on "We wanted to try anyway"; the Chess.com line is "asks chess experts" | asked by the owner. 24 against 22, measured: the first sentence is as loud as the rest (it was about 10 dB softer), so nothing had to be made louder |
 | 2026-12-31 | **Danny's clip shows only his face**, without YouTube's title and buttons or Chess.com's banner; **the fish swims faster** (about 2 seconds) | asked by the owner: the things around Danny were annoying |
 | 2026-12-31 | **Chapter 0a: the voice is New Recording 22** (replaces 23); the logo and "Stockfish, but suspicious." each come when they are said; at the end the logo's fish leaves the name, swims a loop to the centre and grows until it fills the screen, then 0b | asked by the owner, who saw the swim and called it perfect. My addition: it goes on into its eye, which has the colour of the film's water |
 | 2026-12-31 | **The line under the title is "Stockfish, but suspicious."**, shown when it is said; it replaces "A different way to look for cheating in chess." The owner records chapter 0a again with the changed script | the owner chose it from five ideas |

@@ -4,7 +4,8 @@
 
 The second value is a silent stretch of the recording (documentary_envelope.py shows them): the room's noise is learned from it.
 A fourth value sets the start by hand, for first words said too softly to be noticed (documentary_words.swift finds them): New Recording 22 starts at 2.1.
-A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. The voice in the film is New Recording 22 with 41.1-41.9, then 2.1 and 2.1-4.7:9.
+A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. New Recording 22 needed 2.1-4.7:9.
+The voice in the film is New Recording 24 with 41.9-42.8 and 1.15, nothing made louder.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.
 Prints the pieces of speech and the silences, to compare with the lines of the script.
 """

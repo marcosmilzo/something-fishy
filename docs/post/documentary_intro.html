@@ -22,6 +22,9 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   .slot { position: absolute; inset: 0; opacity: 0; pointer-events: none }
   .slot.on { opacity: 1 }
   .slot iframe { width: 100%; height: 100%; border: 0 }
+  .big { container-type: size }
+  .dot { position: absolute; left: 50%; top: 50%; width: 1.5cqw; height: 1.5cqw; margin: -.75cqw; border-radius: 50%; backdrop-filter: blur(.4cqw) brightness(.92); mask: radial-gradient(#000 45%, #0000 70%) }     /* over what is left of YouTube's button */
+  .big iframe { width: calc(100% * var(--n)); height: calc(100% * var(--n)); transform: scale(calc(1 / var(--n))); transform-origin: 0 0 }
   #black { position: absolute; inset: 0; background: #000; display: grid; place-items: center; text-align: center; cursor: pointer }
   #black.off { display: none }
   #opening { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #000 }
@@ -56,7 +59,7 @@ To change a cut, edit CLIPS: from and to are seconds in the video.
   <div id="slots"></div>
   <video id="opening" preload="auto" playsinline></video>
   <div id="black"><div id="title"><img src="documentary_logo.svg" alt="something-fishy"></div><div id="tag">Stockfish, but suspicious.</div><div id="link">github.com/marcosmilzo/something-fishy</div><div id="source"></div>
-    <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks experts</div></div>
+    <div class="site" id="chesscom"><div class="logo"><img src="documentary_logos/chesscom.png" alt="Chess.com" style="height: 13cqw"></div><div class="say">your past</div><div class="say">your time</div><div class="say">asks chess experts</div></div>
     <div class="site" id="ours"><div class="logo"></div><div class="say">the moves</div><div class="say">the clock</div><div class="say">a rating</div></div>
     <div class="site" id="lichess"><div class="logo"><img src="documentary_logos/lichess.svg" alt="" style="height: 10cqw">lichess.org</div><div class="name">Kaladin</div><div class="say">how long you think</div><div class="say">how often you leave the window</div><div class="say">how your rating grows</div></div>
     <svg id="zoom"></svg>
@@ -73,17 +76,18 @@ if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_ope
 const voice = opening ? new Audio() : null;
 if (voice) { voice.onloadedmetadata = () => status(); fetch('documentary_0a.m4a').then(r => r.ok ? r.blob() : null).then(b => { if (b) voice.src = URL.createObjectURL(b); }); }
 const SOURCES = [
-  { from: 18.65, to: 23.8, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
-  { from: 28.0, to: 39.0, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
+  { from: 16.65, to: 21.9, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
+  { from: 25.75, to: 36.4, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
 ];
 // The site's logo takes the title's place while it is talked about; each line comes when it is said, the one being said is the bright one.
 const SITES = [
-  { id: 'chesscom', from: 18.65, to: 23.9, say: [20.3, 21.2, 22.15] },
-  { id: 'lichess', from: 24.6, to: 39.0, name: 28.0, say: [34.1, 35.3, 37.4] },
-  { id: 'ours', from: 39.7, to: Infinity, say: [40.4, 41.5, 42.5] },         // under the title, which moves up to where the logos were
+  { id: 'chesscom', from: 16.65, to: 22.0, say: [17.9, 18.95, 20.3] },
+  { id: 'lichess', from: 22.75, to: 36.4, name: 25.75, say: [32.1, 33.1, 35.0] },
+  { id: 'ours', from: 37.1, to: Infinity, say: [37.7, 38.5, 39.5] },         // under the title, which moves up to where the logos were
 ];
-const TITLE = 1.35, TAG = 3.0;                     // "something fishy", then "Stockfish, but suspicious.": each comes as it is said, and stays until Chess.com
-const BACK = 39.7;                                 // "We have the moves": the title and the link again
+const TITLE = 1.0, TAG = 2.55;                     // "something fishy", then "Stockfish, but suspicious.": each comes as it is said, and stays until Chess.com
+const FISH = 41.4;                                 // the fish leaves as "We wanted to try anyway" begins (41.85), after the lines have faded
+const BACK = 37.1;                                 // "We have the moves": the title and the link again
 function sites(t) {
   for (const x of SITES) {
     const on = t >= x.from && t < x.to, lines = [...$(x.id).querySelectorAll('.say')], last = x.say.filter(s => t >= s).length - 1;
@@ -99,7 +103,7 @@ async function ending(me) {                        // the title, the link, and t
   await sleep(300);
   if (me !== run) return;
   voice.currentTime = 0; await voice.play();
-  while (me === run && !voice.ended) {
+  while (me === run && !voice.ended && voice.currentTime < FISH) {
     const s = SOURCES.find(x => voice.currentTime >= x.from && voice.currentTime < x.to);
     if (s && $('source').dataset.now !== String(s.from)) { $('source').innerHTML = s.html; $('source').dataset.now = s.from; }
     $('source').classList.toggle('on', !!s); sites(voice.currentTime); $('link').classList.toggle('on', voice.currentTime >= TITLE && voice.currentTime < SOURCES[0].from || voice.currentTime >= BACK);   // not between two sources
@@ -158,6 +162,7 @@ window.onYouTubeIframeAPIReady = () => CLIPS.forEach((c, i) => {
   box.append(inner);
   $('slots').append(box);
   if (c.crop) box.style.cssText = `width: ${c.crop[0] * 100}%; height: ${c.crop[0] * 100}%; left: -${c.crop[1]}%; top: -${c.crop[2]}%`;
+  if (c.big) { box.classList.add('big'); box.style.setProperty('--n', c.big); box.append(Object.assign(document.createElement('i'), { className: 'dot' })); box.style.filter = `brightness(${c.bright ?? 1})`; }
   const s = slots[i] = { box, ready: false, error: null };
   s.player = new YT.Player(inner, {
     videoId: c.id, width: '100%', height: '100%',
@@ -216,10 +221,10 @@ async function play(from = 0, to = CLIPS.length) {
       x.dark = true; $('black').classList.remove('off'); stop(list[n - 1].s); list[n - 1].s.box.classList.remove('on');
       x.s.box.classList.add('on');               // drawn already, behind the black
     }
-    if (x?.c.warm && !x.back && now() >= x.at - LATE) { x.back = true; x.s.player.seekTo(x.c.from, false); }      // this kind of jump, while it plays, brings no buttons back
+    if (x?.c.warm && !x.back && now() >= x.at - 0.2) { x.back = now(); x.s.player.seekTo(x.c.from, true); }
     if (x && now() >= x.at) {
       const p = x.s.player, sec = p.getCurrentTime();
-      if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from && (!x.c.warm || sec < x.c.from + 1)) || now() - x.at > 1) {
+      if ((p.getPlayerState() === YT.PlayerState.PLAYING && sec >= x.c.from && (!x.c.warm || now() - x.back > 0.12 && sec < x.c.from + 1)) || now() - x.at > 1) {
         log.push([x.c.who, +x.at.toFixed(1), +now().toFixed(2), +sec.toFixed(2), x.c.from]);
         slip += now() - x.at;
         if (n === list.length - 1) end = now() + (x.c.to - sec) / (x.c.rate ?? 1);   // the last clip stops at its second of the video, also when it started late
