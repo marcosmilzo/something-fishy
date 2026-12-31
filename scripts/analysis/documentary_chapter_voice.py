@@ -9,7 +9,7 @@ A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. New Recording 22
 The voice in the film is New Recording 24 with 41.9-42.8 and 1.15, nothing made louder.
 Chapter 0b is New Recording 30 with 8.6-9.6 and 0.7-25.9 (a click at 26.2 is cut off), saved as documentary/voice/0b_ready.m4a.
 Chapter 1 is New Recording 36 with 25.1-25.9 and 0.8-36.15, saved as documentary/voice/1_ready.m4a.
-Chapter 2 is New Recording 44 with 56.1-56.9 and 2.5-94.4 (clicks at both ends are cut off), saved as documentary/voice/2_ready.m4a.
+Chapter 2 is New Recording 51 with 1.5-3.5 and 5.3-103.7, saved as documentary/voice/2_ready.m4a.
 cut=FROM-TO takes a piece of a long pause out (seconds of the recording, like all the others).
 Chapter 3 is New Recording 50 with 33.0-37.0, 0.55-42.7 and cut=32.5-37.9, saved as documentary/voice/3_ready.m4a.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.
