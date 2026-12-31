@@ -59,7 +59,7 @@ let all = CGRect(x: 0, y: 0, width: W, height: H)
 @MainActor func title() async throws {
     let p = Page("documentary_intro.html?opening&title")
     try await Task.sleep(nanoseconds: 5_000_000_000)
-    guard await p.js("return voice.duration > 40") as? Bool == true else { fail("0a is not loaded") }
+    guard await p.js("return voice.duration > 30") as? Bool == true else { fail("0a is not loaded") }
     _ = await p.js("voice.muted = true; window.T0 = performance.now(); start();")
     let w = try Writer("\(OUT)/title.mp4"); var last = -1.0, begins = 0.0, n = 0
     while true {

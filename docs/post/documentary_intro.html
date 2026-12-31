@@ -79,21 +79,21 @@ if (opening) { opening.onloadedmetadata = () => status(); fetch('documentary_ope
 const voice = opening ? new Audio() : null;
 if (voice) { voice.onloadedmetadata = () => status(); fetch('documentary_0a.m4a').then(r => r.ok ? r.blob() : null).then(b => { if (b) voice.src = URL.createObjectURL(b); }); }
 const SOURCES = [
-  { from: 16.65, to: 21.9, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
-  { from: 25.75, to: 36.4, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
+  { from: 15.7, to: 20.5, html: 'Source: Chess.com, report of 4 October 2022, pages 7–11<br><span>chess.com/blog/CHESScom/hans-niemann-report</span>' },
+  { from: 23.5, to: 33.6, html: 'Source: Kaladin, Lichess’s public code<br><span>github.com/lichess-org/kaladin</span>' },
 ];
 // The site's logo takes the title's place while it is talked about; each line comes when it is said, the one being said is the bright one.
 const SITES = [
-  { id: 'chesscom', from: 16.65, to: 22.0, say: [17.9, 18.95, 20.3] },
-  { id: 'lichess', from: 22.75, to: 36.4, name: 25.75, say: [32.1, 33.1, 35.0] },
-  { id: 'ours', from: 37.1, to: Infinity, say: [37.7, 38.5, 39.5] },         // under the title, which moves up to where the logos were
+  { id: 'chesscom', from: 15.7, to: 20.55, say: [17.0, 18.05, 19.15] },
+  { id: 'lichess', from: 20.95, to: 33.6, name: 23.5, say: [29.55, 30.55, 32.25] },
+  { id: 'ours', from: 34.05, to: Infinity, say: [34.6, 35.3, 36.3] },         // under the title, which moves up to where the logos were
 ];
 // ?opening&all: after 0a the chapters with the owner's voice follow, from documentary_film.html, loaded and waiting from the start.
 const film = new URLSearchParams(location.search).has('all') ? Object.assign(document.createElement('iframe'), { id: 'film', src: 'documentary_film.html?voice&all', allow: 'autoplay; fullscreen' }) : null;
 if (film) $('stage').append(film);
-const TITLE = 1.0, TAG = 2.55;                     // "something fishy", then "Stockfish, but suspicious.": each comes as it is said, and stays until Chess.com
-const FISH = 41.4;                                 // the fish leaves as "We wanted to try anyway" begins (41.85), after the lines have faded
-const BACK = 37.1;                                 // "We have the moves": the title and the link again
+const TITLE = 1.05, TAG = 2.45;                    // "something fishy", then "Stockfish, but suspicious.": each comes as it is said, and stays until Chess.com
+const FISH = 37.5;                                 // the fish leaves as "We wanted to try anyway" begins (37.95), after the lines have faded
+const BACK = 34.05;                                // "We have the moves": the title and the link again
 function sites(t) {
   for (const x of SITES) {
     const on = t >= x.from && t < x.to, lines = [...$(x.id).querySelectorAll('.say')], last = x.say.filter(s => t >= s).length - 1;

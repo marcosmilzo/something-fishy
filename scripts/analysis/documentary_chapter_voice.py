@@ -6,7 +6,7 @@ The second value is a silent stretch of the recording (documentary_envelope.py s
 A fourth value sets the start by hand, for first words said too softly to be noticed (documentary_words.swift finds them): New Recording 22 starts at 2.1.
 START-END sets the end too, for last words said softly or a click after them.
 A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. New Recording 22 needed 2.1-4.7:9.
-The voice in the film is New Recording 24 with 41.9-42.8 and 1.15, nothing made louder.
+The voice of 0a in the film is New Recording 73 with 40.6-41.4 and 0.68-40.6, nothing made louder (before: 24 with 41.9-42.8 and 1.15).
 Chapter 0b is New Recording 30 with 8.6-9.6 and 0.7-25.9 (a click at 26.2 is cut off), saved as documentary/voice/0b_ready.m4a.
 Chapter 1 is New Recording 36 with 25.1-25.9 and 0.8-36.15, saved as documentary/voice/1_ready.m4a.
 Chapter 2 is New Recording 51 with 1.5-3.5 and 5.3-103.7, saved as data/film/voice_0a/2_from_51.m4a; its Allie part is New Recording 53 with 5.0-5.6 and 0.55-20.95 (31.2-52.9),
