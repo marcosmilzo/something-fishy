@@ -10,6 +10,8 @@
 ---
 
 ## 0. The opening
+*Done, 31 December 2026: filmed and joined to the clips.*
+
 *You, on camera.*
 
 > It's the holidays. There is an interview with Chess.com to prepare. Anthropic has doubled my limits until they're over. Other people get socks.
