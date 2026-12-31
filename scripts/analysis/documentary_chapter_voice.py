@@ -3,6 +3,8 @@
     uv run python scripts/analysis/documentary_chapter_voice.py "documentary/voice/New Recording 23.m4a" 36.4-37.3 documentary/voice/0a_ready.m4a
 
 The second value is a silent stretch of the recording (documentary_envelope.py shows them): the room's noise is learned from it.
+A fourth value sets the start by hand, for first words said too softly to be noticed (documentary_words.swift finds them): New Recording 22 starts at 2.1.
+A fifth value makes one soft sentence louder: FROM-TO:DECIBELS. The voice in the film is New Recording 22 with 41.1-41.9, then 2.1 and 2.1-4.7:9.
 Runs the same steps as for the opening (documentary_denoise, _isolate, _clean, _voice) in data/film/camera, without lining up a camera. Nothing leaves this Mac.
 Prints the pieces of speech and the silences, to compare with the lines of the script.
 """
@@ -13,17 +15,27 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+from scipy.io import wavfile
+
 D, S = Path("data/film/camera"), "scripts/analysis/documentary_"
 src, quiet, out = sys.argv[1:4]
+start = float(sys.argv[4]) if len(sys.argv) > 4 else None
+lift = [float(v) for v in re.split(r"[-:]", sys.argv[5])] if len(sys.argv) > 5 else None
 run = lambda *c: subprocess.run(c, check=True, capture_output=True, text=True).stdout
 run("afconvert", "-f", "WAVE", "-d", "LEI16@48000", "-c", "1", src, str(D / "voice.wav"))
+if lift:                                                                   # one soft sentence louder, before the cleaning; the change happens in the silences around it
+    r, x = wavfile.read(D / "voice.wav")
+    t = np.arange(len(x)) / r
+    x = x * 10 ** (np.interp(t, [lift[0] - 0.1, lift[0], lift[1], lift[1] + 0.1], [0, lift[2], lift[2], 0]) / 20)
+    wavfile.write(D / "voice.wav", r, np.clip(x, -32767, 32767).astype(np.int16))
 (D / "sync.json").write_text(json.dumps({"offset": 0}))                     # no camera: its seconds are the voice's own
 jobs = [subprocess.Popen(c, stdout=subprocess.DEVNULL) for c in
         ([sys.executable, S + "denoise.py", quiet], ["data/film/isolate", str(D / "voice.wav"), str(D / "voice_isolated.wav"), "100"])]
 assert all(j.wait() == 0 for j in jobs)
 said = run(sys.executable, S + "clean.py")
 parts = [(float(a), float(b)) for a, b in re.findall(r"([\d.]+)-([\d.]+)(?=,|\n)", said.split("speech at:")[1])]
-a, b = max(0, parts[0][0] - 0.1), parts[-1][1] + 0.35
+a, b = max(0, parts[0][0] - 0.1) if start is None else start, parts[-1][1] + 0.35
 print("\n".join(f"{p:6.2f} to {q:6.2f}   then {(parts[i + 1][0] - q if i + 1 < len(parts) else 0):.2f} s of silence" for i, (p, q) in enumerate(parts)))
 print(run(sys.executable, S + "voice.py", f"{a:.2f}", f"{b:.2f}", "voice_clean.wav"), end="")
 shutil.copy(D / "voice_ready.m4a", out)

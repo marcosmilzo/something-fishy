@@ -27,15 +27,15 @@
 
 *The title "something-fishy" stays on the screen, with the GitHub link at the bottom. Your voice only.*
 
-> So I went for something fishy. A different way to look for cheating in chess.
+> So I went for something fishy. Stockfish, but suspicious.
 >
-> One thing first. The websites know much more than we do.
+> One thing first. Chess websites know much more than we do.
 >
-> *(pause)* They can see when you leave the window in the middle of a game. We only see you come back with a very good move.
+> *(pause)* They can see how you use their application. We only see you come back in the game with a very good move.
 >
-> Chess.com also looks at your past, at your time, and asks experts.
+> Chess.com also looks at your past, at your time, and asks chess experts.
 >
-> Lichess has a program called Kaladin. It doesn't even ask a computer if your moves are good. It looks at your habits: how long you think, how often you leave the window, how your rating grows.
+> Lichess, beside other tools, has a program called Kaladin. It doesn't even ask a computer if your moves are good. It looks at your habits: how long you think, how often you leave the window, how your rating grows.
 >
 > We have the moves, the clock and a rating. That's it.
 >
