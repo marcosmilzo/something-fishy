@@ -14,6 +14,7 @@ Keys: space or click = play from the start, F = full screen, E = list of the cli
 With ?opening&all: the whole video so far, the opening, the clips, 0a and every chapter that has a voice.
 With ?opening at the end of the address: first the owner's own opening (documentary/video/opening.mp4, only on this Mac), then straight into the clips.
 With ?opening the owner's voice also comes in over the title (chapter 0a), with each source at the bottom while it is named. With ?opening&title: only that part.
+With ?from=11: only the clips from number 11 to the end, as often as you like (the burst and Danny).
 With ?only=12: click or space plays only that clip, as often as you like; left and right arrow: stop 0.05 s earlier or later (only on the page, not saved).
 To change a cut, edit CLIPS: from and to are seconds in the video.
 -->
@@ -155,7 +156,8 @@ async function swimToTheCentre(me) {
 const quiet = () => { voice?.pause(); if (film?.classList.contains('on')) { film.classList.remove('on'); film.contentWindow.rewind(); } $('zoom').replaceChildren(); $('black').style.background = ''; $('title').style.transition = ''; $('source').classList.remove('on'); $('link').classList.remove('on'); $('tag').classList.remove('on'); document.querySelectorAll('.site').forEach(x => x.classList.remove('on')); };
 const titleOnly = new URLSearchParams(location.search).has('title');
 const only = +new URLSearchParams(location.search).get('only') || 0;
-const start = () => swim ? (quiet(), $('hint').textContent = '', swimToTheCentre(++run)) : titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : play();
+const start = () => swim ? (quiet(), $('hint').textContent = '', swimToTheCentre(++run)) : titleOnly ? (quiet(), $('hint').textContent = '', ending(++run)) : only ? play(only - 1, only) : part ? play(part - 1) : play();
+const part = +new URLSearchParams(location.search).get('from');      // ?from=11: only the clips from number 11 to the end
 let run = 0;
 const dur = c => (c.to - c.from) / (c.rate ?? 1);  // seconds on screen: a slower clip lasts longer
 
@@ -190,6 +192,7 @@ function status() {
   const len = CLIPS.reduce((a, c) => a + dur(c) + (c.pause ?? 0), (opening?.duration || 0) + (voice?.duration ? voice.duration + 2.7 : 0));
   $('hint').textContent = ready + bad < CLIPS.length ? 'loading the clips…'
     : only ? `click = ${CLIPS[only - 1].who}, up to second ${CLIPS[only - 1].to.toFixed(2)}   ← shorter   → longer`
+    : part ? `space = play from ${CLIPS[part - 1].who} to the end (${LEAD} seconds of black first)   F = full screen`
     : `space = play (${film ? 'the whole video so far' : Math.round(len) + ' s'})   F = full screen   E = list` + (bad ? `   ${bad} clip(s) not allowed outside YouTube` : '');
   $('list').innerHTML = CLIPS.map((c, i) =>
     `<button data-i="${i}" class="${slots[i]?.error ? 'bad' : ''}">${i + 1}. <b>${c.who}</b> ${dur(c).toFixed(1)} s<br>${c.note}</button>`).join('');
