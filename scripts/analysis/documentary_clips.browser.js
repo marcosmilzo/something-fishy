@@ -68,3 +68,25 @@ async function said(re, most = 28, patience = 56) {
   const text = a => a.map(x => x[1]).join(' ');
   return id + ': ' + w.map((x, i) => re.test(x[1]) && `${x[0].toFixed(2)} ${text(w.slice(Math.max(0, i - 3), i))} [${x[1]} ${w[i + 1] ? (w[i + 1][0] - x[0]).toFixed(2) : ''}] ${text(w.slice(i + 1, i + 3))}`).filter(Boolean).slice(0, most).join(' | ');
 }
+// Where in the SOUND is a word? The captions' seconds can be off. Run on https://www.youtube.com/embed/ID, after one click on the page.
+// Reads the loudness while the video plays, sends it nowhere (silent, nothing saved): one digit (0-9) per 0.03 s, for the hiss ("ch", "s", "t": above 2,500 Hz) and for the voice (150-1,000 Hz).
+//   await listen(115.2)                       from 1.5 s before to 1.5 s after
+let ear;
+async function listen(t, before = 1.5, after = 1.5, step = 0.03) {
+  const v = document.querySelector('video');
+  if (!ear) {
+    const c = new AudioContext(), src = c.createMediaElementSource(v), band = (type, f, from) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; from.connect(b); return b; };
+    const hiss = band('highpass', 2500, band('highpass', 2500, src)), tone = band('lowpass', 1000, band('highpass', 150, src)), both = c.createChannelMerger(2), p = c.createScriptProcessor(512, 2, 1);
+    for (const [n, i] of [[hiss, 0], [tone, 1]]) { const one = c.createGain(); one.channelCount = 1; one.channelCountMode = 'explicit'; n.connect(one); one.connect(both, 0, i); }
+    both.connect(p); p.connect(c.destination); ear = { c, rows: [] };      // p gives out silence: it only listens
+    const rms = a => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length);
+    p.onaudioprocess = e => { if (!v.paused) ear.rows.push([e.playbackTime, v.currentTime, rms(e.inputBuffer.getChannelData(0)), rms(e.inputBuffer.getChannelData(1))]); };
+  }
+  await ear.c.resume(); v.muted = false; v.volume = 1; v.playbackRate = 1; v.currentTime = t - before - 1; await v.play(); ear.rows.length = 0;
+  for (let i = 0; i < 400 && v.currentTime < t + after + 0.3; i++) await new Promise(r => setTimeout(r, 25));
+  v.pause();
+  const rows = ear.rows.slice(20), gaps = rows.map(r => r[1] - r[0]).sort((a, b) => a - b), shift = gaps[gaps.length >> 1], n = Math.round((before + after) / step), out = [[], []];
+  for (const k of [0, 1]) for (let i = 0; i < n; i++) { const a = t - before + i * step, r = rows.filter(x => x[0] + shift >= a && x[0] + shift < a + step); out[k].push(r.length ? r.reduce((s, x) => s + x[2 + k], 0) / r.length : 0); }
+  const digits = a => { const m = Math.max(...a); return a.map(x => m ? Math.max(0, Math.min(9, Math.round(9 + 20 * Math.log10(x / m + 1e-6) / 4))) : 0).join('').replace(/(.{10})/g, '$1 '); };       // 4 dB per digit
+  return `${ear.c.state} rows ${rows.length} spread ${(gaps.at(-5) - gaps[4]).toFixed(3)} from ${(t - before).toFixed(2)}, 0.30 s per block\nhiss ${digits(out[0])}\ntone ${digits(out[1])}`;
+}
