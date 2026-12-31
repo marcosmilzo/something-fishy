@@ -16,7 +16,9 @@ let font = CTFontCreateWithName("Georgia-Bold" as CFString, 100, nil)
 precondition((CTFontCopyPostScriptName(font) as String) == "Georgia-Bold")
 
 func outline(_ word: String, _ x0: CGFloat) -> (String, CGFloat) {                        // the word as shapes, and its width; the baseline is y = 0
-  let line = CTLineCreateWithAttributedString(NSAttributedString(string: word, attributes: [.font: font, .ligature: 1]))
+  let text = NSMutableAttributedString(string: word, attributes: [.font: font, .ligature: 0])
+  if word.hasPrefix("fi") { text.addAttribute(.kern, value: 7, range: NSRange(location: 0, length: 1)) }     // the f's hook ran into the dot of the i
+  let line = CTLineCreateWithAttributedString(text)
   var d = ""; let f = { (p: CGPoint) in String(format: "%.1f %.1f", p.x, -p.y) }
   for run in CTLineGetGlyphRuns(line) as! [CTRun] {
     let n = CTRunGetGlyphCount(run); var g = [CGGlyph](repeating: 0, count: n), at = [CGPoint](repeating: .zero, count: n)
