@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 8: the voice will be New Recording 136 of 10:48,** in one piece. "The limits of the method", "a hole with some strings around it" | the owner: "Keep 136"; its numbers are clearer than in 132 |
 | 2027-01-01 | **Chapter 7: the voice will be New Recording 131 of 10:43,** in one piece. "Leave the group" for "leave the shoal" | the owner: "Keep 131"; "shoal" was heard as "shore" |
 | 2027-01-01 | **Chapter 6: the voice will be New Recording 120 of 10:31:** the last retake of the ending, but "It also counted its own computing time for this film" from the second. "Written by an AI", without the name (Claude is in the credits) | the owner: "Keep the mix" |
 | 2027-01-01 | **Chapter 5: the voice will be New Recording 108 of 10:21 (the last retake of each part), with "Two" from 115 of 10:28.** "Two" now says what was tested: honest games with some computer moves mixed in. "Way too good" at the start, "bank robber" for "burglar" | the owner did not find the old "Two" clear; "115 is the new Two" |

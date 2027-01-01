@@ -236,7 +236,7 @@
 ## 8. The ones that get away
 *Pictures: "The ones that get away", then the number alone.*
 
-> Now the limits. 100 pretend cheaters in each group.
+> And now the limits of the method. 100 pretend cheaters in each group.
 >
 > Two helped moves a game, at the key moments: 75 stand out.
 >
@@ -246,7 +246,7 @@
 >
 > 4 percent.
 >
-> *(pause)* That is not a net. That is a hole with some string around it.
+> *(pause)* This is not a net. This is a hole with some strings around it.
 
 ---
 
