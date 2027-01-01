@@ -33,7 +33,7 @@ A long look at one player's reaction, then each clip shorter than the last, down
 ## Know before using
 - **Danny Rensch:** YouTube's title and buttons cover the whole clip, because it is short and starts at the very first second of the video.
 - **Fan uploads:** Hikaru's, Eric Hansen's and Bortnyk's clips (ZugzwangEnjoyer) and Magnus's (MovereForYou, from the Joe Rogan podcast) are not from their own channels.
-- **Opponents' names** can be read in some clips. For anything shown in public they must be blurred.
+- **Opponents' names** can be read in some clips. Blurred in the film on 1 January 2027 (`documentary_clips_blur.swift`); the browser version still shows them.
 
 - **The burst's seconds** were first taken from the captions and nearly all were wrong (the owner heard it): words began before the cut or lost their end. Now they come from the sound: the hiss of "ch", then the vowel, measured with `listen()` in `documentary_clips.browser.js`.
 - **The burst:** several of these eight talk about the Niemann case in the full videos. Only the one word is heard, and Niemann is never on screen.

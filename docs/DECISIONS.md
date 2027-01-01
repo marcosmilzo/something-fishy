@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Names of other people in the clips are blurred** (opponents, viewers, donors, one opponent's photo), and the two captions with "Cheater" | the owner: "Yes, please!!"; we never call a real account a cheater |
 | 2027-01-01 | **"That is the method. That simple."** in chapter 2, without the second "is", with a tenth of a second before "simple" and a little more of its s | the owner, after hearing five versions |
 | 2027-01-01 | **The three pieces on camera keep the real room behind the owner,** nothing cut out, same size and place as before, natural proportions (replaces the water behind them). The autofocus' zooming is undone. Confirmed after watching the version without the zooming | the owner: the cut-out flickers; "it's better without the background" |
 | 2027-01-01 | **The clips are evened out to just below the owner's voice, and the entire film is 4 dB louder** | the owner: the clips are too loud or their own sound too quiet |

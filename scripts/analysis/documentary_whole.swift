@@ -161,7 +161,7 @@ func join() async throws {
         print(String(format: "%2d:%04.1f  %@", Int(at.seconds) / 60, at.seconds.truncatingRemainder(dividingBy: 60), (video as NSString).lastPathComponent)); at = at + long
     }
     try await put("\(VIDEO)/room_1_opening.mp4", "\(VIDEO)/room_1_opening.mp4")
-    try await put("\(VIDEO)/clips_ready.mp4", "\(OUT)/clips_level.wav")                   // as loud as the voice: documentary_clips_level.py
+    try await put("\(VIDEO)/clips_blurred.mp4", "\(OUT)/clips_level.wav")                   // as loud as the voice: documentary_clips_level.py
     try await put("\(OUT)/title.mp4", voice("0a"), begins: Double(try String(contentsOfFile: "\(OUT)/title_voice_begins.txt", encoding: .utf8))!)
     for c in CHAPTERS {
         try await put("\(OUT)/chapter_\(c).mp4", voice(c), upTo: STOP[c], fadeOut: c == "credits" ? 1 : 0)
