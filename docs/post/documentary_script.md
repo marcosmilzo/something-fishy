@@ -48,7 +48,7 @@
 ## 0b. Two moves
 *Picture: "Two moves".*
 
-> A move. The computer's favourite. Over 99 percent of players at this level will find it too.
+> A move. The computer's favourite. Over 99 percent of players at this rating will find it too.
 >
 > Another one. Also the computer's favourite.
 >
@@ -56,7 +56,7 @@
 >
 > *(pause)* One of these two came from a machine. You already know which one.
 >
-> It took you five seconds. For my laptop, nine days.
+> It took you five seconds. For my laptop, more than 40 hours of computing.
 
 ---
 

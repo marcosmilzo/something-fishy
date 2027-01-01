@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 0b: the voice will be New Recording 45 of 09:19,** with "at this rating" and the ending "For my laptop, more than 40 hours of computing." (replaces "nine days", which were calendar days; about 44 hours of engine time, estimated by `documentary_compute.py`). Script changed; the slide changes with the film | the owner went on to chapter 1 after the check of 45 |
 | 2027-01-01 | **Chapter 0a: the voice will be New Recording 43 of 09:16** (goes into the film when all are recorded; until then the film plays 73) | the owner: "43 is the new 0a". Measured with `documentary_take.py`: voice above the noise as recorded 47 dB (73: 42), and "fishy, Stockfish, one thing first, chess websites know" all understood |
 | 2027-01-01 | **The voice starts from scratch, one recording at a time.** Start at 0a; the next chapter comes only when the owner says this one is the best. No earlier take counts as chosen; the files are kept. Nothing in the film changes until all are recorded (it still plays New Recording 73 in 0a) | asked by the owner ("one recording at the time until they're best", "We start from scratch") |
 | 2026-12-31 | **The intro with its 20 clips stays as it is,** played from YouTube; no video file of it is built now. The owner asks for the permissions | the owner: "Leave it as it is, it's perfect" |
