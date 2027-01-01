@@ -359,7 +359,7 @@
 ---
 
 ## 13. Bonus: what we tested
-*Picture: "What we tested, and why", one idea at a time. The bold titles are read aloud here. In the short film the first two sentences go straight to "The critical moment"; the seven ideas are only in the long one (1 January 2027).*
+*Picture: "What we tested, and why", one idea at a time. The bold titles are read aloud here. The short film begins at "The critical moment"; the two sentences before it and the seven ideas are only in the long one (1 January 2027).*
 
 > And these are the ideas that did not make it, mainly because of time. Each one had a good reason.
 

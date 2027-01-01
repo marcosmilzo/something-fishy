@@ -19,7 +19,7 @@ CHAPTERS
 9:24 Where we were wrong
 10:40 Bonus: two known methods
 13:02 Bonus: the critical moment
-14:40 Credits
+14:33 Credits
 
 CODE AND NOTES
 https://github.com/marcosmilzo/something-fishy

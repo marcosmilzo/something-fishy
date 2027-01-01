@@ -21,6 +21,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The credits appear all at once,** without any animation | asked by the owner |
+| 2027-01-01 | **The last bonus chapter of the short film starts at "The critical moment"** (now 14:43). Out: "And these are the ideas that did not make it, mainly because of time. Each one had a good reason." and its slide. They stay in the long film | the owner: they announce ideas that the short film no longer shows |
 | 2027-01-01 | **The chosen thumbnail is on GitHub,** the other two stay local | the owner: "Put only that file in gh" |
 | 2027-01-01 | **The title is "Something fishy: can a holiday project catch a chess cheater?"** | the owner's idea of the holidays; "Good" to this wording |
 | 2027-01-01 | **The thumbnail is "Would you play this?"** with the board of chapter 2 (`documentary/thumbnail/2_would_you.png`, made by `documentary_thumbnail.py`) | the owner, out of three |

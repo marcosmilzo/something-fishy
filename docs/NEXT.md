@@ -14,7 +14,7 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 
    | | Short (for YouTube) | Long |
    |---|---|---|
-   | File | `something-fishy.mp4`, 14:50 | `something-fishy_long.mp4`, 17:20 |
+   | File | `something-fishy.mp4`, 14:43 | `something-fishy_long.mp4`, 17:20 |
    | Description | [short](post/documentary_description_short.txt) | [long](post/documentary_description.txt) |
 
    Title: "Something fishy: can a holiday project catch a chess cheater?" Thumbnail: `documentary/thumbnail/2_would_you.png`.

@@ -11,8 +11,8 @@ import AVFoundation
 import WebKit
 
 let OUT = "data/film/whole", POST = "docs/post", VIDEO = "documentary/video", W = 1920, H = 1080, FPS = 30, REST = 0.9, DARK = 1.2, BATCH = 10
-// The voice stops before the lines the owner now says on camera (seconds in the finished voice, inside a silence). The credits are silent and end with a fade.
-let STOP = ["11": 64.55, "13": 94.75], TAIL = ["11": 0.0, "13": 0.0, "credits": 0.0]
+// The voice stops before the lines the owner now says on camera (seconds in the finished voice, inside a silence). The credits are there at once, silent, and end with a fade.
+let STOP = ["11": 64.55, "13": 88.05], TAIL = ["11": 0.0, "13": 0.0, "credits": 0.0]
 let CHAPTERS = ["0b", "1", "2", "3", "4", "5", "7", "8", "10", "11", "12", "13", "credits"]
 let args = CommandLine.arguments, all = CGRect(x: 0, y: 0, width: W, height: H)
 func url(_ p: String) -> URL { URL(fileURLWithPath: p) }
@@ -110,7 +110,7 @@ let CLOCK = """
     try await Task.sleep(nanoseconds: 3_000_000_000)
     guard let k = await p.js("await Promise.all([...ONE.ready, ...TWO.ready].map(p => p.decode().catch(() => {}))); await document.fonts.ready; return Object.values(VOICE).findIndex(v => v.file === 'documentary_voice/\(c).m4a')") as? Int, k >= 0 else { fail("no chapter \(c)") }
     let length = try await (STOP[c] != nil ? STOP[c]! : seconds(voice(c))) + (TAIL[c] ?? REST), total = Int((length * Double(FPS)).rounded())
-    _ = await p.js("talk = VOICE[CHAIN[\(k)]]; first = LIST.findIndex(p => p.name === CHAIN[\(k)]); S.n = first; S.fade = 1; begun = true; NOW = \(k * 100); return 1")
+    _ = await p.js("talk = VOICE[CHAIN[\(k)]]; first = LIST.findIndex(p => p.name === CHAIN[\(k)]); S.n = first; S.fade = \(c == "credits" ? 0 : 1); begun = true; NOW = \(k * 100); return 1")
     let w = try Writer("\(OUT)/chapter_\(c).mp4")
     while w.n < total {
         let some = await p.js("const out = []; for (let i = \(w.n); i < \(min(total, w.n + BATCH)); i++) { NOW += 1 / \(FPS); S.fade = Math.max(0, S.fade - 2.5 / \(FPS)); along(i / \(FPS)); draw(); out.push(C.toDataURL('image/jpeg', 0.95).slice(23)); } return out") as! [String]
