@@ -370,14 +370,14 @@
 ---
 
 ## 13. Bonus: what we tested
-*Picture: "What we tested, and why", one idea at a time.*
+*Picture: "What we tested, and why", one idea at a time. The bold titles are read aloud here.*
 
-> And these are the ideas that did not make it. Each one had a good reason.
+> And these are the ideas that did not make it, mainly because of time. Each one had a good reason.
 
 **Thinking time**
-> People think longer when a move is hard. With a computer's help, less so. That is true: 69 percent on its own. Added to the moves, it brought nothing.
+> People think longer when a move is hard. With a computer's help, maybe less so. That is true: 69 percent on its own. Added to the moves, it brought nothing.
 >
-> The clock is still in there. Allie sees it at every move.
+> The clock is still in there anyway. Allie sees it at every move.
 
 **Playing style**
 > Maybe everybody plays with a kind of fingerprint. We looked. Out of 24 masters, we recognised 3. We had asked for 5.
@@ -391,7 +391,7 @@
 > After something goes badly wrong, the temptation is biggest. 36 percent against 15. It looked strong. Then we tested it properly, and it was not confirmed.
 
 **Better only when it counts**
-> A strong player is better everywhere. A careful cheater, only at the key moments. Nice idea. It still pointed at 13 to 15 percent of the honest strong players. Our limit was 10.
+> A strong player is better everywhere. A careful cheater, only at the key moments. Nice idea. It still pointed at 13 to 15 percent of the honest strong players. Our limit was ten percent.
 
 **Judged by the level you show**
 > Forget the rating, look at the moves. It protects strong players well. But one of our two models then sees only 25 percent of the careful cheaters.
@@ -403,9 +403,9 @@
 *Pictures: "The critical moment", "One move can be enough".*
 > One idea is not finished, and it is the best one we have left.
 >
-> First board. The bishop goes to b5, and the rook can't move, because the king is behind it. A strong idea. But nearly everybody at this level sees it. Nobody needs help here.
+> First board. The bishop goes to b5, and the rook is stuck, because the king is behind it. A strong idea. But nearly everybody at this level sees it. Nobody needs help here.
 >
-> Second board. Only one move holds. Most people play the other one, and the game is gone.
+> Second board. Only one move holds. Most people play the other one, and the game is gone. You're lost.
 >
 > Third. One move turns the game around. Under 1 percent find it.
 >
@@ -415,17 +415,15 @@
 >
 > So we tried it: look only at the three most critical moves of every game. With two careful moves a game, we notice 60 percent instead of 18.
 >
-> Why is it not the detector? It goes blind when the help comes in rows. And it pointed at 3 honest strong players out of 74.
+> Why is it not in the detector? It goes blind when the help comes in rows. And it pointed at 3 honest players out of 74.
 
 **What is still open**
 *Picture: "What is still open".*
-> Critical moments, next to the first score. That is where this would go on.
+> Critical moments, next to the first score. That is where this will go on.
 >
-> What happens after a borrowed move? Then you have to play on alone. We had 53 cases. Not enough.
+> What happens after a borrowed move? Then you have to play on alone. We have 53 cases. Not enough.
 >
-> One player's own style.
->
-> And slower games.
+> One player's own style, and slower games.
 >
 > If you try one of these, tell me.
 
