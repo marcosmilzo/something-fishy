@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The credits slide ends with "Code: written with Claude, an AI".** The line "Not made with or approved by Chess.com or Lichess" is out of the film | asked by the owner |
 | 2027-01-01 | **Chapter 9, "The night before", is out of the film,** slide and voice (ends the choice of New Recording 137). The other chapters keep their numbers | the owner: "Take it out"; it stops the story before the doors, and chapter 10 already says that the rules were written down before |
 | 2027-01-01 | **Smaller changes while watching the whole film:** the sentence with the bank robber is out (replaces "bank robber, not burglar"); "None" is out before "Not one of our honest players"; "2,900" stands on top of the greyed-out dots instead of on its own slide; the recipe's curve waits on the point that is named, and the slide stays 5 seconds longer | asked by the owner |
 | 2027-01-01 | **"On purpose" is out of chapter 2** (cut from the voice, and out of the script), and the slide "What would a person play here?" lets the 75% bar fill up first and shows an arrow for the pawn, then one for the knight | the owner, watching the whole film: it "sounds bad"; the bar stopped at about 25% while they spoke |

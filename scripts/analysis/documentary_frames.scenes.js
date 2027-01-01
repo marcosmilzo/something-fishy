@@ -335,7 +335,7 @@ function ending(t) {
 }
 const CREDITS = [["Games with help", "ChessFraud, Linich et al., KDD 2026, CC BY 4.0. Selected and analysed by us."], ["", "doi.org/10.1145/3770855.3817587, creativecommons.org/licenses/by/4.0"], ["Volunteers", "49 people who agreed to take part. Thank you."], ["Honest games", "Lichess open database, CC0"],
   ["Human models", "Allie, © 2026 Yiming Zhang, MIT. Maia-3, CSSLab, University of Toronto, AGPL-3.0."], ["Engine", "Stockfish, GPL-3.0, stockfishchess.org"], ["Tournament games", "Lumbra’s Gigabase, Michael Jansen, CC BY-NC 4.0"],
-  ["Chess pieces", "Colin M.L. Burnett (Cburnett), BSD licence"], ["Code", "written with Claude, an AI"], ["", "Not made with or approved by Chess.com or Lichess."]];
+  ["Chess pieces", "Colin M.L. Burnett (Cburnett), BSD licence"], ["Code", "written with Claude, an AI"]];
 function credits(t) { water(t, 0.8); text("Credits", 110, 150, 72, { weight: 700, alpha: at(t, 0.1) }); CREDITS.forEach(([who, what], i) => { const y = 260 + i * 84, a = at(t, 0.5 + i * 0.25); text(who, 110, y, 30, { weight: 600, color: SAND, alpha: a }); text(what, 430, y, 30, { alpha: a }); }); }
 
 // ---- 11. chapter 4: four times we nearly believed ourselves, and the honest player who pays for it
