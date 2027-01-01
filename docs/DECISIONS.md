@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The title is "Something fishy: can a holiday project catch a chess cheater?"** | the owner's idea of the holidays; "Good" to this wording |
 | 2027-01-01 | **The thumbnail is "Would you play this?"** with the board of chapter 2 (`documentary/thumbnail/2_would_you.png`, made by `documentary_thumbnail.py`) | the owner, out of three |
 | 2027-01-01 | **There are two films: the short one (14:50) and the long one (17:20).** Out of the short one: the seven tested ideas and "One laptop" (the machine room). Each has its own description with its own chapter times | the owner wants at most 15 minutes: "remove the machine rooms, and show me the short version. Keep the two versions of course" |
 | 2027-01-01 | **The repository can be published as it is,** with the scripts and notes about Chess.com; no clean copy. Only a private address was taken out of the history | the owner, after the search of the history ([audit](audit-before-publishing.md), part 5): "I'm fine with it" |
