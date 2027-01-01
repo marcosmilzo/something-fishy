@@ -9,6 +9,10 @@
 
 Built with public data and one laptop. State: 29 December 2026. Work in progress; nothing here is proof against a person.
 
+## The documentary
+If you want to skip the code, and just watch a video...
+https://www.youtube.com/watch?v=g3m4F9k8TLc&t=2s
+
 ## The idea
 Good players often play the engine's move simply because they are good, and some moves everybody finds. So we do not ask "was it the best move?" but:
 
