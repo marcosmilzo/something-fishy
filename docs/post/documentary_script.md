@@ -181,7 +181,7 @@
 >
 > **One.** Some of our honest humans were computer programs. In their defence, it said so in the profile.
 >
-> **Two.** We built a pretend cheater and caught 98 percent. *(pause)* It was playing moves no person would think of. A burglar with a flashing light on the head. With one that behaves like the volunteers: 29 to 49.
+> **Two.** We built a pretend cheater and caught 98 percent. *(pause)* It was playing moves no person would think of. A bank robber with a flashing light on the head. With one that behaves like the volunteers: 29 to 49.
 >
 > **Three.** The cheater and the detector used the same computer analysis. That is grading your own exam. 95 percent. *(pause)* With a slightly different analysis, 25.
 >
