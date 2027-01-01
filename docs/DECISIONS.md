@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The pitch of the voice is not changed by computer.** A take that is too high or too low is recorded again or used as it is | the owner about New Recording 79 raised by 2 semitones: "sound very computer-ish" |
 | 2027-01-01 | **Chapter 1: the voice will be New Recording 56 of 09:34** (replaces 52), not lowered: 154 Hz, close enough to 45. New words: "a juicer to take" (said on purpose), "This is definitely not a good test", "The better question is". The script is changed, the slide changes with the film | the owner: "Keep 56" |
 | 2027-01-01 | **Chapter 1: the voice will be New Recording 52 of 09:25,** (*replaced by 56, above*) with its new wording ("We all know our phone…", "a person like me … I don't think so."); the script is changed, the slide changes with the film. It is said higher than 45 (166 against 148 Hz), so it gets lowered towards it | the owner: "let's keep both. Can you somehow lower 52 to match 45 levels?" |
 | 2027-01-01 | **Chapter 0b: the voice will be New Recording 45 of 09:19,** with "at this rating" and the ending "For my laptop, more than 40 hours of computing." (replaces "nine days", which were calendar days; about 44 hours of engine time, estimated by `documentary_compute.py`). Script changed; the slide changes with the film | the owner: "let's keep both" (45 and 52) |
