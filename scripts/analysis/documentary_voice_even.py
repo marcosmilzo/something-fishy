@@ -9,6 +9,7 @@ Taken out, always between two silences: "on purpose" (2), the bank robber and "T
 "That's worth something" (10), "None" (11), and in "What is still open" (13) everything but the names of the four points. One cut ends a word that runs into the
 next one, with a short fade: "Critical moments, next to ..." becomes "Critical moments" (13). The same with "the machine room" (6) sounded bad: it stays whole.
 "That is simple" (2) becomes "That simple": the "is" goes, and a tenth of a second of silence comes instead (documentary_try_that_simple.py).
+The seven ideas that were tested are only in the long film of 1 January 2027 (data/film/long_version): (6.4, -123.4) in chapter 13 takes them out.
 The credits are silent: 10 seconds, only to be read.
 Chapter 9, "The night before", is no longer in the film; it still counts for the usual tone.
 """
@@ -26,7 +27,7 @@ CHOSEN = {"0a": "0a_43_01Jan-0916", "0b": "0b_45_01Jan-0919", "1": "1_56_01Jan-0
           "5": "5_108_with_115", "6": "6_120_01Jan-1031", "7": "7_131_01Jan-1043", "8": "8_136_01Jan-1048", "9": "9_137_01Jan-1051", "10": "10_140_144_145_146_147",
           "11": "11_150_with_155", "12": "12_162_163_164", "13": "13_165_with_167", "credits": "credits_166_01Jan-1133"}
 CUTS = {"2": [(33.5, -1.1), (97.8, -0.23), (98.03, 0.1)], "4": [(53.0, 1.5)], "5": [(23.7, -3.0), (38.6, -2.35)], "6": [(25.75, -2.43)], "10": [(77.6, -1.9)], "11": [(37.2, -1.6)],
-        "12": [(58.4, 1.0)], "13": [(211.8, -4.45), (218.25, -5.75)]}          # chapter: second of the recording, seconds of silence put in there; less than 0: taken out
+        "12": [(58.4, 1.0)], "13": [(6.4, -123.4), (211.8, -4.45), (218.25, -5.75)]}          # chapter: second of the recording, seconds of silence put in there; less than 0: taken out
 INSIDE = {("13", 211.8): 960, ("2", 97.8): 384, ("2", 98.03): 384}             # cuts that touch a word: how many samples the fade out takes
 SILENT = {"credits": 10.0}
 

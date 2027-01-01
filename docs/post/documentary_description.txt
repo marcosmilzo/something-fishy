@@ -1,6 +1,6 @@
 Can you catch a chess cheater with a laptop? Sometimes. The loud ones.
 
-Chess websites see a lot: your past, your time, your habits. We only had the moves, the clock and a rating. So we asked two questions about every move: would somebody with a computer play this? And would a person of this level?
+Chess websites see a lot, we only had the moves, the clock and a rating. So we asked two questions about every move: would somebody with a computer play this? And would a player of this rating?
 
 This is how it went, including the parts where we fooled ourselves. The program says how unusual a player is. It never says who cheated. People decide the rest.
 

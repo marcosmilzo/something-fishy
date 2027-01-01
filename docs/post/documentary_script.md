@@ -198,7 +198,7 @@
 ---
 
 ## 6. One laptop
-*Picture: "One laptop", the dive.*
+*Only in the long film (1 January 2027). Picture: "One laptop", the dive.*
 
 > A quick look at the machine room.
 >
@@ -359,7 +359,7 @@
 ---
 
 ## 13. Bonus: what we tested
-*Picture: "What we tested, and why", one idea at a time. The bold titles are read aloud here.*
+*Picture: "What we tested, and why", one idea at a time. The bold titles are read aloud here. In the short film the first two sentences go straight to "The critical moment"; the seven ideas are only in the long one (1 January 2027).*
 
 > And these are the ideas that did not make it, mainly because of time. Each one had a good reason.
 
