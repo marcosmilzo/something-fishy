@@ -25,7 +25,9 @@ if __name__ == "__main__":
         tail[:576] *= np.linspace(0, 1, 576)
         silence = lambda s: np.zeros(round(s * R))
         made = {"1_as_it_is": part(FROM, TO), "2_without_is": np.r_[head, tail], "3_without_is_short_pause": np.r_[head, silence(PAUSE), tail]}
+        longer = {f"{n}_pause_{p:.1f}": np.r_[head, silence(p), tail] for n, p in ((4, 0.2), (5, 0.3))}      # the owner: the third one, with slightly more pause
         made["all_three"] = np.concatenate([np.r_[v, silence(1)] for v in made.values()])
+        made |= longer | {"longer_pauses": np.concatenate([np.r_[v, silence(1)] for v in longer.values()])}
         for name, v in made.items():
             wavfile.write(d + "/y.wav", R, (np.clip(v, -1, 1) * 32767).astype(np.int16))
             subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "160000", d + "/y.wav", f"documentary/voice/try_that_simple_{name}.m4a"], check=True)
