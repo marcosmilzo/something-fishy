@@ -12,7 +12,7 @@ Built with public data and one laptop. State: 29 December 2026. Work in progress
 ## The documentary
 If you want to skip the code, and just watch a video...
 
-[![IMAGE ALT TEXT HERE]([https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg](https://github.com/marcosmilzo/something-fishy/edit/main/README.md#:~:text=2_would_you.png))]([https://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID_HERE](https://www.youtube.com/watch?v=g3m4F9k8TLc&t=2s))
+[![[IMAGE ALT TEXT HERE](https://www.youtube.com/watch?v=g3m4F9k8TLc&t=2s)]([https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg](https://github.com/marcosmilzo/something-fishy/edit/main/README.md#:~:text=2_would_you.png))]([https://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID_HERE](https://www.youtube.com/watch?v=g3m4F9k8TLc&t=2s))
 
 
 
