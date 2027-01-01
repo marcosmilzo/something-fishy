@@ -328,14 +328,14 @@
 ## 12. Bonus: two known methods
 *After the credits. Pictures: "The report", "A secret recipe", "Does it hold?", "One number among many", "The professor". The name Chess.com as plain text, never the logo.*
 
-> Still here? Good. We were not the first ones to try this. Two methods are worth knowing.
+> Still here? Good. We were not the first ones to try this, of course. Two methods, though, are worth knowing.
 
 **The report**
-> September 2022. Hans Niemann beats Magnus Carlsen. Carlsen leaves the tournament, and Chess.com closes Niemann's account.
+> September 2022. Hans Niemann beats Magnus Carlsen. That's history. Carlsen leaves the tournament, and Chess.com closes Niemann's account.
 >
-> A month later, it publishes 72 pages to explain why. Online, it says, he likely cheated in more than 100 games. Over the board: no concrete statistical evidence.
+> A month later, they published 72 pages to explain why. According to Chess.com, he likely cheated in more than 100 online games. Over the board: no concrete statistical evidence.
 >
-> Most people read it for the scandal. We read it for the charts. We have nothing to add to the rest.
+> Most people read it for the scandal. We read it for the charts, so we have nothing to add to the rest.
 
 **A secret recipe**
 > There is a number in there, the Strength Score. From zero to 150. How is it made? It doesn't say.
@@ -347,7 +347,7 @@
 **Does it hold?**
 > On Niemann's tournaments, it explains 74 percent of the differences. On eleven other players, without changing anything, 73.
 >
-> It may not be their formula. It behaves like it. And it says nothing about who cheated.
+> It might not be their formula. It behaves like it. And it says nothing about who cheated.
 
 **One number among many**
 > It is only one part of how Chess.com looks for cheating. The report lists several others.
@@ -357,7 +357,7 @@
 > Compared with what honest players earn in the same kind of position, 44. Not a verdict. An extra layer, that others could use too.
 
 **The professor**
-> Then Ken Regan, a professor, with a method made for finding cheaters. FIDE relied on it in this case.
+> And then Ken Regan, a professor, with a method made for finding cheaters. FIDE relied on it in this case.
 >
 > It calculates how often you should find the best move. Then it counts how often you did.
 >

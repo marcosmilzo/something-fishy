@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 12: the voice will be New Recordings 162 (first half), 164 ("According to Chess.com, he likely cheated in more than 100 online games") and 163 (from "It is only one part").** The last retake of each part | the owner: "Keep chapter 12"; the new sentence makes clear who says it |
 | 2027-01-01 | **Chapter 11: the voice will be New Recording 150 of 11:08** (the third take of the last lines), with one sentence from 155 of 11:10. "A free piece" for "the last pawn", "since the method is not perfect" at the start, "None." stays | the owner: "The rest I'd keep"; "pawn" was heard as "bomb" |
 | 2027-01-01 | **Chapter 10, complete: the voice will be New Recordings 140 (the doors), 146 ("We looked at them only once"), 144 (what came out), 147 (the seven people) and 145 ("So it passed").** The last take of the ending; "by heart", not "overfit" | the owner: "Keep chapter 10"; "with help" sounded like "without" in 144 and 145, the opposite |
 | 2027-01-01 | **Chapter 10, first part (to "We opened them once"): the voice will be New Recording 140 of 10:54,** in one piece, with the owner's own wording: "we built our method using 32 of them", "Here, we cannot" | the owner: "Keep 140"; its last sentence is replaced by the line above |
