@@ -1,6 +1,6 @@
 # Where we are (2026-12-30) and what to do next
 
-This page holds only the state and the next steps. Decisions: [DECISIONS.md](DECISIONS.md). The longer history that stood here is in Git: `git show 5902836:docs/NEXT.md`.
+This page holds only the state and the next steps. Decisions: [DECISIONS.md](DECISIONS.md). The longer history that stood here is in Git: `git show 50727fc:docs/NEXT.md`.
 
 ## State in short
 - **The detector is finished and frozen:** one command, one score per player, and how many of the 279 honest Lichess players scored higher over about as many judged moves ([player-score.md](player-score.md), [drawing](how-the-score-works.svg)).
