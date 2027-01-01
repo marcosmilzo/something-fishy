@@ -21,7 +21,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
-| 2027-01-01 | **Chapter 10, first part (to "We opened them once"): the voice will be New Recording 140 of 10:54,** in one piece, with the owner's own wording: "we built our method using 32 of them", "Here, we cannot" | the owner: "Keep 140" |
+| 2027-01-01 | **Chapter 10, complete: the voice will be New Recordings 140 (the doors), 146 ("We looked at them only once"), 144 (what came out), 147 (the seven people) and 145 ("So it passed").** The last take of the ending; "by heart", not "overfit" | the owner: "Keep chapter 10"; "with help" sounded like "without" in 144 and 145, the opposite |
+| 2027-01-01 | **Chapter 10, first part (to "We opened them once"): the voice will be New Recording 140 of 10:54,** in one piece, with the owner's own wording: "we built our method using 32 of them", "Here, we cannot" | the owner: "Keep 140"; its last sentence is replaced by the line above |
 | 2027-01-01 | **Chapter 9: the voice will be New Recording 137 of 10:51,** in one piece, word for word as in the script | the owner: "Keep 137" |
 | 2027-01-01 | **Chapter 8: the voice will be New Recording 136 of 10:48,** in one piece. "The limits of the method", "a hole with some strings around it" | the owner: "Keep 136"; its numbers are clearer than in 132 |
 | 2027-01-01 | **Chapter 7: the voice will be New Recording 131 of 10:43,** in one piece. "Leave the group" for "leave the shoal" | the owner: "Keep 131"; "shoal" was heard as "shore" |

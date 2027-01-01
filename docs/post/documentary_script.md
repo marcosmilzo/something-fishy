@@ -272,19 +272,19 @@
 >
 > And it has to leave the honest games alone.
 >
-> We opened them once.
+> We looked at them only once.
 
 **What came out**
 *Picture: "What came out", one number at a time.*
-> 87 out of 100. On the players we knew, it was 88. So it did not just learn them by heart.
+> 87 out of 100. On the players we knew, it was 88. So it did not learn them by heart.
 >
 > Seven people had enough games with help to judge them properly. All seven ended up at the very top.
 >
-> And eight had enough honest games. One of those ended up at the top too. We had allowed one.
+> And eight had enough honest games. One of these ended up at the top too. We had allowed one.
 >
 > So it passed. The way you pass an exam when the last question was a guess.
 >
-> It is 17 people, who were asked to cheat. That is worth something. It is not proof against everyone.
+> It's 17 people, who were asked to cheat. That's worth something. It's not proof against everyone.
 
 ---
 
