@@ -99,12 +99,12 @@
 **Allie**
 > A chatbot guesses the next word. Allie guesses the next move. It reads a game like a sentence.
 >
-> It learned from 91 million games. Guess the move. Guess how long the person thinks. Guess who wins.
+> It learned from over 90 million games. Guess the move. Guess how long the person thinks. Guess who wins.
 >
 > And it sees the clock. A move with two minutes left is not the same as a move with five seconds left.
 
 **Maia-3**
-> Maia looks at the board. Every square asks: which other squares matter to me?
+> Maia, instead, looks at the board. Every square asks: which other squares matter to me?
 >
 > And it has a dial: how good are you?
 >
@@ -117,7 +117,9 @@
 >
 > How likely is this move with a computer? How likely is it without? Divide one by the other.
 >
-> That is the method. It never learned what a cheater looks like. It only knows people.
+> That is the method. That is simple.
+>
+> It never learned what a cheater looks like. It only knows people.
 
 ---
 
