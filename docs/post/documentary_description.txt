@@ -1,0 +1,47 @@
+Can you catch a chess cheater with a laptop? Sometimes. The loud ones.
+
+Chess websites see a lot: your past, your time, your habits. We only had the moves, the clock and a rating. So we asked two questions about every move: would somebody with a computer play this? And would a person of this level?
+
+This is how it went, including the parts where we fooled ourselves. The program says how unusual a player is. It never says who cheated. People decide the rest.
+
+CHAPTERS
+0:00 Suspicious
+0:53 Something fishy
+1:37 Two moves
+1:59 The obvious idea
+2:34 Machines that play like us
+4:18 The volunteers
+4:54 One real game
+5:55 Four traps we fell into
+6:56 One laptop
+7:23 Why there is no verdict
+8:04 The ones that get away
+8:30 Seventeen people it had never seen
+9:51 Where we were wrong
+11:06 Bonus: two known methods
+13:28 Bonus: what we tested
+17:10 Credits
+
+CODE AND NOTES
+https://github.com/marcosmilzo/something-fishy
+
+CREDITS
+Games with help: ChessFraud, Linich et al., KDD 2026, https://doi.org/10.1145/3770855.3817587, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selected and analysed by us. Thank you to the 49 volunteers.
+Honest games: Lichess open database, CC0, https://database.lichess.org
+Human models: Allie, © 2026 Yiming Zhang, MIT, https://doi.org/10.48550/arXiv.2410.03893. Maia-3, CSSLab, University of Toronto, AGPL-3.0, https://doi.org/10.48550/arXiv.2605.19091
+Engine: Stockfish, GPL-3.0, https://stockfishchess.org
+Tournament games: Lumbra's Gigabase, Michael Jansen, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Analysed by us.
+The report: Chess.com, October 2022, https://www.chess.com/blog/CHESScom/hans-niemann-report. Our formula gives similar numbers; it may not be theirs, and it judges no player.
+The professor: Regan and Biswas (2013), https://doi.org/10.1109/CIG.2013.6633653. What we show is our own version, with gaps we filled ourselves.
+Clips at the start: they belong to their owners. Hikaru Nakamura, chessbrah (Aman Hambleton, Eric Hansen), Levy Rozman, Magnus Carlsen (The Joe Rogan Experience), Anna Cramling, Oleksandr Bortnyk, Fabiano Caruana, Dina Belenkaya, Eric Rosen, Ian Nepomniachtchi, penguinz0, Ben Finegold, Piers Morgan, Anish Giri, Lex Fridman, D.J. Demers, Joe Rogan, Jynxzi, Danny Rensch.
+Code: written with Claude, an AI. The decisions were not.
+
+Not made with or approved by Chess.com or Lichess.
+
+Chess pieces: Colin M.L. Burnett (Cburnett), https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces, BSD licence:
+Copyright © The author
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of The author nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR AND CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
