@@ -219,17 +219,17 @@
 
 > These are the honest players. The further right, the more their moves look like a computer's.
 >
-> And these are the volunteers, with help. All of them leave the shoal.
+> And these are the volunteers, with help. All of them leave the group.
 >
 > So you draw a line, and everybody behind it is a cheater?
 >
-> We had that line. We took it out.
+> We had that line, and we took it out.
 >
 > *(long pause)* Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000. That sounds excellent.
 >
 > *(pause)* 2,900 honest people. With a very bad Monday.
 >
-> So the program gives no verdict. It says how unusual somebody is. The rest is for people to decide.
+> So the program gives no verdict. It says how unusual somebody is. The rest is for the people to decide.
 
 ---
 
