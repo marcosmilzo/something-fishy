@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The screen recording of the 20 clips (`clips_3.mov`) is kept** for the preview. **The three pieces with the owner on camera (opening, end of chapter 11, before the credits) are shown one by one first;** the whole film is built only if they are good | the owner: "done it's perfect"; "Show me then only the 3 videos separately and in case we build the entire film" |
 | 2027-01-01 | **The credits slide ends with "Code: written with Claude, an AI".** The line "Not made with or approved by Chess.com or Lichess" is out of the film | asked by the owner |
 | 2027-01-01 | **Chapter 9, "The night before", is out of the film,** slide and voice (ends the choice of New Recording 137). The other chapters keep their numbers | the owner: "Take it out"; it stops the story before the doors, and chapter 10 already says that the rules were written down before |
 | 2027-01-01 | **Smaller changes while watching the whole film:** the sentence with the bank robber is out (replaces "bank robber, not burglar"); "None" is out before "Not one of our honest players"; "2,900" stands on top of the greyed-out dots instead of on its own slide; the recipe's curve waits on the point that is named, and the slide stays 5 seconds longer | asked by the owner |
