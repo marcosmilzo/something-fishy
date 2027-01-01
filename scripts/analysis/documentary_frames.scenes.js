@@ -288,7 +288,6 @@ function openQuestions(t) {
 
 // ---- two quiet pictures, for the chapters that are a screen recording
 function quiet(t, title, line) { water(t, 0.8); text(title, W / 2, 500, 92, { align: "center", weight: 700, alpha: at(t, 0.2) }); text(line, W / 2, 580, 38, { align: "center", color: SOFT, alpha: at(t, 1.4) }); fish(W / 2 + 60 * Math.sin(NOW * 0.4), 760, 90, FISH, { t: NOW, id: 3, alpha: at(t, 0.6, 0.6) }); }
-function night(t) { quiet(t, "The night before", "Seven problems found in our own work. Then we closed it."); }
 const noVerdict = t => quiet(t, "No verdict", "The program says how unusual somebody is. People decide the rest."), stillHere = t => quiet(t, "Two known methods", "We were not the first ones to try this."), notMade = t => quiet(t, "The ideas that did not make it", "Each one had a good reason.");
 // ---- before the doors: what counts as a success, written down first (docs/detector-design.md)
 function rules(t) {
@@ -366,4 +365,4 @@ function tinyError(t) {
   text("2,900", W / 2, 640, 380, { align: "center", weight: 700, color: CORAL, alpha: at(t, 8.2, 0.6) }); text("honest people, wrongly accused", W / 2, 800, 48, { align: "center", weight: 600, alpha: at(t, 9.2) }); text("An example, not a statement about any real site.", W / 2, 866, 32, { align: "center", color: SOFT, alpha: at(t, 9.7) });
 }
 
-return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, tested, open: openQuestions, night, noVerdict, stillHere, notMade, rules, result, missed, honestGame, honestPlayer, ending, credits }, beats: { shown: SHOWN, after: AFTER } };
+return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, tested, open: openQuestions, noVerdict, stillHere, notMade, rules, result, missed, honestGame, honestPlayer, ending, credits }, beats: { shown: SHOWN, after: AFTER } };

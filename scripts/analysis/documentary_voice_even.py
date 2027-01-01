@@ -7,6 +7,7 @@ at most 3 dB, and only 80% of the way. Afterwards every chapter is equally loud 
 Chapter 4 gets a longer silence before "Here is the truth", so that the rest of the game can run on the screen.
 Chapter 2 loses "on purpose" after "worse at chess": it stands between two silences. Chapter 5 loses the bank robber, chapter 11 the word "None", and chapter 12
 waits 5 seconds after the recipe, so that the formula can be read.
+Chapter 9, "The night before", is no longer in the film; it still counts for the usual tone.
 """
 import subprocess
 import tempfile

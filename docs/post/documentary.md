@@ -38,7 +38,6 @@ About 15 minutes with the bonus parts. Voice over moving pictures; the owner on 
 | 6 | **One laptop** | The computing, and who wrote the code | "One laptop" |
 | 7 | **The shoal** | No alarm line, no verdict, and why | "The shoal", "A tiny error", "2,900" |
 | 8 | **The ones that get away** | 75%, 23%, 4% | "The ones that get away", "4%" |
-| 9 | **The night before** | We check our own work. Seven problems | "The night before" |
 | 10 | **Seventeen doors** | What was fixed before, and what came out: 87%, 7 of 7, 1 of 8, passed | "Seventeen doors", "What came out" |
 | 11 | **Where we were wrong** | The largest mistake of each kind, then the last lines | "The help we did not see" to "The last lines" |
 | 12 | **Bonus: two known methods** | The Strength Score from Chess.com's report, and Ken Regan's method: what is public, what we had to guess, what a layer on top brings | "The report" to "The professor" |

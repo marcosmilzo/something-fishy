@@ -250,17 +250,6 @@
 
 ---
 
-## 9. The night before
-*Picture: "The night before".*
-
-> The night before the final test, we checked our own work, as if somebody else had done it.
->
-> Seven problems. Some are fixed. All are written down.
->
-> Then we closed it. Nothing changes anymore.
-
----
-
 ## 10. Seventeen doors
 *Picture: "Seventeen doors".*
 
