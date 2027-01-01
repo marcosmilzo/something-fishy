@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 0a: the voice will be New Recording 43 of 09:16** (goes into the film when all are recorded; until then the film plays 73) | the owner: "43 is the new 0a". Measured with `documentary_take.py`: voice above the noise as recorded 47 dB (73: 42), and "fishy, Stockfish, one thing first, chess websites know" all understood |
 | 2027-01-01 | **The voice starts from scratch, one recording at a time.** Start at 0a; the next chapter comes only when the owner says this one is the best. No earlier take counts as chosen; the files are kept. Nothing in the film changes until all are recorded (it still plays New Recording 73 in 0a) | asked by the owner ("one recording at the time until they're best", "We start from scratch") |
 | 2026-12-31 | **The intro with its 20 clips stays as it is,** played from YouTube; no video file of it is built now. The owner asks for the permissions | the owner: "Leave it as it is, it's perfect" |
 | 2026-12-31 | **Chapter 1: the voice will be New Recording 26** (*replaced by "the voice starts from scratch", above*) (replaces 36 when the film is put together), with a new ending: "Would a person like me have found this move? I don't think so." It replaces "a person like you" and "No offence.", also on the slide and in the script | the owner recorded it that way and said "Keep 26" |
