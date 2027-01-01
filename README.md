@@ -87,6 +87,7 @@ One score and how many of 279 honest Lichess players scored higher over about as
 |---|---|
 | [docs/post/simple.md](docs/post/simple.md) | The story in simple words (draft); [technical version](docs/post/technical.md) |
 | [docs/NEXT.md](docs/NEXT.md) | Current state and next steps |
+| [docs/ideas.md](docs/ideas.md) | Ideas for further work |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | What was decided, when and why |
 | [docs/detector-design.md](docs/detector-design.md) | The detector, with diagrams |
 | [docs/peer-review.md](docs/peer-review.md) | What holds, what does not, what the final test can show |

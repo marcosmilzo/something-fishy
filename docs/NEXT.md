@@ -28,8 +28,6 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 
    **To change a part:** edit, `documentary_voice_even.py`, `documentary_cues.py`, `documentary_film.py`, then `documentary_whole.sh` with the chapter numbers; check with `documentary_whole_check.py` and `documentary_loudness.py`. The parts of the long film are in `data/film/long_version/`. Which recording is used for each chapter: `git show 90154f5:docs/NEXT.md`.
 
-**Left out for now:** World Rapid and Blitz Championships, one player's personal style, the page with four tools ([mock-up](mockup/index.html), invented numbers).
-
 ## What the detector can and cannot do
 | | |
 |---|---|
@@ -40,17 +38,8 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 | A strong player on a new or low account | can score high without cheating |
 | Not judged | fewer than 10 blitz games; Lichess below 800; Chess.com below 400, above 3199, or 2400 and up without a title (titled: 5-minute games only); anything but blitz |
 
-## Open questions
-1. A cheater whose rating has already risen should be harder to see. Not measured: the human models would have to run again with raised ratings.
-2. The count still leans a little against players with short games ([peer-review.md](peer-review.md), problem 1). Not tuned further, to avoid fitting it to the same 279 players.
-3. Do real cheaters use help the way the volunteers and our made-up helpers do? Unknown.
-4. How do language models choose moves in stored positions? Needs paid access: the owner decides ([llm-assistance.md](literature/llm-assistance.md)).
-
-## Possible later, not planned
-- A model of one player's own style (Maia4All); extra training for Maia-3 (its licence, AGPL-3.0, would cover the result).
-- "Does the plan continue?" with more real cases than ChessFraud's 53.
-- Help in a middle stretch of games: the score assumes it lasts to the newest game.
-- 100 games per honest player, for light help over long periods.
+## Ideas for further work
+Eleven ideas, each with what we know, the first step and what it needs: [ideas.md](ideas.md). The same ones are open items on GitHub, made with `scripts/analysis/ideas_to_github.py`; run it again after moving to a new GitHub project. None is decided except rapid.
 
 ## Reminders
 - `data/raw/LumbrasGigabase_OTB_*.7z` (800 MB, 4 million over-the-board games, 2015-2024) are kept on purpose: source for a larger honest comparison group.
