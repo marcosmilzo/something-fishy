@@ -132,7 +132,7 @@
 >
 > Every hint was recorded. So for every move, we know the truth.
 >
-> And next to them, more than 250 honest players from Lichess. Honest, as far as anyone can know.
+> And next to them, more than 250 honest players from Lichess. Honest, as far as we know.
 >
 > From here on, every fish is a player. It's a pawn lying down. Don't think about it too much.
 >
