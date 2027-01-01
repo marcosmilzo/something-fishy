@@ -71,11 +71,11 @@
 >
 > Here are three players. Three very different ratings. All three play the computer's move.
 >
-> So does everybody else. There is a piece to take, and they take it. That's not cheating. That's Tuesday.
+> So does everybody else. There is a juicer to take, and they take it. That's not cheating. That's Tuesday.
 >
-> This test accuses nearly everybody. It's not a good test.
+> This test accuses nearly everybody. This is definitely not a good test.
 >
-> The better question would be: would a person like me have found this move?
+> The better question is: would a person like me have found this move?
 >
 > I don't think so.
 
