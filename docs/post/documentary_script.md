@@ -177,13 +177,17 @@
 ## 5. We fool ourselves
 *Picture: "Four traps". The big numbers come one at a time.*
 
-> The first results were excellent. That was the warning.
+> The first results were way too good. That was the warning.
 >
 > **One.** Some of our honest humans were computer programs. In their defence, it said so in the profile.
 >
-> **Two.** We built a pretend cheater and caught 98 percent. *(pause)* It was playing moves no person would think of. A bank robber with a flashing light on the head. With one that behaves like the volunteers: 29 to 49.
+> **Two.** To test the program, we made a pretend cheater: honest games, with some computer moves mixed in. We caught 98 percent.
 >
-> **Three.** The cheater and the detector used the same computer analysis. That is grading your own exam. 95 percent. *(pause)* With a slightly different analysis, 25.
+> Way too easy. It played moves no person would think of. A bank robber with a flashing light on the head.
+>
+> So we made one that cheats like the volunteers. And here we caught 29 to 49 percent.
+>
+> **Three.** The cheater and the detector used the same computer analysis. This is grading your own exam. 95 percent. *(pause)* With a slightly different analysis, 25.
 >
 > **Four.** The best players kept finding more good moves than the models expected. The program would have called that help. It is called being good.
 >
