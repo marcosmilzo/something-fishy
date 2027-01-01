@@ -2,7 +2,7 @@
 
     uv run python scripts/analysis/documentary_try_that_simple.py       # documentary/voice/try_that_simple*.m4a
 
-The cut begins in the short silence of the t of "That" and ends after the voiced part of the s, where the s of "simple" has begun. Seconds of the finished voice of chapter 2.
+The cut begins at the t of "That" and ends late in the s, so that only the s of "simple" is left: with more of it the word recogniser still heard "That's simple". Seconds of the finished voice of chapter 2.
 Three clips: as it is, without "is", and without "is" but with a short pause before "simple". The film is not changed.
 """
 import subprocess
@@ -13,7 +13,7 @@ import numpy as np
 from scipy.io import wavfile
 
 warnings.simplefilter("ignore")
-R, FROM, CUT, BACK, TO, PAUSE = 48000, 94.5, 96.742, 96.875, 97.65, 0.12
+R, FROM, CUT, BACK, TO, PAUSE = 48000, 94.5, 96.70, 96.95, 97.65, 0.10
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as d:
