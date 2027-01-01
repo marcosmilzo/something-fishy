@@ -131,6 +131,17 @@ func sound(_ path: String, _ upTo: Double?) throws -> [[Float]] {              /
     return x
 }
 
+// Everything louder by the same amount, so that the film is not quiet next to others. The few highest peaks are held under -1.5 dB: the volume goes down 5 ms before them and comes back after.
+func louder(_ track: inout [[Float]], _ dB: Double) {
+    let up = Float(pow(10, dB / 20)), top = Float(pow(10, -1.5 / 20)), n = track[0].count, near = 240, block = 48
+    var need = [Float](repeating: 1, count: n / block + 1)
+    for i in 0..<n { let p = max(abs(track[0][i]), abs(track[1][i])) * up; if p > top { need[i / block] = min(need[i / block], top / p) } }
+    let k = near / block, held = need.indices.map { j in need[max(0, j - 2 * k)...min(need.count - 1, j + 2 * k)].min()! }
+    let calm = held.indices.map { j in let s = held[max(0, j - k)...min(held.count - 1, j + k)]; return s.reduce(0, +) / Float(s.count) }
+    for i in 0..<n { let j = i / block, f = Float(i % block) / Float(block), g = up * (calm[j] * (1 - f) + calm[min(calm.count - 1, j + 1)] * f); track[0][i] *= g; track[1][i] *= g }
+    print(String(format: "  sound %.1f dB louder, peaks held down in %.1f%% of the time, by at most %.1f dB", dB, 100 * Double(calm.filter { $0 < 0.99 }.count) / Double(calm.count), -20 * log10(Double(calm.min()!))))
+}
+
 func join() async throws {
     let m = AVMutableComposition(), pic = m.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)!
     let sea = CGColor(srgbRed: 0x08 / 255, green: 0x22 / 255, blue: 0x2b / 255, alpha: 1), black = CGColor(gray: 0, alpha: 1)
@@ -150,13 +161,14 @@ func join() async throws {
         print(String(format: "%2d:%04.1f  %@", Int(at.seconds) / 60, at.seconds.truncatingRemainder(dividingBy: 60), (video as NSString).lastPathComponent)); at = at + long
     }
     try await put("\(VIDEO)/closer_1_opening.mp4", "\(VIDEO)/closer_1_opening.mp4")
-    try await put("\(VIDEO)/clips_ready.mp4", "\(VIDEO)/clips_ready.mp4")
+    try await put("\(VIDEO)/clips_ready.mp4", "\(OUT)/clips_level.wav")                   // as loud as the voice: documentary_clips_level.py
     try await put("\(OUT)/title.mp4", voice("0a"), begins: Double(try String(contentsOfFile: "\(OUT)/title_voice_begins.txt", encoding: .utf8))!)
     for c in CHAPTERS {
         try await put("\(OUT)/chapter_\(c).mp4", voice(c), upTo: STOP[c], fadeOut: c == "credits" ? 1 : 0)
         if c == "11" { try await put("\(VIDEO)/closer_2_end_of_chapter_11.mp4", "\(VIDEO)/closer_2_end_of_chapter_11.mp4", fadeIn: true) }
         if c == "13" { try await put("\(VIDEO)/closer_3_before_the_credits.mp4", "\(VIDEO)/closer_3_before_the_credits.mp4", fadeIn: true) }
     }
+    louder(&track, 4)
     do { let q = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2)!, n = track[0].count, f = try AVAudioFile(forWriting: url("\(OUT)/sound.wav"), settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 48000, AVNumberOfChannelsKey: 2, AVLinearPCMBitDepthKey: 24], commonFormat: .pcmFormatFloat32, interleaved: false)
         let b = AVAudioPCMBuffer(pcmFormat: q, frameCapacity: AVAudioFrameCount(n))!; b.frameLength = b.frameCapacity
         for c in 0..<2 { track[c].withUnsafeBufferPointer { b.floatChannelData![c].update(from: $0.baseAddress!, count: n) } }; try f.write(from: b) }

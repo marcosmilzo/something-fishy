@@ -9,7 +9,8 @@
 // Two numbers after "alone" are for another day's light: how much brighter (default 0.3) and how far to the right in pixels (default 60); then the repairs made for take 4 (yellow door, elbow) are left out:
 //   data/film/camera_test documentary/video/DO01030014.MP4 data/film/water/01_two_moves.mp4 data/film/camera/v14/voice_ready.m4a 32.63 40.45 documentary/video/piece_1_opening.mp4 alone 0.8 -18
 // Two more: how much closer (1.35 = the person 35% bigger, the water stays) and how many pixels down, so that the head keeps some space above it.
-// Without it: first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
+// And "room" as the very last word: nothing is cut out, the real room stays behind the person; light, place and size as given.
+// Without "alone": first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
 import AVFoundation
 import AppKit
 import CoreImage
@@ -20,6 +21,7 @@ let frame = CGRect(x: 0, y: 0, width: W, height: H), rgb = CGColorSpace(name: CG
 let WATER = (2.0, 3.6), ASIDE = (5.0, 6.2)                                                 // seconds in the test
 let alone = a.count > 7 && a[7] == "alone"
 let other = a.count > 9, brighter = other ? Double(a[8])! : 0.3, right = other ? Double(a[9])! : 60, closer = a.count > 11 ? Double(a[10])! : 1, down = a.count > 11 ? Double(a[11])! : 0
+let room = a.last == "room"
 let ease = { (t: Double, s: (Double, Double)) -> Double in let k = min(1, max(0, (t - s.0) / (s.1 - s.0))); return k * k * (3 - 2 * k) }
 
 let water: CIImage = {                                                                    // the same colours as the slides
@@ -66,7 +68,7 @@ func unlit(_ me: CIImage, _ m: CIImage) -> CIImage {                            
 let done = DispatchSemaphore(value: 0)
 Task {
   do {
-    let silent = out.deletingLastPathComponent().appendingPathComponent(".silent.mp4")
+    let silent = out.deletingLastPathComponent().appendingPathComponent(".silent_" + out.lastPathComponent)
     for f in [silent, out] { try? FileManager.default.removeItem(at: f) }                 // only this test's own two files
     let (r1, cam) = try await reader(a[1], from), (r2, slide) = try await reader(a[2], alone ? 1 : 0); defer { r1.cancelReading(); r2.cancelReading() }
     let w = try AVAssetWriter(outputURL: silent, fileType: .mp4)
@@ -82,7 +84,10 @@ Task {
       let t = b.presentationTimeStamp.seconds - from; if t < 0 { continue }; if t > to - from { break }
       let me = CIImage(cvPixelBuffer: p), wet = ease(t, WATER), side = ease(t, ASIDE)
       var result = me
-      if alone {
+      if room {
+        result = me.applyingFilter("CIExposureAdjust", parameters: ["inputEV": brighter])
+          .transformed(by: CGAffineTransform(translationX: right, y: 0).concatenating(CGAffineTransform(a: closer, b: 0, c: 0, d: closer, tx: W / 2 * (1 - closer), ty: -down)))
+      } else if alone {
         if let s = slide.copyNextSampleBuffer(), let sp = CMSampleBufferGetImageBuffer(s) { picture = CIImage(cvPixelBuffer: sp) }
         let m = tidy(try mask(p, q, h))
         let lit = (other ? me : unlit(me, m)).applyingFilter("CIExposureAdjust", parameters: ["inputEV": brighter])     // the face was a little dark

@@ -4,6 +4,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 **A decision is never edited away.** When it changes, add a new line and mark the old one "replaced by" with the date.
 
 ## Waiting for the owner (proposed, not decided)
+- **The three pieces on camera with the real room or with the water** (2027-01-01): the edge of the cut-out flickers, so `room_1` to `room_3` in `documentary/video` show them with nothing cut out, same size and place. The film still has the water.
 *Looked through on 2026-12-29: overtaken proposals are marked.*
 - **Where the owner is on camera:** the opening is marked in the [script](post/documentary_script.md). Proposed on top (2026-12-31): "Imagine it was yours" in chapter 11, and the last lines.
 - **Delete the local files with user names and account status** once the project is finished (proposed 2026-12-29, same audit).
@@ -21,6 +22,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The clips are evened out to just below the owner's voice, and the entire film is 4 dB louder** | the owner: the clips are too loud or their own sound too quiet |
 | 2027-01-01 | **"Machine room" stays as it was recorded** (replaces the cut of "room") | the owner: the cut sounds bad; the cut after "Critical moments" is fine |
 | 2027-01-01 | **After watching the whole video, out of the voice:** "This is grading your own exam" (trap 3), the word "room" in "the machine room" *(replaced by 2027-01-01, "Machine room" stays)*, "Even the machine rounds up its hours", "That's worth something" (chapter 10), and in "What is still open" everything but the four names (critical moments, after a borrowed move, one player's own style, slower games). **The credits are only shown, at the end, without voice** | the owner: "it's not clear", "it's unclear"; "for sure no audio" for the credits |
 | 2027-01-01 | **After watching the whole video, on the slides:** in the traps the first number stands on the left and turns grey when the corrected one comes on the right, together with the line at the bottom; in the real game the rest runs fast after the computer-like move; the recipe's formula is there from the beginning and only the curve moves, without the long silence (replaces "5 seconds longer"); the professor's code no longer stops halfway | the owner's list |
