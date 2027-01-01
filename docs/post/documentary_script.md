@@ -155,7 +155,7 @@
 >
 > One player: the last 10 to 25 games, one number.
 >
-> And then we count. Of more than 250 honest players, how many have a higher number? Nothing else happens.
+> And then we count. Of more than 250 honest players, how many score higher? Nothing else happens.
 
 **One real game**
 > Let's watch one. A volunteer, a strong one.
@@ -164,7 +164,7 @@
 >
 > This one, everybody plays. With or without help. It tells us nothing. No bar.
 >
-> And this one. A computer: likely. A person: under 1 percent. *(pause)* Hello.
+> And this one. A computer: likely. A person: less than 1 percent.
 >
 > *(long pause: the rest of the game runs)*
 >

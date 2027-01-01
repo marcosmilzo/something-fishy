@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 4: the voice will be New Recording 101 of 10:13 with four sentences from 103 of 10:15** ("One player…", "And then we count… how many score higher?", "This move, somebody…", "And this one… less than 1 percent"). The "Hello." after it is out | the owner: "Remove the hello, but keep the rest" |
 | 2027-01-01 | **No clicks in the whole script:** the voice moves the pictures in every chapter. The tips for reading follow how we record now: one chapter at a time, short stops, a sentence with a mistake said again. The words to read are unchanged | asked by the owner |
 | 2027-01-01 | **Chapter 3: the voice will be New Recording 82 of 10:01** (80, 87 and 90 were tried too). New words: "Honest, as far as we know." | the owner: "82, let's keep it". Closest to chapter 2 in pitch (157 against 156 Hz) and tone |
 | 2027-01-01 | **Chapter 2: the voice will be New Recording 67 of 09:46, with the ending from New Recording 79 of 09:55** (from "How likely is this move with a computer?"; takes 69, 72 and 74 were tried for it). New words: "over 90 million games", "Maia, instead", "That is simple." Script changed, slides change with the film | the owner: "the rest of chapter 2 is nice", "Keep 79" |
