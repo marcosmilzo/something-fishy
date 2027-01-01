@@ -208,7 +208,7 @@
 >
 > One laptop. It was a warm Christmas.
 >
-> The code was written by an AI, Claude. The decisions were not.
+> The code was written by an AI. The decisions were not.
 >
 > It also counted its own computing time for this film. Several times too high, at first. Even the machine rounds up its hours.
 

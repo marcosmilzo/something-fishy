@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Chapter 6: the voice will be New Recording 120 of 10:31:** the last retake of the ending, but "It also counted its own computing time for this film" from the second. "Written by an AI", without the name (Claude is in the credits) | the owner: "Keep the mix" |
 | 2027-01-01 | **Chapter 5: the voice will be New Recording 108 of 10:21 (the last retake of each part), with "Two" from 115 of 10:28.** "Two" now says what was tested: honest games with some computer moves mixed in. "Way too good" at the start, "bank robber" for "burglar" | the owner did not find the old "Two" clear; "115 is the new Two" |
 | 2027-01-01 | **Chapter 4: the voice will be New Recording 101 of 10:13 with four sentences from 103 of 10:15** ("One player…", "And then we count… how many score higher?", "This move, somebody…", "And this one… less than 1 percent"). The "Hello." after it is out | the owner: "Remove the hello, but keep the rest" |
 | 2027-01-01 | **No clicks in the whole script:** the voice moves the pictures in every chapter. The tips for reading follow how we record now: one chapter at a time, short stops, a sentence with a mistake said again. The words to read are unchanged | asked by the owner |
