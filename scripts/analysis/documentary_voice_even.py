@@ -5,7 +5,8 @@
 Question: how far is each chapter's tone from the usual one, before and after? Target: the middle value of all chapters in each pitch range. Each chapter moves
 at most 3 dB, and only 80% of the way. Afterwards every chapter is equally loud (speech at -20 dB, as documentary_voice.py does it).
 Chapter 4 gets a longer silence before "Here is the truth", so that the rest of the game can run on the screen.
-Chapter 2 loses "on purpose" after "worse at chess": it stands between two silences.
+Chapter 2 loses "on purpose" after "worse at chess": it stands between two silences. Chapter 5 loses the bank robber, chapter 11 the word "None", and chapter 12
+waits 5 seconds after the recipe, so that the formula can be read.
 """
 import subprocess
 import tempfile
@@ -20,7 +21,7 @@ SRC, OUT, R = Path("data/film/voice_0a"), Path("docs/post/documentary_voice"), 4
 CHOSEN = {"0a": "0a_43_01Jan-0916", "0b": "0b_45_01Jan-0919", "1": "1_56_01Jan-0934", "2": "2_67_with_79", "3": "3_82_01Jan-1001", "4": "4_101_with_103",
           "5": "5_108_with_115", "6": "6_120_01Jan-1031", "7": "7_131_01Jan-1043", "8": "8_136_01Jan-1048", "9": "9_137_01Jan-1051", "10": "10_140_144_145_146_147",
           "11": "11_150_with_155", "12": "12_162_163_164", "13": "13_165_with_167", "credits": "credits_166_01Jan-1133"}
-GAP = {"4": (53.0, 4.0), "2": (33.5, -1.1)}                                # chapter: second of the recording, seconds of silence put in there; less than 0: taken out
+GAP = {"4": (53.0, 4.0), "2": (33.5, -1.1), "5": (23.7, -3.0), "11": (37.2, -1.6), "12": (58.4, 5.0)}                                # chapter: second of the recording, seconds of silence put in there; less than 0: taken out
 
 
 def loudness(x):

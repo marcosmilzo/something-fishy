@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Smaller changes while watching the whole film:** the sentence with the bank robber is out (replaces "bank robber, not burglar"); "None" is out before "Not one of our honest players"; "2,900" stands on top of the greyed-out dots instead of on its own slide; the recipe's curve waits on the point that is named, and the slide stays 5 seconds longer | asked by the owner |
 | 2027-01-01 | **"On purpose" is out of chapter 2** (cut from the voice, and out of the script), and the slide "What would a person play here?" lets the 75% bar fill up first and shows an arrow for the pawn, then one for the knight | the owner, watching the whole film: it "sounds bad"; the bar stopped at about 25% while they spoke |
 | 2027-01-01 | **The new voices go into the film now,** and the owner watches all of it in one go. They may film some places on camera afterwards. Ends "nothing goes into the film until all are recorded" | the owner: "Show me the entire film in one go, and in case I'll do some video recording" |
 | 2027-01-01 | **Credits: the voice will be New Recording 166 of 11:33** (the last, complete take) | the owner: "Keep both" |

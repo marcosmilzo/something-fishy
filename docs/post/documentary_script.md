@@ -183,7 +183,7 @@
 >
 > **Two.** To test the program, we made a pretend cheater: honest games, with some computer moves mixed in. We caught 98 percent.
 >
-> Way too easy. It played moves no person would think of. A bank robber with a flashing light on the head.
+> Way too easy. It played moves no person would think of.
 >
 > So we made one that cheats like the volunteers. And here we caught 29 to 49 percent.
 >
@@ -303,7 +303,7 @@
 >
 > 40 of 49 moves are the computer's first choice. This one, 3 people in 100 would find.
 >
-> None. Not one of our honest players looks stranger. It was simply a very good day.
+> Not one of our honest players looks stranger. It was simply a very good day.
 >
 > *(pause)* Imagine it was yours. And somebody shows you a chart.
 

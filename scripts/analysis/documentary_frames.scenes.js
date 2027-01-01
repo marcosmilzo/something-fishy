@@ -30,7 +30,7 @@ function water(t, depth = 0) {
 const blend = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
 // ---- one number, nothing else
 function number(n, line, small) { return t => { water(t, 1); text(n, W / 2, 640, n.length > 4 ? 380 : 460, { align: "center", weight: 700, color: CORAL, alpha: at(t, 0.2, 0.8) }); text(line, W / 2, 800, 48, { align: "center", weight: 600, alpha: at(t, 1.4) }); text(small, W / 2, 866, 32, { align: "center", color: SOFT, alpha: at(t, 1.9) }); }; }
-const fourPercent = number("4%", "One careful move per game. This is all we see.", "Pretend cheaters who ended up among the strangest 1%."), accused = number("2,900", "honest people, wrongly accused", "An example, not a statement about any real site.");
+const fourPercent = number("4%", "One careful move per game. This is all we see.", "Pretend cheaters who ended up among the strangest 1%.");
 // A player: a chess pawn lying down, its foot is the tail. About 1 long, head to the right; turn = -PI / 2 stands it up.
 // swim, eye: 0 on the board, 1 in the water. hot: with a computer's help it turns red and grows fins, it gets fishy.
 function fish(x, y, size, color, { t = 0, id = 0, turn = 0, alpha = 1, swim = 1, eye = 1, hot = color === CORAL ? 1 : 0 } = {}) {
@@ -321,7 +321,7 @@ function mistake(d, title, line, facts, end) { return t => {
   text("Real game from the final test, ChessFraud (CC BY 4.0). Chosen by a rule fixed before: the program’s largest mistake of this kind.", 110, 1040, 22, { color: SOFT, alpha: at(t, 1) });
 }; }
 const missed = mistake(DATA.cases.missed, "The help we did not see", "Of all the games with help, this one looked the most normal.", ["27 moves with help.", "19 of them are what most people would play anyway."], "Help with moves anybody finds leaves no trace."),
-  honestGame = mistake(DATA.cases.accused, "The honest game that looked like help", "No help was recorded in this game. Not in a single move.", ["40 of 49 moves: the computer’s first choice.", "None of our honest players looks stranger."], "Sometimes, people are just good. Imagine it was yours.");
+  honestGame = mistake(DATA.cases.accused, "The honest game that looked like help", "No help was recorded in this game. Not in a single move.", ["40 of 49 moves: the computer’s first choice.", "Not one of our honest players looks stranger."], "Sometimes, people are just good. Imagine it was yours.");
 function honestPlayer(t) {
   water(t, 0.5); const d = DATA.cases.set; text("Honest games, at the very top", 110, 120, 60, { weight: 700, alpha: at(t, 0.1) }); text(`A volunteer ${about(d.rating)}. 19 games, all without help.`, 110, 174, 32, { color: SOFT, alpha: at(t, 0.6) });
   d.games.forEach((e, i) => { const x = 110 + (i % 5) * 344, y = 300 + Math.floor(i / 5) * 160, a = at(t, 1 + i * 0.1, 0.4), hot = d.strange[i] ? at(t, 4.8) : 0; X.globalAlpha = a; X.fillStyle = "#123b47"; X.fillRect(x, y - 68, 324, 142); if (hot) { X.globalAlpha = hot; X.strokeStyle = SAND; X.lineWidth = 5; X.strokeRect(x, y - 68, 324, 142); } X.globalAlpha = 1; const wide = Math.min(296, e.length * 40); bars(e, x + 162 - wide / 2, y, wide, 12, a); });
@@ -362,6 +362,8 @@ function tinyError(t) {
   water(t, 0.3); text("A tiny error is not tiny", 150, 130, 62, { weight: 700, alpha: at(t, 0.1) }); text("Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000.", 150, 190, 33, { color: SOFT, alpha: at(t, 0.8) });
   const shown = Math.floor(2900 * at(t, 2.6, 5)); for (let i = 0; i < shown; i++) { X.fillStyle = i % 7 ? FISH : SOFT; X.beginPath(); X.arc(160 + (i % 100) * 16.1, 260 + Math.floor(i / 100) * 16.1, 5, 0, 7); X.fill(); }
   text("Every dot is an honest person.", 150, 850, 46, { weight: 600, alpha: at(t, 5) });
+  X.globalAlpha = 0.84 * at(t, 8.05, 0.5); X.fillStyle = DEEP; X.fillRect(0, 0, W, H); X.globalAlpha = 1;                        // the dots stay, greyed out behind the number
+  text("2,900", W / 2, 640, 380, { align: "center", weight: 700, color: CORAL, alpha: at(t, 8.2, 0.6) }); text("honest people, wrongly accused", W / 2, 800, 48, { align: "center", weight: 600, alpha: at(t, 9.2) }); text("An example, not a statement about any real site.", W / 2, 866, 32, { align: "center", color: SOFT, alpha: at(t, 9.7) });
 }
 
-return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, accused, tested, open: openQuestions, night, noVerdict, stillHere, notMade, rules, result, missed, honestGame, honestPlayer, ending, credits }, beats: { shown: SHOWN, after: AFTER } };
+return { fish, text, ready: Object.values(PIECES), scenes: { twoMoves, obviousIdea, humanModel, volunteers, detector, pulse, shoal: shoalScene, nets, fourPercent, depth, seventeen, traps, tinyError, tested, open: openQuestions, night, noVerdict, stillHere, notMade, rules, result, missed, honestGame, honestPlayer, ending, credits }, beats: { shown: SHOWN, after: AFTER } };
