@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **No clicks in the whole script:** the voice moves the pictures in every chapter. The tips for reading follow how we record now: one chapter at a time, short stops, a sentence with a mistake said again. The words to read are unchanged | asked by the owner |
 | 2027-01-01 | **Chapter 3: the voice will be New Recording 82 of 10:01** (80, 87 and 90 were tried too). New words: "Honest, as far as we know." | the owner: "82, let's keep it". Closest to chapter 2 in pitch (157 against 156 Hz) and tone |
 | 2027-01-01 | **Chapter 2: the voice will be New Recording 67 of 09:46, with the ending from New Recording 79 of 09:55** (from "How likely is this move with a computer?"; takes 69, 72 and 74 were tried for it). New words: "over 90 million games", "Maia, instead", "That is simple." Script changed, slides change with the film | the owner: "the rest of chapter 2 is nice", "Keep 79" |
 | 2027-01-01 | **The pitch of the voice is not changed by computer.** A take that is too high or too low is recorded again or used as it is | the owner about New Recording 79 raised by 2 semitones: "sound very computer-ish" |

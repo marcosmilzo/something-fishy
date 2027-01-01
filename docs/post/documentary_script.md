@@ -1,10 +1,15 @@
 # The script to read
 *Draft, 30 December 2026: the dry voice with a few jokes, in the order of the [slides](documentary_film.html). The plan and all sources: [documentary.md](documentary.md). Nothing is published without the owner's yes.*
 
-**How to use it**
-- Read aloud only the lines with a bar on the left. *(click)* = next step of the picture; chapters 0a to 3 have none, there your voice moves the slides.
-- You are on camera only where it says so. Everywhere else: your voice over the slides.
-- One line is one breath. A longer stop at *(pause)*.
+**How to read it**
+- Read aloud only the lines with a bar on the left. Only your voice: the pictures follow it, there is nothing to click.
+- One chapter, or one part of it, in one recording. The next one comes when this one is decided ([which recordings are chosen](../DECISIONS.md)).
+- A short stop after every sentence, about two seconds at *(pause)*, four at *(long pause)*. They can be made longer or shorter afterwards.
+- A mistake: stop, wait two seconds, say the whole sentence again. The bad one is cut out.
+- Two seconds of silence before the first word and after the last one.
+- The same place and the same distance from the microphone every time, and a calm, normal voice: the pitch is not changed by computer.
+- Say the **h** in "how", "help", "here", "hint" and "have", and finish the last letter ("game**s**", "learne**d**"). The **h** in "honest" is silent.
+- Different words that feel more natural are welcome: the script then follows the recording. Numbers stay as they are.
 - Other voices, kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
 
 ---
@@ -146,24 +151,24 @@
 **A move, a game, a player**
 > One move. We ask our two questions, and divide. That gives one bar. Up: like a computer. Down: like a person.
 >
-> *(click)* One game: all the bars, in order. The order matters, because help often comes in rows.
+> One game: all the bars, in order. The order matters, because help often comes in rows.
 >
-> *(click)* One player: the last 10 to 25 games, one number.
+> One player: the last 10 to 25 games, one number.
 >
-> *(click)* And then we count. Of more than 250 honest players, how many have a higher number? Nothing else happens.
+> And then we count. Of more than 250 honest players, how many have a higher number? Nothing else happens.
 
 **One real game**
 > Let's watch one. A volunteer, a strong one.
 >
-> *(click, first move explained)* This move, somebody with a computer would almost never play. 42 out of 100 people would. So the bar goes down. That's a person.
+> This move, somebody with a computer would almost never play. 42 out of 100 people would. So the bar goes down. That's a person.
 >
-> *(click, second)* This one, everybody plays. With or without help. It tells us nothing. No bar.
+> This one, everybody plays. With or without help. It tells us nothing. No bar.
 >
-> *(click, third)* And this one. A computer: likely. A person: under 1 percent. *(pause)* Hello.
+> And this one. A computer: likely. A person: under 1 percent. *(pause)* Hello.
 >
-> *(click, the rest runs)*
+> *(long pause: the rest of the game runs)*
 >
-> *(click)* Here is the truth. 14 moves in a row with help. Exactly there.
+> Here is the truth. 14 moves in a row with help. Exactly there.
 
 *On screen, small: picked because it is easy to see.*
 
@@ -176,9 +181,9 @@
 >
 > **One.** Some of our honest humans were computer programs. In their defence, it said so in the profile.
 >
-> **Two.** We built a pretend cheater and caught 98 percent. *(click)* It was playing moves no person would think of. A burglar with a flashing light on the head. With one that behaves like the volunteers: 29 to 49.
+> **Two.** We built a pretend cheater and caught 98 percent. *(pause)* It was playing moves no person would think of. A burglar with a flashing light on the head. With one that behaves like the volunteers: 29 to 49.
 >
-> **Three.** The cheater and the detector used the same computer analysis. That is grading your own exam. 95 percent. *(click)* With a slightly different analysis, 25.
+> **Three.** The cheater and the detector used the same computer analysis. That is grading your own exam. 95 percent. *(pause)* With a slightly different analysis, 25.
 >
 > **Four.** The best players kept finding more good moves than the models expected. The program would have called that help. It is called being good.
 >
@@ -210,15 +215,15 @@
 
 > These are the honest players. The further right, the more their moves look like a computer's.
 >
-> *(click)* And these are the volunteers, with help. All of them leave the shoal.
+> And these are the volunteers, with help. All of them leave the shoal.
 >
 > So you draw a line, and everybody behind it is a cheater?
 >
 > We had that line. We took it out.
 >
-> *(A tiny error)* Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000. That sounds excellent.
+> *(long pause)* Imagine a site with 29 million players, and a program that is wrong about 1 honest player in 10,000. That sounds excellent.
 >
-> *(click, click)* 2,900 honest people. With a very bad Monday.
+> *(pause)* 2,900 honest people. With a very bad Monday.
 >
 > So the program gives no verdict. It says how unusual somebody is. The rest is for people to decide.
 
@@ -229,13 +234,13 @@
 
 > Now the limits. 100 pretend cheaters in each group.
 >
-> *(click)* Two helped moves a game, at the key moments: 75 stand out.
+> Two helped moves a game, at the key moments: 75 stand out.
 >
-> *(click)* One move: 23.
+> One move: 23.
 >
-> *(click)* One move, chosen with care, one that a person could find:
+> One move, chosen with care, one that a person could find:
 >
-> *(click)* 4 percent.
+> 4 percent.
 >
 > *(pause)* That is not a net. That is a hole with some string around it.
 
@@ -257,23 +262,23 @@
 
 > 49 volunteers. We worked with 32.
 >
-> *(click)* The other 17 we put aside on the day we got the data. Because everywhere else in this film, we could have fooled ourselves. Here, we can't.
+> The other 17 we put aside on the day we got the data. Because everywhere else in this film, we could have fooled ourselves. Here, we can't.
 >
 > What counts as success was written down before. Show the program one game with help and one without. On the players we knew, it picked the right one 88 times out of 100. On these 17, it may lose ten points. Not more.
 >
 > And it has to leave the honest games alone.
 >
-> *(click)* We opened them once.
+> We opened them once.
 
 **What came out**
 *Picture: "What came out", one number at a time.*
-> *(click)* 87 out of 100. On the players we knew, it was 88. So it did not just learn them by heart.
+> 87 out of 100. On the players we knew, it was 88. So it did not just learn them by heart.
 >
-> *(click)* Seven people had enough games with help to judge them properly. All seven ended up at the very top.
+> Seven people had enough games with help to judge them properly. All seven ended up at the very top.
 >
-> *(click)* And eight had enough honest games. One of those ended up at the top too. We had allowed one.
+> And eight had enough honest games. One of those ended up at the top too. We had allowed one.
 >
-> *(click)* So it passed. The way you pass an exam when the last question was a guess.
+> So it passed. The way you pass an exam when the last question was a guess.
 >
 > It is 17 people, who were asked to cheat. That is worth something. It is not proof against everyone.
 
@@ -285,34 +290,34 @@
 **The help we did not see**
 > We looked at the biggest mistakes. One of each kind.
 >
-> *(click)* Here, somebody had help for 27 moves. We saw nothing.
+> Here, somebody had help for 27 moves. We saw nothing.
 >
-> *(click)* Because 19 of those moves are what most people would play anyway. Asking a computer whether to push the last pawn. It said yes.
+> Because 19 of those moves are what most people would play anyway. Asking a computer whether to push the last pawn. It said yes.
 
 **The honest game that looked like help**
 > And the other way round. No help at all.
 >
-> *(click)* 40 of 49 moves are the computer's first choice. This one, 3 people in 100 would find.
+> 40 of 49 moves are the computer's first choice. This one, 3 people in 100 would find.
 >
-> *(click)* Not one of our honest players looks stranger. It was simply a very good day.
+> Not one of our honest players looks stranger. It was simply a very good day.
 >
 > *(pause)* Imagine it was yours. And somebody shows you a chart.
 
 **Honest games, at the very top**
 > This is the one that made it to the top. 19 games, all honest.
 >
-> *(click)* 16 look normal. Three do not. *(click)* And three are enough.
+> 16 look normal. Three do not. *(pause)* And three are enough.
 >
 > We did not go back and fix the program. That was the deal.
 
 **The last lines**
 > So can you catch a chess cheater with a laptop?
 >
-> *(click)* Sometimes. The loud ones.
+> Sometimes. The loud ones.
 >
-> *(click)* The program can tell you where to look.
+> The program can tell you where to look.
 >
-> *(click)* It can't tell you who cheated.
+> It can't tell you who cheated.
 
 ---
 
@@ -396,13 +401,13 @@
 >
 > First board. The bishop goes to b5, and the rook can't move, because the king is behind it. A strong idea. But nearly everybody at this level sees it. Nobody needs help here.
 >
-> *(click)* Second board. Only one move holds. Most people play the other one, and the game is gone.
+> Second board. Only one move holds. Most people play the other one, and the game is gone.
 >
-> *(click)* Third. One move turns the game around. Under 1 percent find it.
+> Third. One move turns the game around. Under 1 percent find it.
 >
 > That is a critical moment: a position where a typical player of your level loses a lot.
 >
-> *(One move can be enough)* A strong player doesn't need forty hints. One is enough. One move at the right moment is worth as much as three at random ones.
+> *(long pause)* A strong player doesn't need forty hints. One is enough. One move at the right moment is worth as much as three at random ones.
 >
 > So we tried it: look only at the three most critical moves of every game. With two careful moves a game, we notice 60 percent instead of 18.
 >
