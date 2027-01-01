@@ -85,13 +85,13 @@
 *Pictures: "What a person would play", "The two papers", "Allie", "Maia-3", "Why we needed them".*
 
 **What a person would play**
-> To answer that, you need a machine that plays like us. Mistakes included.
+> To answer that, you would need a machine that plays like us. Mistakes included, like humans.
 >
-> They exist. They have watched millions of games between people.
+> And actually, these machines exist. They watched people play millions of games.
 >
-> In this position, three out of four will take with the pawn. A few play something else.
+> In this position, three out of four people will take with the pawn. A few play something else.
 >
-> And this one? Under 1 percent. It is the best move on the board. It is also the one that was played.
+> And this one? Under 1 percent. It's the best move on the board. It's also the one that was played.
 
 **The papers**
 > Two research groups work on this. They make computers worse at chess. On purpose.
