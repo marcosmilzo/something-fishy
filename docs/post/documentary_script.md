@@ -200,7 +200,7 @@
 ## 6. One laptop
 *Picture: "One laptop", the dive.*
 
-> A quick look at the machine.
+> A quick look at the machine room.
 >
 > To judge one move, the engine looks at 300,000 positions. We did that more than 800,000 times.
 >

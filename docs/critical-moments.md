@@ -111,6 +111,7 @@ Last 50 games, compared with other honest players, line at 1%, detector Allie / 
 | **2400-2799** | 434 | 41% / 59% | **15% (6 to 32) / 13% (4 to 27)** |
 
 - **By the limit set beforehand (at most 10%), the contrast fails with both models.** The ranges are wide and include 10%, so it is close, but it cannot be used alone to tell a strong player from a selective cheater.
+- **Where the 10% comes from** (the owner asked, 2027-01-01): a judgement written down before the run, without a calculation behind it. It answers "is the harm small enough?". The question "is it more than chance?" has its own yardstick, the 1% line: 15% (6 to 32) and 13% (4 to 27) both lie clearly above it, so honest strong players are flagged more often than chance. Better next time: fix the limit with a reason, and ask that the whole range stays below it.
 - Why: stronger players really are a little better exactly at critical moments (+0.05 per game above normal, both ranges above zero).
 - It is still much fairer than counting all moves, which flags about half of the strong accounts. The simulated player had given 83% (Allie) and 34% (Maia-3): one too high, the other too low.
 - **Idea for a remedy, not tested:** do not take the account's rating as given. Ask which honest rating explains his ordinary moves best, then whether his critical moments fit *that* rating.
