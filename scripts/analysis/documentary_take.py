@@ -54,7 +54,7 @@ def script(chapter):
     text = re.search(rf"^## {re.escape(head)}\. .*?(?=^## |\Z)", text, re.M | re.S).group()
     if part:
         text = "\n".join(re.search(rf"^\*\*{re.escape(p)}\*\*.*?(?=^\*\*|\Z)", text, re.M | re.S).group() for p in part.split("+"))
-    return re.sub(r"\*?\((?:click|pause)\)\*?", "", " ".join(line[1:] for line in text.split("\n") if line.startswith(">")))
+    return re.sub(r"\*\([^)]*\)\*", "", " ".join(line[1:] for line in text.split("\n") if line.startswith(">")))
 
 
 def plain(text):
