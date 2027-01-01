@@ -13,7 +13,7 @@ Built with public data and one laptop. State: 29 December 2026. Work in progress
 If you want to skip the code, and just watch a video...
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=g3m4F9k8TLc">
+  <a href="https://youtu.be/ZJolZ9mqGhU">
     <img src="documentary/thumbnail/2_would_you.png" alt="Watch the documentary on YouTube: would you play this?" width="640">
   </a>
 </p>

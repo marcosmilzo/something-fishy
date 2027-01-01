@@ -10,7 +10,7 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 ## Next steps, in order
 1. **Rapid into the command,** Lichess 800 to 2399, with the note that it catches less than blitz (decided).
 2. **The post:** [simple](post/simple.md) and [technical](post/technical.md), each result linked to its note. Both have the final result. Shared only with the owner's yes, with the rules and credits of the [audit](audit-before-publishing.md).
-3. **The documentary is finished** (1 January 2027), in two versions, both only on this computer in [documentary](../documentary/)`/video`. Not published; that needs the owner's yes.
+3. **The documentary is finished** (1 January 2027), in two versions, both only on this computer in [documentary](../documentary/)`/video`. The short one is on YouTube, uploaded by the owner: https://youtu.be/ZJolZ9mqGhU. The long one is not published.
 
    | | Short (for YouTube) | Long |
    |---|---|---|
