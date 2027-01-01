@@ -81,7 +81,7 @@ function allie(t) {
   math([m("−log p", "i", 1), m("θ", "_", 1), m("(m", "i", 1), m("i", "_", 1), m(" | m", "i", 1), m("<i", "_", 1), m(")", "i", 1), m("  +  (t", "i", 2), m("θ", "_", 2), m("(m", "i", 2), m("<i", "_", 2), m(") − t", "i", 2), m("i", "_", 2), m(")", "i", 2), m("2", "^", 2), m("  +  (v", "i", 3), m("θ", "_", 3), m("(m", "i", 3), m("<i", "_", 3), m(") − v)", "i", 3), m("2", "^", 3)], x + 30, 866, 35, f, step);
   [["guess the move", 1, 40], ["guess the thinking time", 2, 330], ["guess the result", 3, 655]].forEach(([w, g, dx]) => text(w, x + dx, 922, 25, { color: SAND, weight: 700, alpha: f * (g <= step ? 1 : 0.001) }));
   terminal(1090, 796, 700, "allie/lichess/reference.py   MIT, © 2026 Yiming Zhang", ["# one look at the game, three answers", "lp, wdl, time = (z[..., s].log_softmax(-1)", "    for s in (MOVE, WDL, TIME))"], t, n + 4.4);
-  text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, n - 0.6, 0.5) }); text("2:00 left is not 0:05 left.", B[0], 770, 38, { weight: 700, color: SAND, alpha: at(t, n + 5.9, 0.6) }); foot(ALLIE);
+  text("The first Allie learned this from 91 million games between people.", x, 1000, 28, { color: SAND, alpha: at(t, end + 0.9, 0.5) }); text("2:00 left is not 0:05 left.", B[0], 770, 38, { weight: 700, color: SAND, alpha: at(t, n + 5.9, 0.6) }); foot(ALLIE);
 }
 
 // ---- 3. Maia-3: what a square looks at, and the level
@@ -138,7 +138,7 @@ function report(t) {
     const k = at(t, s, 0.5); if (k <= 0) return; X.globalAlpha = k; X.fillStyle = i === 2 ? SAND : FISH; X.beginPath(); X.arc(x + 8, y + 2, 14, 0, 7); X.fill(); X.globalAlpha = 1;
     text(day, x, y - 50, 40, { weight: 700, color: i === 2 ? SAND : FISH, alpha: k }); text(one, x, y + 70, 32, { alpha: k }); text(two, x, y + 114, 32, { alpha: k }); });
   text("Why: to explain a decision everybody was asking about.", 190, 660, 40, { weight: 600, alpha: at(t, 8.2) });
-  text("Online: “likely cheated” in more than 100 games. He had admitted less.", 190, 750, 32, { color: SOFT, alpha: at(t, 10.4) });
+  text("Online, according to Chess.com: “likely cheated” in more than 100 games. He had admitted less.", 190, 750, 32, { color: SOFT, alpha: at(t, 10.4) });
   text("Over the board: no concrete statistical evidence.", 190, 800, 32, { color: SOFT, alpha: at(t, 12.4) });
   text("And in between, a number with no recipe: the Strength Score.", 190, 910, 40, { weight: 600, color: SAND, alpha: at(t, 15) });
   foot(REPORT);
@@ -152,9 +152,9 @@ function recipe(t) {
   X.strokeStyle = FISH; X.lineWidth = 7; X.globalAlpha = a; X.beginPath(); for (let l = 0; l <= drawn; l += 0.1) X.lineTo(px(l), py(Math.exp(-l / 4))); X.stroke(); X.globalAlpha = 1;
   [[0, "the best move: 100%", 3.2, 36, 50], [1, "almost as good: 78%", 3.8, 26, -8], [5, "a small mistake: 29%", 4.6, 18, -26], [10, "a bigger one: 8%", 5.2, -60, -34]].forEach(([l, says, s, dx, dy]) => { const k = at(t, s, 0.4), c = Math.exp(-l / 4); X.globalAlpha = k; X.fillStyle = SAND; X.beginPath(); X.arc(px(l), py(c), 12, 0, 7); X.fill(); X.globalAlpha = 1; text(says, px(l) + dx, py(c) + (l ? dy : -20), 32, { weight: 600, alpha: k }); });
   const R = 1000, f = at(t, 6.6); strip(R, 262, 790, 230, f);
-  math([["credit  =  e", "i"], ["−loss / 4", "^"]], R + 40, 350, 50, f); math([["score", "i"], ["  =  −65.1 + 179.7 × average "], ["credit", "i"]], R + 40, 444, 40, at(t, 8.2) || 0.001);
-  terminal(R, 540, 790, "strength_score_formula.py   ours", ["# what the move gives away, and what it earns", 'loss = np.maximum(0, best - wp(d["played_cp"].to_numpy()))', "credit=pl.Series(np.exp(-loss / K))", "b, a = np.polyfit(x, y, 1)"], t, 9.4, 20);
-  text("They published the results, never the recipe.", R, 830, 31, { weight: 600, color: SAND, alpha: at(t, 11.6) }); text("So we tried about 20. No other one clearly beat this.", R, 880, 31, { weight: 600, color: SAND, alpha: at(t, 12.6) });
+  math([["credit  =  e", "i"], ["−loss / 4", "^"]], R + 40, 350, 50, f); math([["score", "i"], ["  =  −65.1 + 179.7 × average "], ["credit", "i"]], R + 40, 444, 40, at(t, 7) || 0.001);
+  terminal(R, 540, 790, "strength_score_formula.py   ours", ["# what the move gives away, and what it earns", 'loss = np.maximum(0, best - wp(d["played_cp"].to_numpy()))', "credit=pl.Series(np.exp(-loss / K))", "b, a = np.polyfit(x, y, 1)"], t, 7.4, 20);
+  text("They published the results, never the recipe.", R, 830, 31, { weight: 600, color: SAND, alpha: at(t, 1.7, 0.6) }); text("So we tried about 20. No other one clearly beat this.", R, 880, 31, { weight: 600, color: SAND, alpha: at(t, 9) });
   foot(REPORT);
 }
 
@@ -176,18 +176,18 @@ function holds(t) {
 const REGAN = "Regan, K. W., & Biswas, T. (2013). Psychometric modeling of decision making via game play. IEEE Conference on Computational Intelligence in Games (CIG), 1–8. https://doi.org/10.1109/CIG.2013.6633653";
 function regan(t) {
   water(); text("The professor", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Built to find cheating. Ken Regan checks games for FIDE, the world chess federation.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
-  const f = at(t, 1.6), g = at(t, 5.6), L = 130; strip(L, 240, 800, 250, f);
+  const f = at(t, 2.8), g = at(t, 5.6), L = 130; strip(L, 240, 800, 250, f);
   math([["p", "i"], ["i", "_"], ["  =  p", "i"], ["0", "_"], ["α", "^"], ["       α  =  exp( (δ", "i"], ["i", "_"], [" / s)", "i"], ["c", "^"], [" )", "i"]], L + 36, 322, 46, f);
   [["p", "chance of playing move i"], ["δ", "how much worse than the best move"], ["s, c", "how sharp and how steady the player is, from the rating"]].forEach(([a, b], i) => { text(a, L + 36, 382 + i * 38, 27, { face: SANS, weight: "italic 600", color: SAND, alpha: f }); text(b, L + 110, 382 + i * 38, 25, { color: WHITE, alpha: f }); });
   strip(L, 540, 800, 190, g); math([["z", "i"], ["  =  "]], L + 36, 648, 50, g || 0.001);
   text("best moves found − best moves expected", L + 470, 618, 32, { face: SANS, color: WHITE, align: "center", alpha: g }); box(L + 160, 636, 620, 3, WHITE, g); math([["1.15 × √ Σ p", ""], ["1", "_"], [" (1 − p", ""], ["1", "_"], [")", ""]], L + 320, 684, 34, g || 0.001);
   terminal(L, 780, 800, "regan.py   ours, from the paper; missing details guessed", ["# the chance of every move, then how far off", "p = np.where(real, np.exp(np.where(real, alpha, 0) * log_p0), 0)", '(pl.col("hit") - pl.col("p")).sum() / pl.col("pv").sum().sqrt()'], t, 8.6, 19);
-  const R = 1010; text("What FIDE got from the analysis", R, 282, 36, { weight: 700, color: FISH, alpha: at(t, 11) });
-  text("Online: cheating in 32 to 55 of the games checked.", R, 336, 31, { alpha: at(t, 11.6) }); text("Over the board: no statistical evidence.", R, 380, 31, { alpha: at(t, 13) });
-  text("Its limit, by Regan’s own estimate", R, 474, 36, { weight: 700, color: FISH, alpha: at(t, 14.6) }); text("It takes about three helped moves a game,", R, 528, 31, { alpha: at(t, 15) }); text("for six to nine games, for a fair chance.", R, 572, 31, { alpha: at(t, 15) });
-  box(R, 624, 780, 3, DIM, at(t, 17)); text("On our volunteers, one game at a time", R, 684, 36, { weight: 700, color: FISH, alpha: at(t, 17) });
-  text("79%", R, 800, 100, { weight: 700, alpha: at(t, 17.6) }); text("our version of Regan’s idea", R + 250, 788, 31, { color: SOFT, alpha: at(t, 17.6) });
-  text("90%", R, 912, 100, { weight: 700, color: SAND, alpha: at(t, 19) }); text("our detector", R + 250, 900, 31, { color: SOFT, alpha: at(t, 19) });
+  const R = 1010; text("What FIDE got from the analysis", R, 282, 36, { weight: 700, color: FISH, alpha: at(t, 1.2) });
+  text("Online: cheating in 32 to 55 of the games checked.", R, 336, 31, { alpha: at(t, 1.5) }); text("Over the board: no statistical evidence.", R, 380, 31, { alpha: at(t, 1.8) });
+  text("By Regan’s own estimate, it needs about", R, 760, 36, { weight: 700, color: FISH, alpha: at(t, 15.2) }); text("3 helped moves a game,", R, 830, 56, { weight: 700, color: SAND, alpha: at(t, 15.6) }); text("for six to nine games, for a fair chance.", R, 882, 31, { alpha: at(t, 16) });
+  box(R, 424, 780, 3, DIM, at(t, 11)); text("On our volunteers, one game at a time", R, 484, 36, { weight: 700, color: FISH, alpha: at(t, 11, 0.5) }); box(R, 704, 780, 3, DIM, at(t, 15.2));
+  text("79%", R, 580, 90, { weight: 700, alpha: at(t, 11.6) }); text("our version of Regan’s idea", R + 250, 568, 31, { color: SOFT, alpha: at(t, 11.6) });
+  text("90%", R, 674, 90, { weight: 700, color: SAND, alpha: at(t, 13.2) }); text("our detector", R + 250, 662, 31, { color: SOFT, alpha: at(t, 13.2) });
   foot("Regan’s analysis: FIDE Ethics & Disciplinary Commission, Case 2/2023, 10.5–10.13 and 12.7. Built for long games over the board. 79%: 395 blitz games; 90%: 364 of nearly the same games.", 1026); foot(REGAN);
 }
 
@@ -196,17 +196,17 @@ function layer(t) {
   water(); text("One number among many", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("It is part of how Chess.com looks for cheating. The report says: alone, it does not decide.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
   text("What they say they look at", 130, 272, 36, { weight: 700, color: FISH, alpha: at(t, 1.2) });
   ["The Strength Score: how close to the engine?", "The player’s own past, and similar players", "Critical moments", "Time used, against how hard the move is", "Leaving the window during the game", "People: experts look at unclear cases"].forEach((s, i) => { const a = at(t, 1.8 + i * 0.7, 0.5), y = 304 + i * 98; box(130, y, 780, 80, i ? "#123b47" : SAND, a); text(s, 160, y + 51, 31, { weight: i ? 500 : 700, color: i ? WHITE : INK, alpha: a }); });
-  const R = 1010; text("What the idea is worth to others", R, 272, 36, { weight: 700, color: FISH, alpha: at(t, 7.4) });
-  text("Alone, an easy position gives everyone a high score.", R, 326, 30, { alpha: at(t, 8) }); text("So compare it: what do honest players earn", R, 390, 30, { alpha: at(t, 9.8) }); text("in the same kind of position?", R, 430, 30, { alpha: at(t, 9.8) });
-  [["the score alone", 12, SOFT, 11.6], ["compared with the position", 44, SAND, 13]].forEach(([n, v, c, s], i) => { const y = 540 + i * 150, a = at(t, s, 0.5); text(n, R, y, 31, { alpha: a }); box(R, y + 18, 640, 46, "#17424f", a); box(R, y + 18, 640 * v / 100 * at(t, s, 1.2), 46, c, a); text(`${v}%`, R + 664, y + 58, 50, { weight: 700, color: c, alpha: a }); });
-  text("pretend cheaters caught: a quarter of the moves, 10 games", R, 806, 26, { color: SOFT, alpha: at(t, 11.6) }); text("An extra layer, not a verdict.", R, 880, 38, { weight: 700, color: SAND, alpha: at(t, 15) });
+  const R = 1010; text("What the idea is worth to others", R, 272, 36, { weight: 700, color: FISH, alpha: at(t, 7.4, 0.5) });
+  text("Alone, an easy position gives everyone a high score.", R, 326, 30, { alpha: at(t, 9.8) }); text("So compare it: what do honest players earn", R, 390, 30, { alpha: at(t, 11.4) }); text("in the same kind of position?", R, 430, 30, { alpha: at(t, 11.4) });
+  [["the score alone", 12, SOFT, 8], ["compared with the position", 44, SAND, 13]].forEach(([n, v, c, s], i) => { const y = 540 + i * 150, a = at(t, s, 0.5); text(n, R, y, 31, { alpha: a }); box(R, y + 18, 640, 46, "#17424f", a); box(R, y + 18, 640 * v / 100 * at(t, s, 1.2), 46, c, a); text(`${v}%`, R + 664, y + 58, 50, { weight: 700, color: c, alpha: a }); });
+  text("pretend cheaters caught: a quarter of the moves, 10 games", R, 806, 26, { color: SOFT, alpha: at(t, 8) }); text("An extra layer, not a verdict.", R, 880, 38, { weight: 700, color: SAND, alpha: at(t, 15) });
   foot("Their list: report, pp. 7–11. Right: our own test on Lichess rapid games, help made up, line set for 1% of honest players (ranges 7–17% and 34–56%, or 35–54% with the other kind of helper).", 1026); foot(REPORT);
 }
 
 // ---- 9. what a critical moment is: one ordinary position and two critical ones, all real
 function critical(t) {
   water(); text("The critical moment", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("How much would a typical player of this level lose here?", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
-  [["obvious", "A clear pin", "The rook can’t move: the king is behind it.", 1.4], ["defend", "Only one move holds", "Most people would let it slip.", 6], ["punish", "A hidden chance", "Hardly anybody would see it.", 11.4]].forEach(([kind, name, says, s], i) => {
+  [["obvious", "A clear pin", "The rook is stuck: the king is behind it.", 1.4], ["defend", "Only one move holds", "Most people would let it slip.", 6], ["punish", "A hidden chance", "Hardly anybody would see it.", 11.4]].forEach(([kind, name, says, s], i) => {
     const r = DATA.critical[kind], x = 130 + i * 575, a = at(t, s, 0.5), black = r.fen.split(" ")[1] === "b", c = i ? SAND : FISH; if (a <= 0) return;
     const pc = p => p < 1 ? "under 1%" : p > 99 ? "over 99%" : `${Math.round(p)}%`;
     text(name, x, 256, 38, { weight: 700, color: c, alpha: a }); board(r.fen, x, 284, 500, a);
@@ -228,7 +228,7 @@ function oneMove(t) {
   const R = 1000; text("So where should a detector look?", R, 272, 36, { weight: 700, color: FISH, alpha: at(t, 6.4) }); text("pretend cheaters noticed", R, 316, 27, { color: SOFT, alpha: at(t, 6.4) });
   text("all moves", R + 560, 372, 27, { align: "right", color: SOFT, alpha: at(t, 6.8) }); text("3 most critical", R + 790, 372, 27, { align: "right", color: SAND, alpha: at(t, 6.8) });
   [["2 careful moves, below 2400", 18, 60, 7.4], ["2 careful moves, from 2400 up", 22, 68, 8.8], ["help in rows, from 2400 up", 32, 13, 10.8]].forEach(([n, a, b, s], i) => { const y = 444 + i * 84, k = at(t, s, 0.5); text(n, R, y, 30, { alpha: k }); text(`${a}%`, R + 560, y, 46, { align: "right", weight: 700, color: a > b ? SAND : SOFT, alpha: k }); text(`${b}%`, R + 790, y, 46, { align: "right", weight: 700, color: b > a ? SAND : SOFT, alpha: k }); box(R, y + 26, 790, 2, DIM, 0.7 * k); });
-  strip(130, 720, 700, 130, at(t, 5.4)); math([["stakes", "i"], ["  =  Σ  "], ["chance of a move", "i"], ["  ×  "], ["what it costs", "i"]], 160, 798, 33, at(t, 5.4) || 0.001);
+  strip(130, 720, 760, 130, at(t, 5.4)); math([["stakes", "i"], ["  =  Σ  "], ["chance of a move", "i"], ["  ×  "], ["what it costs", "i"]], 160, 798, 33, at(t, 5.4) || 0.001);
   text("Not solved: from 2400 up it also flags 3 of 74 honest", R, 734, 30, { alpha: at(t, 12.6) }); text("players, not 1. And whoever picks the moment only", R, 774, 30, { alpha: at(t, 12.6) }); text("by feel is hidden again.", R, 814, 30, { alpha: at(t, 12.6) });
   text("Next step: look at both, side by side.", R, 886, 38, { weight: 700, color: SAND, alpha: at(t, 14.6) });
   foot("Pretend help in real games. Left: 28 players, 100 blitz games each. Right: more than 250 honest players, 74 of them from 2400 up, 15 games each, help in the newer half, line at 1%.", 1000);

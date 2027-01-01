@@ -39,9 +39,10 @@ def measure(f):
     return np.array([10 * np.log10(q[(w >= lo) & (w < hi)].sum()) for lo, hi in BANDS.values()]), m, 12 * np.log2(b / a)
 
 
-ref = None
-print(f"{'file':26}{'pitch':>7}{'lively':>8}   tone against the first: " + " ".join(f"{b:>7}" for b in BANDS))
-for f in sys.argv[1:]:
-    t, m, s = measure(f)
-    ref = t if ref is None else ref
-    print(f"{f.split('/')[-1]:26}{m:5.0f}Hz{s:8.1f}   {'':24}" + " ".join(f"{v:7.1f}" for v in t - ref))
+if __name__ == "__main__":
+    ref = None
+    print(f"{'file':26}{'pitch':>7}{'lively':>8}   tone against the first: " + " ".join(f"{b:>7}" for b in BANDS))
+    for f in sys.argv[1:]:
+        t, m, s = measure(f)
+        ref = t if ref is None else ref
+        print(f"{f.split('/')[-1]:26}{m:5.0f}Hz{s:8.1f}   {'':24}" + " ".join(f"{v:7.1f}" for v in t - ref))

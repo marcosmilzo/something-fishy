@@ -15,9 +15,9 @@ import chess
 import chess.svg
 
 HERE = Path(__file__).parent
-NETS = [[75, "Two helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]]
+NETS = [[75, "2 helped moves a game,", "at the key moments, careless"], [23, "One helped move a game,", "at the key moment, careless"], [4, "One helped move a game,", "only moves a person could find"]]
 IDEAS = [
-    {"name": "Thinking time", "why": "People think longer when a move is hard. With a computer’s help, less so.", "bring": "A second witness that does not depend on the moves at all.",
+    {"name": "Thinking time", "why": "People think longer when a move is hard. With a computer’s help, maybe less so.", "bring": "A second witness that does not depend on the moves at all.",
      "out": "The pattern is real. As an extra score it added nothing to the moves.", "big": "69%", "small": "on its own, one game at a time (50% is a coin flip)", "state": "The clock stays: Allie sees the time left at every move."},
     {"name": "Playing style", "why": "Maybe everybody plays with a kind of fingerprint.", "bring": "You would notice when somebody else’s moves appear in your games.",
      "out": "There is one, but our way of measuring it is too faint to recognise a person.", "big": "3 of 24", "small": "masters recognised; we had asked for 5", "state": "Next to try: Maia4All, a model that learns how one player plays."},

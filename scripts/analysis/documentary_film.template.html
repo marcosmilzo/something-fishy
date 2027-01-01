@@ -40,14 +40,14 @@ const STORY = [
   ["The volunteers", [["The volunteers", P.volunteers, 13.6, [1.5, 4.3, 7.1, 10.1, 11.3]]]],
   ["The heartbeat", [["A move, a game, a player", P.detector, 22, [2.8, 8.5, 14.5, 19.2]], ["One real game", P.pulse, B.after + 2.4, [0.9, ...B.shown, B.after]]]],
   ["We fool ourselves", [["Four traps", P.traps, 34.9, [2.9, 4.4, 6.9, 9.9, 11.4, 13.9, 16.9, 18.4, 20.9, 25.4, 27.9, 32.4]]]],
-  ["One laptop", [["One laptop", P.depth, 13, [1, 4.6, 6.5, 8.4]]]],
-  ["The shoal", [["The shoal", P.shoal, 11, [4.7]], ["A tiny error", P.tinyError, 8, [2.4]], ["2,900", P.accused, 3, []]]],
+  ["One laptop", [["One laptop", P.depth, 17, [1, 4.6, 6.5, 8.4, 13, 14.3, 15.5]]]],
+  ["The shoal", [["The shoal", P.shoal, 12.6, [4.7, 9.6, 11.3]], ["A tiny error", P.tinyError, 8, [2.4]], ["2,900", P.accused, 3, []], ["No verdict", P.noVerdict, 4, []]]],
   ["The ones that get away", [["The ones that get away", P.nets, 9, [2.3, 4.2, 6.1]], ["4%", P.fourPercent, 3, []]]],
   ["The night before", [["The night before", P.night, 4, []]]],
-  ["Seventeen doors", [["Seventeen doors", P.seventeen, 11, [4.1, 8.1]], ["What came out", P.result, 18, [4.9, 9.9, 14.9]]]],
+  ["Seventeen doors", [["Seventeen doors", P.seventeen, 11, [4.1, 8.1]], ["Written down before", P.rules, 6, [0.9, 2, 3, 4, 5]], ["What came out", P.result, 19.5, [4.9, 9.9, 14.9, 17.9]]]],
   ["Where we were wrong", [["The help we did not see", P.missed, 11, [3.8, 7.9]], ["The honest game that looked like help", P.honestGame, 11, [3.8, 7.9]], ["Honest games, at the very top", P.honestPlayer, 9, [3.8, 6.6]], ["The last lines", P.ending, 8, [2, 4.2, 6.4]]]],
-  ["Bonus: known methods", [["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 14.5, [2.4, 6.3, 9.2, 11.4]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.4]], ["The professor", P.regan, 21, [5.4, 8.4, 10.8, 14.4, 16.8]]]],
-  ["Bonus: what we tested", [["What we tested, and why", P.tested, 55.9, [0, 1, 2, 3, 4, 5, 6].flatMap(i => [i * 8 + 2.3, i * 8 + 4.1, ...(i < 6 ? [i * 8 + 7.9] : [])])], ["The critical moment", P.critical, 16.5, [5.9, 11.3]], ["One move can be enough", P.oneMove, 16.5, [5.3, 6.3, 10.7, 12.5, 14.5]], ["What is still open", P.open, 8, [2.7, 4.7, 6.7]]]],
+  ["Bonus: known methods", [["Still here?", P.stillHere, 4, []], ["The report", P.report, 17, [3, 5.8, 8, 10.2, 12.2, 14.6]], ["A secret recipe", P.recipe, 10.5, [2.4, 6.3, 8.9]], ["Does it hold?", P.holds, 15, [5.8, 10.8, 12.4]], ["One number among many", P.layer, 17, [2.4, 7.2, 9.6, 11.3, 12.9, 14.9]], ["The professor", P.regan, 18, [2.7, 5.4, 8.4, 10.8, 13.1, 15.1]]]],
+  ["Bonus: what we tested", [["What did not make it", P.notMade, 4, []], ["What we tested, and why", P.tested, 55.9, [0, 1, 2, 3, 4, 5, 6].flatMap(i => [i * 8 + 2.3, i * 8 + 4.1, ...(i < 6 ? [i * 8 + 7.9] : [])])], ["The critical moment", P.critical, 16.5, [5.9, 11.3]], ["One move can be enough", P.oneMove, 16.5, [5.3, 6.3, 10.7, 12.5, 14.5]], ["What is still open", P.open, 8, [2.7, 4.7, 6.7]]]],
   ["Credits", [["Credits", P.credits, 4, []]]],
 ];
 const LIST = STORY.flatMap(([, pics], chapter) => pics.map(([name, draw, end, stops], i) => ({ name, draw, end, stops: [...stops, end], chapter, i, of: pics.length })));
@@ -61,14 +61,7 @@ function toggle() { if (S.playing) { S.playing = false; label(); } else goOn(); 
 function next() { if (!S.playing) return goOn(); S.t = LIST[S.n].stops.find(s => s > S.t + 0.01) ?? LIST[S.n].end; S.playing = false; label(); }      // moving: finish this step at once
 function back() { const before = [0, ...LIST[S.n].stops].filter(s => s < S.t - 0.05); if (before.length > 1 || S.t > 0.05 && before.length) { S.t = before.at(-1); S.playing = false; label(); } else if (S.n) go(S.n - 1, LIST[S.n - 1].end, false); }
 // ?voice: the owner's recording moves the picture, not the clicks. Pairs: second of the voice, moment of the picture; a third value starts the next picture of the chapter (times from documentary_words.swift and the pauses).
-const VOICE = { "Two moves": { file: "documentary_0b.m4a", at: [[0, 0], [0.3, 1.1], [1.4, 2.2], [2.2, 3], [3.9, 3.1], [5.1, 5], [8, 6], [8.7, 6.2], [9.1, 7.2], [10.2, 8.2], [10.7, 8.3], [11.6, 9], [13.1, 9.1], [14.2, 10.5], [15.8, 10.5], [16.6, 11.3], [18.6, 12.5], [19.5, 13.5], [20.2, 14.5], [21, 15.3], [23.4, 16.5], [24.2, 17.4]] },
-  "The obvious idea": { file: "documentary_1.m4a", at: [[0, 0], [1.2, 1.2], [2.9, 1.25], [3.9, 2.3], [5.5, 2.31], [5.8, 2.6], [6.6, 3.4], [8.8, 4.3], [9.8, 5.1], [11.1, 5.15], [13.2, 6.9], [14.6, 7.05], [17, 9.3], [17.6, 9.45], [19.1, 10.8], [25.1, 10.95], [26.3, 12], [29.9, 12.2], [31.3, 12.45], [32.2, 13.3], [34.9, 13.6]] },
-  "What a person would play": { file: "documentary_2.m4a", at: [[0, 0], [0.8, 0.9], [5.9, 0.95], [7.1, 1.9], [10.4, 2], [12.4, 2.65], [15.2, 5.5], [17.1, 6.5], [18.4, 7.7], [19.2, 8.5], [20.3, 8.8], [21.5, 9.7], [22.5, 9.8], [23.4, 10.6], [24.2, 11],
-    [25, 0, "The two papers"], [30.5, 8.8],
-    [30.75, 0, "Allie"], [31.25, 0.45], [31.6, 0.6], [32.3, 2.5], [32.9, 3.7], [35.1, 4.2], [36.6, 8.2], [37.9, 11.2], [38.7, 11.75], [39.3, 12], [39.9, 12.7], [40.5, 14], [41.9, 15.4], [42.3, 15.8], [43.7, 16.2], [45.2, 17.6], [46.2, 18.4], [48.2, 19],
-    [48.68, 0, "Maia-3"], [49.48, 0.9], [50.78, 1.7], [56.18, 12.5], [56.58, 13], [57.38, 13.9], [59.78, 14.6], [61.88, 16.8], [63.88, 17], [65.68, 26], [67.82, 28],
-    [68.02, 0, "Why we needed them"], [68.52, 0.9], [70.42, 1.5], [71.52, 2.5], [72.52, 2.6], [73.32, 3.2], [74.52, 4.2], [75.72, 4.8], [77.42, 6.1], [78.22, 7], [79.62, 8], [80.92, 8.8], [82.12, 9], [83.62, 9.9], [84.22, 10], [85.32, 11], [86.3, 12.9], [87.5, 14.2], [91.2, 14.5]] },
-  "The volunteers": { file: "documentary_3.m4a", at: [[0, 0], [0.3, 0.4], [1.5, 0.7], [2.8, 1.55], [5.9, 1.6], [6.7, 2.25], [8.6, 2.3], [9.8, 2.95], [10.4, 3], [11.2, 3.6], [13.9, 4.4], [14.6, 5], [15.6, 5.05], [16.2, 5.6], [19.2, 7.2], [20, 7.8], [21, 7.85], [21.8, 8.4], [25.1, 10.2], [26.5, 11.2], [31.8, 11.4], [33, 12.35], [34.1, 12.4], [35, 13.4], [35.6, 13.6]] } };
+const VOICE = /*CUES*/null;                                                    // made by documentary_cues.py
 // ?voice&all: every chapter that has a voice, one after the other. documentary_intro.html?opening&all shows that inside itself after chapter 0a and calls begin().
 const ASK = new URLSearchParams(location.search), ALL = ASK.has("voice") && ASK.has("all"), CHAIN = Object.keys(VOICE), inside = window.parent !== window, REST = 0.9;      // REST: seconds between two chapters
 if (ALL) S.n = LIST.findIndex(p => p.name === CHAIN[0]);

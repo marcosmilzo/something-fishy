@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **The new voices go into the film now,** and the owner watches all of it in one go. They may film some places on camera afterwards. Ends "nothing goes into the film until all are recorded" | the owner: "Show me the entire film in one go, and in case I'll do some video recording" |
 | 2027-01-01 | **Credits: the voice will be New Recording 166 of 11:33** (the last, complete take) | the owner: "Keep both" |
 | 2027-01-01 | **Chapter 13: the voice will be New Recording 165 of 11:31** (the last good take of each part, titles read aloud), with "the rook is stuck" and "ten percent" from 167 of 11:34 | the owner: "Keep both"; "can't move" was heard as "can move" |
 | 2027-01-01 | **Chapter 12: the voice will be New Recordings 162 (first half), 164 ("According to Chess.com, he likely cheated in more than 100 online games") and 163 (from "It is only one part").** The last retake of each part | the owner: "Keep chapter 12"; the new sentence makes clear who says it |

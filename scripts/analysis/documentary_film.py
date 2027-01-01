@@ -6,6 +6,7 @@ Keys: space = pause or go on, right = next step, left = one step back, down and 
 R = restart the picture, F = full screen. The buttons appear when the mouse moves.
 """
 
+import json
 from pathlib import Path
 
 import documentary_frames
@@ -18,5 +19,8 @@ if __name__ == "__main__":
     for mark, code in (("/*FRAMES*/", documentary_frames.build()), ("/*PAPERS*/", documentary_papers.build())):
         assert page.count(mark) == 1
         page = page.replace(mark, "\n" + code)
+    cues = json.loads((HERE / "documentary_cues.json").read_text())        # documentary_cues.py: which word moves which picture
+    assert page.count("/*CUES*/null") == 1
+    page = page.replace("/*CUES*/null", json.dumps(cues))
     OUT.write_text(page)
     print(OUT, len(page) // 1000, "kB")
