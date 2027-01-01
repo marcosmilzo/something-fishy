@@ -6,6 +6,8 @@
 // Before it: documentary_sync.py, documentary_voice.py (same seconds), documentary_videos.swift for the slide. Uses only macOS (Vision for the cut-out); nothing leaves this Mac.
 // With "alone" as a last word: the person in the middle, over the second video (the film's moving water, documentary_water.py) from the first picture to the last:
 //   data/film/camera_test documentary/video/DO01030013.MP4 data/film/water/01_two_moves.mp4 data/film/camera/voice_ready.m4a 32.6 44.5 documentary/video/opening.mp4 alone
+// Two numbers after "alone" are for another day's light: how much brighter (default 0.3) and how far to the right in pixels (default 60); then the repairs made for take 4 (yellow door, elbow) are left out:
+//   data/film/camera_test documentary/video/DO01030014.MP4 data/film/water/01_two_moves.mp4 data/film/camera/v14/voice_ready.m4a 32.63 40.45 documentary/video/piece_1_opening.mp4 alone 0.8 -18
 // Without it: first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
 import AVFoundation
 import AppKit
@@ -16,6 +18,7 @@ let a = CommandLine.arguments, W = 1920.0, H = 1080.0, from = Double(a[4])!, to 
 let frame = CGRect(x: 0, y: 0, width: W, height: H), rgb = CGColorSpace(name: CGColorSpace.itur_709)!, ctx = CIContext(options: [.workingColorSpace: rgb])
 let WATER = (2.0, 3.6), ASIDE = (5.0, 6.2)                                                 // seconds in the test
 let alone = a.count > 7 && a[7] == "alone"
+let other = a.count > 9, brighter = other ? Double(a[8])! : 0.3, right = other ? Double(a[9])! : 60
 let ease = { (t: Double, s: (Double, Double)) -> Double in let k = min(1, max(0, (t - s.0) / (s.1 - s.0))); return k * k * (3 - 2 * k) }
 
 let water: CIImage = {                                                                    // the same colours as the slides
@@ -45,7 +48,9 @@ func mask(_ p: CVPixelBuffer, _ q: VNGeneratePersonSegmentationRequest, _ h: VNS
 func soft(_ r: CGRect, _ s: Double) -> CIImage { CIImage(color: .white).cropped(to: r).composited(over: CIImage(color: .black)).applyingGaussianBlur(sigma: s).cropped(to: frame) }
 let hair = soft(CGRect(x: 560, y: 590, width: 260, height: 490), 20), elbow = soft(CGRect(x: 1290, y: -40, width: 400, height: 170), 8)
 func grow(_ m: CIImage, _ r: Double, _ name: String) -> CIImage { m.clampedToExtent().applyingFilter(name, parameters: ["inputRadius": r]).cropped(to: frame) }
-func tidy(_ m: CIImage) -> CIImage {                                                      // 3 pixels tighter; thin pieces at the elbow go
+func tidy(_ m: CIImage) -> CIImage {
+  if other { return grow(m, 5, "CIMorphologyMinimum").clampedToExtent().applyingGaussianBlur(sigma: 1.2).cropped(to: frame) }
+                                                    // 3 pixels tighter; thin pieces at the elbow go
   let opened = grow(grow(m, 22, "CIMorphologyMinimum"), 22, "CIMorphologyMaximum")
   let one = opened.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": m, "inputMaskImage": elbow])
   return grow(one, 3, "CIMorphologyMinimum").clampedToExtent().applyingGaussianBlur(sigma: 1.2).cropped(to: frame)
@@ -79,9 +84,9 @@ Task {
       if alone {
         if let s = slide.copyNextSampleBuffer(), let sp = CMSampleBufferGetImageBuffer(s) { picture = CIImage(cvPixelBuffer: sp) }
         let m = tidy(try mask(p, q, h))
-        let lit = unlit(me, m).applyingFilter("CIExposureAdjust", parameters: ["inputEV": 0.3])     // the face was a little dark
+        let lit = (other ? me : unlit(me, m)).applyingFilter("CIExposureAdjust", parameters: ["inputEV": brighter])     // the face was a little dark
         result = lit.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": CIImage(color: .clear).cropped(to: frame), "inputMaskImage": m])
-          .transformed(by: CGAffineTransform(translationX: 60, y: 0)).composited(over: picture!)   // sat a little left of the middle
+          .transformed(by: CGAffineTransform(translationX: right, y: 0)).composited(over: picture!)   // sat a little left of the middle
       } else if wet > 0 {
         let m = try mask(p, q, h), edge = -300 + wet * (W + 300)
         let wipe = CIFilter(name: "CILinearGradient", parameters: ["inputPoint0": CIVector(x: edge, y: 0), "inputPoint1": CIVector(x: edge + 300, y: 0), "inputColor0": CIColor.white, "inputColor1": CIColor.black])!.outputImage!.cropped(to: frame)
