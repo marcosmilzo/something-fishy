@@ -66,10 +66,10 @@ If it is shown: say "a formula that gives similar numbers", never "their formula
 - **Only in old versions:** two players in a line about dates that differ in Chess.com's report. They were Niemann's opponents, not accused.
 - **One account name of a top player** as a test address in `titled_tuesday_fetch_test.py`, still there.
 - **Ten links to ordinary Lichess games** in `chess-pro-test/key.json`; they lead to the players' names. Nothing is said about them.
-- **The owner's work address** is the author of two merge commits of 28 December (#1 and #3).
-- **Chess.com:** six scripts that collect from it, and 49 files that mention Titled Tuesday or the ordinary accounts, some with results. A public repository would show them, against the decision of 30 December to keep those games out of what we publish.
+- **A private address** stood in two merge commits. Taken out of the history on 1 January 2027 (`scripts/analysis/history_rewrite.sh`).
+- **Chess.com:** six scripts that collect from it, and 49 files that mention Titled Tuesday or the ordinary accounts, some with results. A public repository would show them. The owner is fine with that (1 January 2027).
 
-**Proposed, not decided:** keep this repository private under another name, and publish a fresh copy without history under `something-fishy`, without the Chess.com part, the account name and the ten links.
+**Decided on 1 January 2027:** no clean copy; the repository can be published as it is.
 
 ## Credits to put on screen and in the description
 > **Games with help:** ChessFraud, Linich et al., KDD 2026, https://doi.org/10.1145/3770855.3817587, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selected and analysed by us.
