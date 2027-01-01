@@ -7,7 +7,7 @@
 
 *Stockfish, but suspicious.* A research project: can you tell from the moves when an online chess player gets help from a computer, **without accusing honest players?**
 
-Built with public data and one laptop. State: 29 December 2026. Work in progress; nothing here is proof against a person.
+Built with public data and one laptop. Finished on 1 January 2027; [ideas for further work](docs/ideas.md) are open. Nothing here is proof against a person.
 
 ## The documentary
 If you want to skip the code, and just watch a video...
@@ -30,7 +30,7 @@ Good players often play the engine's move simply because they are good, and some
 It learns nothing from cheaters: it only knows what people normally play and what the engine recommends. How the pieces fit together: [detector-design.md](docs/detector-design.md).
 
 ## Results so far
-Measured here; each link holds the method, the sample and the limits. The one clean confirmation, on 17 players nobody has looked at, is still to come.
+Measured here; each link holds the method, the sample and the limits. The one clean confirmation, on 17 players nobody had looked at, is **passed** ([player-score.md](docs/player-score.md)).
 
 **One game** (ChessFraud: volunteers who really used an engine, 32 open players; [human-evidence.md](docs/human-evidence.md)). AUC: 50% is a coin flip, 100% is perfect.
 
@@ -76,7 +76,9 @@ Ideas we tested and dropped, with the reason (thinking time, playing style, jump
 - [x] Rapid games tested, 800 to 2399
 - [x] Peer review of the whole method, and its fixes ([peer-review.md](docs/peer-review.md))
 - [x] Final test, once, on 17 locked ChessFraud players: **passed.** One helped and one honest game are told apart 87% of the time (88% on the players we knew); 1 of 8 honest sets ended at the very top, the most we had allowed ([player-score.md](docs/player-score.md))
-- [ ] A page with four tools; [mock-up](docs/mockup/index.html) with invented numbers
+- [x] The documentary
+
+Left for later, with other ideas: a page with four tools ([ideas.md](docs/ideas.md)).
 
 ## Our rules
 - A false accusation is the costliest error. We always say how honest players do on the same measure.

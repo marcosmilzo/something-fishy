@@ -19,10 +19,9 @@ This page holds only the state and the next steps. Decisions: [DECISIONS.md](DEC
 
    Title: "Something fishy: can a holiday project catch a chess cheater?" Thumbnail: `documentary/thumbnail/2_would_you.png`.
 
-   **Before it goes public:**
+   **Still to do by the owner:**
    - the creators' permission for the clips (0:08 to 0:53);
    - a last full viewing by the owner;
-   - the GitHub project public first, so that the link works: from a new, empty GitHub project with the same name, done together with the owner;
    - no advertising on the video (Lumbra's games are non-commercial);
    - a copy of `documentary` and `data/film` on an external disk.
 

@@ -10,7 +10,7 @@
 - The same place and the same distance from the microphone every time, and a calm, normal voice: the pitch is not changed by computer.
 - Say the **h** in "how", "help", "here", "hint" and "have", and finish the last letter ("game**s**", "learne**d**"). The **h** in "honest" is silent.
 - Different words that feel more natural are welcome: the script then follows the recording. Numbers stay as they are.
-- Other voices, kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
+- Earlier drafts in other voices (plain, funny, dry, serious, diary) are only in Git now, for example `git show 485ad7c:docs/post/documentary_script_plain.md`.
 
 ---
 

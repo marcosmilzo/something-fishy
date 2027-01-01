@@ -175,5 +175,5 @@ The [slides](documentary_film.html) are the picture: play them full screen (F) w
 ## Still to make
 - The two endings, after the result.
 - The review chapter, after the result.
-- Other voices of the script are kept for ideas: [plain](documentary_script_plain.md), [funny](documentary_script_funny.md), [dry](documentary_script_dry.md), [serious](documentary_script_serious.md), [diary](documentary_script_diary.md).
+- Earlier drafts in other voices (plain, funny, dry, serious, diary) are only in Git now, for example `git show 485ad7c:docs/post/documentary_script_plain.md`.
 - Saving the scenes as video files: record the screen, or a small program for it.

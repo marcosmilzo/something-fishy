@@ -21,6 +21,8 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Clean-up:** the five old drafts of the script are out (still in Git), and outdated working files are gone from the laptop. The page with four tools is closed for now and kept as an idea | the owner: "as clean as possible" |
+| 2027-01-01 | **The project is public, as a new GitHub project with the same name and the whole clean history** | the owner |
 | 2027-01-01 | **The credits appear all at once,** without any animation | asked by the owner |
 | 2027-01-01 | **The last bonus chapter of the short film starts at "The critical moment"** (now 14:43). Out: "And these are the ideas that did not make it, mainly because of time. Each one had a good reason." and its slide. They stay in the long film | the owner: they announce ideas that the short film no longer shows |
 | 2027-01-01 | **The chosen thumbnail is on GitHub,** the other two stay local | the owner: "Put only that file in gh" |
@@ -110,7 +112,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 | 2026-12-30 | **The film is about the exercise, not about feelings.** Screen recordings only (loosened 2026-12-31: the owner on camera in a few places): no hands, no first reactions | the owner's wish |
 | 2026-12-30 | **The film opens with the holidays:** an interview with Chess.com to prepare, and twice the usage from Anthropic until they are over | the owner's idea |
 | 2026-12-30 | **The film's pictures wait for the speaker** and freeze at the end instead of looping; a timeline on the left replaces the boxes at the bottom (timeline: replaced by 2026-12-31) | easier to record the voice, and the story is seen moving forward |
-| 2026-12-30 | **The script exists in several voices to choose from:** plain, [funny](post/documentary_script_funny.md), [dry](post/documentary_script_dry.md), [serious](post/documentary_script_serious.md). The [diary](post/documentary_script_diary.md) is kept for ideas only | the owner wants to work from them |
+| 2026-12-30 | **The script exists in several voices to choose from:** plain, funny, dry, serious. The diary is kept for ideas only | the owner wants to work from them |
 | 2026-12-29 | **A documentary about the journey is wanted:** a video without a face (replaced by 2026-12-31), results shown as percentages and not as large absolute numbers, built on our drawings made much nicer. Ideas: [post/documentary.md](post/documentary.md). Nothing is published without a further yes | to tell how we got here |
 | 2026-12-29 | **In the documentary the 17 locked players are the finale.** It also shows the computing used, the technical pieces, and how the two human models were built and why they matter to us | the owner's wishes for the film ([post/documentary.md](post/documentary.md)) |
 | 2026-12-29 | *(the sign is replaced by the line on the replay below)* **The film's finale goes player by player:** the games replayed with arrows (computer, person) and a sign at odd moves, faster and faster; then our call; only then the reveal | the owner's idea ([post/documentary.md](post/documentary.md)) |

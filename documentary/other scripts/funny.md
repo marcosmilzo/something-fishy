@@ -1,1 +1,0 @@
-../../docs/post/documentary_script_funny.md
