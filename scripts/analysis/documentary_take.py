@@ -2,7 +2,7 @@
 
     uv run python scripts/analysis/documentary_take.py 40 0a data/film/voice_0a/try37.m4a
 
-40 = New Recording 40; 0a = its chapter in docs/post/documentary_script.md (a part of a chapter: "2:Allie"); then the cleaned takes to compare with, the best one first.
+40 = New Recording 40; 0a = its chapter in docs/post/documentary_script.md (a part of a chapter: "2:Allie"; several parts said in one go: "2:The papers+Allie"); then the cleaned takes to compare with, the best one first.
 What was found by hand before is found here: the quietest 0.7 s between two sentences (the room's noise is learned from it), and where the speech starts and ends; a click before
 the first word or after the last is left out. Wrong? Give them: quiet=13.5-14.2 and keep=0.3-37.3 (seconds of the recording).
 The steps are those of documentary_chapter_voice, _voice_noise, _voice_match, _voice_join and documentary_words; what can run at the same time does.
@@ -29,7 +29,8 @@ given = {k: v for k, v in (a.split("=") for a in sys.argv[1:] if re.match(r"(qui
 number, chapter, *others = [a for a in sys.argv[1:] if not re.match(r"(quiet|keep)=", a)]
 source = Path(f"documentary/voice/New Recording {number}.m4a")
 stamp = time.strftime("%d%b-%H%M", time.localtime(source.stat().st_mtime))
-name = f"{chapter.replace(':', ' ')}_{number}_{stamp}"
+label = chapter.replace(":", " ").split("+")[0] + (" to " + chapter.split("+")[-1] if "+" in chapter else "")
+name = f"{label}_{number}_{stamp}"
 raw, clean = V / f"{name}_raw.wav", V / f"{name}.m4a"
 
 NUMBERS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten".split())}
@@ -52,7 +53,7 @@ def script(chapter):
     text = Path("docs/post/documentary_script.md").read_text()
     text = re.search(rf"^## {re.escape(head)}\. .*?(?=^## |\Z)", text, re.M | re.S).group()
     if part:
-        text = re.search(rf"^\*\*{re.escape(part)}\*\*.*?(?=^\*\*|\Z)", text, re.M | re.S).group()
+        text = "\n".join(re.search(rf"^\*\*{re.escape(p)}\*\*.*?(?=^\*\*|\Z)", text, re.M | re.S).group() for p in part.split("+"))
     return re.sub(r"\*?\((?:click|pause)\)\*?", "", " ".join(line[1:] for line in text.split("\n") if line.startswith(">")))
 
 
@@ -79,7 +80,7 @@ at = min(inside, key=lambda i: e[i : i + 14].max()) / 20
 quiet = given.get("quiet") or f"{at:.2f}-{at + 0.7:.2f}"
 
 made = run(sys.executable, A + "chapter_voice.py", source, quiet, clean, keep)
-listen = f"data/film/compare/{chapter.replace(':', ' ')}, {Path(others[0]).stem} then {number}.m4a" if others else None
+listen = f"data/film/compare/{label}, {Path(others[0]).stem} then {number}.m4a" if others else None
 with ThreadPoolExecutor() as pool:
     said = pool.submit(words, clean)
     noise = pool.submit(run, sys.executable, A + "voice_noise.py", raw, *others, clean)
