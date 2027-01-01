@@ -292,18 +292,18 @@
 *Pictures: "The help we did not see", "The honest game that looked like help", "Honest games, at the very top", "The last lines".*
 
 **The help we did not see**
-> We looked at the biggest mistakes. One of each kind.
+> But since the method is not perfect, we wanted to look at our bigger mistakes. One of each kind.
 >
-> Here, somebody had help for 27 moves. We saw nothing.
+> Here, somebody had help for 27 moves, and we saw nothing.
 >
-> Because 19 of those moves are what most people would play anyway. Asking a computer whether to push the last pawn. It said yes.
+> Because 19 of these moves are what most people would play anyway. It's like asking a computer if you should take a free piece. It said yes.
 
 **The honest game that looked like help**
 > And the other way round. No help at all.
 >
 > 40 of 49 moves are the computer's first choice. This one, 3 people in 100 would find.
 >
-> Not one of our honest players looks stranger. It was simply a very good day.
+> None. Not one of our honest players looks stranger. It was simply a very good day.
 >
 > *(pause)* Imagine it was yours. And somebody shows you a chart.
 
@@ -315,13 +315,13 @@
 > We did not go back and fix the program. That was the deal.
 
 **The last lines**
-> So can you catch a chess cheater with a laptop?
+> So you can catch a chess cheater with a laptop?
 >
 > Sometimes. The loud ones.
 >
 > The program can tell you where to look.
 >
-> It can't tell you who cheated.
+> But it cannot tell you who cheated.
 
 ---
 
