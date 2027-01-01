@@ -56,8 +56,20 @@ If it is shown: say "a formula that gives similar numbers", never "their formula
 - Lichess's terms of service: the page refused our reader. We used the open database and the official interface, one request at a time.
 - Section 7 of Chess.com's agreement was only read as a summary, and the Fair Play and Community policies not at all.
 - The licence of the Maia-3 23M model file: its page points to the repository, whose code is AGPL-3.0.
-- The older history in Git was not searched for names. Do that before making the repository public, or publish a fresh copy.
+- The pictures in the history (our own slides and logos) were not read by the search in part 5.
 - The licence page was read for one chess piece. The set is described the same way in the [python-chess documentation](https://python-chess.readthedocs.io/en/latest/svg.html).
+
+## 5. The history on GitHub, searched on 1 January 2027
+`scripts/analysis/history_names.py`: 1,526 versions of files, 284 commit messages, the pull requests and issues, against about a million account names and 3,813 tournament players from our local data. A second search lists every full name in a line about cheating, read by the assistant.
+
+- **No keys or passwords, no list of accounts, nobody called a cheater by us.** The names that are there are public figures: the players of the clips, Niemann's report and the group the Strength Score was tested on.
+- **Only in old versions:** two players in a line about dates that differ in Chess.com's report. They were Niemann's opponents, not accused.
+- **One account name of a top player** as a test address in `titled_tuesday_fetch_test.py`, still there.
+- **Ten links to ordinary Lichess games** in `chess-pro-test/key.json`; they lead to the players' names. Nothing is said about them.
+- **The owner's work address** is the author of two merge commits of 28 December (#1 and #3).
+- **Chess.com:** six scripts that collect from it, and 49 files that mention Titled Tuesday or the ordinary accounts, some with results. A public repository would show them, against the decision of 30 December to keep those games out of what we publish.
+
+**Proposed, not decided:** keep this repository private under another name, and publish a fresh copy without history under `something-fishy`, without the Chess.com part, the account name and the ten links.
 
 ## Credits to put on screen and in the description
 > **Games with help:** ChessFraud, Linich et al., KDD 2026, https://doi.org/10.1145/3770855.3817587, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selected and analysed by us.
