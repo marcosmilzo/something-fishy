@@ -63,21 +63,21 @@
 ## 1. The obvious idea
 *Picture: "The obvious idea", three boards.*
 
-> A phone plays better chess than the world champion.
+> We all know our phone plays better chess than the world champion.
 >
 > So how do we catch somebody who gets help?
 >
-> The obvious idea: compare every move with a computer. Same move? Cheater.
+> The obvious idea would be to compare every move with a computer. Same move? Cheater.
 >
-> Here are three players. Three very different levels. All three play the computer's move.
+> Here are three players. Three very different ratings. All three play the computer's move.
 >
 > So does everybody else. There is a piece to take, and they take it. That's not cheating. That's Tuesday.
 >
-> This test accuses nearly everybody. It is not a good test.
+> This test accuses nearly everybody. It's not a good test.
 >
-> The better question is: would a person like you have found this move?
+> The better question would be: would a person like me have found this move?
 >
-> No offence.
+> I don't think so.
 
 ---
 
