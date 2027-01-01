@@ -122,7 +122,7 @@
 >
 > How likely is this move with a computer? How likely is it without? Divide one by the other.
 >
-> That is the method. That is simple.
+> That is the method. That simple.
 >
 > It never learned what a cheater looks like. It only knows people.
 

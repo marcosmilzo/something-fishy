@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **"That is the method. That simple."** in chapter 2, without the second "is", with a tenth of a second before "simple" and a little more of its s | the owner, after hearing five versions |
 | 2027-01-01 | **The three pieces on camera keep the real room behind the owner,** nothing cut out, same size and place as before, natural proportions (replaces the water behind them). The autofocus' zooming is undone. Said with "probably": to be confirmed by watching | the owner: the cut-out flickers, "I would keep the real one probably" |
 | 2027-01-01 | **The clips are evened out to just below the owner's voice, and the entire film is 4 dB louder** | the owner: the clips are too loud or their own sound too quiet |
 | 2027-01-01 | **"Machine room" stays as it was recorded** (replaces the cut of "room") | the owner: the cut sounds bad; the cut after "Critical moments" is fine |
