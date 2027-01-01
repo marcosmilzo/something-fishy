@@ -264,11 +264,11 @@
 ## 10. Seventeen doors
 *Picture: "Seventeen doors".*
 
-> 49 volunteers. We worked with 32.
+> So we started with 49 volunteers, and we built our method using 32 of them.
 >
-> The other 17 we put aside on the day we got the data. Because everywhere else in this film, we could have fooled ourselves. Here, we can't.
+> The other 17 were put aside on the day we got the data. Because everywhere else in this film, we could have fooled ourselves. Here, we cannot.
 >
-> What counts as success was written down before. Show the program one game with help and one without. On the players we knew, it picked the right one 88 times out of 100. On these 17, it may lose ten points. Not more.
+> What counts as a success was written down before. Show the program one game with help and one without. On the players we knew, it picked the right one 88 times out of 100. On these 17, it might lose ten points. Not more.
 >
 > And it has to leave the honest games alone.
 >
