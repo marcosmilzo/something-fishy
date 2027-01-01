@@ -11,8 +11,8 @@ import AVFoundation
 import WebKit
 
 let OUT = "data/film/whole", POST = "docs/post", VIDEO = "documentary/video", W = 1920, H = 1080, FPS = 30, REST = 0.9, DARK = 1.2, BATCH = 10
-// The voice stops before the lines the owner now says on camera (seconds in the recording, inside a silence), and the credits before the old "Thank you".
-let STOP = ["11": 64.55, "13": 228.35, "credits": 20.0], TAIL = ["11": 0.0, "13": 0.0, "credits": 4.0]
+// The voice stops before the lines the owner now says on camera (seconds in the finished voice, inside a silence). The credits are silent and end with a fade.
+let STOP = ["11": 64.55, "13": 218.15], TAIL = ["11": 0.0, "13": 0.0, "credits": 0.0]
 let CHAPTERS = ["0b", "1", "2", "3", "4", "5", "6", "7", "8", "10", "11", "12", "13", "credits"]
 let args = CommandLine.arguments, all = CGRect(x: 0, y: 0, width: W, height: H)
 func url(_ p: String) -> URL { URL(fileURLWithPath: p) }

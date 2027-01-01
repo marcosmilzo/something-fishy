@@ -38,6 +38,9 @@ print(f"film {len(film) / R:.1f} s, loudest sample {20 * np.log10(np.abs(film).m
 for k, (at, name) in enumerate(parts):
     own = read(VIDEO + name + ".mp4" if name.startswith(("closer", "clips")) else VOICE + ("0a" if name == "title" else name.removeprefix("chapter_")) + ".m4a")
     begin = at + (title if name == "title" else 0)
+    if np.abs(own).max() < 1e-4:
+        print(f"{int(at) // 60:2d}:{at % 60:04.1f}  {name:32s} silent")
+        continue
     piece = own[: R * 20]                                       # its first 20 seconds, looked for up to 1 s around its place
     a = max(0, int((begin - 1) * R))
     where = film[a : a + len(piece) + 2 * R]

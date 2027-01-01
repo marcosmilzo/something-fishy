@@ -140,7 +140,7 @@ function volunteers(t) {
 }
 
 // ---- the heartbeat: one real game, the board next to what every move measures. Three moves are explained, the rest runs.
-const SLOW = [5, 10, 13], BEATS = (() => { let t = 1; return DATA.pulse.evidence.map((_, i) => { const from = t; t += SLOW.includes(i) ? 4.2 : i > 13 ? 0.34 : 0.42; return from; }); })();   // when each move begins
+const SLOW = [5, 10, 13], BEATS = (() => { let t = 1; return DATA.pulse.evidence.map((_, i) => { const from = t; t += SLOW.includes(i) ? 4.2 : i > 13 ? 0.12 : 0.42; return from; }); })();   // when each move begins
 const AFTER = BEATS.at(-1) + 0.6, SHOWN = SLOW.map(i => BEATS[i] + 3.9);
 function pulse(t) {
   water(t, 1); const d = DATA.pulse, e = d.evidence, h = d.helped, truth = at(t, AFTER + 0.1, 1.3), n = Math.max(0, BEATS.filter(b => b <= t).length - 1), q = t - BEATS[n], slow = SLOW.includes(n), x = 840, w = 960;
@@ -212,20 +212,17 @@ function nets(t) {
 
 // ---- 8. one laptop: how deep
 function depth(t) {
-  const k = ease((t - 1) / 11), g = X.createLinearGradient(0, 0, 0, H);
-  const shade = (a, b) => { const p = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), u = p(a), w = p(b); return `rgb(${u.map((v, i) => Math.round(mix(v, w[i], k)))})`; };
-  g.addColorStop(0, shade("#1a6074", "#04161c")); g.addColorStop(1, shade("#08222b", "#020a0d")); X.fillStyle = g; X.fillRect(-W, -H, 3 * W, 3 * H);
-  const line = 330, marks = DATA.depth, gap = 520, y0 = 420 - k * gap * (marks.length - 1);
-  X.strokeStyle = DIM; X.lineWidth = 2; X.beginPath(); X.moveTo(line, Math.max(0, y0)); X.lineTo(line, H); X.stroke();
-  for (let i = -4; i < 60; i++) { const y = y0 + i * 52; if (y > 0 && y < H && i >= 0) { X.beginPath(); X.moveTo(line, y); X.lineTo(line + (i % 10 ? 16 : 34), y); X.stroke(); } }
+  water(t, 1);                                                                 // nothing scrolls: big bright words rushing past flickered (documentary_flicker.swift). Each number fades in at the same place, only the fish sinks
+  const line = 330, marks = DATA.depth, starts = [0.1, 2.6, 4.7, 6.6, 8.6], sunk = at(t, 2.6, 1.6) + at(t, 4.7, 1.6) + at(t, 6.6, 1.6) + at(t, 8.6, 3);
+  X.fillStyle = DIM; X.fillRect(line - 1, 0, 2, H);
   marks.forEach(([big, small], i) => {
-    const y = y0 + i * gap, a = clamp(1 - Math.abs(y - 470) / 480) ** 0.6 || 0;
-    text(big, 440, y + 30, 104, { weight: 700, alpha: a, color: i === marks.length - 1 ? SAND : WHITE }); text(small, 444, y + 88, 34, { color: SOFT, alpha: a });
+    const a = at(t, starts[i] + (i ? 0.3 : 0), 0.5) * (i < marks.length - 1 ? 1 - at(t, starts[i + 1], 0.3) : 1);
+    text(big, 440, 450, 104, { weight: 700, alpha: a, color: i === marks.length - 1 ? SAND : WHITE }); text(small, 444, 508, 34, { color: SOFT, alpha: a });
   });
   text("The code: written by an AI.", 444, 660, 44, { weight: 600, alpha: at(t, 13.2) }); text("The decisions: not.", 444, 722, 44, { weight: 600, color: SAND, alpha: at(t, 14.4) });
   text("It also counted its own computing time. Several times too high.", 444, 840, 36, { color: SOFT, alpha: at(t, 15.6) });
-  fish(line, 450, 90, CORAL, { t: NOW, id: 1, turn: Math.PI / 2 * (1 - at(t, 11.5)) });
-  for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - k * 1500 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
+  fish(line, 190 + 65 * sunk, 90, CORAL, { t: NOW, id: 1, turn: Math.PI / 2 * (1 - at(t, 11.5)) });
+  for (let i = 0; i < 40; i++) { const y = ((noise(i) * H - NOW * 12 * (0.4 + noise(i + 50))) % H + H) % H; X.globalAlpha = 0.25; X.fillStyle = FISH; X.beginPath(); X.arc(W * noise(i + 20), y, 1.5 + 2 * noise(i + 70), 0, 7); X.fill(); } X.globalAlpha = 1;
 }
 
 // ---- 9. the seventeen
@@ -343,15 +340,15 @@ function traps(t) {
   water(t, 0.4); if (t < 0) { text("The first results were too good.", W / 2, 540, 84, { align: "center", weight: 700, alpha: at(t, -1.9, 0.6) * (1 - at(t, -0.3, 0.25)) }); return; }       // before "One"
   const each = 7, n = Math.min(4, Math.floor(t / each)), q = t - n * each;
   const [title, line, last] = [["Robots among the humans", "Some of our honest players were computer programs.", "Check who is normal, before you look for strange."], ["A stupid pretend cheater", "It played moves no person would think of.", "A fantastic result is a reason to doubt yourself."],
-    ["The same computer on both sides", "Like writing the exam and grading yourself.", "Later, with another engine: 3 to 4 points less on average."], ["The best players are better than we thought", "Both human models expected too little of them, from 2400 up.", "Uncorrected, honest masters would have looked suspicious."],
+    ["The same computer on both sides", "The pretend cheater and the detector used the same analysis.", "Later, with another engine: 3 to 4 points less on average."], ["The best players are better than we thought", "Both human models expected too little of them, from 2400 up.", "Uncorrected, honest masters would have looked suspicious."],
     ["A strong player on a new account", "Honest. Just much better than the number says.", "After 50 games, about half of them looked like cheaters."]][n];
-  text(n < 4 ? `Trap ${n + 1}` : "And this one stays", 150, 120, 34, { color: SAND, weight: 600, alpha: at(q, 0.1) }); text(title, 150, 190, 62, { weight: 700, alpha: at(q, 0.2) }); if (n === 1) text("An honest game, with some computer moves mixed in.", 150, 244, 34, { color: SOFT, alpha: at(q, 0.6, 0.5) * (1 - at(q, 2, 0.15)) }); text(line, 150, 244, 34, { color: SOFT, alpha: n === 1 ? at(q, 2.15, 0.6) : at(q, 0.8) }); text(last, 150, 980, 40, { weight: 600, color: SAND, alpha: at(q, n === 2 ? 3.4 : 4.6) });
+  text(n < 4 ? `Trap ${n + 1}` : "And this one stays", 150, 120, 34, { color: SAND, weight: 600, alpha: at(q, 0.1) }); text(title, 150, 190, 62, { weight: 700, alpha: at(q, 0.2) }); if (n === 1) text("An honest game, with some computer moves mixed in.", 150, 244, 34, { color: SOFT, alpha: at(q, 0.6, 0.5) * (1 - at(q, 2, 0.15)) }); text(line, 150, 244, 34, { color: SOFT, alpha: n === 1 ? at(q, 2.15, 0.6) : at(q, 0.8) }); text(last, 150, 980, 40, { weight: 600, color: SAND, alpha: at(q, n === 1 || n === 2 ? 3.4 : n === 3 ? 3 : 4.6) });
   if (n === 0) for (let j = 0; j < 15; j++) {
     const x = 330 + (j % 5) * 315 + 12 * Math.sin(NOW + j), y = 400 + Math.floor(j / 5) * 190 + 8 * Math.sin(NOW * 1.3 + j * 2), toy = j === 7 || j === 3 || j === 11, k = toy ? at(q, 2.6, 0.6) : 0; fish(x, y, 170, toy && k > 0.5 ? DIM : FISH, { t: toy && k > 0.5 ? 0 : NOW, id: j, alpha: at(q, 0.4 + j * 0.06) });
     if (k > 0) { X.save(); X.globalAlpha = k; X.translate(x + 2, y - 14); X.fillStyle = SAND; X.fillRect(-4, -46, 8, 48); X.translate(0, -58); X.scale(Math.cos(NOW * 5), 1); X.strokeStyle = SAND; X.lineWidth = 8; for (const d of [-15, 15]) { X.beginPath(); X.arc(d, 0, 13, 0, 7); X.stroke(); } X.restore(); X.globalAlpha = 1; } }
-  if (n === 1 || n === 2) { const old = at(q, 1.2, 0.5) * (1 - at(q, 3.0, 0.4)), now = at(q, 3.4, 0.5);                                           // one number at a time
-    text(n === 1 ? "98%" : "95%", W / 2, 660, 330, { align: "center", weight: 700, alpha: old }); text(n === 1 ? "caught, with the stupid one" : "caught, with the same analysis on both sides", W / 2, 760, 40, { align: "center", color: SOFT, alpha: old });
-    text(n === 1 ? "29–49%" : "25%", W / 2, 660, 330, { align: "center", weight: 700, color: CORAL, alpha: now }); text(n === 1 ? "when it behaves like the volunteers" : "caught, with a slightly different analysis", W / 2, 760, 40, { align: "center", color: SOFT, alpha: now }); }
+  if (n === 1 || n === 2) { const old = at(q, 1.2, 0.5), now = at(q, 3.4, 0.5), grey = blend(WHITE, DIM, now), L = W * 0.26, R = W * 0.71;      // the first number on the left; the corrected one on the right, and the first turns grey
+    text(n === 1 ? "98%" : "95%", L, 630, 200, { align: "center", weight: 700, color: grey, alpha: old }); text(n === 1 ? "caught, with the stupid one" : "caught, with the same analysis", L, 740, 38, { align: "center", color: blend(SOFT, DIM, now), alpha: old });
+    text(n === 1 ? "29–49%" : "25%", R, 630, 200, { align: "center", weight: 700, color: CORAL, alpha: now }); text(n === 1 ? "when it behaves like the volunteers" : "with a slightly different analysis", R, 740, 38, { align: "center", color: SOFT, alpha: now }); }
   if (n === 3) [["Allie", 5], ["Maia-3", 9]].forEach(([who, more], j) => { const y = 430 + j * 230, k = at(q, 1.4 + j * 0.8, 0.9); text(who, 150, y, 40, { weight: 600, alpha: k }); X.globalAlpha = k; X.fillStyle = DIM; X.fillRect(150, y + 24, 1200 * k, 60); X.fillStyle = CORAL; X.fillRect(150 + 1200 * k, y + 24, 1200 * more / 100 * at(q, 2.8), 60); X.globalAlpha = 1; text("best moves the model expected", 174, y + 66, 32, { alpha: k }); text(`+${more}% really found`, 1350 + 12 * more + 24, y + 68, 44, { weight: 700, color: CORAL, alpha: at(q, 3) }); });
   if (n === 4) { fish(760, 590, 700, FISH, { t: NOW * 0.6, id: 2, alpha: at(q, 0.4) }); const a = at(q, 1.6); X.globalAlpha = a; X.fillStyle = SAND; X.fillRect(1330, 460, 340, 100); X.globalAlpha = 1; text("rating: 2000", 1500, 525, 42, { weight: 700, color: INK, align: "center", alpha: a }); text("plays like 2400", 1500, 625, 38, { weight: 600, color: SAND, align: "center", alpha: at(q, 2.6) }); }
 }

@@ -166,7 +166,7 @@
 >
 > And this one. A computer: likely. A person: less than 1 percent.
 >
-> *(long pause: the rest of the game runs)*
+> *(pause: the rest of the game runs, fast)*
 >
 > Here is the truth. 14 moves in a row with help. Exactly there.
 
@@ -187,7 +187,7 @@
 >
 > So we made one that cheats like the volunteers. And here we caught 29 to 49 percent.
 >
-> **Three.** The cheater and the detector used the same computer analysis. This is grading your own exam. 95 percent. *(pause)* With a slightly different analysis, 25.
+> **Three.** The cheater and the detector used the same computer analysis. 95 percent. *(pause)* With a slightly different analysis, 25.
 >
 > **Four.** The best players kept finding more good moves than the models expected. The program would have called that help. It is called being good.
 >
@@ -200,7 +200,7 @@
 ## 6. One laptop
 *Picture: "One laptop", the dive.*
 
-> A quick look at the machine room.
+> A quick look at the machine.
 >
 > To judge one move, the engine looks at 300,000 positions. We did that more than 800,000 times.
 >
@@ -210,7 +210,7 @@
 >
 > The code was written by an AI. The decisions were not.
 >
-> It also counted its own computing time for this film. Several times too high, at first. Even the machine rounds up its hours.
+> It also counted its own computing time for this film. Several times too high, at first.
 
 ---
 
@@ -273,7 +273,7 @@
 >
 > So it passed. The way you pass an exam when the last question was a guess.
 >
-> It's 17 people, who were asked to cheat. That's worth something. It's not proof against everyone.
+> It's 17 people, who were asked to cheat. It's not proof against everyone.
 
 ---
 
@@ -408,9 +408,9 @@
 
 **What is still open**
 *Picture: "What is still open".*
-> Critical moments, next to the first score. That is where this will go on.
+> Critical moments.
 >
-> What happens after a borrowed move? Then you have to play on alone. We have 53 cases. Not enough.
+> What happens after a borrowed move?
 >
 > One player's own style, and slower games.
 >
@@ -418,8 +418,8 @@
 
 ---
 
-## Credits, to show or to read
+## Credits, only shown, without voice
 *Picture: "Credits".*
-> The games with help come from ChessFraud, and from volunteers who agreed to take part. The human models are Allie and Maia-3. The code was written with an AI, Claude. The engine is Stockfish. The honest games come from Lichess. The chess pieces were drawn by Colin Burnett. Thank you.
+*10 seconds, silent.*
 
 *On screen: the exact credit lines from the [audit](../audit-before-publishing.md#credits-to-put-on-screen-and-in-the-description), and the full paper references as at the foot of the pictures.*

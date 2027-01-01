@@ -52,11 +52,11 @@ function math(parts, x, y, size, alpha, shown = 99) {                           
 }
 function strip(x, y, w, h, alpha) { box(x, y, w, h, PANEL, alpha); box(x, y, 6, h, SAND, alpha); }
 const about = r => `rated about ${Math.round(r / 50) * 50}`;
-function terminal(x, y, w, title, lines, t, start, size = 21) {
+function terminal(x, y, w, title, lines, t, start, size = 21, speed = 55) {
   const a = at(t, start, 0.4), h = 58 + lines.length * size * 1.55; if (a <= 0) return;
   box(x, y, w, h, "#000000", a); box(x, y, w, 34, "#1c1c1c", a); ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { X.globalAlpha = a; X.fillStyle = c; X.beginPath(); X.arc(x + 20 + i * 21, y + 17, 6, 0, 7); X.fill(); X.globalAlpha = 1; });
   text(title, x + 92, y + 23, 16, { face: MONO, color: "#9a9a9a", alpha: a });
-  let left = Math.floor((t - start - 0.4) * 55);
+  let left = Math.floor((t - start - 0.4) * speed);
   lines.forEach((line, i) => { const said = line.slice(0, Math.max(0, left)), wide = text(said, x + 20, y + 40 + (i + 0.85) * size * 1.55, size, { face: MONO, color: line.trim().startsWith("#") ? "#7d8b8b" : "#e8f5ee", alpha: a }); if (left > 0 && left < line.length) box(x + 22 + wide, y + 40 + (i + 0.15) * size * 1.55, 11, size, "#e8f5ee", a); left -= line.length; });
 }
 const ALLIE = "Zhang, Y., Jacob, A. P., Lai, V., Fried, D., & Ippolito, D. (2025). Human-Aligned Chess With a Bit of Search. ICLR 2025. arXiv:2410.03893. https://doi.org/10.48550/arXiv.2410.03893";
@@ -147,14 +147,14 @@ function report(t) {
 const REPORT = "Chess.com (4 October 2022), Hans Niemann Report, https://www.chess.com/blog/CHESScom/hans-niemann-report. Used to test a formula, not to judge any player.";
 function recipe(t) {
   water(); text("A secret recipe", 130, 116, 72, { weight: 700, alpha: at(t, 0.1) }); text("Chess.com gives play a Strength Score from 0 to 150. How, they do not say.", 130, 176, 34, { color: SOFT, alpha: at(t, 0.6) });
-  const x = 190, y = 860, w = 700, h = 560, px = l => x + w * l / 12, py = c => y - h * c, a = at(t, 1.6), drawn = at(t, 3.8, 0.5) + 4 * at(t, 4.6, 0.6) + 5 * at(t, 5.3, 0.5) + 2 * at(t, 5.8, 0.4);       // from one named point to the next, and it waits on the point
+  const x = 190, y = 860, w = 700, h = 560, px = l => x + w * l / 12, py = c => y - h * c, a = at(t, 0.4), drawn = at(t, 3.8, 0.5) + 4 * at(t, 4.6, 0.6) + 5 * at(t, 5.3, 0.5) + 2 * at(t, 5.8, 0.4);       // from one named point to the next, and it waits on the point
   box(x, y, w, 3, DIM, a); box(x, y - h, 3, h, DIM, a); text("how much the move gives away", x + w, y + 44, 27, { align: "right", color: SOFT, alpha: a }); text("what it earns", x, y - h - 62, 27, { color: SOFT, alpha: a });
   X.strokeStyle = FISH; X.lineWidth = 7; X.globalAlpha = a; X.beginPath(); for (let l = 0; l < drawn; l += 0.05) X.lineTo(px(l), py(Math.exp(-l / 4))); if (drawn > 0) X.lineTo(px(drawn), py(Math.exp(-drawn / 4))); X.stroke(); X.globalAlpha = 1;
   [[0, "the best move: 100%", 2.6, 36, 50], [1, "almost as good: 78%", 4.1, 26, -8], [5, "a small mistake: 29%", 5, 18, -26], [10, "a bigger one: 8%", 5.7, -60, -34]].forEach(([l, says, s, dx, dy]) => { const k = at(t, s, 0.4), c = Math.exp(-l / 4); X.globalAlpha = k; X.fillStyle = SAND; X.beginPath(); X.arc(px(l), py(c), 12, 0, 7); X.fill(); X.globalAlpha = 1; text(says, px(l) + dx, py(c) + (l ? dy : -20), 32, { weight: 600, alpha: k }); });
-  const R = 1000, f = at(t, 6.6); strip(R, 262, 790, 230, f);
-  math([["credit  =  e", "i"], ["−loss / 4", "^"]], R + 40, 350, 50, f); math([["score", "i"], ["  =  −65.1 + 179.7 × average "], ["credit", "i"]], R + 40, 444, 40, at(t, 7) || 0.001);
-  terminal(R, 540, 790, "strength_score_formula.py   ours", ["# what the move gives away, and what it earns", 'loss = np.maximum(0, best - wp(d["played_cp"].to_numpy()))', "credit=pl.Series(np.exp(-loss / K))", "b, a = np.polyfit(x, y, 1)"], t, 7.4, 20);
-  text("They published the results, never the recipe.", R, 830, 31, { weight: 600, color: SAND, alpha: at(t, 1.7, 0.6) }); text("So we tried about 20. No other one clearly beat this.", R, 880, 31, { weight: 600, color: SAND, alpha: at(t, 9) });
+  const R = 1000, f = at(t, 0.4); strip(R, 262, 790, 230, f);
+  math([["credit  =  e", "i"], ["−loss / 4", "^"]], R + 40, 350, 50, f); math([["score", "i"], ["  =  −65.1 + 179.7 × average "], ["credit", "i"]], R + 40, 444, 40, f || 0.001);
+  terminal(R, 540, 790, "strength_score_formula.py   ours", ["# what the move gives away, and what it earns", 'loss = np.maximum(0, best - wp(d["played_cp"].to_numpy()))', "credit=pl.Series(np.exp(-loss / K))", "b, a = np.polyfit(x, y, 1)"], t, 0.4, 20, 1e6);
+  text("They published the results, never the recipe.", R, 830, 31, { weight: 600, color: SAND, alpha: at(t, 1.7, 0.6) }); text("So we tried about 20. No other one clearly beat this.", R, 880, 31, { weight: 600, color: SAND, alpha: at(t, 2.5) });
   foot(REPORT);
 }
 
@@ -181,7 +181,7 @@ function regan(t) {
   [["p", "chance of playing move i"], ["δ", "how much worse than the best move"], ["s, c", "how sharp and how steady the player is, from the rating"]].forEach(([a, b], i) => { text(a, L + 36, 382 + i * 38, 27, { face: SANS, weight: "italic 600", color: SAND, alpha: f }); text(b, L + 110, 382 + i * 38, 25, { color: WHITE, alpha: f }); });
   strip(L, 540, 800, 190, g); math([["z", "i"], ["  =  "]], L + 36, 648, 50, g || 0.001);
   text("best moves found − best moves expected", L + 470, 618, 32, { face: SANS, color: WHITE, align: "center", alpha: g }); box(L + 160, 636, 620, 3, WHITE, g); math([["1.15 × √ Σ p", ""], ["1", "_"], [" (1 − p", ""], ["1", "_"], [")", ""]], L + 320, 684, 34, g || 0.001);
-  terminal(L, 780, 800, "regan.py   ours, from the paper; missing details guessed", ["# the chance of every move, then how far off", "p = np.where(real, np.exp(np.where(real, alpha, 0) * log_p0), 0)", '(pl.col("hit") - pl.col("p")).sum() / pl.col("pv").sum().sqrt()'], t, 8.6, 19);
+  terminal(L, 780, 800, "regan.py   ours, from the paper; missing details guessed", ["# the chance of every move, then how far off", "p = np.where(real, np.exp(np.where(real, alpha, 0) * log_p0), 0)", '(pl.col("hit") - pl.col("p")).sum() / pl.col("pv").sum().sqrt()'], t, 8.6, 19, 110);
   const R = 1010; text("What FIDE got from the analysis", R, 282, 36, { weight: 700, color: FISH, alpha: at(t, 1.2) });
   text("Online: cheating in 32 to 55 of the games checked.", R, 336, 31, { alpha: at(t, 1.5) }); text("Over the board: no statistical evidence.", R, 380, 31, { alpha: at(t, 1.8) });
   text("By Regan’s own estimate, it needs about", R, 760, 36, { weight: 700, color: FISH, alpha: at(t, 15.2) }); text("3 helped moves a game,", R, 830, 56, { weight: 700, color: SAND, alpha: at(t, 15.6) }); text("for six to nine games, for a fair chance.", R, 882, 31, { alpha: at(t, 16) });

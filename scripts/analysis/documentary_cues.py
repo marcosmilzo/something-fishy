@@ -5,7 +5,7 @@
 Each cue: (second of the recording where the word begins, moment of the picture[, name of the next picture]). The seconds are those of documentary_words.swift;
 it starts a word right after the one before, so a cue moves to the end of the last silence inside its word. From a cue the picture runs at its own speed
 up to the moment of the next cue and waits there; if the voice is faster, the picture hurries. The last cue of a picture runs to the picture's end.
-Words heard: data/film/voice_words. Times after a silence added by documentary_voice_even.GAP move by that silence.
+Words heard: data/film/voice_words. Times after a cut or an added silence (documentary_voice_even.CUTS) move with it.
 """
 import json
 import re
@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from documentary_voice_even import CHOSEN, GAP, SRC
+from documentary_voice_even import CHOSEN, CUTS, SILENT, SRC, moved
 from scipy.io import wavfile
 
 HERE = Path(__file__).parent
@@ -32,7 +32,7 @@ CUES = {
           (47.58, 13.1), (48.72, 14.05), (49.98, 15.1), (50.76, 15.85), (51.96, 16.55), (52.74, "after"), (54.54, "after+1.5")]),
     "5": ("Four traps", [(0, -2), (3.7, -0.3), (3.96, 0), (4.74, 0.7), (6.42, 2.5), (9.36, 4.5),
           (10.68, 7), (14.28, 7.6), (17.22, 8.15), (20.64, 9), (29.34, 9.95), (30.96, 10.35),
-          (33.42, 14), (38.46, 14.7), (40.74, 15.15), (42.0, 16.95), (44.28, 17.35),
+          (33.42, 14), (40.74, 15.15), (42.0, 16.95), (44.28, 17.35),
           (45.18, 21), (46.74, 21.7), (48.66, 23.5), (50.82, 25.5), (54.42, 28), (57.24, 28.35), (59.52, 32.5)]),
     "6": ("One laptop", [(0, 0), (2.52, 1), (5.04, 4.6), (5.76, 4.6), (8.64, 6.5), (12.0, 8.4), (14.0, 12), (14.88, 13.1), (17.34, 14.3), (19.44, 15.5)]),
     "7": ("The shoal", [(0, 0), (5.58, 4.9), (8.58, 8.4), (10.8, 9.6), (15.6, 11.3), (18.3, 0, "A tiny error"), (25.26, 2.5), (27.72, 8), (31.68, 0, "No verdict"), (34.5, 1.3)]),
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     pulse = json.loads(Path("data/analysis/documentary_data.json").read_text())["pulse"]["evidence"]
     t = 1.0
     for i in range(len(pulse) - 1):
-        t += 4.2 if i in (5, 10, 13) else 0.34 if i > 13 else 0.42
+        t += 4.2 if i in (5, 10, 13) else 0.12 if i > 13 else 0.42
     after = t + 0.6                                                        # the same sum as BEATS in documentary_frames.scenes.js
     ends = {n: after + 2.4 if "after" in e else float(e) for n, e in pictures().items()}
     moment = lambda x: after + float(x[5:] or 0) if isinstance(x, str) else x
@@ -85,19 +85,21 @@ if __name__ == "__main__":
     for k, (name, cues) in CUES.items():
         words = [tuple(float(v) for v in l.split()[:2]) for l in Path(f"data/film/voice_words/{CHOSEN[k]}.m4a.txt").read_text().splitlines()]
         silent, length = quiet(SRC / f"{CHOSEN[k]}.m4a")
-        cut, more = GAP.get(k, (1e9, 0))
+        length = SILENT.get(k, moved(k, length))
+        gone = [(cut, cut - more) for cut, more in CUTS.get(k, []) if more < 0]
         points, picture, fast = [], name, []
         for v, x, *new in cues:
             word = next((w for w in words if abs(w[0] - v) < 0.011), None)
             if word and v:
                 v = max([b for a, b in silent if b > word[0] and b < word[1]] or [v])
-            points.append([v + (more if v > cut else 0), moment(x), *new])
+            assert not any(a < v < b for a, b in gone), (k, v, "this word is cut out")
+            points.append([moved(k, v), moment(x), *new])
         at = []
         for i, p in enumerate(points):
             at.append([round(p[0], 2), round(p[1], 2), *p[2:]])
             picture = p[2] if len(p) > 2 else picture
             last = i + 1 == len(points)
-            to = length + more if last else points[i + 1][0]
+            to = length if last else points[i + 1][0]
             target = ends[picture] if last or len(points[i + 1]) > 2 else points[i + 1][1]
             assert to > p[0] and target >= p[1], (k, p)
             part = PARTS.get(picture, 1e9)
@@ -111,5 +113,5 @@ if __name__ == "__main__":
             if need / (to - p[0]) > 2:
                 fast.append(f"{p[0]:.1f} {picture} {need / (to - p[0]):.1f}x")
         film[name] = {"file": f"documentary_voice/{k}.m4a", "at": at}
-        print(f"{k:8}{length + more:6.1f} s, {len(cues)} cues. Faster than twice: {', '.join(fast) or 'none'}")
+        print(f"{k:8}{length:6.1f} s, {len(cues)} cues. Faster than twice: {', '.join(fast) or 'none'}")
     (HERE / "documentary_cues.json").write_text("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in film.items()) + "\n}\n")
