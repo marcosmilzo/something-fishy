@@ -70,6 +70,12 @@ function board(fen, x, y, size, { move, k = 0, alpha = 1, color = CORAL } = {}) 
   X.globalAlpha = 1;
 }
 
+function arrow(move, x, y, size, color, alpha, black = false) {                    // from the middle of one square to the middle of another
+  if (alpha <= 0) return; const s = size / 8, spot = n => { const c = n.charCodeAt(0) - 97, r = 8 - +n[1]; return [x + ((black ? 7 - c : c) + 0.5) * s, y + ((black ? 7 - r : r) + 0.5) * s]; };
+  const [ax, ay] = spot(move.slice(0, 2)), [bx, by] = spot(move.slice(2, 4)), d = Math.atan2(by - ay, bx - ax), h = s * 0.42;
+  X.save(); X.globalAlpha = alpha; X.strokeStyle = X.fillStyle = color; X.lineWidth = s * 0.15; X.beginPath(); X.moveTo(ax, ay); X.lineTo(bx - h * 0.8 * Math.cos(d), by - h * 0.8 * Math.sin(d)); X.stroke();
+  X.translate(bx, by); X.rotate(d); X.beginPath(); X.moveTo(0, 0); X.lineTo(-h, -h * 0.55); X.lineTo(-h, h * 0.55); X.fill(); X.restore(); X.globalAlpha = 1;
+}
 const about = r => `rated about ${Math.round(r / 50) * 50}`;
 // ---- 1. two moves: the left one first, the right one waits for the speaker
 function twoMoves(t) {
@@ -105,14 +111,15 @@ function humanModel(t) {
   water(t);
   const m = DATA.rare, words = DATA.words;
   board(m.fen, 130, 190, 700, { move: t > 6.5 ? m.played : undefined, k: at(t, 6.6, 1), alpha: at(t, 0.1) }); text(`a player ${about(m.rating)}`, 130, 936, 28, { color: SOFT, alpha: at(t, 0.4) });
+  arrow(m.usual, 130, 190, 700, FISH, 0.92 * at(t, 2.1, 0.5) * (1 - at(t, 6.4, 0.3))); arrow(m.played, 130, 190, 700, CORAL, 0.92 * at(t, 6.5, 0.4));       // the pawn takes; then the knight
   text("What would a person play here?", 950, 168, 56, { weight: 600, alpha: at(t, 0.4) });
   text("A human model has watched millions of games between people.", 950, 222, 30, { color: SOFT, alpha: at(t, 1) });
   const list = m.people.slice(0, 4);
   list.forEach(([san, p], i) => {
-    const y = 330 + i * 116, a = at(t, 2 + i * 0.7), full = 800;
+    const y = 330 + i * 116, s = i ? 3 + i * 0.5 : 2, a = at(t, s, 0.6), full = 800;       // the first bar is full before the others come
     text(words[san], 950, y, 34, { alpha: a });
     X.globalAlpha = a; X.fillStyle = "#17424f"; X.fillRect(950, y + 18, full, 26);
-    X.fillStyle = FISH; X.fillRect(950, y + 18, full * p / 100 * at(t, 2.2 + i * 0.7, 1.2), 26); X.globalAlpha = 1;
+    X.fillStyle = FISH; X.fillRect(950, y + 18, full * p / 100 * at(t, s + 0.1, 1.2), 26); X.globalAlpha = 1;
     text(`${Math.round(p)}%`, 950 + full, y, 34, { align: "right", weight: 600, color: FISH, alpha: a });
   });
   const y = 330 + 4 * 116 + 26, a = at(t, 6.6);

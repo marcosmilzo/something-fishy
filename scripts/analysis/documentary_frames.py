@@ -67,7 +67,7 @@ def build() -> str:
         cases[name] = c["moves"][i] | {"rating": c["rating"], "says": spoken(c["moves"][i]["san"]), "evidence": c["evidence"], "helped": c["helped"], "at": i}
     assert wrong["missed"]["helped"][52] and wrong["accused"]["top"] == 15
     cases["set"] = {"rating": wrong["set"]["rating"], "games": [g["evidence"] for g in wrong["set"]["games"]], "strange": [g["score"] > 1 for g in wrong["set"]["games"]]}
-    data = {"cases": cases, "rare": d["rare"][0], "obvious": d["obvious"][0], "easy": easy, "volunteers": 49, "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
+    data = {"cases": cases, "rare": d["rare"][0] | {"usual": chess.Board(d["rare"][0]["fen"]).parse_san(d["rare"][0]["people"][0][0]).uci()}, "obvious": d["obvious"][0], "easy": easy, "volunteers": 49, "pulse": d["pulse"], "crowd": d["crowd"], "helped_sets": d["helped_sets"], "nets": NETS, "ideas": IDEAS, "open": OPEN, "games": games, "depth": DEPTH,
             "words": WORDS, "pieces": pieces}
     page = (HERE / "documentary_frames.scenes.js").read_text()
     assert page.count("/*DATA*/null") == 1

@@ -21,6 +21,7 @@ Only what the owner has decided or agreed to, newest first. Results, plans and o
 ### Goal and scope
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **"On purpose" is out of chapter 2** (cut from the voice, and out of the script), and the slide "What would a person play here?" lets the 75% bar fill up first and shows an arrow for the pawn, then one for the knight | the owner, watching the whole film: it "sounds bad"; the bar stopped at about 25% while they spoke |
 | 2027-01-01 | **The new voices go into the film now,** and the owner watches all of it in one go. They may film some places on camera afterwards. Ends "nothing goes into the film until all are recorded" | the owner: "Show me the entire film in one go, and in case I'll do some video recording" |
 | 2027-01-01 | **Credits: the voice will be New Recording 166 of 11:33** (the last, complete take) | the owner: "Keep both" |
 | 2027-01-01 | **Chapter 13: the voice will be New Recording 165 of 11:31** (the last good take of each part, titles read aloud), with "the rook is stuck" and "ten percent" from 167 of 11:34 | the owner: "Keep both"; "can't move" was heard as "can move" |

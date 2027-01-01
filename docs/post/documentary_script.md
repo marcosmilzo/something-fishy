@@ -99,7 +99,7 @@
 > And this one? Under 1 percent. It's the best move on the board. It's also the one that was played.
 
 **The papers**
-> Two research groups work on this. They make computers worse at chess. On purpose.
+> Two research groups work on this. They make computers worse at chess.
 
 **Allie**
 > A chatbot guesses the next word. Allie guesses the next move. It reads a game like a sentence.
