@@ -9,7 +9,8 @@
 // Two numbers after "alone" are for another day's light: how much brighter (default 0.3) and how far to the right in pixels (default 60); then the repairs made for take 4 (yellow door, elbow) are left out:
 //   data/film/camera_test documentary/video/DO01030014.MP4 data/film/water/01_two_moves.mp4 data/film/camera/v14/voice_ready.m4a 32.63 40.45 documentary/video/piece_1_opening.mp4 alone 0.8 -18
 // Two more: how much closer (1.35 = the person 35% bigger, the water stays) and how many pixels down, so that the head keeps some space above it.
-// And "room" as the very last word: nothing is cut out, the real room stays behind the person; light, place and size as given.
+// And "room" as the very last word: nothing is cut out, the real room stays behind the person; light, place and size as given. The autofocus' zooming is undone with still.txt
+// (documentary_still.py), which lies next to the sound file.
 // Without "alone": first the real room, then the water takes over from left to right, then the person moves aside and the slide comes in at five times its speed, to fit the short test.
 import AVFoundation
 import AppKit
@@ -22,6 +23,7 @@ let WATER = (2.0, 3.6), ASIDE = (5.0, 6.2)                                      
 let alone = a.count > 7 && a[7] == "alone"
 let other = a.count > 9, brighter = other ? Double(a[8])! : 0.3, right = other ? Double(a[9])! : 60, closer = a.count > 11 ? Double(a[10])! : 1, down = a.count > 11 ? Double(a[11])! : 0
 let room = a.last == "room"
+let still: [[Double]] = room ? try String(contentsOf: URL(fileURLWithPath: a[3]).deletingLastPathComponent().appendingPathComponent("still.txt"), encoding: .utf8).split(separator: "\n").map { $0.split(separator: " ").map { Double($0)! } } : []
 let ease = { (t: Double, s: (Double, Double)) -> Double in let k = min(1, max(0, (t - s.0) / (s.1 - s.0))); return k * k * (3 - 2 * k) }
 
 let water: CIImage = {                                                                    // the same colours as the slides
@@ -85,7 +87,9 @@ Task {
       let me = CIImage(cvPixelBuffer: p), wet = ease(t, WATER), side = ease(t, ASIDE)
       var result = me
       if room {
-        result = me.applyingFilter("CIExposureAdjust", parameters: ["inputEV": brighter])
+        let z = still[min(n, still.count - 1)], s = z[0]                                   // size, right, down: how this picture lies on the middle one
+        result = me.transformed(by: CGAffineTransform(a: 1 / s, b: 0, c: 0, d: 1 / s, tx: W / 2 - (W / 2 + z[1]) / s, ty: H / 2 - (H / 2 - z[2]) / s))
+          .applyingFilter("CIExposureAdjust", parameters: ["inputEV": brighter])
           .transformed(by: CGAffineTransform(translationX: right, y: 0).concatenating(CGAffineTransform(a: closer, b: 0, c: 0, d: closer, tx: W / 2 * (1 - closer), ty: -down)))
       } else if alone {
         if let s = slide.copyNextSampleBuffer(), let sp = CMSampleBufferGetImageBuffer(s) { picture = CIImage(cvPixelBuffer: sp) }

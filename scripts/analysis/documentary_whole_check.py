@@ -36,7 +36,7 @@ title = float(Path("data/film/whole/title_voice_begins.txt").read_text())
 parts = [(int(m) * 60 + float(s), name) for m, s, name in re.findall(r"^\s*(\d+):([\d.]+)\s+(\S+)\.mp4$", Path(sys.argv[1]).read_text(), re.M)]
 print(f"film {len(film) / R:.1f} s, loudest sample {20 * np.log10(np.abs(film).max()):.1f} dB")
 for k, (at, name) in enumerate(parts):
-    own = read(VIDEO + name + ".mp4" if name.startswith(("closer", "clips")) else VOICE + ("0a" if name == "title" else name.removeprefix("chapter_")) + ".m4a")
+    own = read(VIDEO + name + ".mp4" if name.startswith(("closer", "room", "clips")) else VOICE + ("0a" if name == "title" else name.removeprefix("chapter_")) + ".m4a")
     begin = at + (title if name == "title" else 0)
     if np.abs(own).max() < 1e-4:
         print(f"{int(at) // 60:2d}:{at % 60:04.1f}  {name:32s} silent")

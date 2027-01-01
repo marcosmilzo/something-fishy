@@ -1,7 +1,7 @@
 // Question: what does the entire film look like as one Full HD video with sound?
 // Draws our own pages picture by picture (30 a second, nothing is filmed in real time, so nothing stutters) and joins them with the owner's three pieces and the clips they recorded from the screen.
 // For the owner's preview: the clips need the creators' permission before anything is published. Everything stays on this Mac, in data/film/whole.
-// Needs the "documentary-replay" server on port 8018, documentary_pieces.sh (closer) and documentary_clips_cut.swift.
+// Needs the "documentary-replay" server on port 8018, documentary_pieces.sh (room) and documentary_clips_cut.swift.
 //   swiftc -O scripts/analysis/documentary_whole.swift -o data/film/whole_maker
 //   data/film/whole_maker title          the title with chapter 0a
 //   data/film/whole_maker chapter 11     one chapter by its name (0b, 1 ... 13, credits); several can run at the same time
@@ -160,13 +160,13 @@ func join() async throws {
         for c in 0..<2 { track[c] += [Float](repeating: 0, count: max(0, start - track[c].count)); track[c] += s[c]; track[c] = Array(track[c].prefix(end)); track[c] += [Float](repeating: 0, count: end - track[c].count) }
         print(String(format: "%2d:%04.1f  %@", Int(at.seconds) / 60, at.seconds.truncatingRemainder(dividingBy: 60), (video as NSString).lastPathComponent)); at = at + long
     }
-    try await put("\(VIDEO)/closer_1_opening.mp4", "\(VIDEO)/closer_1_opening.mp4")
+    try await put("\(VIDEO)/room_1_opening.mp4", "\(VIDEO)/room_1_opening.mp4")
     try await put("\(VIDEO)/clips_ready.mp4", "\(OUT)/clips_level.wav")                   // as loud as the voice: documentary_clips_level.py
     try await put("\(OUT)/title.mp4", voice("0a"), begins: Double(try String(contentsOfFile: "\(OUT)/title_voice_begins.txt", encoding: .utf8))!)
     for c in CHAPTERS {
         try await put("\(OUT)/chapter_\(c).mp4", voice(c), upTo: STOP[c], fadeOut: c == "credits" ? 1 : 0)
-        if c == "11" { try await put("\(VIDEO)/closer_2_end_of_chapter_11.mp4", "\(VIDEO)/closer_2_end_of_chapter_11.mp4", fadeIn: true) }
-        if c == "13" { try await put("\(VIDEO)/closer_3_before_the_credits.mp4", "\(VIDEO)/closer_3_before_the_credits.mp4", fadeIn: true) }
+        if c == "11" { try await put("\(VIDEO)/room_2_end_of_chapter_11.mp4", "\(VIDEO)/room_2_end_of_chapter_11.mp4", fadeIn: true) }
+        if c == "13" { try await put("\(VIDEO)/room_3_before_the_credits.mp4", "\(VIDEO)/room_3_before_the_credits.mp4", fadeIn: true) }
     }
     louder(&track, 4)
     do { let q = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2)!, n = track[0].count, f = try AVAudioFile(forWriting: url("\(OUT)/sound.wav"), settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 48000, AVNumberOfChannelsKey: 2, AVLinearPCMBitDepthKey: 24], commonFormat: .pcmFormatFloat32, interleaved: false)
